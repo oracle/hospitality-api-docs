@@ -2,11 +2,11 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Customer Relationship Management API",
-    "description": "APIs to cater for Customer Relationship Management (profile) functionality in OPERA Cloud.<br /><br /> There are different types of profiles in OPERA Cloud, including Guest, Company, Travel Agent, Source, Group, and Contact profile types.  A profile can store and display a wide range of information about the guest, company, travel agent etc., depending upon the type of profile.  For example, a guest profile can store the guest name, address, contact information, details on billing, membership benefits, preferences and much  more.  All profiles in OPERA when created are assigned a ProfileID.  This ID will be used throughout the CRM APIs.<br /><br /> Compatible with OPERA Cloud release 26.3.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.3.0.0",
+    "description": "APIs to cater for Customer Relationship Management (profile) functionality in OPERA Cloud.<br /><br /> There are different types of profiles in OPERA Cloud, including Guest, Company, Travel Agent, Source, Group, and Contact profile types.  A profile can store and display a wide range of information about the guest, company, travel agent etc., depending upon the type of profile.  For example, a guest profile can store the guest name, address, contact information, details on billing, membership benefits, preferences and much  more.  All profiles in OPERA when created are assigned a ProfileID.  This ID will be used throughout the CRM APIs.<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
+    "version": "26.4.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
-      "email": "hospitality-integrations_ww@oracle.com"
+      "email": "hospitality_apis_ww_grp@oracle.com"
     },
     "license": {
       "name": "UPL",
@@ -2678,8 +2678,10 @@
               "type": "string",
               "enum": [
                 "NameChange",
+                "AltNameChange",
                 "TaxIDChange",
-                "EnrollToPrimaryMembership"
+                "EnrollToPrimaryMembership",
+                "MembershipNameChange"
               ]
             },
             "required": false
@@ -4169,6 +4171,192 @@
         ],
         "tags": [
           "Profile"
+        ]
+      }
+    },
+    "/hotel/{hotelId}/membership/{membershipId}/awardDiscountInfo": {
+      "get": {
+        "summary": "Get Rate Discount Award information",
+        "description": "Retrieves membership rate discount award details in order to get rate discounted using points for a reservation.<p><strong>OperationId:</strong>getAwardDiscountInfo</p>",
+        "operationId": "getAwardDiscountInfo",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Unique ID of the hotel where reservation is searched."
+          },
+          {
+            "name": "membershipId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50,
+            "description": "Membership Card Number of the guest in the reservation"
+          },
+          {
+            "name": "membershipLevel",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Membership Level of the guest."
+          },
+          {
+            "name": "membershipType",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Membership Type of the guest."
+          },
+          {
+            "name": "rateCode",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20,
+            "description": "The rate code for which points discount needs to be applied for reservation"
+          },
+          {
+            "name": "arrivalDate",
+            "in": "query",
+            "required": false,
+            "description": "Arrival Date of the reservation that is being created",
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "departureDate",
+            "in": "query",
+            "required": false,
+            "description": "Departure Date of the reservation that is being created",
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "availablePoints",
+            "in": "query",
+            "required": false,
+            "description": "Total number of points available with profile.",
+            "type": "number"
+          },
+          {
+            "name": "redeemPoints",
+            "in": "query",
+            "required": false,
+            "description": "Total number of points user wants to avail rate award discount on reservation. If null or more than maximum points allowed, user will see discounted cost on basis of maximum points that can be used.",
+            "type": "number"
+          },
+          {
+            "name": "totalRateAmount",
+            "in": "query",
+            "required": false,
+            "description": "Total cost of the reservation in rate code currency.",
+            "type": "number"
+          },
+          {
+            "name": "rateCurrencyCode",
+            "in": "query",
+            "required": false,
+            "description": "Rate currency code.",
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Response object for fetch award rate discount info.",
+            "schema": {
+              "$ref": "#/definitions/awardDiscountDetails"
+            }
+          },
+          "204": {
+            "description": "Award Discount Details not found."
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "ProfileMembership"
         ]
       }
     },
@@ -8626,6 +8814,126 @@
         ]
       }
     },
+    "/memberships/{membershipId}/awards/redeem": {
+      "put": {
+        "summary": "Redeem an award",
+        "description": "Redeem an award that exists on a membership. <p><strong>OperationId:</strong>redeemAwardByMembershipId</p>",
+        "operationId": "redeemAwardByMembershipId",
+        "parameters": [
+          {
+            "name": "membershipId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": ""
+          },
+          {
+            "name": "award",
+            "in": "body",
+            "required": true,
+            "description": "Request object to redeem award.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/award"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "Response object for redeem award.",
+            "schema": {
+              "$ref": "#/definitions/award"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "ProfileMembership"
+        ]
+      }
+    },
     "/memberships/{membershipId}/badges": {
       "get": {
         "summary": "Get membership badges",
@@ -12670,6 +12978,15 @@
             "type": "string"
           },
           {
+            "name": "username",
+            "in": "query",
+            "required": false,
+            "description": "Guest login username associated with the profile.",
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100
+          },
+          {
             "name": "includeAnonymized",
             "in": "query",
             "required": false,
@@ -12966,6 +13283,13 @@
             "type": "string"
           },
           {
+            "name": "relatedProfileGivenName",
+            "in": "query",
+            "required": false,
+            "description": "Given name, first name or names.",
+            "type": "string"
+          },
+          {
             "name": "protectedProfiles",
             "in": "query",
             "required": false,
@@ -13070,8 +13394,10 @@
               "type": "string",
               "enum": [
                 "NameChange",
+                "AltNameChange",
                 "TaxIDChange",
-                "EnrollToPrimaryMembership"
+                "EnrollToPrimaryMembership",
+                "MembershipNameChange"
               ]
             },
             "required": false
@@ -14482,8 +14808,10 @@
               "type": "string",
               "enum": [
                 "NameChange",
+                "AltNameChange",
                 "TaxIDChange",
-                "EnrollToPrimaryMembership"
+                "EnrollToPrimaryMembership",
+                "MembershipNameChange"
               ]
             },
             "required": false
@@ -28926,6 +29254,16 @@
           "minLength": 0,
           "maxLength": 40
         },
+        "phoneCountryCode": {
+          "description": "Country code of the phone number.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 3
+        },
+        "countryDialingCode": {
+          "description": "Country dialing code derived from phoneCountryCode and ISO country reference data for response use. Ignored in requests.",
+          "type": "number"
+        },
         "extension": {
           "description": "Extension to reach a specific party at the phone number.",
           "type": "string",
@@ -35768,6 +36106,16 @@
       "type": "object",
       "description": "Type provides the basic information about the profile.",
       "properties": {
+        "usernames": {
+          "description": "Guest login usernames associated with the profile.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100
+          }
+        },
         "formerName": {
           "description": "This provides name information for a person.",
           "type": "object",
@@ -36050,7 +36398,7 @@
     "profileAllowedActionsType": {
       "type": "array",
       "description": "Allowed actions for profile operations.",
-      "maxItems": 2,
+      "maxItems": 6,
       "items": {
         "$ref": "#/definitions/profileAllowedActionType"
       }
@@ -36062,7 +36410,8 @@
         "NameChange",
         "AltNameChange",
         "TaxIDChange",
-        "EnrollToPrimaryMembership"
+        "EnrollToPrimaryMembership",
+        "MembershipNameChange"
       ]
     },
     "primaryProfileInfoType": {
@@ -36258,6 +36607,16 @@
         "company": {
           "description": "Detailed company information for this profile.",
           "$ref": "#/definitions/companyType"
+        },
+        "usernames": {
+          "description": "Guest login usernames associated with the profile.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100
+          }
         },
         "profileImage": {
           "description": "The profile image.",
@@ -36639,6 +36998,14 @@
           "description": "Detailed information on restrictions associated with the profile.",
           "$ref": "#/definitions/profileRestrictions"
         },
+        "profileRestrictionDetails": {
+          "description": "Enhanced profile restriction details associated with the profile.",
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/definitions/profileRestrictionDetail"
+          }
+        },
         "mailingActions": {
           "description": "Contains collection of mailing action list associated with the profile",
           "$ref": "#/definitions/mailingActionsType"
@@ -37001,6 +37368,16 @@
         "customer": {
           "description": "Detailed customer information for this profile.",
           "$ref": "#/definitions/customerType"
+        },
+        "usernames": {
+          "description": "Guest login usernames associated with the profile.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100
+          }
         },
         "profileImage": {
           "description": "The profile image.",
@@ -39005,7 +39382,11 @@
         "Upgrade",
         "Other",
         "Ft",
-        "Discount"
+        "Discount",
+        "Download",
+        "Sweepstakes",
+        "Code",
+        "External"
       ]
     },
     "membershipClaims": {
@@ -42455,6 +42836,12 @@
         "awardProcessType": {
           "description": "Processing type of the award like Actual , Projected or Inactive.",
           "$ref": "#/definitions/memberAwardProcessType"
+        },
+        "dateAwarded": {
+          "description": "Date the award was awarded.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
         },
         "memberAwardDetails": {
           "description": "Details related to member award per stay date.",
@@ -50113,8 +50500,10 @@
       "type": "string",
       "enum": [
         "NameChange",
+        "AltNameChange",
         "TaxIDChange",
-        "EnrollToPrimaryMembership"
+        "EnrollToPrimaryMembership",
+        "MembershipNameChange"
       ]
     },
     "searchProfilesRequest": {
@@ -50160,6 +50549,12 @@
         "searchString": {
           "type": "string",
           "description": "Search string to be used for super search."
+        },
+        "username": {
+          "type": "string",
+          "description": "Guest login username associated with the profile.",
+          "minLength": 0,
+          "maxLength": 100
         },
         "includeAnonymized": {
           "type": "boolean",
@@ -50314,6 +50709,10 @@
         "relatedProfileName": {
           "type": "string",
           "description": "Family name, last name or Company Name."
+        },
+        "relatedProfileGivenName": {
+          "type": "string",
+          "description": "Given name, first name or names."
         },
         "protectedProfiles": {
           "type": "boolean",
@@ -51128,6 +51527,114 @@
           "$ref": "#/definitions/warningsType"
         }
       }
+    },
+    "awardDiscountDetails": {
+      "type": "object",
+      "description": "Retrieves the membership award discount details for a given reservation.",
+      "properties": {
+        "awardCode": {
+          "description": "Award code available for the reservation.",
+          "type": "string"
+        },
+        "currencyExchangeRate": {
+          "description": "Central to Rate code currency exchange rate.",
+          "type": "number"
+        },
+        "pointsAmount": {
+          "description": "Points required to avail/redeem this award.",
+          "type": "number"
+        },
+        "awardValue": {
+          "description": "The actual value of the award(amount) in central currency.",
+          "type": "number"
+        },
+        "totalRateAmount": {
+          "description": "The total cost of Stay.",
+          "type": "number"
+        },
+        "totalRateAmountInCentralCurrency": {
+          "description": "The total cost of Stay in Central Currency.",
+          "type": "number"
+        },
+        "maxPointsAllowed": {
+          "description": "Maximum points allowed that can be redeemed to avail rate discount for the given rate code.",
+          "type": "number"
+        },
+        "discountedTotalRateAmount": {
+          "description": "The discounted total cost of Stay.",
+          "type": "number"
+        },
+        "discountedTotalRateAmountInCentralCurrency": {
+          "description": "The discounted total cost of Stay in Central Currency.",
+          "type": "number"
+        },
+        "centralCurrencyCode": {
+          "description": "The central currency code.",
+          "type": "string"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "profileRestrictionDetail": {
+      "type": "object",
+      "description": "Enhanced profile restriction detail associated with the profiles.",
+      "properties": {
+        "actionType": {
+          "$ref": "#/definitions/profileRestrictionActionType"
+        },
+        "profileRestrictionId": {
+          "description": "Generated identifier for a profile restriction detail. Optional for profile change requests when updating an existing detail and not accepted for profile create requests.",
+          "type": "number"
+        },
+        "restrictionReason": {
+          "description": "Profile restriction reason selected for this detail.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "insertDate": {
+          "description": "Date the profile restriction detail was added.",
+          "type": "string",
+          "format": "date"
+        },
+        "expiryDate": {
+          "description": "Calculated expiry date for the profile restriction detail.",
+          "type": "string",
+          "format": "date"
+        },
+        "status": {
+          "description": "Status of the profile restriction detail.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "internalDescription": {
+          "description": "Internal description snapshot for staff-facing profile restriction usage.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "externalDescription": {
+          "description": "External description snapshot for guest-facing profile restriction usage.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      }
+    },
+    "profileRestrictionActionType": {
+      "type": "string",
+      "description": "Requested profile restriction mutation. CREATE requires reason and status; UPDATE requires identifier, reason, and status; DELETE requires identifier. When omitted, legacy requests infer CREATE or UPDATE from the identifier.",
+      "enum": [
+        "Create",
+        "Update",
+        "Delete"
+      ]
     }
   },
   "tags": [

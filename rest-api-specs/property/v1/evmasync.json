@@ -1,0 +1,598 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "OPERA Cloud Event Management Asynchronous API",
+        "description": "APIs to cater for Event Management related asynchronous functionality in OPERA Cloud.<br /><br />Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p>This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2026 Oracle and/or its affiliates.</p>",
+        "version": "26.4.0.0",
+        "termsOfService": "https://www.oracle.com/legal/terms.html",
+        "contact": {
+            "email": "hospitality-integrations_ww@oracle.com"
+        },
+        "license": {
+            "name": "UPL",
+            "url": "https://opensource.org/licenses/upl"
+        }
+    },
+    "schemes": [
+        "https"
+    ],
+    "basePath": "/evm/async/v1",
+    "produces": [
+        "application/json"
+    ],
+    "paths": {
+        "/blocks/{blockId}/cateringPackages": {
+            "post": {
+                "summary": "Start change catering packages process",
+                "description": "Starts asynchronous processing for revenue-impacting catering package changes. The request body uses the same payload shape as EVM changeCateringPackages. <p><strong>OperationId:</strong>startChangeCateringPackagesProcess</p>",
+                "operationId": "startChangeCateringPackagesProcess",
+                "parameters": [
+                    {
+                        "name": "blockId",
+                        "in": "path",
+                        "required": true,
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000,
+                        "description": "Unique ID of the block"
+                    },
+                    {
+                        "name": "cateringPackages",
+                        "in": "body",
+                        "required": true,
+                        "description": "Request object for modifying details of associated catering packages.",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/cateringPackages"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "$ref": "#/parameters/authKey"
+                    },
+                    {
+                        "$ref": "#/parameters/externalData"
+                    },
+                    {
+                        "$ref": "#/parameters/x-app-key"
+                    },
+                    {
+                        "$ref": "#/parameters/x-request-id"
+                    },
+                    {
+                        "$ref": "#/parameters/x-originating-application"
+                    },
+                    {
+                        "$ref": "#/parameters/x-hotelid"
+                    },
+                    {
+                        "$ref": "#/parameters/x-externalsystem"
+                    },
+                    {
+                        "$ref": "#/parameters/Accept-Language"
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "headers": {
+                            "Content-Language": {
+                                "type": "string",
+                                "description": "Audience language",
+                                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                                "x-example": "en-GB"
+                            },
+                            "Location": {
+                                "type": "string",
+                                "description": "Location of the asynchronous process status resource"
+                            }
+                        },
+                        "description": "Accepted. Use the Location header to check process status."
+                    }
+                },
+                "consumes": [
+                    "application/json;charset=UTF-8"
+                ],
+                "produces": [
+                    "application/json;charset=UTF-8"
+                ],
+                "tags": [
+                    "EventManagementAsync"
+                ]
+            }
+        },
+        "/blocks/{blockId}/cateringPackages/{requestId}": {
+            "head": {
+                "summary": "Check status of change catering packages process",
+                "description": "Checks whether the asynchronous change catering packages process is complete. <p><strong>OperationId:</strong>getChangeCateringPackagesProcessStatus</p>",
+                "operationId": "getChangeCateringPackagesProcessStatus",
+                "parameters": [
+                    {
+                        "name": "blockId",
+                        "in": "path",
+                        "required": true,
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000,
+                        "description": "Unique ID of the block"
+                    },
+                    {
+                        "name": "requestId",
+                        "in": "path",
+                        "required": true,
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000,
+                        "description": "Asynchronous process request ID"
+                    },
+                    {
+                        "$ref": "#/parameters/authKey"
+                    },
+                    {
+                        "$ref": "#/parameters/externalData"
+                    },
+                    {
+                        "$ref": "#/parameters/x-app-key"
+                    },
+                    {
+                        "$ref": "#/parameters/x-request-id"
+                    },
+                    {
+                        "$ref": "#/parameters/x-originating-application"
+                    },
+                    {
+                        "$ref": "#/parameters/x-hotelid"
+                    },
+                    {
+                        "$ref": "#/parameters/x-externalsystem"
+                    },
+                    {
+                        "$ref": "#/parameters/Accept-Language"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "headers": {
+                            "Content-Language": {
+                                "type": "string",
+                                "description": "Audience language",
+                                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                                "x-example": "en-GB"
+                            },
+                            "Status": {
+                                "type": "string",
+                                "description": "Status of the requested process.",
+                                "enum": [
+                                    "Processing",
+                                    "Invalid"
+                                ]
+                            },
+                            "Cache-Control": {
+                                "type": "string",
+                                "description": "Number of seconds to wait before polling again.",
+                                "x-example": "max-age=10"
+                            }
+                        },
+                        "description": "Response for status of scheduled asynchronous process."
+                    },
+                    "201": {
+                        "headers": {
+                            "Content-Language": {
+                                "type": "string",
+                                "description": "Audience language",
+                                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                                "x-example": "en-GB"
+                            },
+                            "Status": {
+                                "type": "string",
+                                "description": "Status of the requested process.",
+                                "enum": [
+                                    "Completed"
+                                ]
+                            },
+                            "Location": {
+                                "type": "string",
+                                "description": "Location of newly created resource once the status of process run is Complete."
+                            }
+                        },
+                        "description": "Response for status of scheduled asynchronous process."
+                    }
+                },
+                "produces": [
+                    "application/json;charset=UTF-8"
+                ],
+                "tags": [
+                    "EventManagementAsync"
+                ]
+            },
+            "get": {
+                "summary": "Get results of change catering packages process",
+                "description": "Returns the final status and warnings for a completed asynchronous change catering packages process. <p><strong>OperationId:</strong>getChangeCateringPackagesProcessResults</p>",
+                "operationId": "getChangeCateringPackagesProcessResults",
+                "parameters": [
+                    {
+                        "name": "blockId",
+                        "in": "path",
+                        "required": true,
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000,
+                        "description": "Unique ID of the block"
+                    },
+                    {
+                        "name": "requestId",
+                        "in": "path",
+                        "required": true,
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000,
+                        "description": "Asynchronous process request ID"
+                    },
+                    {
+                        "$ref": "#/parameters/authKey"
+                    },
+                    {
+                        "$ref": "#/parameters/externalData"
+                    },
+                    {
+                        "$ref": "#/parameters/x-app-key"
+                    },
+                    {
+                        "$ref": "#/parameters/x-request-id"
+                    },
+                    {
+                        "$ref": "#/parameters/x-originating-application"
+                    },
+                    {
+                        "$ref": "#/parameters/x-hotelid"
+                    },
+                    {
+                        "$ref": "#/parameters/x-externalsystem"
+                    },
+                    {
+                        "$ref": "#/parameters/Accept-Language"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "headers": {
+                            "Content-Language": {
+                                "type": "string",
+                                "description": "Audience language",
+                                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                                "x-example": "en-GB"
+                            }
+                        },
+                        "description": "Response body.",
+                        "schema": {
+                            "$ref": "#/definitions/status"
+                        }
+                    }
+                },
+                "produces": [
+                    "application/json;charset=UTF-8"
+                ],
+                "tags": [
+                    "EventManagementAsync"
+                ]
+            }
+        }
+    },
+    "parameters": {
+        "externalData": {
+            "name": "externalData",
+            "type": "string",
+            "description": "Pass this header as true, if payload needs DVM",
+            "in": "header"
+        },
+        "authKey": {
+            "name": "authorization",
+            "description": "Bearer token that needs to be passed which is generated post user authentication",
+            "type": "string",
+            "in": "header",
+            "required": true
+        },
+        "x-app-key": {
+            "name": "x-app-key",
+            "description": "Client or Partner's Application Key",
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89aAbB][a-f0-9]{3}-[a-f0-9]{12}$",
+            "in": "header",
+            "required": true
+        },
+        "x-request-id": {
+            "name": "x-request-id",
+            "type": "string",
+            "pattern": "~*[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+            "description": "Request Id of an incoming request",
+            "in": "header"
+        },
+        "x-originating-application": {
+            "name": "x-originating-application",
+            "type": "string",
+            "description": "Customer's Integration Application Id",
+            "in": "header"
+        },
+        "x-hotelid": {
+            "name": "x-hotelid",
+            "type": "string",
+            "description": "Mandatory parameter to identify the hotel code where the end user is logged in",
+            "in": "header",
+            "required": true
+        },
+        "x-externalsystem": {
+            "name": "x-externalsystem",
+            "type": "string",
+            "maxLength": 40,
+            "description": "External system code.",
+            "in": "header",
+            "x-example": "EXTERNALSYSTEMCODE"
+        },
+        "Accept-Language": {
+            "name": "Accept-Language",
+            "type": "string",
+            "description": "Language code",
+            "in": "header"
+        }
+    },
+    "definitions": {
+        "cateringPackages": {
+            "type": "object",
+            "description": "Object containing list of catering packages associated to block.",
+            "properties": {
+                "cateringPackageList": {
+                    "description": "Catering Packages for the block.",
+                    "$ref": "#/definitions/blockCateringPackageListType"
+                },
+                "links": {
+                    "$ref": "#/definitions/links"
+                },
+                "warnings": {
+                    "$ref": "#/definitions/warningsType"
+                }
+            }
+        },
+        "blockCateringPackageListType": {
+            "type": "array",
+            "description": "Collection of multiple Catering Packages.",
+            "maxItems": 4000,
+            "items": {
+                "$ref": "#/definitions/blockCateringPackageType"
+            }
+        },
+        "blockCateringPackageType": {
+            "type": "object",
+            "description": "Details of Catering Package Type.",
+            "properties": {
+                "hotelId": {
+                    "description": "Hotel Code of the Block.",
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20
+                },
+                "blockId": {
+                    "description": "Block ID to which catering package events will be added.",
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 2000
+                },
+                "packageCode": {
+                    "description": "Package Code which will be added to the block.",
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20
+                },
+                "priceCode": {
+                    "description": "Price Code of the package.",
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20
+                },
+                "status": {
+                    "description": "Status of the catering block",
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20
+                },
+                "rentalCode": {
+                    "description": "Rate code of the associated package",
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20
+                },
+                "beginDate": {
+                    "description": "Begin Date for package/template events",
+                    "type": "string",
+                    "format": "date",
+                    "maxLength": 8
+                },
+                "packageHotelCode": {
+                    "description": "Hotel Code of the associated package.",
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20
+                },
+                "packageId": {
+                    "description": "Catering Package ID.",
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 2000
+                },
+                "flatRate": {
+                    "description": "Defines if Flat Rate is applicable for the package.",
+                    "type": "boolean"
+                },
+                "duration": {
+                    "description": "Catering Package duration.",
+                    "type": "integer"
+                },
+                "discountPercentage": {
+                    "description": "Catering Package discount percentage",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "attendees": {
+                    "description": "Block attendees.",
+                    "type": "object"
+                },
+                "packageActual": {
+                    "description": "Indicates whether all event from the package is in Actual Status.",
+                    "type": "boolean"
+                },
+                "priceDescription": {
+                    "description": "Price Code description of the associated package.",
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 200
+                },
+                "cateringPackageRemovable": {
+                    "description": "Notifies whether this catering package can be deleted or not.",
+                    "type": "boolean"
+                },
+                "nonPackagedResourcesExist": {
+                    "description": "Flag to determine if the events associated with this package have non-packaged resources.",
+                    "type": "boolean"
+                }
+            }
+        },
+        "instanceLink": {
+            "type": "object",
+            "description": "Metadata describing link description objects that MAY appear in the JSON instance representation.",
+            "properties": {
+                "href": {
+                    "description": "URI [RFC3986] or URI Template [RFC6570]. If the value is set to URI Template, then the \"templated\" property must be set to true.",
+                    "type": "string"
+                },
+                "rel": {
+                    "description": "Name of the link relation that, in addition to the type property, can be used to retrieve link details. For example, href or profile.",
+                    "type": "string"
+                },
+                "templated": {
+                    "description": "Boolean flag that specifies that \"href\" property is a URI or URI Template. If the property is a URI template, set this value to true. By default, this value is false.",
+                    "type": "boolean",
+                    "default": false
+                },
+                "method": {
+                    "description": "HTTP method for requesting the target of the link.",
+                    "type": "string",
+                    "enum": [
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "DELETE",
+                        "PATCH",
+                        "OPTIONS",
+                        "HEAD"
+                    ]
+                },
+                "targetSchema": {
+                    "description": "Link to the metadata of the resource, such as JSON-schema, that describes the resource expected when dereferencing the target resource.",
+                    "type": "string"
+                },
+                "operationId": {
+                    "description": "The operationId of the path you can call to follow this link.",
+                    "type": "string"
+                },
+                "title": {
+                    "description": "Exact copy of the summary field on the linked operation.",
+                    "type": "string"
+                }
+            }
+        },
+        "links": {
+            "type": "array",
+            "items": {
+                "$ref": "#/definitions/instanceLink"
+            }
+        },
+        "warningsType": {
+            "type": "array",
+            "description": "Used in conjunction with the Success element to define a business error.",
+            "maxItems": 4000,
+            "items": {
+                "$ref": "#/definitions/warningType"
+            }
+        },
+        "warningType": {
+            "type": "object",
+            "description": "Used when a message has been successfully processed to report any warnings or business errors that occurred.",
+            "properties": {
+                "value": {
+                    "type": "string",
+                    "description": "Property Value"
+                },
+                "shortText": {
+                    "description": "An abbreviated version of the error in textual format.",
+                    "type": "string",
+                    "maxLength": 2000
+                },
+                "code": {
+                    "description": "If present, this refers to a table of coded values exchanged between applications to identify errors or warnings.",
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20
+                },
+                "docURL": {
+                    "description": "If present, this URL refers to an online description of the error that occurred.",
+                    "type": "string",
+                    "maxLength": 2000
+                },
+                "status": {
+                    "description": "If present, recommended values are those enumerated in the ErrorRS, however the data type is designated as string data.",
+                    "type": "string",
+                    "maxLength": 2000
+                },
+                "tag": {
+                    "description": "If present, this attribute may identify an unknown or misspelled tag that caused an error in processing.",
+                    "type": "string",
+                    "maxLength": 2000
+                },
+                "recordId": {
+                    "description": "If present, this attribute allows for batch processing and the identification of the record that failed amongst a group of records.",
+                    "type": "string",
+                    "maxLength": 2000
+                },
+                "type": {
+                    "description": "The Warning element MUST contain the Type attribute that uses a recommended set of values to indicate the warning type.",
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20
+                },
+                "language": {
+                    "description": "Language identification.",
+                    "type": "string",
+                    "maxLength": 10
+                },
+                "rph": {
+                    "description": "A reference placeholder for this warning.",
+                    "type": "string",
+                    "maxLength": 2000
+                }
+            }
+        },
+        "status": {
+            "type": "object",
+            "properties": {
+                "requestId": {
+                    "description": "Asynchronous process request ID",
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 2000
+                },
+                "status": {
+                    "description": "Status of the requested process.",
+                    "type": "string",
+                    "maxLength": 2000
+                },
+                "warnings": {
+                    "$ref": "#/definitions/warningsType"
+                },
+                "links": {
+                    "$ref": "#/definitions/links"
+                }
+            }
+        }
+    }
+}
