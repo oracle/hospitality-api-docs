@@ -2,8 +2,8 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Rate API",
-    "description": "APIs to cater for Rate Availability functionality in OPERA Cloud. <br /><br /> Rate Management provides all the tools you need to effectively define and manage the rate structures for a property in OPERA Cloud. Some of the things you can do include creating and managing rate codes, rate classes, rate categories, display sets, rate strategies, as well as managing promotion groups and codes.<br /><br /> Compatible with OPERA Cloud release 26.3.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.3.0.0",
+    "description": "APIs to cater for Rate Availability functionality in OPERA Cloud. <br /><br /> Rate Management provides all the tools you need to effectively define and manage the rate structures for a property in OPERA Cloud. Some of the things you can do include creating and managing rate codes, rate classes, rate categories, display sets, rate strategies, as well as managing promotion groups and codes.<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
+    "version": "26.4.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
       "email": "hospitality-integrations_ww@oracle.com"
@@ -21123,7 +21123,7 @@
           "$ref": "#/definitions/packagePostingRhythmType"
         },
         "priceCalculationRule": {
-          "description": "The price calculation rule for this package.",
+          "description": "The price calculation rule for this package. When set to PriceByAgeCategory, package schedule pricing can include Adult and child bucket or guest age category rows.",
           "$ref": "#/definitions/packageCalculationRuleType"
         },
         "ticket": {
@@ -21143,9 +21143,9 @@
           "type": "number"
         },
         "ageBucketPricing": {
-          "description": "Unit Pricing on the Package Start Date Per Child Bucket / Guest Age Category. Applicable when Child Bucket or Guest Age Categories functionality is active and package's price calculation rule is Per Child.",
+          "description": "Unit pricing and allowance on the package start date by Adult, Child Bucket, or Guest Age Category. Adult pricing is represented as a schedule price row with bucket Adult. Child Bucket and Guest Age Category rows use Bucket1, Bucket2, and Bucket3. Applicable when Child Bucket or Guest Age Categories functionality is active and the package's price calculation rule is PerChild or PriceByAgeCategory.",
           "type": "array",
-          "maxItems": 3,
+          "maxItems": 4,
           "items": {
             "$ref": "#/definitions/hotelPackageSchedulePriceType"
           }
@@ -21415,7 +21415,8 @@
         "PerPerson",
         "PerAdult",
         "PerChild",
-        "PerRoom"
+        "PerRoom",
+        "PriceByAgeCategory"
       ]
     },
     "pkgInventoryItemType": {
@@ -21578,8 +21579,9 @@
     },
     "packageChildBuckets": {
       "type": "string",
-      "description": "Simple type for package child buckets.",
+      "description": "Simple type for package pricing bucket rows. Adult represents the adult age-category row for PriceByAgeCategory. Bucket1, Bucket2, and Bucket3 represent child bucket or guest age category rows.",
       "enum": [
+        "Adult",
         "Bucket1",
         "Bucket2",
         "Bucket3"
@@ -24293,6 +24295,10 @@
               "type": "boolean"
             }
           }
+        },
+        "postDiscountedRateEveryXNights": {
+          "description": "Post a discounted rate every X nights on the rate plan.",
+          "$ref": "#/definitions/ratePlanPostingRhythmTypePostDiscountedRateEveryXNights"
         }
       }
     },
@@ -25763,7 +25769,9 @@
         "OccupancyReaches",
         "OccupancyIsLess",
         "TimesSoldReaches",
-        "TimesSoldIsLess"
+        "TimesSoldIsLess",
+        "BookingLimitReaches",
+        "BookingLimitIsLess"
       ]
     },
     "thresholdType": {
@@ -26272,6 +26280,10 @@
         },
         "usedInAppSetting": {
           "description": "Flag to check the package code is used in application setting.",
+          "type": "boolean"
+        },
+        "usedInRates": {
+          "description": "Flag to check the package code is attached to at least one rate code.",
           "type": "boolean"
         },
         "managedBy": {
@@ -27593,6 +27605,31 @@
         "description": {
           "type": "string",
           "description": "Rule description for the group."
+        }
+      }
+    },
+    "ratePlanPostingRhythmTypePostDiscountedRateEveryXNights": {
+      "description": "Post a discounted rate every X nights on the rate plan.",
+      "type": "object",
+      "properties": {
+        "discountRate": {
+          "description": "Discount amount or percentage to apply.",
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMinimum": true
+        },
+        "percentage": {
+          "description": "Indicates whether the discount rate is a percentage.",
+          "type": "boolean"
+        },
+        "xNight": {
+          "description": "The night the discounted rate should be posted.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "repeat": {
+          "description": "Indicates whether the discounted posting rhythm repeats.",
+          "type": "boolean"
         }
       }
     }

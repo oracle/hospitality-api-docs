@@ -2,8 +2,8 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Reservation Master Data Management API",
-    "description": "APIs to cater for Reservation Configuration in OPERA Cloud. In this module you can retrieve, create, modify or delete configuration related to Reservations, Blocks and Leisure Management.<br /><br /> Compatible with OPERA Cloud release 26.3.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.3.0.0",
+    "description": "APIs to cater for Reservation Configuration in OPERA Cloud. In this module you can retrieve, create, modify or delete configuration related to Reservations, Blocks and Leisure Management.<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
+    "version": "26.4.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
       "email": "hospitality-integrations_ww@oracle.com"
@@ -6903,6 +6903,20 @@
             "required": false
           },
           {
+            "name": "inventorySegmentCodes",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "description": "Fetches Guarantee Codes assigned to the supplied inventory segment codes. Applicable when Inventory Segmentation is active.",
+            "items": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 20
+            },
+            "required": false
+          },
+          {
             "name": "inactive",
             "in": "query",
             "required": false,
@@ -10986,6 +11000,369 @@
         ]
       }
     },
+    "/hotels/{hotelId}/inventorySegments": {
+      "post": {
+        "summary": "Create Inventory Segment",
+        "description": "Use this API to create Inventory Segment. <p><strong>OperationId:</strong>postInventorySegment</p>",
+        "operationId": "postInventorySegment",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of hotel."
+          },
+          {
+            "name": "inventorySegmentCriteria",
+            "in": "body",
+            "required": true,
+            "description": "Request object that holds the details of Inventory Segment to be created.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/inventorySegmentCriteria"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "201": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "HATEOAS links which help the consumer to navigate to resources",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      }
+    },
+    "/hotels/{hotelId}/inventorySegments/{inventorySegmentCode}": {
+      "put": {
+        "summary": "Update Inventory Segment",
+        "description": "Use this API to update Inventory Segment. The inventorySegmentCode path parameter identifies the property-level code and cannot be changed in the request body. <p><strong>OperationId:</strong>putInventorySegment</p>",
+        "operationId": "putInventorySegment",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of hotel."
+          },
+          {
+            "name": "inventorySegmentCode",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Unique code of Inventory Segment."
+          },
+          {
+            "name": "inventorySegmentToBeChanged",
+            "in": "body",
+            "required": true,
+            "description": "Request object that holds the details of Inventory Segment to be changed.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/inventorySegmentToBeChanged"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "Response Body.",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      },
+      "delete": {
+        "summary": "Delete Inventory Segment",
+        "description": "Use this API to delete Inventory Segment. <p><strong>OperationId:</strong>deleteInventorySegment</p>",
+        "operationId": "deleteInventorySegment",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of hotel."
+          },
+          {
+            "name": "inventorySegmentCode",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Unique code of Inventory Segment."
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "HATEOAS links which help the consumer to navigate to resources",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      }
+    },
     "/hotels/{hotelId}/locatorCodes": {
       "get": {
         "summary": "Get existing property Locator Codes",
@@ -12672,6 +13049,42 @@
             "collectionFormat": "multi",
             "items": {
               "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "experiences",
+            "in": "query",
+            "type": "array",
+            "maxItems": 60,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "required": false
+          },
+          {
+            "name": "experienceTypes",
+            "in": "query",
+            "type": "array",
+            "maxItems": 60,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "required": false
+          },
+          {
+            "name": "experienceGroups",
+            "in": "query",
+            "type": "array",
+            "maxItems": 60,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string",
+              "maxLength": 20
             },
             "required": false
           },
@@ -19232,6 +19645,628 @@
             "schema": {
               "$ref": "#/definitions/status"
             }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      }
+    },
+    "/inventorySegmentTemplates": {
+      "get": {
+        "summary": "Get Inventory Segment Templates",
+        "description": "Use this API to get Inventory Segment Templates. <p><strong>OperationId:</strong>getTemplateInventorySegments</p>",
+        "operationId": "getTemplateInventorySegments",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Indicates maximum number of records a Web Service should return.",
+            "type": "integer",
+            "maximum": 100
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "required": false,
+            "description": "Index or initial index of the set(page) being requested. If the index goes out of the bounds of the total set count then no data will be returned.",
+            "type": "integer"
+          },
+          {
+            "name": "inventorySegmentCodes",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Filters inventory segment template results to the specified inventory segment template codes."
+          },
+          {
+            "name": "generalAvailability",
+            "in": "query",
+            "required": false,
+            "description": "Filters inventory segment template results by whether the template is generally available for use.",
+            "type": "boolean"
+          },
+          {
+            "name": "includeInactive",
+            "in": "query",
+            "required": false,
+            "description": "When true, includes inactive Inventory Segment Templates in the response. When false or omitted, only active Inventory Segment Templates are returned.",
+            "type": "boolean"
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Response for fetch Inventory Segment Templates.",
+            "schema": {
+              "$ref": "#/definitions/templateInventorySegmentsDetails"
+            }
+          },
+          "204": {
+            "description": "InventorySegmentTemplates not found."
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      },
+      "post": {
+        "summary": "Create Inventory Segment Template",
+        "description": "Use this API to create Inventory Segment Template. <p><strong>OperationId:</strong>postTemplateInventorySegment</p>",
+        "operationId": "postTemplateInventorySegment",
+        "parameters": [
+          {
+            "name": "templateInventorySegmentCriteria",
+            "in": "body",
+            "required": true,
+            "description": "Request object that holds the details of Inventory Segment Template to be created.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/templateInventorySegmentCriteria"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "201": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "HATEOAS links which help the consumer to navigate to resources",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      }
+    },
+    "/inventorySegmentTemplates/{inventorySegmentCode}": {
+      "put": {
+        "summary": "Update Inventory Segment Template",
+        "description": "Use this API to update Inventory Segment Template. <p><strong>OperationId:</strong>putTemplateInventorySegment</p>",
+        "operationId": "putTemplateInventorySegment",
+        "parameters": [
+          {
+            "name": "inventorySegmentCode",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Unique code of Inventory Segment Template."
+          },
+          {
+            "name": "templateInventorySegmentToBeChanged",
+            "in": "body",
+            "required": true,
+            "description": "Request object that holds the details of Inventory Segment Template to be changed.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/templateInventorySegmentToBeChanged"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "Response Body.",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      },
+      "delete": {
+        "summary": "Delete Inventory Segment Template",
+        "description": "Use this API to delete Inventory Segment Template. <p><strong>OperationId:</strong>deleteTemplateInventorySegment</p>",
+        "operationId": "deleteTemplateInventorySegment",
+        "parameters": [
+          {
+            "name": "inventorySegmentCode",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Unique code of Inventory Segment Template."
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "HATEOAS links which help the consumer to navigate to resources",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      }
+    },
+    "/inventorySegments": {
+      "get": {
+        "summary": "Get Inventory Segments",
+        "description": "Use this API to get Inventory Segments. <p><strong>OperationId:</strong>getInventorySegments</p>",
+        "operationId": "getInventorySegments",
+        "parameters": [
+          {
+            "name": "hotelIds",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Filters inventory segment results to the specified hotel IDs."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Indicates maximum number of records a Web Service should return.",
+            "type": "integer",
+            "maximum": 100
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "required": false,
+            "description": "Index or initial index of the set(page) being requested. If the index goes out of the bounds of the total set count then no data will be returned.",
+            "type": "integer"
+          },
+          {
+            "name": "inventorySegmentCodes",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Filters inventory segment results to the specified inventory segment codes."
+          },
+          {
+            "name": "generalAvailability",
+            "in": "query",
+            "required": false,
+            "description": "Filters inventory segment results by whether the segment is generally available for use.",
+            "type": "boolean"
+          },
+          {
+            "name": "includeInactive",
+            "in": "query",
+            "required": false,
+            "description": "When true, includes inactive Inventory Segments in the response. When false or omitted, only active Inventory Segments are returned.",
+            "type": "boolean"
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Response for fetch Inventory Segments.",
+            "schema": {
+              "$ref": "#/definitions/inventorySegmentsDetails"
+            }
+          },
+          "204": {
+            "description": "InventorySegments not found."
           },
           "400": {
             "$ref": "#/responses/400"
@@ -28480,7 +29515,8 @@
       "enum": [
         "Rooms",
         "Catering",
-        "All"
+        "All",
+        "Leisure"
       ]
     },
     "depositPolicyCriteria": {
@@ -29194,6 +30230,12 @@
         },
         "guaranteeCode": {
           "description": "Code assigned to the Guarantee.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "inventorySegmentCode": {
+          "description": "Inventory Segment code assigned to reservations using this Guarantee Code when Inventory Segmentation is active.",
           "type": "string",
           "minLength": 0,
           "maxLength": 20
@@ -30115,6 +31157,18 @@
           "type": "string",
           "minLength": 0,
           "maxLength": 20
+        },
+        "experiences": {
+          "description": "Schedule is used by these Leisure Experience codes.",
+          "$ref": "#/definitions/codeListType"
+        },
+        "experienceTypes": {
+          "description": "Schedule is used by these Leisure Experience Type codes.",
+          "$ref": "#/definitions/codeListType"
+        },
+        "experienceGroups": {
+          "description": "Schedule is used by these Leisure Experience Group codes.",
+          "$ref": "#/definitions/codeListType"
         }
       }
     },
@@ -34078,6 +35132,329 @@
           "$ref": "#/definitions/warningsType"
         }
       }
+    },
+    "templateInventorySegmentType": {
+      "type": "object",
+      "description": "Specifies Inventory Segment Template attributes.",
+      "properties": {
+        "code": {
+          "description": "Unique code identifying the Inventory Segment Template.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "description": {
+          "description": "Description of the Inventory Segment Template.",
+          "$ref": "#/definitions/translationTextType50"
+        },
+        "sequence": {
+          "description": "Display sequence for the Inventory Segment Template.",
+          "type": "integer"
+        },
+        "generalAvailability": {
+          "description": "Indicates whether the Inventory Segment Template is generally available for use.",
+          "type": "boolean"
+        },
+        "inactive": {
+          "description": "Indicates whether the Inventory Segment Template is inactive.",
+          "type": "boolean"
+        },
+        "color": {
+          "description": "Display color used to identify the Inventory Segment Template.",
+          "$ref": "#/definitions/redwoodColorType"
+        },
+        "managedBy": {
+          "$ref": "#/definitions/managedByOptions"
+        }
+      }
+    },
+    "inventorySegmentConfigType": {
+      "type": "object",
+      "description": "Editable Inventory Segment attributes shared by request schemas where identity fields are supplied outside this body schema.",
+      "properties": {
+        "description": {
+          "description": "Description of the Inventory Segment.",
+          "$ref": "#/definitions/translationTextType50"
+        },
+        "sequence": {
+          "description": "Display sequence for the Inventory Segment.",
+          "type": "integer"
+        },
+        "generalAvailability": {
+          "description": "Indicates whether the Inventory Segment is generally available for use.",
+          "type": "boolean"
+        },
+        "overrideExistingGeneralAvailabilitySegment": {
+          "description": "When true and generalAvailability is true, indicates that the existing generally available Inventory Segment should be changed to false and this Inventory Segment should become generally available. This flag does not allow changing the current generally available Inventory Segment to false.",
+          "type": "boolean",
+          "default": false
+        },
+        "inactive": {
+          "description": "Indicates whether the Inventory Segment or Inventory Segment Template is inactive.",
+          "type": "boolean"
+        },
+        "color": {
+          "description": "Display color used to identify the Inventory Segment.",
+          "$ref": "#/definitions/redwoodColorType"
+        },
+        "managedBy": {
+          "$ref": "#/definitions/managedByOptions"
+        }
+      }
+    },
+    "inventorySegmentCreateType": {
+      "type": "object",
+      "description": "Inventory Segment attributes to be created. The inventory segment code is supplied in the request body.",
+      "properties": {
+        "code": {
+          "description": "Unique code identifying the Inventory Segment.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "description": {
+          "description": "Description of the Inventory Segment.",
+          "$ref": "#/definitions/translationTextType50"
+        },
+        "sequence": {
+          "description": "Display sequence for the Inventory Segment.",
+          "type": "integer"
+        },
+        "generalAvailability": {
+          "description": "Indicates whether the Inventory Segment is generally available for use.",
+          "type": "boolean"
+        },
+        "overrideExistingGeneralAvailabilitySegment": {
+          "description": "When true and generalAvailability is true, indicates that the existing generally available Inventory Segment should be changed to false and this Inventory Segment should become generally available. This flag does not allow changing the current generally available Inventory Segment to false.",
+          "type": "boolean",
+          "default": false
+        },
+        "inactive": {
+          "description": "Indicates whether the Inventory Segment or Inventory Segment Template is inactive.",
+          "type": "boolean"
+        },
+        "color": {
+          "description": "Display color used to identify the Inventory Segment.",
+          "$ref": "#/definitions/redwoodColorType"
+        },
+        "managedBy": {
+          "$ref": "#/definitions/managedByOptions"
+        }
+      }
+    },
+    "inventorySegmentType": {
+      "type": "object",
+      "description": "Specifies property-level Inventory Segment attributes.",
+      "properties": {
+        "hotelId": {
+          "description": "Hotel code for the Inventory Segment.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "code": {
+          "description": "Unique code identifying the Inventory Segment.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "description": {
+          "description": "Description of the Inventory Segment.",
+          "$ref": "#/definitions/translationTextType50"
+        },
+        "sequence": {
+          "description": "Display sequence for the Inventory Segment.",
+          "type": "integer"
+        },
+        "generalAvailability": {
+          "description": "Indicates whether the Inventory Segment is generally available for use.",
+          "type": "boolean"
+        },
+        "inactive": {
+          "description": "Indicates whether the Inventory Segment is inactive.",
+          "type": "boolean"
+        },
+        "color": {
+          "description": "Display color used to identify the Inventory Segment.",
+          "$ref": "#/definitions/redwoodColorType"
+        },
+        "managedBy": {
+          "$ref": "#/definitions/managedByOptions"
+        }
+      }
+    },
+    "templateInventorySegmentsDetails": {
+      "type": "object",
+      "description": "Response for fetch Inventory Segment Templates.",
+      "properties": {
+        "templateInventorySegments": {
+          "description": "Collection of Inventory Segment Templates.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/templateInventorySegmentType"
+          }
+        },
+        "totalPages": {
+          "description": "Evaluated total page count based on the requested max fetch count.",
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Index or initial index of the set(page) being requested. If the index goes out of the bounds of the total set count then no data will be returned.",
+          "type": "integer"
+        },
+        "limit": {
+          "description": "Indicates maximum number of records a Web Service should return.",
+          "type": "integer"
+        },
+        "hasMore": {
+          "description": "Indicates whether all the records are included in the response or not. Absence of the attribute values should be consider as all rows fetched in the response.",
+          "type": "boolean"
+        },
+        "totalResults": {
+          "description": "Total number of rows queried",
+          "type": "integer"
+        },
+        "count": {
+          "description": "Total number of rows returned",
+          "type": "integer"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "templateInventorySegmentCriteria": {
+      "type": "object",
+      "description": "Request object that holds the details of Inventory Segment Template to be created.",
+      "properties": {
+        "templateInventorySegment": {
+          "description": "Inventory Segment Template attributes to be created. The template code is supplied in the request body.",
+          "$ref": "#/definitions/inventorySegmentCreateType"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "templateInventorySegmentToBeChanged": {
+      "type": "object",
+      "description": "Request object that holds the details of Inventory Segment Template to be changed.",
+      "properties": {
+        "templateInventorySegment": {
+          "description": "Editable Inventory Segment Template attributes to be changed. The template code is supplied by the path parameter and cannot be changed in the request body.",
+          "$ref": "#/definitions/inventorySegmentConfigType"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "inventorySegmentsDetails": {
+      "type": "object",
+      "description": "Response for fetch Inventory Segments.",
+      "properties": {
+        "inventorySegments": {
+          "description": "Collection of Inventory Segments.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/inventorySegmentType"
+          }
+        },
+        "totalPages": {
+          "description": "Evaluated total page count based on the requested max fetch count.",
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Index or initial index of the set(page) being requested. If the index goes out of the bounds of the total set count then no data will be returned.",
+          "type": "integer"
+        },
+        "limit": {
+          "description": "Indicates maximum number of records a Web Service should return.",
+          "type": "integer"
+        },
+        "hasMore": {
+          "description": "Indicates whether all the records are included in the response or not. Absence of the attribute values should be consider as all rows fetched in the response.",
+          "type": "boolean"
+        },
+        "totalResults": {
+          "description": "Total number of rows queried",
+          "type": "integer"
+        },
+        "count": {
+          "description": "Total number of rows returned",
+          "type": "integer"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "inventorySegmentCriteria": {
+      "type": "object",
+      "description": "Request object that holds the details of Inventory Segment to be created.",
+      "properties": {
+        "inventorySegment": {
+          "description": "Inventory Segment attributes to be created. The inventory segment code is supplied in the request body.",
+          "$ref": "#/definitions/inventorySegmentCreateType"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "inventorySegmentToBeChanged": {
+      "type": "object",
+      "description": "Request object that holds the details of Inventory Segment to be changed.",
+      "properties": {
+        "inventorySegment": {
+          "description": "Editable Inventory Segment attributes to be changed. The hotel and inventory segment code are supplied by path parameters and cannot be changed in the request body.",
+          "$ref": "#/definitions/inventorySegmentConfigType"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "redwoodColorType": {
+      "type": "string",
+      "description": "Redwood color configuration type. This color configuration provides a visual category of entities.",
+      "enum": [
+        "Rosewood",
+        "Oceanblue",
+        "Aquasky",
+        "Forestgreen",
+        "Mochabrown",
+        "Softlavender",
+        "Olivegold",
+        "Deepteal",
+        "Sunsetorange",
+        "Mossgreen",
+        "Claybrown",
+        "Plumpurple",
+        "Mistblue",
+        "Dustyviolet",
+        "Copper"
+      ]
     }
   },
   "tags": [

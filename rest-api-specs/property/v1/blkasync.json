@@ -2,8 +2,8 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Block Reservation Asynchronous API",
-    "description": "APIs to cater Block Reservation related asynchronous functionality in OPERA.<br /><br /> Compatible with OPERA Cloud release 26.3.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.3.0.0",
+    "description": "APIs to cater Block Reservation related asynchronous functionality in OPERA.<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
+    "version": "26.4.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
       "email": "hospitality-integrations_ww@oracle.com"
@@ -2763,7 +2763,569 @@
                     "BlockAsync"
                 ]
             }
+        },
+    "/hotels/{hotelId}/blocks/{blockId}/status": {
+        "post": {
+            "summary": "This API facilitates changing the block status asynchronously.",
+            "description": "Use this API to change the status of a block in OPERA asynchronously. To know a hotel's block status codes, use the List Of Values API - BlockStatuses. Also note, you can only change the status in a particular order, for example INQ to DEF, but not DEF to INQ. <p><strong>OperationId:</strong>startChangeBlockStatusProcess</p>",
+            "operationId": "startChangeBlockStatusProcess",
+            "x-interaction": [
+                "async-polling"
+            ],
+            "parameters": [
+                {
+                    "name": "blockId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Block Id"
+                },
+                {
+                    "name": "hotelId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Hotel Id"
+                },
+                {
+                    "name": "blockStatusToChange",
+                    "in": "body",
+                    "required": true,
+                    "description": "Request object for changing the booking status of the business block.",
+                    "schema": {
+                        "allOf": [
+                            {
+                                "$ref": "#/definitions/blockStatusToChange"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "$ref": "#/parameters/authKey"
+                }, {
+                    "$ref": "#/parameters/externalData"
+                },
+                {
+                    "$ref": "#/parameters/x-app-key"
+                }, {
+                    "$ref": "#/parameters/x-request-id"
+                }, {
+                    "$ref": "#/parameters/x-originating-application"
+                },
+                {
+                    "$ref": "#/parameters/x-hotelid"
+                },
+                {
+                    "$ref": "#/parameters/Accept-Language"
+                }
+            ],
+            "responses": {
+                "202": {
+                    "headers": {
+                        "Content-Language": {
+                            "type": "string",
+                            "description": "Audience language",
+                            "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                            "x-example": "en-GB"
+                        },
+                        "Location": {
+                            "type": "string",
+                            "description": "Location of process status resource"
+                        }
+                    },
+                    "description": "HATEOAS links which help the consumer to navigate to resources",
+                    "schema": {
+                        "$ref": "#/definitions/links"
+                    }
+                }
+            },
+            "consumes": [
+                "application/json;charset=UTF-8"
+            ],
+            "produces": [
+                "application/json;charset=UTF-8"
+            ],
+            "tags": [
+                "BlockAsync"
+            ]
         }
+    },
+    "/hotels/{hotelId}/blocks/{blockId}/status/{requestId}": {
+        "head": {
+            "summary": "This API returns the status of the asynchronous change block status process for the given id.",
+            "description": "This API returns the status of the asynchronous change block status process for the given id. <p><strong>OperationId:</strong>getChangeBlockStatusProcessStatus</p>",
+            "operationId": "getChangeBlockStatusProcessStatus",
+            "parameters": [
+                {
+                    "name": "blockId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Block Id"
+                },
+                {
+                    "name": "hotelId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Hotel Id"
+                },
+                {
+                    "name": "requestId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Async job request id"
+                },
+                {
+                    "$ref": "#/parameters/authKey"
+                }, {
+                    "$ref": "#/parameters/externalData"
+                },
+                {
+                    "$ref": "#/parameters/x-app-key"
+                }, {
+                    "$ref": "#/parameters/x-request-id"
+                }, {
+                    "$ref": "#/parameters/x-originating-application"
+                },
+                {
+                    "$ref": "#/parameters/x-hotelid"
+                },
+                {
+                    "$ref": "#/parameters/Accept-Language"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "headers": {
+                        "Content-Language": {
+                            "type": "string",
+                            "description": "Audience language",
+                            "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                            "x-example": "en-GB"
+                        },
+                        "Status": {
+                            "type": "string",
+                            "description": "Status of the requested process.",
+                            "enum": [
+                                "Processing",
+                                "Invalid"
+                            ]
+                        },
+                        "Cache-Control": {
+                            "type": "string",
+                            "description": "number of seconds to wait before polling again.",
+                            "x-example": "max-age=10"
+                        }
+                    },
+                    "description": "Response for status of scheduled asynchronous process."
+                },
+                "201": {
+                    "headers": {
+                        "Content-Language": {
+                            "type": "string",
+                            "description": "Audience language",
+                            "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                            "x-example": "en-GB"
+                        },
+                        "Status": {
+                            "type": "string",
+                            "description": "Status of the requested process.",
+                            "enum": [
+                                "Completed"
+                            ]
+                        },
+                        "Location": {
+                            "type": "string",
+                            "description": "Location of newly created resource once the status of process run is Complete."
+                        }
+                    },
+                    "description": "Response for status of scheduled asynchronous process."
+                }
+            },
+            "consumes": [
+                "application/json;charset=UTF-8"
+            ],
+            "produces": [
+                "application/json;charset=UTF-8"
+            ],
+            "tags": [
+                "BlockAsync"
+            ]
+        },
+        "get": {
+            "summary": "This API returns information about the asynchronous change block status process.",
+            "description": "This API returns the response object for the asynchronous request to change block status. Response contains information on the block whose status was successfully changed. <p><strong>OperationId:</strong>getChangeBlockStatusProcessInfo</p>",
+            "operationId": "getChangeBlockStatusProcessInfo",
+            "parameters": [
+                {
+                    "name": "blockId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Block Id"
+                },
+                {
+                    "name": "hotelId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Hotel Id"
+                },
+                {
+                    "name": "requestId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Async job request id"
+                },
+                {
+                    "$ref": "#/parameters/authKey"
+                }, {
+                    "$ref": "#/parameters/externalData"
+                },
+                {
+                    "$ref": "#/parameters/x-app-key"
+                }, {
+                    "$ref": "#/parameters/x-request-id"
+                }, {
+                    "$ref": "#/parameters/x-originating-application"
+                },
+                {
+                    "$ref": "#/parameters/x-hotelid"
+                },
+                {
+                    "$ref": "#/parameters/Accept-Language"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "headers": {
+                        "Content-Language": {
+                            "type": "string",
+                            "description": "Audience language",
+                            "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                            "x-example": "en-GB"
+                        }
+                    },
+                    "description": "Callback request object for fetched change block status process information.",
+                    "schema": {
+                        "$ref": "#/definitions/processDetails"
+                    }
+                },
+                "204": {
+                    "description": "ChangeBlockStatusProcessInfo not found."
+                }
+            },
+            "consumes": [
+                "application/json;charset=UTF-8"
+            ],
+            "produces": [
+                "application/json;charset=UTF-8"
+            ],
+            "tags": [
+                "BlockAsync"
+            ]
+        }
+    },
+    "/hotels/{hotelId}/blocks/{blockId}/cateringStatus": {
+        "post": {
+            "summary": "This API facilitates changing the catering status asynchronously.",
+            "description": "Use this API to update catering status asynchronously. <p><strong>OperationId:</strong>startChangeCateringStatusProcess</p>",
+            "operationId": "startChangeCateringStatusProcess",
+            "x-interaction": [
+                "async-polling"
+            ],
+            "parameters": [
+                {
+                    "name": "hotelId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Hotel Id"
+                },
+                {
+                    "name": "blockId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Block Id"
+                },
+                {
+                    "name": "cateringStatusToChange",
+                    "in": "body",
+                    "required": true,
+                    "description": "Request object for changing the catering status of the business block.",
+                    "schema": {
+                        "allOf": [
+                            {
+                                "$ref": "#/definitions/cateringStatusToChange"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "$ref": "#/parameters/authKey"
+                }, {
+                    "$ref": "#/parameters/externalData"
+                },
+                {
+                    "$ref": "#/parameters/x-app-key"
+                }, {
+                    "$ref": "#/parameters/x-request-id"
+                }, {
+                    "$ref": "#/parameters/x-originating-application"
+                },
+                {
+                    "$ref": "#/parameters/x-hotelid"
+                },
+                {
+                    "$ref": "#/parameters/Accept-Language"
+                }
+            ],
+            "responses": {
+                "202": {
+                    "headers": {
+                        "Content-Language": {
+                            "type": "string",
+                            "description": "Audience language",
+                            "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                            "x-example": "en-GB"
+                        },
+                        "Location": {
+                            "type": "string",
+                            "description": "Location of process status resource"
+                        }
+                    },
+                    "description": "HATEOAS links which help the consumer to navigate to resources",
+                    "schema": {
+                        "$ref": "#/definitions/links"
+                    }
+                }
+            },
+            "consumes": [
+                "application/json;charset=UTF-8"
+            ],
+            "produces": [
+                "application/json;charset=UTF-8"
+            ],
+            "tags": [
+                "BlockAsync"
+            ]
+        }
+    },
+    "/hotels/{hotelId}/blocks/{blockId}/cateringStatus/{requestId}": {
+        "head": {
+            "summary": "This API returns the status of the asynchronous change catering status process for the given id.",
+            "description": "This API returns the status of the asynchronous change catering status process for the given id. <p><strong>OperationId:</strong>getChangeCateringStatusProcessStatus</p>",
+            "operationId": "getChangeCateringStatusProcessStatus",
+            "parameters": [
+                {
+                    "name": "hotelId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Hotel Id"
+                },
+                {
+                    "name": "blockId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Block Id"
+                },
+                {
+                    "name": "requestId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Async job request id"
+                },
+                {
+                    "$ref": "#/parameters/authKey"
+                }, {
+                    "$ref": "#/parameters/externalData"
+                },
+                {
+                    "$ref": "#/parameters/x-app-key"
+                }, {
+                    "$ref": "#/parameters/x-request-id"
+                }, {
+                    "$ref": "#/parameters/x-originating-application"
+                },
+                {
+                    "$ref": "#/parameters/x-hotelid"
+                },
+                {
+                    "$ref": "#/parameters/Accept-Language"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "headers": {
+                        "Content-Language": {
+                            "type": "string",
+                            "description": "Audience language",
+                            "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                            "x-example": "en-GB"
+                        },
+                        "Status": {
+                            "type": "string",
+                            "description": "Status of the requested process.",
+                            "enum": [
+                                "Processing",
+                                "Invalid"
+                            ]
+                        },
+                        "Cache-Control": {
+                            "type": "string",
+                            "description": "number of seconds to wait before polling again.",
+                            "x-example": "max-age=10"
+                        }
+                    },
+                    "description": "Response for status of scheduled asynchronous process."
+                },
+                "201": {
+                    "headers": {
+                        "Content-Language": {
+                            "type": "string",
+                            "description": "Audience language",
+                            "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                            "x-example": "en-GB"
+                        },
+                        "Status": {
+                            "type": "string",
+                            "description": "Status of the requested process.",
+                            "enum": [
+                                "Completed"
+                            ]
+                        },
+                        "Location": {
+                            "type": "string",
+                            "description": "Location of newly created resource once the status of process run is Complete."
+                        }
+                    },
+                    "description": "Response for status of scheduled asynchronous process."
+                }
+            },
+            "consumes": [
+                "application/json;charset=UTF-8"
+            ],
+            "produces": [
+                "application/json;charset=UTF-8"
+            ],
+            "tags": [
+                "BlockAsync"
+            ]
+        },
+        "get": {
+            "summary": "This API returns information about the asynchronous change catering status process.",
+            "description": "This API returns the response object for the asynchronous request to change catering status. Response contains information on the block whose catering status was successfully changed. <p><strong>OperationId:</strong>getChangeCateringStatusProcessInfo</p>",
+            "operationId": "getChangeCateringStatusProcessInfo",
+            "parameters": [
+                {
+                    "name": "hotelId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Hotel Id"
+                },
+                {
+                    "name": "blockId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Block Id"
+                },
+                {
+                    "name": "requestId",
+                    "in": "path",
+                    "required": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "description": "Async job request id"
+                },
+                {
+                    "$ref": "#/parameters/authKey"
+                }, {
+                    "$ref": "#/parameters/externalData"
+                },
+                {
+                    "$ref": "#/parameters/x-app-key"
+                }, {
+                    "$ref": "#/parameters/x-request-id"
+                }, {
+                    "$ref": "#/parameters/x-originating-application"
+                },
+                {
+                    "$ref": "#/parameters/x-hotelid"
+                },
+                {
+                    "$ref": "#/parameters/Accept-Language"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "headers": {
+                        "Content-Language": {
+                            "type": "string",
+                            "description": "Audience language",
+                            "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                            "x-example": "en-GB"
+                        }
+                    },
+                    "description": "Callback request object for fetched change catering status process information.",
+                    "schema": {
+                        "$ref": "#/definitions/processDetails"
+                    }
+                },
+                "204": {
+                    "description": "ChangeCateringStatusProcessInfo not found."
+                }
+            },
+            "consumes": [
+                "application/json;charset=UTF-8"
+            ],
+            "produces": [
+                "application/json;charset=UTF-8"
+            ],
+            "tags": [
+                "BlockAsync"
+            ]
+        }
+    }
   },
   "parameters": {
     "externalData": {

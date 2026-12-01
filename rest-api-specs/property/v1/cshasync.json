@@ -2,8 +2,8 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Cashiering Asynchronous API",
-    "description": "APIs to cater for Cashiering related asynchronous functionality in OPERA Cloud.<br /><br /> Compatible with OPERA Cloud release 26.3.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.3.0.0",
+    "description": "APIs to cater for Cashiering related asynchronous functionality in OPERA Cloud.<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
+    "version": "26.4.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
       "email": "hospitality-integrations_ww@oracle.com"
@@ -47,11 +47,11 @@
           }
         },
         "parameters": [
-          {
-            "name": "hotelId",
-            "in": "path",
-            "required": true,
-            "type": "string",
+      {
+        "name": "hotelId",
+        "in": "path",
+        "required": true,
+        "type": "string",
             "minLength": 1,
             "maxLength": 2000,
             "description": "Unique ID of the hotel"
@@ -73,9 +73,11 @@
           },
           {
             "$ref": "#/parameters/x-app-key"
-          }, {
+          },
+          {
             "$ref": "#/parameters/x-request-id"
-          }, {
+          },
+          {
             "$ref": "#/parameters/x-originating-application"
           },
           {
@@ -175,9 +177,11 @@
           },
           {
             "$ref": "#/parameters/x-app-key"
-          }, {
+          },
+          {
             "$ref": "#/parameters/x-request-id"
-          }, {
+          },
+          {
             "$ref": "#/parameters/x-originating-application"
           },
           {
@@ -227,9 +231,11 @@
           },
           {
             "$ref": "#/parameters/x-app-key"
-          }, {
+          },
+          {
             "$ref": "#/parameters/x-request-id"
-          }, {
+          },
+          {
             "$ref": "#/parameters/x-originating-application"
           },
           {
@@ -271,6 +277,279 @@
           "Cashiering"
         ]
       }
+    },
+    "/hotels/{hotelId}/reservations/{reservationId}/proformaFolio": {
+      "post": {
+        "summary": "Create proforma asynchronously",
+        "description": "API to create Pro-Forma for a specific reservation asynchronously. The request generates the internal transactions required to create a Pro-Forma folio, persists the response for polling, and then removes/cleans up these transactions. <p><strong>OperationId:</strong>startProformaFolioAsync</p>",
+        "operationId": "startProformaFolioAsync",
+        "x-interaction": [
+          "async-polling"
+        ],
+        "responses": {
+          "202": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of process status resource"
+              }
+            },
+            "description": "Location of process status resource"
+          }
+        },
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of the reservation"
+          },
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+        "maxLength": 2000,
+        "description": "Unique ID of the hotel"
+      },
+      {
+        "name": "reservationFolio",
+        "in": "body",
+        "required": true,
+        "description": "Request to create a Pro-Forma(folio) transactions for a reservation asynchronously.",
+            "schema": {
+              "$ref": "#/definitions/proformaReservationFolio"
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "CashieringAsync"
+        ]
+      }
+    },
+    "/hotels/{hotelId}/reservations/{reservationId}/proformaFolio/{statusId}": {
+      "head": {
+        "summary": "Check status of proforma folio process",
+        "description": "Use this to check whether the proforma folio response is ready yet. You can get the value of statusId with startProformaFolioAsync API response (under header location). <p><strong>OperationId:</strong>getProformaFolioProcessStatusAsync</p>",
+        "operationId": "getProformaFolioProcessStatusAsync",
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Status": {
+                "type": "string",
+                "description": "Status of the requested process.",
+                "enum": [
+                  "Processing",
+                  "Invalid"
+                ]
+              },
+              "Cache-Control": {
+                "type": "string",
+                "description": "number of seconds to wait before polling again.",
+                "x-example": "max-age=10"
+              }
+            },
+            "description": "Response for status of scheduled asynchronous process."
+          },
+          "201": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Status": {
+                "type": "string",
+                "description": "Status of the requested process.",
+                "enum": [
+                  "Completed"
+                ]
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource once the status of process run is Complete."
+              }
+            },
+            "description": "Response for status of scheduled asynchronous process."
+          }
+        },
+        "parameters": [
+          {
+            "name": "statusId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of the reservation"
+          },
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of the hotel"
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "CashieringAsync"
+        ]
+      },
+      "get": {
+        "summary": "Get results of asynchronous proforma folio.",
+        "description": "This API returns response for the process initiated with startProformaFolioAsync. You can get the value of statusId with getProformaFolioProcessStatusAsync API response (under header location). <p><strong>OperationId:</strong>getProformaFolioAsync</p>",
+        "operationId": "getProformaFolioAsync",
+        "responses": {
+          "200": {
+            "description": "Response for asynchronous proforma folio.",
+            "schema": {
+              "$ref": "#/definitions/proformaFolio"
+            }
+          },
+          "204": {
+            "description": "Proforma folio not found."
+          }
+        },
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of the hotel"
+          },
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of the reservation"
+          },
+          {
+            "name": "statusId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "CashieringAsync"
+        ]
+      }
     }
   },
   "parameters": {
@@ -295,19 +574,19 @@
       "in": "header",
       "required": true
     },
-        "x-request-id" : {
-            "name" : "x-request-id",
-            "type" : "string",
-            "pattern": "~*[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
-            "description" : "Request Id of an incoming request",
-            "in" : "header"
-        },
-        "x-originating-application" : {
-            "name" : "x-originating-application",
-            "type" : "string",
-            "description" : "Customer's Integration Application Id",
-            "in" : "header"
-        },
+    "x-request-id": {
+      "name": "x-request-id",
+      "type": "string",
+      "pattern": "~*[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+      "description": "Request Id of an incoming request",
+      "in": "header"
+    },
+    "x-originating-application": {
+      "name": "x-originating-application",
+      "type": "string",
+      "description": "Customer's Integration Application Id",
+      "in": "header"
+    },
     "x-hotelid": {
       "name": "x-hotelid",
       "type": "string",
@@ -728,7 +1007,7 @@
           "type": "object",
           "properties": {
             "createDateTime": {
-            "description": "Time stamp of posting creation. In financialPostingsNetVat asynchronous responses this value may be omitted. Uses the hotel's time zone.",
+              "description": "Time stamp of posting creation. In financialPostingsNetVat asynchronous responses this value may be omitted. Uses the hotel's time zone.",
               "type": "string",
               "format": "date-time"
             },
@@ -2034,6 +2313,3237 @@
         "title": {
           "description": "Exact copy of the \"summary\" field on the linked operation.",
           "type": "string"
+        }
+      }
+    },
+    "addressSearchType": {
+      "type": "object",
+      "description": "Address Details such as city, state, country, postal code etc.",
+      "properties": {
+        "cityName": {
+          "description": "City (e.g., Dublin), town, or postal station (i.e., a postal service territory, often used in a military address).",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "postalCode": {
+          "description": "Post Office Code number.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 15
+        },
+        "state": {
+          "description": "State or Province name (e.g., Texas).",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "country": {
+          "description": "Country name (e.g., Ireland).",
+          "$ref": "#/definitions/countryNameType"
+        },
+        "streetAddress": {
+          "description": "First Line of Street Address. For profile search it matches the first Address line.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "excludeNoCity": {
+          "description": "When true indicates that only profiles with city will be fetched.",
+          "type": "boolean"
+        }
+      }
+    },
+    "advanceCheckInType": {
+      "type": "object",
+      "description": "Information relating to Reservation's Advance Checked In state and Expected Time of Return",
+      "properties": {
+        "advanceCheckedIn": {
+          "description": "Indicates if the reservation is marked as Advance Checked In",
+          "type": "boolean"
+        },
+        "expectedReturnTime": {
+          "description": "Expected Return Time. Uses the hotel's time zone.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "eTRComments": {
+          "description": "ETR Comments",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      }
+    },
+    "anonymizationStatusType": {
+      "type": "string",
+      "description": "Guest has been anonymized.",
+      "enum": [
+        "Requested",
+        "Anonymized"
+      ]
+    },
+    "anonymizationType": {
+      "type": "object",
+      "description": "Provides information about guest's anonymization status.",
+      "properties": {
+        "anonymizationStatus": {
+          "description": "Status of anonymization such as Requested or Anonymized.",
+          "$ref": "#/definitions/anonymizationStatusType"
+        },
+        "anonymizationDate": {
+          "description": "Date and Time when the guest was anonymized. Uses database time zone.",
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "articleInfoType": {
+      "type": "object",
+      "description": "Information regarding an article.",
+      "properties": {
+        "description": {
+          "description": "Description of the article.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "quantityInStock": {
+          "description": "Quantity in stock of the article",
+          "type": "integer",
+          "minimum": -999999,
+          "maximum": 999999
+        },
+        "transactionCode": {
+          "description": "Transaction code to which the article belongs.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "price": {
+          "description": "Default price of the article.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "postIt": {
+          "description": "Post it information of the article.",
+          "$ref": "#/definitions/articlePostItType"
+        },
+        "universalProductCode": {
+          "description": "Unique Universal product code of the article.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "hotelId": {
+          "description": "Hotel code to which the article belongs.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "articleCode": {
+          "description": "Unique code of the article.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "inactive": {
+          "description": "Indicates whether the article is inactive or not.",
+          "type": "boolean"
+        },
+        "orderSequence": {
+          "description": "Display Order sequence.",
+          "type": "number"
+        }
+      }
+    },
+    "articlePostItType": {
+      "type": "object",
+      "description": "Post it information of an article.",
+      "properties": {
+        "availableForPostIt": {
+          "description": "Indicates whether the article is available for post it.",
+          "type": "boolean"
+        },
+        "color": {
+          "description": "Color indicator which is only configurable if article is available for post it.",
+          "$ref": "#/definitions/colorType"
+        }
+      }
+    },
+    "authorizerInfoType": {
+      "type": "object",
+      "description": "Authorizer Information",
+      "properties": {
+        "authorizerId": {
+          "$ref": "#/definitions/uniqueID_Type"
+        },
+        "authorizerUserName": {
+          "description": "Application user name of the authorizer",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "authorizerName": {
+          "description": "Full name of the authorizer.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "authorizerRateCode": {
+          "description": "Rate code of the authorizer.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "inheritAuthorizerRateCode": {
+          "description": "Indicates whether user has the choice to have reservation inherit rate code from the authorizer.",
+          "type": "boolean"
+        }
+      }
+    },
+    "backToBackResSequenceType": {
+      "type": "object",
+      "description": "Type object represents Back To Back Sequence Position and Total Count of Linked Back To Back Reservations ordered by consecutive Stay Dates.",
+      "properties": {
+        "position": {
+          "description": "Indicates the Sequence position of Back to Back Reservation.",
+          "type": "integer"
+        },
+        "totalCount": {
+          "description": "Indicates the total count of Back To Back Reservations in the group of Linked Reservations.",
+          "type": "integer"
+        }
+      }
+    },
+    "basicEmailType": {
+      "type": "string",
+      "description": "Email address",
+      "minLength": 0,
+      "maxLength": 2000
+    },
+    "bedTaxReportingType": {
+      "type": "object",
+      "description": "This stores the information for Bed Tax Reporting. Mainly used in Maldives.",
+      "properties": {
+        "taxRegistrationNo": {
+          "description": "Tax Registration Number for Maldives Bed Tax Reporting.",
+          "type": "number"
+        },
+        "visaNumber": {
+          "description": "Visa number used for Maldives Bed Tax Reporting",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "visaIssueDate": {
+          "description": "Visa Issue Date used for Maldives Bed Tax Reporting.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "visaExpiryDate": {
+          "description": "Visa Expiration Date used for Maldives Bed Tax Reporting",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "taxableDays": {
+          "description": "Number of days for which the Maldives tax is applicable.",
+          "type": "integer"
+        }
+      }
+    },
+    "billingPrivilegesType": {
+      "type": "object",
+      "description": "This stores the information for Bed Tax Reporting. Mainly used in Maldives.",
+      "properties": {
+        "postingRestriction": {
+          "description": "Flag used by interface program during check in.",
+          "type": "boolean"
+        },
+        "preStayCharging": {
+          "description": "Indicates if the reservation has charging privileges before arrival.",
+          "type": "boolean"
+        },
+        "postStayCharging": {
+          "description": "Indicates if the reservation has charging privileges after checkout.",
+          "type": "boolean"
+        },
+        "folioCloseDate": {
+          "description": "Date when folio was closed. This works with PostStayCharging flag.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "scheduledCheckout": {
+          "description": "Indicates if the guest is scheduled for automatic check out.",
+          "type": "boolean"
+        },
+        "scheduledCheckoutTime": {
+          "description": "Time of automatic check out if guest is schedule for automatic check out.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "directBillAuthorized": {
+          "description": "If Direct bill is authorized this will hold User ID who authorized it.",
+          "type": "boolean"
+        },
+        "videoCheckout": {
+          "description": "Indicates if the guest can do video checkout",
+          "type": "boolean"
+        },
+        "allowAutoCheckin": {
+          "description": "Indicated if a new reservation should be created and automatically checked in whenever the room is checked out. Available for pseudo room types only.",
+          "type": "boolean"
+        },
+        "autoSettlement": {
+          "description": "Indicates if the is a candidate for auto folio settlement.",
+          "type": "boolean"
+        },
+        "autoSettlementType": {
+          "description": "The folio settlement type for auto folio settlement.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "autoSettlementFreq": {
+          "description": "The interval of days between each auto folio settlement.",
+          "type": "integer"
+        },
+        "creditLimitAutoPay": {
+          "description": "Indicates if the reservation will be included in the Automatic Credit Limit Overages process and also be listed in the Credit Limit Overages screen results.",
+          "type": "boolean"
+        }
+      }
+    },
+    "blockIdList": {
+      "type": "array",
+      "description": "Unique Id that references an object uniquely in the system.",
+      "maxItems": 4000,
+      "items": {
+        "$ref": "#/definitions/uniqueID_Type"
+      }
+    },
+    "bookingTimeSpanType": {
+      "type": "object",
+      "description": "The booking time span of the reservation, only applicable when time increments are being used.",
+      "properties": {
+        "startDateTime": {
+          "type": "string",
+          "description": "The start time of the reservation booking. Uses the hotel's time zone.",
+          "format": "date-time"
+        },
+        "endDateTime": {
+          "type": "string",
+          "description": "The end time of the reservation booking. Uses the hotel's time zone.",
+          "format": "date-time"
+        }
+      }
+    },
+    "codeDescriptionType": {
+      "type": "object",
+      "description": "This contains a generic code and description information.",
+      "properties": {
+        "code": {
+          "description": "Code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "description": {
+          "description": "description.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      }
+    },
+    "colorType": {
+      "type": "string",
+      "description": "Color configuration type. This color configuration provides a visual category of entities.",
+      "enum": [
+        "Red",
+        "DarkRed",
+        "Green",
+        "DarkGreen",
+        "LightGreen",
+        "Orange",
+        "White",
+        "Yellow",
+        "DarkYellow",
+        "Purple",
+        "Brown",
+        "Gray",
+        "Aqua",
+        "Chocolate",
+        "Blue",
+        "LightBlue",
+        "DarkBlue",
+        "Cyan",
+        "DarkCyan",
+        "Magenta",
+        "DarkMagenta",
+        "Black"
+      ]
+    },
+    "commissionPayoutToType": {
+      "type": "string",
+      "enum": [
+        "TravelAgent",
+        "Source",
+        "TravelAgentSource",
+        "None"
+      ]
+    },
+    "communicationStatusType": {
+      "type": "string",
+      "description": "Enum to denote the Status of Readiness messages sent to Guest Devices.",
+      "enum": [
+        "Pending",
+        "Completed",
+        "Failed",
+        "Sent",
+        "Received",
+        "Cancelled",
+        "PendingAvailability"
+      ]
+    },
+    "compAccountingType": {
+      "type": "object",
+      "description": "Authorizer Information",
+      "properties": {
+        "authorizerId": {
+          "$ref": "#/definitions/uniqueID_Type"
+        },
+        "authorizerUserName": {
+          "description": "Application user name of the authorizer",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "authorizerName": {
+          "description": "Full name of the authorizer.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "authorizerRateCode": {
+          "description": "Rate code of the authorizer.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "inheritAuthorizerRateCode": {
+          "description": "Indicates whether user has the choice to have reservation inherit rate code from the authorizer.",
+          "type": "boolean"
+        },
+        "aRNumber": {
+          "description": "AR Account Number of the authorizer",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "compTypeCode": {
+          "description": "The Comp Type for this Account. Used when using the Comp types functionality",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "compVoucherNo": {
+          "description": "The coupon or voucher number used by the external gaming system to track postings made to this routing.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "dateRange": {
+          "description": "Arrival date range for comp routing",
+          "$ref": "#/definitions/dateRangeType"
+        },
+        "membershipId": {
+          "description": "Membership number",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "membershipIdNo": {
+          "description": "Unique Id of membership",
+          "type": "integer"
+        },
+        "membershipNameOnCard": {
+          "description": "Name displayed on the membership card",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        }
+      }
+    },
+    "createProformaFolioCriteriaType": {
+      "type": "object",
+      "description": "Criteria for creating Pro-Forma transactions for a reservation. These transactions will be used by the Opera Proforma Report.",
+      "properties": {
+        "proformaResponseInstruction": {
+          "description": "Response instructions for the Pro-Forma transactions creation. Possible values are None or Folio Summary. A Summary of the Proforma Folio can be returned, if requested.",
+          "$ref": "#/definitions/proformaFolioResponseInstructionType"
+        },
+        "emailAddress": {
+          "description": "Defines the e-mail address. When provided, the generated Pro-Forma folio PDF is sent to this address and the async GET response does not include the JSON detail or base64 folio payload.",
+          "type": "string",
+          "maxLength": 200
+        },
+        "isFolio": {
+          "description": "When true and emailAddress is not provided, returns only the generated Pro-Forma folio PDF as a base64 string in the async GET response.",
+          "type": "boolean"
+        }
+      }
+    },
+    "dateRangeType": {
+      "type": "object",
+      "description": "Date Range with Start and End dates.",
+      "properties": {
+        "start": {
+          "description": "The starting value of the date range.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "end": {
+          "description": "The ending value of the date range.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        }
+      }
+    },
+    "emailInfoType": {
+      "type": "object",
+      "description": "Information on an email for the customer.",
+      "properties": {
+        "email": {
+          "description": "eMail deatils for the profile.",
+          "$ref": "#/definitions/emailType"
+        },
+        "id": {
+          "description": "A unique identifying value assigned by the creating system. The ID attribute may be used to reference a primary-key value within a database or in a particular implementation.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "type": {
+          "description": "A reference to the type of object defined by the UniqueID element.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        }
+      }
+    },
+    "exchangeRateInfoType": {
+      "type": "object",
+      "description": "Exchange rate information of a currency.",
+      "properties": {
+        "exchangeRate": {
+          "description": "Description of exchange rate.",
+          "type": "number"
+        },
+        "currencyCode": {
+          "description": "Description of currency Code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        }
+      }
+    },
+    "facilityCodeType": {
+      "type": "object",
+      "description": "Facility Housekeeping Code, its description and quantity.",
+      "properties": {
+        "description": {
+          "description": "Facility Code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "quantity": {
+          "description": "Signifies the quantity.",
+          "type": "integer"
+        },
+        "code": {
+          "description": "Facility code value.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        }
+      }
+    },
+    "facilityCodesType": {
+      "type": "array",
+      "description": "List of the facility codes.",
+      "maxItems": 4000,
+      "items": {
+        "$ref": "#/definitions/facilityCodeType"
+      }
+    },
+    "facilityTaskType": {
+      "type": "object",
+      "description": "Information regarding facility task on a reservation.",
+      "properties": {
+        "task": {
+          "description": "The Task Code.",
+          "$ref": "#/definitions/housekeepingTaskCodeType"
+        },
+        "supplies": {
+          "description": "Supplies associated with the task.",
+          "$ref": "#/definitions/facilityCodesType"
+        },
+        "date": {
+          "description": "The Date on which the task is applicable.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        }
+      }
+    },
+    "fiscalFolioInstruction": {
+      "type": "string",
+      "description": "Action to generate Offline folio when no response is received from fiscal service.",
+      "enum": [
+        "Retry",
+        "New",
+        "Void",
+        "Offline"
+      ]
+    },
+    "fiscalResponseType": {
+      "type": "object",
+      "description": "Provides information which is used for fiscal response processing.",
+      "properties": {
+        "folioSeqId": {
+          "description": "Fiscal Folio sequence ID stored in queue table.",
+          "type": "integer"
+        },
+        "retryFiscalPrinting": {
+          "description": "Flag to do the retrieval process of fiscal printing or not.",
+          "type": "boolean"
+        }
+      }
+    },
+    "folioSplitInfoType": {
+      "type": "object",
+      "description": "Containsts the folio split posting information.",
+      "properties": {
+        "folioSplitType": {
+          "description": "Contains the folio split type.",
+          "$ref": "#/definitions/folioSplitType"
+        },
+        "revenue": {
+          "description": "Revenue amount of the transactions.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "payment": {
+          "description": "Payment amount of the transactions.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "balance": {
+          "description": "Running balance of the transactions.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "totalPostings": {
+          "description": "Running total number of the transactions.",
+          "type": "integer"
+        }
+      }
+    },
+    "folioSplitType": {
+      "type": "string",
+      "description": "Indicates the type of folio to be created on the window.",
+      "enum": [
+        "TAXTRX",
+        "REVTRX"
+      ]
+    },
+    "folioStatusType": {
+      "type": "string",
+      "description": "The Folio Status Example: DEPOSIT folio, VOID folio or the default OK folio status.",
+      "enum": [
+        "Deposit",
+        "Void",
+        "Ok",
+        "Zero",
+        "Compress",
+        "Converted",
+        "Internal"
+      ]
+    },
+    "folioTextsType": {
+      "type": "array",
+      "description": "This stores the description for the type of tax calculation especially with tax exemption, etc.",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "description": "Additional text field to display on the folio.",
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 50
+          },
+          "row": {
+            "description": "Row number of the additional text.",
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "folioType": {
+      "type": "object",
+      "description": "Represents a single page in a reservation's ledger which will contain transactions and payee information.",
+      "properties": {
+        "payeeInfo": {
+          "description": "Payee information for the folio.",
+          "$ref": "#/definitions/payeeInfoType"
+        },
+        "postings": {
+          "description": "Postings for the folio view.",
+          "$ref": "#/definitions/summaryPostingsType"
+        },
+        "folioAmount": {
+          "description": "Folio gross amount.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "allowConvertFolioYn": {
+          "description": "Flag to check Folio Conversion Allowed.",
+          "type": "boolean"
+        },
+        "start": {
+          "description": "The starting value of the date range.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "end": {
+          "description": "The ending value of the date range.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "revisionNo": {
+          "description": "Folio Revison number.",
+          "type": "number"
+        },
+        "folioNo": {
+          "description": "Folio Number.",
+          "type": "number"
+        },
+        "invoiceNo": {
+          "description": "Invoice No after the folio is generated. Same invoice number may be referred in multiple folios",
+          "type": "number"
+        },
+        "fiscalBillNo": {
+          "description": "The Fiscal Bill number of this posting",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "folioTypeName": {
+          "description": "The name of the Folio Type used for the Folio Number sequence.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "internalFolioWindowID": {
+          "description": "Internal window ID which is unique to the reservation. This ID can only be used for reference.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "folioDate": {
+          "description": "Date of Folio Generation.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "folioStatus": {
+          "$ref": "#/definitions/folioStatusType"
+        },
+        "folioNoWithPrefix": {
+          "description": "The folio number with prefix value.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "folioSeqNo": {
+          "description": "Unique sequence number. Used to identify the current folio tax record.",
+          "type": "number"
+        }
+      }
+    },
+    "folioWindowExchangeAmounts": {
+      "type": "object",
+      "description": "Converted folio windows values for the Exchange Currency requested.",
+      "properties": {
+        "revenue": {
+          "description": "The converted Folio Window Revenue Amount.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "payment": {
+          "description": "The converted Folio Window Payment Amount.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "balance": {
+          "description": "The converted Folio Window Total Amount.",
+          "$ref": "#/definitions/currencyAmountType"
+        }
+      }
+    },
+    "folioWindowType": {
+      "type": "object",
+      "description": "A folio window view which holds the set of folios for a reservation.",
+      "properties": {
+        "revenue": {
+          "description": "Revenue amount of the window.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "folioSplitInfo": {
+          "description": "Contains the folio split posting information.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/folioSplitInfoType"
+          }
+        },
+        "payment": {
+          "description": "Payment amount of the window.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "balance": {
+          "description": "Running balance of the window.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "debitRevenue": {
+          "description": "Revenue debit amount of the window.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "debitPayment": {
+          "description": "Payment debit amount of the window.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "debitBalance": {
+          "description": "Running debit balance of the window.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "exchange": {
+          "description": "Available when the Fetch Folio Search Type requests the amounts to be converted to a currency different from the Resort currency.",
+          "$ref": "#/definitions/folioWindowExchangeAmounts"
+        },
+        "paymentMethod": {
+          "description": "Defined method of payment for this window.",
+          "$ref": "#/definitions/reservationPaymentMethodType"
+        },
+        "payeeInfo": {
+          "description": "The window's configured payee information.",
+          "$ref": "#/definitions/payeeInfoType"
+        },
+        "compAccountingInfo": {
+          "description": "Defined comp accounting configuration for this window",
+          "$ref": "#/definitions/compAccountingType"
+        },
+        "storedFolioId": {
+          "description": "ID of the Stored Folio.",
+          "$ref": "#/definitions/uniqueID_Type"
+        },
+        "storedFolioName": {
+          "description": "Name of the Stored Folio.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "fiscalResponseType": {
+          "description": "Provides information which is used for fiscal response processing.",
+          "$ref": "#/definitions/fiscalResponseType"
+        },
+        "fiscalFolioInstruction": {
+          "description": "Defines the action of the generate folio process.",
+          "$ref": "#/definitions/fiscalFolioInstruction"
+        },
+        "folios": {
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/folioType"
+          }
+        },
+        "vATOffsetAmount": {
+          "description": "VAT offset amount of the window.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "serviceTypeInfo": {
+          "description": "Contains service type information associated with transaction code posted in folio window.",
+          "$ref": "#/definitions/transactionServiceTypesType"
+        },
+        "fiscalInvoicingCurrencyInfo": {
+          "description": "Exchange Rate information selected to be used by the Fiscal Service.",
+          "$ref": "#/definitions/exchangeRateInfoType"
+        },
+        "folioWindowNo": {
+          "type": "integer"
+        },
+        "internalFolioWindowID": {
+          "description": "Internal window ID which is unique to the reservation. This ID can only be used for reference.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "emptyFolio": {
+          "description": "Flag to notify if the current folio has any postings.",
+          "type": "boolean"
+        },
+        "emptyWindow": {
+          "description": "Flag to notify if the entire window has any postings.",
+          "type": "boolean"
+        },
+        "officialBIRReceiptExists": {
+          "description": "Flag to indicate if an Official Receipt is generated for the folio window. Applicable only in the Philippines.",
+          "type": "boolean"
+        },
+        "simpleFolio": {
+          "description": "This flag signifies that generated Folio is Normal or Simple Folio. Certain countries of the World mandate a simple folio when the invoice amount is less than defined threshold.",
+          "type": "boolean"
+        },
+        "paymentsOnly": {
+          "description": "Flag to indicate the window has only payment transactions",
+          "type": "boolean"
+        },
+        "billingSummary": {
+          "description": "Flag to notify if the current folio return summary postings.",
+          "type": "boolean"
+        },
+        "totalPages": {
+          "description": "Evaluated total page count based on the requested max fetch count.",
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Index or initial index of the set(page) being requested. If the index goes out of the bounds of the total set count then no data will be returned.",
+          "type": "integer"
+        },
+        "limit": {
+          "description": "Indicates maximum number of records a Web Service should return.",
+          "type": "integer"
+        },
+        "hasMore": {
+          "description": "Indicates whether all the records are included in the response or not. Absence of the attribute values should be consider as all rows fetched in the response.",
+          "type": "boolean"
+        },
+        "totalResults": {
+          "description": "Total number of rows queried",
+          "type": "integer"
+        },
+        "count": {
+          "description": "Total number of rows returned",
+          "type": "integer"
+        },
+        "ackBIRReceiptExists": {
+          "description": "Flag to indicate if an Acknowledgement Receipt is generated for the folio window. Applicable only in the Philippines.",
+          "type": "boolean"
+        },
+        "receiptNo": {
+          "description": "The receipt number of the transaction, if there is a receipt generated.",
+          "type": "number"
+        },
+        "transactionNo": {
+          "description": "Unique Transaction Identifier.",
+          "type": "number"
+        },
+        "taxFolioPostingExists": {
+          "description": "Indicates whether a folio window has Tax Folio transaction codes or not.",
+          "type": "boolean"
+        },
+        "confidential": {
+          "type": "boolean",
+          "description": "Flag indicating a billing window (2-8) as confidential. Applied only when Confidential Billing Window Opera Control is active."
+        }
+      }
+    },
+    "givenNameType": {
+      "type": "string",
+      "description": "Given name, first name or names",
+      "minLength": 0,
+      "maxLength": 40
+    },
+    "guestHousekeepingServiceRequestType": {
+      "type": "string",
+      "description": "Possible values for the Guest Service Status.",
+      "enum": [
+        "DoNotDisturb",
+        "MakeUpRoom",
+        "NoStatusSelected"
+      ]
+    },
+    "guestLastStayInfoType": {
+      "type": "object",
+      "description": "Contains last stay related details of the guest.",
+      "properties": {
+        "lastStayDate": {
+          "description": "Guest's last stay date.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "lastStayRoom": {
+          "description": "Room Number where the guest stayed.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "lastStayRate": {
+          "description": "The Rate amount of the guest's last stay.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "totalStay": {
+          "description": "The total number of previous stay of the guest.",
+          "type": "integer"
+        }
+      }
+    },
+    "hotelInterfaceStatusType": {
+      "type": "string",
+      "description": "Status of the Hotel Interface either STOPPED or RUNNING.",
+      "enum": [
+        "Stopped",
+        "Running",
+        "Waiting",
+        "StopInitiated",
+        "StartInitiated",
+        "RebootInitiated",
+        "Other"
+      ]
+    },
+    "hotelInterfaceType": {
+      "type": "object",
+      "properties": {
+        "interfaceId": {
+          "description": "Unique DB internal number of a Hotel Interface record.",
+          "$ref": "#/definitions/uniqueID_Type"
+        },
+        "hotelId": {
+          "description": "Hotel Code",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "interfaceName": {
+          "description": "Name of the Hotel Interface",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "interfaceType": {
+          "description": "Three letter code for each interface that identifies the interface.",
+          "$ref": "#/definitions/hotelInterfaceTypeType"
+        },
+        "logo": {
+          "description": "Hotel Interface Logo. On the database, this is also referred as DBF Logo. This is a three letter code followed by an underscore(_). This tells us which DBF files and log files with the prefix that IFC7 is going to create.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "machineName": {
+          "description": "Unique machine name of the running IFC.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "status": {
+          "description": "The current status of the IFC.",
+          "$ref": "#/definitions/hotelInterfaceStatusType"
+        },
+        "activeFlag": {
+          "description": "Indicator if the Hotel Interface is active or not. This is different from the Interface Status, which is either STOPPED or RUNNING.",
+          "type": "boolean"
+        }
+      }
+    },
+    "hotelInterfaceTypeType": {
+      "type": "string",
+      "enum": [
+        "Bms",
+        "Cas",
+        "Ccw",
+        "Dls",
+        "Eft",
+        "Exp",
+        "Mak",
+        "Mbs",
+        "Msc",
+        "Pbx",
+        "Pos",
+        "Svs",
+        "Tik",
+        "Vid",
+        "Vms",
+        "Www",
+        "Xml"
+      ],
+      "description": "XML Posting Interface"
+    },
+    "housekeepingRoomStatusType": {
+      "type": "string",
+      "description": "Simple type for room status instructions to be used in requests for fetching housekeeping rooms. Valid status values are Clean, Dirty, Pickup, Inspected, OutOfOrder, OutOfService.",
+      "enum": [
+        "Clean",
+        "Dirty",
+        "Pickup",
+        "Inspected",
+        "OutOfOrder",
+        "OutOfService"
+      ]
+    },
+    "housekeepingTaskCodeType": {
+      "type": "object",
+      "description": "Information related to a Task Code. Task Codes are used to generate task sheets in Rooms Management.",
+      "properties": {
+        "description": {
+          "description": "Description of the Task Code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "instructions": {
+          "description": "Instructions for this Task Code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "facilityDepartureTask": {
+          "description": "Indicates if this task code is the default departure task for Facility Tasks. This requires",
+          "type": "boolean"
+        },
+        "linenChange": {
+          "description": "Indicates if a linen change is necessary.",
+          "type": "boolean"
+        },
+        "hotelId": {
+          "description": "Property where this task code is configured.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "code": {
+          "description": "The Code for the task.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "sequence": {
+          "description": "Ordering sequence for display.",
+          "type": "integer"
+        }
+      }
+    },
+    "indicatorType": {
+      "type": "object",
+      "description": "Lamp indicator Type.",
+      "properties": {
+        "indicatorName": {
+          "description": "Name of the indicator.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "count": {
+          "description": "Indicates number of occurrences of the indicator.",
+          "type": "integer"
+        }
+      }
+    },
+    "indicatorsType": {
+      "type": "array",
+      "description": "Collection of lamp indicators.",
+      "maxItems": 4000,
+      "items": {
+        "$ref": "#/definitions/indicatorType"
+      }
+    },
+    "interfaceRightsStatusType": {
+      "type": "object",
+      "properties": {
+        "right": {
+          "description": "Internal code for each allowed right of a Hotel Interface record.",
+          "type": "integer"
+        },
+        "statusCode": {
+          "description": "User defined code for an Interface Right.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 5
+        },
+        "description": {
+          "description": "User defined description for an Interface Right.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "category": {
+          "description": "Category code of this interface right.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1
+        }
+      }
+    },
+    "membershipInfoType": {
+      "type": "object",
+      "description": "The Membership object identifies the frequent customer reward program.",
+      "properties": {
+        "membershipId": {
+          "description": "Membership ID (Unique ID from the memberships table).",
+          "type": "number"
+        },
+        "totalAmountRedeemed": {
+          "description": "Total amount that was redeemed so far through points.",
+          "type": "number"
+        },
+        "expireDate": {
+          "description": "Indicates the end date of membership.",
+          "type": "string",
+          "format": "date"
+        },
+        "nameOnCard": {
+          "description": "Name to be displayed on the membership card.",
+          "type": "string"
+        },
+        "inactive": {
+          "description": "Indicates whether membership is active or inactive.",
+          "type": "boolean"
+        },
+        "primaryMembership": {
+          "description": "Boolean indicator set to True indicates membership is a Primary Membership.",
+          "type": "boolean"
+        },
+        "programCode": {
+          "description": "The code or name of the membership program ('Hertz', 'AAdvantage', etc.).",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "bonusCode": {
+          "description": "The code or name of the bonus program. BonusCode can be used to indicate the level of membership (Gold Club, Platinum member, etc.)",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "membershipTypeDesc": {
+          "description": "The description of the ProgramCode.(Delta Previlige for code DP)",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "membershipLevelDesc": {
+          "description": "The description of the Bonus Code.(Platinum for code P)",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "accountId": {
+          "description": "The account identification number for this particular member in this particular program.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 50
+        },
+        "membershipLevel": {
+          "description": "The code or name of the membership level and indicates the level of membership (Gold Club, Platinum member, etc.). This is same as the BonusCode.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "playerRanking": {
+          "description": "Ranking assigned to the Player Profile by the Gaming system.",
+          "type": "integer"
+        }
+      }
+    },
+    "namePrefixType": {
+      "type": "string",
+      "description": "Salutation of honorific. (e.g., Mr. Mrs., Ms., Miss, Dr.)",
+      "minLength": 0,
+      "maxLength": 40
+    },
+    "nameTypeType": {
+      "type": "string",
+      "enum": [
+        "Guest",
+        "Company",
+        "Agent",
+        "Contact",
+        "Source",
+        "Group",
+        "Employee",
+        "Hotel",
+        "Purge"
+      ]
+    },
+    "originalReservationInfo": {
+      "type": "object",
+      "description": "Original Reservation Information",
+      "properties": {
+        "originalRoomNumber": {
+          "description": "Room number of the original reservation the posting was made to.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "originalGuestFirstName": {
+          "description": "First name of the guest of the original reservation the posting was made to.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "originalGuestLastName": {
+          "description": "Last name of the guest of the original reservation the posting was made to.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "originalReservationId": {
+          "description": "Reservation id of the original reservation the posting was made to.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "originalConfirmationNumber": {
+          "description": "Confirmation Number of the original reservation the posting was made to.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 50
+        }
+      }
+    },
+    "pMS_ResStatusType": {
+      "type": "string",
+      "description": "This reservation is in checked in status and the business date is past departure date. This could occur when ORS and PMS are in same environment.",
+      "enum": [
+        "Reserved",
+        "Requested",
+        "NoShow",
+        "Cancelled",
+        "InHouse",
+        "CheckedOut",
+        "Waitlisted",
+        "DueIn",
+        "DueOut",
+        "Walkin",
+        "PendingCheckout"
+      ]
+    },
+    "phoneNumberType": {
+      "type": "string",
+      "description": "Phone number",
+      "minLength": 0,
+      "maxLength": 40
+    },
+    "pointsType": {
+      "type": "object",
+      "description": "The Redeem Points contains the number of points required to book a room type.",
+      "properties": {
+        "awardsType": {
+          "description": "Awards type for the award type rate code.",
+          "type": "string"
+        },
+        "points": {
+          "description": "No of points required to book this Room Stay.",
+          "type": "integer"
+        }
+      }
+    },
+    "profileIdList": {
+      "type": "array",
+      "description": "Unique Id that references an object uniquely in the system.",
+      "maxItems": 4000,
+      "items": {
+        "$ref": "#/definitions/uniqueID_Type"
+      }
+    },
+    "profileRestrictions": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "description": "Restriction reason associated with the current profile.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "reasonDescription": {
+          "description": "Description of restriction reason associated with the current profile.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "restricted": {
+          "description": "True indicates there are restrictions associated with the current profile.",
+          "type": "boolean"
+        }
+      }
+    },
+    "proformaFolio": {
+      "type": "object",
+      "description": "Response for the Create Proforma WS. The proforma is created by this request, passed into the response and finally the proforma transactions are removed.",
+      "properties": {
+        "reservationFolioInformation": {
+          "description": "This type will return a detailed Proforma Folio information in the response.",
+          "$ref": "#/definitions/reservationFolioInfoType"
+        },
+      "trxCodesInfo": {
+        "description": "Transaction codes information which are in response postings.",
+        "$ref": "#/definitions/trxCodesInfoType"
+      },
+      "folio": {
+        "description": "Folio PDF report.",
+        "type": "string",
+        "format": "byte"
+      },
+      "links": {
+        "$ref": "#/definitions/links"
+      },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "proformaFolioResponseInstructionType": {
+      "type": "string",
+      "description": "Response instructions for Proforma Folio Creation.",
+      "enum": [
+        "Summary",
+        "Details"
+      ]
+    },
+    "proformaReservationFolio": {
+      "type": "object",
+      "description": "Request to create a Pro-Forma(folio) transactions for a reservation. The request generates the internal transactions required to create a Pro-Forma folio, pass it into the response and finally remove/cleanup these transactions.",
+      "properties": {
+        "criteria": {
+          "description": "Criteria to create a Proforma for a reservation.",
+          "$ref": "#/definitions/createProformaFolioCriteriaType"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "promotionType": {
+      "type": "object",
+      "description": "Type to specify a rate promotion. Usually attached to a reservation to indicate a specific promotion is applied to the reservation.",
+      "properties": {
+        "promotionCode": {
+          "description": "Promotion code associated with the rate plan.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "promotionName": {
+          "description": "Promotion code Name associated with the rate plan.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "couponCode": {
+          "description": "Promotion Coupon Code when promotion is setup to have a valid coupon code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        }
+      }
+    },
+    "queueTextInfoType": {
+      "type": "object",
+      "description": "Information regarding the message sent to guest.",
+      "properties": {
+        "sentTime": {
+          "description": "Time the text was last sent to the user. Uses database time zone.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "sentBy": {
+          "description": "User name of the user who sent message.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        }
+      }
+    },
+    "resAccessRestrictionType": {
+      "type": "string",
+      "description": "Indicates any Updates/Changes on the reservation as well as Reservation Cancellation are not allowed.",
+      "enum": [
+        "Change",
+        "Cancel",
+        "ChangeOrCancel"
+      ]
+    },
+    "resAccompanyGuestInfoType": {
+      "type": "object",
+      "properties": {
+        "firstName": {
+          "description": "Given name, first name or names",
+          "type": "string"
+        },
+        "lastName": {
+          "description": "Family name, last name.",
+          "type": "string"
+        },
+        "fullName": {
+          "description": "String representation of the full name",
+          "type": "string"
+        },
+        "registrationCardNo": {
+          "description": "Unique identifier of the police registration card number.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "profileIdList": {
+          "description": "Unique identifiers for the Profile for both internal and external systems. In case of Travel Agent the IATA code and in case of Company can be any form of identifier as id.",
+          "$ref": "#/definitions/profileIdList"
+        }
+      }
+    },
+    "resAccompanyGuestListType": {
+      "type": "array",
+      "description": "Collection of accompany guests",
+      "maxItems": 4000,
+      "items": {
+        "$ref": "#/definitions/resAccompanyGuestInfoType"
+      }
+    },
+    "resAttachedProfileListType": {
+      "type": "array",
+      "maxItems": 4000,
+      "items": {
+        "$ref": "#/definitions/resAttachedProfileType"
+      }
+    },
+    "resAttachedProfileType": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "Attached profile name",
+          "type": "string"
+        },
+        "profileIdList": {
+          "description": "Collection of unique profile identifiers",
+          "$ref": "#/definitions/profileIdList"
+        },
+        "reservationProfileType": {
+          "$ref": "#/definitions/resProfileTypeType"
+        },
+        "profileRestrictions": {
+          "description": "Detailed information on restrictions associated with the profile.",
+          "$ref": "#/definitions/profileRestrictions"
+        }
+      }
+    },
+    "resCashieringType": {
+      "type": "object",
+      "description": "Cashiering Information for the reservation.",
+      "properties": {
+        "revenuesAndBalances": {
+          "description": "Revenues and Balances Amount summary for the reservation.",
+          "$ref": "#/definitions/resRevenueBalanceType"
+        },
+        "billingPrivileges": {
+          "description": "Billing privileges set on the reservation.",
+          "$ref": "#/definitions/billingPrivilegesType"
+        },
+        "taxType": {
+          "description": "This stores the code for the type of tax calculation especially with tax exemption, etc.",
+          "$ref": "#/definitions/reservationTaxTypeInfo"
+        },
+        "bedTaxReporting": {
+          "description": "This stores the information for Bed Tax Reporting. Mainly used in Maldives.",
+          "$ref": "#/definitions/bedTaxReportingType"
+        },
+        "folioTexts": {
+          "description": "Additional text fields to display on the folio.",
+          "$ref": "#/definitions/folioTextsType"
+        },
+        "periodicFolio": {
+          "description": "Information regarding periodic folios set on the reservation.",
+          "$ref": "#/definitions/resPeriodicFolioType"
+        },
+        "compAccounting": {
+          "description": "Information regarding comp accounting on the reservation.",
+          "$ref": "#/definitions/resCompAccountingType"
+        },
+        "reservationPreConfiguredRoutingInstruction": {
+          "description": "Information regarding the selected preconfigured routing instruction on the reservation.",
+          "$ref": "#/definitions/resPreConfiguredRoutingInstrType"
+        },
+        "financiallyResponsible": {
+          "description": "The guest from whom payment has to be recovered (direct guest).",
+          "type": "boolean"
+        },
+        "proratedBilling": {
+          "description": "In case of Appartment style billing indicates whether a prorated amount should be used for an Apartment Style Billing rate.",
+          "type": "boolean"
+        },
+        "lastRoomAndTaxPostedDate": {
+          "description": "Date of the last Room And Tax posting. Used primarily to know the date in case of Advance Billing.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "reverseCheckInAllowed": {
+          "description": "This attribute is to verify if reverse check-in is allowed for the reservation.",
+          "type": "boolean"
+        },
+        "reverseAdvanceCheckInAllowed": {
+          "description": "This attribute is to verify if reverse advance check-in is allowed for the reservation.",
+          "type": "boolean"
+        },
+        "transactionsPosted": {
+          "description": "Specifies whether reservation has a financial transaction associated with it.",
+          "type": "boolean"
+        }
+      }
+    },
+    "resCommunicationType": {
+      "type": "object",
+      "description": "Communication details for a reservation.",
+      "properties": {
+        "telephones": {
+          "description": "List of Telephone Number Information",
+          "type": "object",
+          "properties": {
+            "telephoneInfo": {
+              "description": "Collection of Detailed information on telephone/fax for the customer.",
+              "type": "array",
+              "maxItems": 4000,
+              "items": {
+                "$ref": "#/definitions/telephoneInfoType"
+              }
+            },
+            "hasMore": {
+              "description": "Indicates whether all the records are included in the response or not. Absence of the attribute values should be consider as all rows fetched in the response.",
+              "type": "boolean"
+            },
+            "totalResults": {
+              "description": "Total number of rows queried",
+              "type": "integer"
+            },
+            "count": {
+              "description": "Total number of rows returned",
+              "type": "integer"
+            }
+          }
+        },
+        "emails": {
+          "description": "List of email address for the customer.",
+          "type": "object",
+          "properties": {
+            "emailInfo": {
+              "description": "Collection of Detailed information on an eMail address for the customer.",
+              "type": "array",
+              "maxItems": 4000,
+              "items": {
+                "$ref": "#/definitions/emailInfoType"
+              }
+            },
+            "hasMore": {
+              "description": "Indicates whether all the records are included in the response or not. Absence of the attribute values should be consider as all rows fetched in the response.",
+              "type": "boolean"
+            },
+            "totalResults": {
+              "description": "Total number of rows queried",
+              "type": "integer"
+            },
+            "count": {
+              "description": "Total number of rows returned",
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "resCompAccountingType": {
+      "type": "object",
+      "description": "Information regarding comp accounting on the reservation.",
+      "properties": {
+        "compType": {
+          "description": "Code used to identify the casino comp type and ranking of a guest.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "authorizer": {
+          "description": "ID of the employee who will act as the host for this guest.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "compPostings": {
+          "description": "Indicates if the Comp Billing/posting Exist",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 5
+        }
+      }
+    },
+    "resExpectedTimesType": {
+      "type": "object",
+      "description": "Holds the Arrival and Departure Time Information",
+      "properties": {
+        "reservationExpectedArrivalTime": {
+          "description": "Arrival Time. Uses the hotel's time zone.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "reservationExpectedDepartureTime": {
+          "description": "Departure Time. Uses the hotel's time zone.",
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "resGuaranteeType": {
+      "type": "object",
+      "description": "Validations type record returned after Validations are done.",
+      "properties": {
+        "guaranteeCode": {
+          "description": "Guarantee Code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "shortDescription": {
+          "description": "Guarantee Code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "onHold": {
+          "description": "Guarantee Code.",
+          "type": "boolean"
+        }
+      }
+    },
+    "resGuestExternalInfoType": {
+      "type": "object",
+      "description": "Specifies Company or Travel Agent profile using IATA or Corp. No.",
+      "properties": {
+        "givenName": {
+          "description": "Given name, first name or names",
+          "$ref": "#/definitions/givenNameType"
+        },
+        "surname": {
+          "description": "Family name, last name.",
+          "$ref": "#/definitions/surnameType"
+        }
+      }
+    },
+    "resGuestInfoType": {
+      "type": "object",
+      "description": "Specifies Company or Travel Agent profile using IATA or Corp. No.",
+      "properties": {
+        "membership": {
+          "description": "The Membership object identifying the frequent customer reward program.",
+          "$ref": "#/definitions/membershipInfoType"
+        },
+        "namePrefix": {
+          "description": "Salutation of honorific. (e.g., Mr. Mrs., Ms., Miss, Dr.)",
+          "$ref": "#/definitions/namePrefixType"
+        },
+        "givenName": {
+          "description": "Given name, first name or names",
+          "$ref": "#/definitions/givenNameType"
+        },
+        "alternateGivenName": {
+          "description": "Alternate given name, first name or names",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "middleName": {
+          "description": "The middle name of the person name",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "surnamePrefix": {
+          "description": "e.g \"van der\", \"von\", \"de\"",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "surname": {
+          "description": "Family name, last name.",
+          "$ref": "#/definitions/surnameType"
+        },
+        "alternateSurname": {
+          "description": "Alternate family name, last name.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "nameSuffix": {
+          "description": "Hold various name suffixes and letters (e.g. Jr., Sr., III, Ret., Esq.).",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "nameTitle": {
+          "description": "Degree or honors (e.g., Ph.D., M.D.)",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "fullName": {
+          "description": "Full display name",
+          "type": "string"
+        },
+        "alternateFullName": {
+          "description": "Altername full display name",
+          "type": "string"
+        },
+        "phoneNumber": {
+          "description": "Phone number",
+          "$ref": "#/definitions/phoneNumberType"
+        },
+        "email": {
+          "description": "Email address",
+          "$ref": "#/definitions/basicEmailType"
+        },
+        "birthDate": {
+          "description": "Date of birth",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "language": {
+          "description": "Language identification.",
+          "type": "string",
+          "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*"
+        },
+        "nationality": {
+          "description": "Affiliation or ethnicity to a particular country.",
+          "$ref": "#/definitions/countryNameType"
+        },
+        "vip": {
+          "description": "The supplier's ranking of the customer (e.g., VIP, numerical ranking).",
+          "$ref": "#/definitions/vIPType"
+        },
+        "address": {
+          "description": "Address information that is attached to the reservation guest",
+          "$ref": "#/definitions/addressSearchType"
+        },
+        "anonymization": {
+          "description": "Provides information about the guest's anonymization status",
+          "$ref": "#/definitions/anonymizationType"
+        },
+        "accompanyGuests": {
+          "description": "List of guest names that are accompanying the reservation guest",
+          "$ref": "#/definitions/resAccompanyGuestListType"
+        },
+        "externalInfo": {
+          "description": "External information about the guest associated with the reservation.",
+          "$ref": "#/definitions/resGuestExternalInfoType"
+        },
+        "guestLastStayInfo": {
+          "description": "Contains information regarding the last stay of this guest.",
+          "$ref": "#/definitions/guestLastStayInfoType"
+        },
+        "guestRestrictedCode": {
+          "description": "Guest profile restricted reason code",
+          "type": "string"
+        },
+        "guestRestrictedReasonDesc": {
+          "description": "Guest profile restricted reason description",
+          "type": "string"
+        },
+        "guestRestricted": {
+          "description": "True indicates there are restrictions associated with the current profile.",
+          "type": "boolean"
+        },
+        "registrationCardNo": {
+          "description": "Unique identifier of the police registration card number.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "nameType": {
+          "$ref": "#/definitions/nameTypeType"
+        },
+        "id": {
+          "description": "A unique identifying value assigned by the creating system. The ID attribute may be used to reference a primary-key value within a database or in a particular implementation.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "type": {
+          "description": "A reference to the type of object defined by the UniqueID element.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        }
+      }
+    },
+    "resHousekeepingType": {
+      "type": "object",
+      "description": "Holds housekeeping turndown service information for the room.",
+      "properties": {
+        "instructions": {
+          "description": "Turndown instructions for the room.",
+          "type": "string"
+        },
+        "facilityTaskInfo": {
+          "description": "The facility task applicable for the current day. This will be information only and not used for any updates.",
+          "$ref": "#/definitions/facilityTaskType"
+        },
+        "linenChange": {
+          "description": "Indicates if a linen change is necessary.",
+          "type": "boolean"
+        },
+        "turndownRequested": {
+          "description": "Indicates whether guest wants turndown facility or not.",
+          "type": "boolean"
+        },
+        "serviceTime": {
+          "description": "This is the Turndown room service time.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "expectedServiceTime": {
+          "description": "Expected Start Time for housekeeping task(s).",
+          "type": "string"
+        },
+        "roomStatus": {
+          "description": "Current room status. Current room status is populated only if room is assigned to the reservation and reservation is due in or in house.",
+          "$ref": "#/definitions/housekeepingRoomStatusType"
+        }
+      }
+    },
+    "resMobileNotificationsType": {
+      "type": "object",
+      "description": "Contains the status of Room Ready and Key Ready messages.",
+      "properties": {
+        "roomReady": {
+          "description": "Denotes the status of Room Ready message. It can have one of the values:PENDING, COMPLETED or FAILED",
+          "$ref": "#/definitions/communicationStatusType"
+        },
+        "keyReady": {
+          "description": "Denotes the status of Key Ready message. It can have one of the values:PENDING, COMPLETED or FAILED",
+          "$ref": "#/definitions/communicationStatusType"
+        },
+        "checkoutMessageReceived": {
+          "description": "Indicates if the Mobile checkout message is received.",
+          "type": "boolean"
+        },
+        "requiresAction": {
+          "description": "Indicates if user action is required. The action could be for sending Room Ready or Key Ready Notification. It could also be for initiating Checkout",
+          "type": "boolean"
+        },
+        "errorMessage": {
+          "description": "Error message when Mobile Notification has failed.",
+          "type": "string"
+        }
+      }
+    },
+    "resPeriodicFolioType": {
+      "type": "object",
+      "description": "Information regarding periodic folios set on the reservation.",
+      "properties": {
+        "lastSettlementDate": {
+          "description": "Latest date when a direct bill settlement was automatically done using the \"Direct Bill Batch Folios\" option.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "lastFolioDate": {
+          "description": "Latest date when a folio was printed using the \"Periodic Batch Folios\" option",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "frequency": {
+          "description": "Frequency in number of days when folios should be printed for this reservation.",
+          "type": "integer"
+        }
+      }
+    },
+    "resPreConfiguredRoutingInstrType": {
+      "type": "object",
+      "description": "Instruction to attach Pre-Configured Routing Instructions to a Reservation.",
+      "properties": {
+        "authorizerInfo": {
+          "description": "The authorizer information for Promotion Code with attached Complimentary Routing",
+          "$ref": "#/definitions/authorizerInfoType"
+        },
+        "ratePlanCode": {
+          "description": "Rate Code with attached Routing Instruction.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "profileType": {
+          "description": "Profile Type with attached Routing Instruction.",
+          "$ref": "#/definitions/resProfileTypeType"
+        },
+        "promotionCode": {
+          "description": "Promotion Code with attached Complimentary Routing.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        }
+      }
+    },
+    "resProfileTypeType": {
+      "type": "string",
+      "enum": [
+        "Guest",
+        "Company",
+        "Group",
+        "TravelAgent",
+        "Source",
+        "ReservationContact",
+        "BillingContact",
+        "Addressee"
+      ]
+    },
+    "resRevenueBalanceType": {
+      "type": "object",
+      "description": "Revenue and Balance Amount summary for the reservation.",
+      "properties": {
+        "totalFixedCharge": {
+          "description": "Total Fixed Charges on the reservation.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "totalPayment": {
+          "description": "Total payment received for the reservation.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "roomRevenue": {
+          "description": "Room Revenue generated by the reservation.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "foodAndBevRevenue": {
+          "description": "Food and Beverage Revenue generated by the reservation.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "otherRevenue": {
+          "description": "Other Revenue generated by the reservation.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "nonRevenue": {
+          "description": "Total Non Revenue posted on the reservation.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "totalRevenue": {
+          "description": "Total Revenue generated by the reservation.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "balance": {
+          "description": "Balance amount on the reservation.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "compBalance": {
+          "description": "Comp Balance amount",
+          "$ref": "#/definitions/currencyAmountType"
+        }
+      }
+    },
+    "resSharedGuestInfoType": {
+      "type": "object",
+      "description": "Contains information regarding the share reservation.",
+      "properties": {
+        "profileId": {
+          "$ref": "#/definitions/profileId"
+        },
+        "firstName": {
+          "description": "Given name, first name or names",
+          "type": "string"
+        },
+        "lastName": {
+          "description": "Family name, last name.",
+          "type": "string"
+        },
+        "fullName": {
+          "description": "String representation of the full name",
+          "type": "string"
+        }
+      }
+    },
+    "resSharedGuestListType": {
+      "type": "array",
+      "description": "Collection of shared guest reservations.",
+      "maxItems": 4000,
+      "items": {
+        "$ref": "#/definitions/resSharedGuestInfoType"
+      }
+    },
+    "reservationAllowedActionType": {
+      "type": "string",
+      "description": "Flag indicating whether the Enrollment is in progress or not for the Profile associated with this Reservation.",
+      "enum": [
+        "Cancel",
+        "Move",
+        "PreCharge",
+        "PostCharge",
+        "FacilitySchedule",
+        "Upsell",
+        "PreCheckIn",
+        "PostToNoShowCancel",
+        "NoShow",
+        "NameChange",
+        "Discount",
+        "HouseKeeping",
+        "EnrollToPrimaryMembership",
+        "EnrollInProgress"
+      ]
+    },
+    "reservationAllowedActionsType": {
+      "type": "array",
+      "description": "Allowed action.",
+      "maxItems": 11,
+      "items": {
+        "$ref": "#/definitions/reservationAllowedActionType"
+      }
+    },
+    "reservationBlockType": {
+      "type": "object",
+      "description": "Key information about the block for a reservation.",
+      "properties": {
+        "blockIdList": {
+          "description": "Collection of unique block identifiers for the reservation.",
+          "$ref": "#/definitions/blockIdList"
+        },
+        "blockName": {
+          "description": "The Name of the block that is attached to the reservation.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "hotelId": {
+          "description": "This is the HotelCode of the Block.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        }
+      }
+    },
+    "reservationDepositType": {
+      "type": "object",
+      "description": "Reservation Deposit Type.",
+      "properties": {
+        "amountRequired": {
+          "description": "Deposit Amount Required.",
+          "type": "number"
+        },
+        "amountPaid": {
+          "description": "Deposit Amount Paid.",
+          "type": "number"
+        },
+        "amountOwed": {
+          "description": "Deposit Amount Owed.",
+          "type": "number"
+        },
+        "dueDate": {
+          "description": "Deposit Due Date.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "postingDate": {
+          "description": "Deposit Posting Date.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "hasPaid": {
+          "description": "Resolves whether reservation has paid deposit.",
+          "type": "boolean"
+        },
+        "hasOutstanding": {
+          "description": "Resolves whether reservation has outstanding deposit.",
+          "type": "boolean"
+        }
+      }
+    },
+    "reservationFolioInfoType": {
+      "type": "object",
+      "description": "Each folio will include summary and/or detailed information.",
+      "properties": {
+        "reservationInfo": {
+          "description": "Reservation guest details.",
+          "$ref": "#/definitions/reservationInfoType"
+        },
+        "folioWindows": {
+          "description": "The Folio Window information of the reservation.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/folioWindowType"
+          }
+        },
+        "folioHistory": {
+          "description": "Folio History element contains all generated folios",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/folioWindowType"
+          }
+        },
+        "postStayChargeAllowed": {
+          "description": "Computed flag specifying that the reservation has met the criteria which allows charges to be posted after being checked-out.",
+          "type": "boolean"
+        },
+        "preStayChargeAllowed": {
+          "description": "Computed flag specifying that the reservation has met the criteria which allows charges to be posted before checking-in.",
+          "type": "boolean"
+        },
+        "autoCheckInAllowed": {
+          "description": "Flag specifying that the reservation can be auto check in when Auto Checkin Pseudo Room parameter is active.",
+          "type": "boolean"
+        },
+        "postToNoShowCancelAllowed": {
+          "description": "Flag specifying that the reservation can post if the reservation status was No Show or Cancelled.",
+          "type": "boolean"
+        },
+        "stampDutyExists": {
+          "description": "Stamp Duty posted in at least one folio window.",
+          "type": "boolean"
+        },
+        "roomAndTaxPosted": {
+          "description": "Flag to check if the room and tax are already posted.",
+          "type": "boolean"
+        },
+        "deferredTaxesPosted": {
+          "description": "Flag applicable only when ALLOW_DEFERRED_TAXES is ON for the resort. Set to true only when there are any unsettled transactions on any of the windows with the deferred tax entry posted. Set to false only when there are unsettled transactions on any of the windows without deferred tax entry.",
+          "type": "string"
+        },
+        "correctionTrxExists": {
+          "description": "Flag indicating if a folio window contains a correction trx. A correction trx indicates a pending required fiscal action over the folio window. Applicable only in Greece.",
+          "type": "boolean"
+        }
+      }
+    },
+    "reservationFolioWindowType": {
+      "type": "object",
+      "description": "Folio window view which holds the set of folios for a reservation.",
+      "properties": {
+        "payeeInfo": {
+          "description": "The window's configured payee information.",
+          "$ref": "#/definitions/payeeInfoType"
+        },
+        "balance": {
+          "description": "Running balance of the window.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "paymentMethod": {
+          "description": "Payment Method Type",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "folioWindowNo": {
+          "type": "integer"
+        }
+      }
+    },
+    "reservationFolioWindowsType": {
+      "type": "array",
+      "description": "Collection of reservation folio windows.",
+      "maxItems": 4000,
+      "items": {
+        "$ref": "#/definitions/reservationFolioWindowType"
+      }
+    },
+    "reservationIdList": {
+      "type": "array",
+      "description": "Unique Id that references an object uniquely in the system.",
+      "maxItems": 4000,
+      "items": {
+        "$ref": "#/definitions/uniqueID_Type"
+      }
+    },
+    "reservationInfoType": {
+      "type": "object",
+      "description": "The Reservation class contains the current reservation being created or altered.",
+      "properties": {
+        "reservationIdList": {
+          "description": "Unique identifiers for the reservation for both internal and external systems",
+          "$ref": "#/definitions/reservationIdList"
+        },
+        "roomStay": {
+          "description": "Collection of room stays.",
+          "$ref": "#/definitions/stayInfoType"
+        },
+        "reservationGuest": {
+          "description": "Collection of guests associated with the reservation.",
+          "$ref": "#/definitions/resGuestInfoType"
+        },
+        "sharedGuests": {
+          "description": "Collection of guests who share this reservation.",
+          "$ref": "#/definitions/resSharedGuestListType"
+        },
+        "attachedProfiles": {
+          "description": "List of attached profiles",
+          "$ref": "#/definitions/resAttachedProfileListType"
+        },
+        "reservationPaymentMethod": {
+          "description": "Payment method used for this reservation",
+          "$ref": "#/definitions/reservationPaymentMethodType"
+        },
+        "reservationFolioWindows": {
+          "description": "Collection of reservation folio windows.",
+          "$ref": "#/definitions/reservationFolioWindowsType"
+        },
+        "specials": {
+          "description": "Set of reservation preferences which belongs to the Specials group.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 4000
+        },
+        "lastPrivacyPromptDate": {
+          "description": "Last Privacy Prompt Date",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "displayColor": {
+          "description": "Color setting of the reservation.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "reservationIndicators": {
+          "description": "Indicators of additional information attached to the reservation",
+          "$ref": "#/definitions/indicatorsType"
+        },
+        "roomStatus": {
+          "description": "Current room status",
+          "$ref": "#/definitions/housekeepingRoomStatusType"
+        },
+        "searchMatches": {
+          "description": "Super Search matching terms.",
+          "$ref": "#/definitions/searchMatchesType"
+        },
+        "sourceOfSale": {
+          "description": "Point of Sale of reservation. Identifies the entity/channel who made the reservation.",
+          "$ref": "#/definitions/sourceOfSaleType"
+        },
+        "waitlist": {
+          "description": "Information regarding why reservation has been/was waitlisted. This could hold information as history even if reservation is not in Waitlist status anymore.",
+          "$ref": "#/definitions/waitlistResType"
+        },
+        "queue": {
+          "description": "Information about the time and duration this reservation was on Queue for Checkin.",
+          "$ref": "#/definitions/reservationQueueInformationType"
+        },
+        "housekeeping": {
+          "description": "Information regarding housekeeping for this reservation.",
+          "$ref": "#/definitions/resHousekeepingType"
+        },
+        "cashiering": {
+          "description": "Holds cashiering related information for the reservation.",
+          "$ref": "#/definitions/resCashieringType"
+        },
+        "taxType": {
+          "description": "This stores the code for the type of tax calculation especially with tax exemption, etc.",
+          "$ref": "#/definitions/taxTypeType"
+        },
+        "deposit": {
+          "description": "Holds reservation deposit information.",
+          "$ref": "#/definitions/reservationDepositType"
+        },
+        "allowedActions": {
+          "description": "Collection of reservation allowed actions.",
+          "$ref": "#/definitions/reservationAllowedActionsType"
+        },
+        "revenuesAndBalances": {
+          "description": "Revenues and Balances Amount summary for the reservation.",
+          "$ref": "#/definitions/resRevenueBalanceType"
+        },
+        "hotelInterfaceStatusList": {
+          "description": "Collection of Hotel Interfaces and rights, this is populated only when fetching interface status for rooms.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/reservationInterfaceStatusType"
+          }
+        },
+        "guestPreferredCurrency": {
+          "description": "Currency code preferred by guest.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "turndownInfo": {
+          "description": "Currency code preferred by guest.",
+          "$ref": "#/definitions/reservationTurndownInfoType"
+        },
+        "mobileNotifications": {
+          "description": "Denotes the status of Room Ready, Key Ready messages.",
+          "$ref": "#/definitions/resMobileNotificationsType"
+        },
+        "reservationCommunication": {
+          "description": "Collection of reservation communication details.",
+          "$ref": "#/definitions/resCommunicationType"
+        },
+        "advanceCheckIn": {
+          "description": "Information relating to Reservation's Advance Checked In state and Expected Time of Return",
+          "$ref": "#/definitions/advanceCheckInType"
+        },
+        "welcomeOffer": {
+          "description": "This flag will determine wheather the reservation is eligible for Welcome Offer or not.",
+          "type": "boolean"
+        },
+        "cancellationInfo": {
+          "description": "Information regarding why reservation has been/was cancelled.",
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 2000
+            },
+            "code": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 20
+            },
+            "date": {
+              "description": "Date when reservation was last cancelled.",
+              "type": "string",
+              "format": "date",
+              "maxLength": 8
+            }
+          }
+        },
+        "keyCount": {
+          "description": "Number of keys created for the reservation.",
+          "type": "integer"
+        },
+        "hotelId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "hotelName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "expectedServiceTime": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "roomStayReservation": {
+          "description": "Boolean True if this reservation is reserving rooms. False if it is only reserving services.",
+          "type": "boolean"
+        },
+        "createDateTime": {
+          "description": "Time stamp of the creation. Uses database time zone.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "creatorId": {
+          "description": "ID of creator. The creator could be a software system identifier or an identifier of an employee responsible for the creation.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "lastModifyDateTime": {
+          "description": "Time stamp of last modification. Uses database time zone.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastModifierId": {
+          "description": "Identifies the last software system or person to modify a record.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "purgeDate": {
+          "description": "Date an item will be purged from a database (e.g., from a live database to an archive).",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "reservationStatus": {
+          "description": "Indicates the status of the reservation.",
+          "$ref": "#/definitions/pMS_ResStatusType"
+        },
+        "computedReservationStatus": {
+          "description": "Indicates the status of the reservation.",
+          "$ref": "#/definitions/pMS_ResStatusType"
+        },
+        "walkInIndicator": {
+          "description": "When true, indicates the reservation is for a guest that walks-in without a reservation. When false, the reservation is not a walk-in.",
+          "type": "boolean"
+        },
+        "accessRestriction": {
+          "description": "Indicates user restriction on the reservation based on the Access exclusion functionality such as Restriction on Changes, Cancellation or both.",
+          "$ref": "#/definitions/resAccessRestrictionType"
+        },
+        "commissionPayoutTo": {
+          "description": "If not null, reservation is considered to pay out commission to either Travel Agent, Source or both.",
+          "$ref": "#/definitions/commissionPayoutToType"
+        },
+        "paymentMethod": {
+          "description": "Payment Method.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "preRegistered": {
+          "description": "Defines if the reservation is pre-registered or not.",
+          "type": "boolean"
+        },
+        "openFolio": {
+          "description": "Returns true when reservation has an open folio.",
+          "type": "boolean"
+        },
+        "allowMobileCheckout": {
+          "description": "Flag containing true or false value for reservation to be eligible for self-checkout by guest using mobile device . Pass the 'true' or 'false' values when creating / modifying reservation to indicate whether a reservation is eligible for mobile checkout yes / no. Upon fetch, the current state of the flag will show true or false.",
+          "type": "boolean"
+        },
+        "allowMobileViewFolio": {
+          "description": "Attribute AllowMobileViewFolio is set to true when the reservation is eligible for viewing folio using mobile device.",
+          "type": "boolean"
+        },
+        "optedForCommunication": {
+          "description": "Attribute OptedForCommunication is set to true when the guest has opted for receiving communicationsl related to the reservation.",
+          "type": "boolean"
+        }
+      }
+    },
+    "reservationInterfaceStatusType": {
+      "type": "object",
+      "description": "Hotel Interface Type for a reservation and status of the various services",
+      "properties": {
+        "roomExtension": {
+          "description": "Identifier for the room extension",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "hotelInterface": {
+          "description": "Hotel interface information for the reservation",
+          "$ref": "#/definitions/hotelInterfaceType"
+        },
+        "interfaceRights": {
+          "description": "Contains a list of status/rights for the various services under this interface",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/interfaceRightsStatusType"
+          }
+        }
+      }
+    },
+    "reservationQueueInformationType": {
+      "type": "object",
+      "description": "Information regarding the Date, Duration and Priority of the reservation on Queue for Check in.",
+      "properties": {
+        "timeSpan": {
+          "description": "Allows for a choice in description of the amount of time spanned by this type. EndDate specifies a specific date, while Duration provides a measure of time to add to the StartDate to yield end date.",
+          "type": "object",
+          "properties": {
+            "startDate": {
+              "type": "string",
+              "format": "date",
+              "maxLength": 8
+            },
+            "endDate": {
+              "type": "string",
+              "format": "date",
+              "maxLength": 8
+            },
+            "duration": {
+              "type": "string"
+            },
+            "durationInSeconds": {
+              "description": "The total duration, in seconds, the reservation is on Queue.",
+              "type": "integer"
+            }
+          }
+        },
+        "guestTextInfo": {
+          "description": "Information for the message sent to the user",
+          "$ref": "#/definitions/queueTextInfoType"
+        },
+        "priority": {
+          "description": "The Queue Priority given to this reservation.",
+          "type": "integer"
+        },
+        "averageQueueTimeToCheckIn": {
+          "description": "The average time, in seconds, a reservation was on queue prior to Check-In.",
+          "type": "integer"
+        },
+        "averageQueueTimeCurrentReservations": {
+          "description": "The average time, in seconds, of the reservations currently in queue.",
+          "type": "integer"
+        },
+        "queueDate": {
+          "description": "The Business date on which the reservation was due to arrive and is currently placed on Queue for Check In.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        }
+      }
+    },
+    "reservationRoomOwnershipType": {
+      "type": "string",
+      "description": "Indicates if the assigned reservation room is an Owner/Referral or Regular room.",
+      "enum": [
+        "Owner",
+        "Referral",
+        "Regular"
+      ]
+    },
+    "reservationTaxTypeInfo": {
+      "type": "object",
+      "description": "Provides information about the Tax Type.",
+      "properties": {
+        "hotelId": {
+          "description": "Code of the Hotel.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "code": {
+          "description": "Code of the Tax Type.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "description": {
+          "description": "Description of the Tax Type.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "collectingAgentTax": {
+          "description": "A boolean flag for Collecting Agent Tax",
+          "type": "boolean"
+        },
+        "printAutoAdjust": {
+          "description": "Print auto adjust information for this tax type on the tax exempt report.",
+          "type": "boolean"
+        },
+        "reportExemptDays": {
+          "description": "Number of days after which the guest will be tax exempt. Only used for tax exempt report.",
+          "type": "integer"
+        },
+        "reportTaxPercentage": {
+          "description": "Tax percentage. Only used for tax exempt report.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "minimumLengthOfStay": {
+          "description": "Minimun Length of Stay.",
+          "type": "integer"
+        },
+        "taxExemptNo": {
+          "description": "Tax exempt number on the profile.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        }
+      }
+    },
+    "reservationTurndownInfoType": {
+      "type": "object",
+      "description": "Turndown information for a reservation",
+      "properties": {
+        "allowed": {
+          "description": "Indicates if turndown is allowed or not",
+          "type": "boolean"
+        },
+        "status": {
+          "description": "Indicates turndown status, values could be required, not required, completed",
+          "$ref": "#/definitions/turndownStatusType"
+        }
+      }
+    },
+    "searchMatchType": {
+      "type": "object",
+      "description": "Search match indicating attribute and the matching value.",
+      "properties": {
+        "attribute": {
+          "description": "Search match attribute.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "value": {
+          "description": "Search match value.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      }
+    },
+    "searchMatchesType": {
+      "type": "array",
+      "description": "List of Generic Name-Value-Pair Parameters used for super search matches.",
+      "maxItems": 4000,
+      "items": {
+        "$ref": "#/definitions/searchMatchType"
+      }
+    },
+    "sourceOfSaleType": {
+      "type": "object",
+      "description": "Point of Sale of reservation. Identifies the entity/channel who made the reservation.",
+      "properties": {
+        "sourceType": {
+          "description": "Type of entity/channel who made the reservation..",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "sourceCode": {
+          "description": "The entity/channel who made the reservation.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        }
+      }
+    },
+    "stayInfoType": {
+      "type": "object",
+      "description": "Details on the Room Stay including Guest Counts, Time Span of this Room Stay, pointers to Res Guests, guest Memberships, Comments and Special Requests pertaining to this particular Room Stay and finally financial information related to the Room Stay, including Guarantee, Deposit and Payment and Cancellation Penalties.",
+      "properties": {
+        "arrivalDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "departureDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "originalTimeSpan": {
+          "description": "The Original Time Span covers the Room Stay dates of the original reservation.",
+          "$ref": "#/definitions/timeSpanType"
+        },
+        "bookingTimeSpan": {
+          "description": "The booking time span of the reservation, only applicable when time increments are being used.",
+          "$ref": "#/definitions/bookingTimeSpanType"
+        },
+        "expectedTimes": {
+          "description": "The expected arrival, return and departure times of the guest.",
+          "$ref": "#/definitions/resExpectedTimesType"
+        },
+        "hasExtendedStayRates": {
+          "description": "Indicates if resertvation has a rate that is configured with a non-nightly posting interval.",
+          "type": "boolean"
+        },
+        "adultCount": {
+          "description": "A collection of Guest Counts associated with Room Stay.",
+          "type": "integer"
+        },
+        "childCount": {
+          "description": "A collection of Child Counts associated with Room Stay.",
+          "type": "integer"
+        },
+        "roomClass": {
+          "description": "Room class code",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "roomType": {
+          "description": "Room type code",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "componentRoomType": {
+          "description": "True indicates room type is a component type.",
+          "type": "boolean"
+        },
+        "numberOfRooms": {
+          "description": "Room Id",
+          "type": "integer"
+        },
+        "roomId": {
+          "description": "Room Id",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "roomOwnershipType": {
+          "description": "Provides the information of the assigned reservation room is an Owner,Referral or regular room. This value is returned when Room Rotation OPERA Control is active and room number is assigned to a reservation.",
+          "$ref": "#/definitions/reservationRoomOwnershipType"
+        },
+        "ratePlanCode": {
+          "description": "Rate plan code",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "rateAmount": {
+          "description": "Rate amount",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "points": {
+          "description": "The Points contains the number of points used to book a particular room type.",
+          "$ref": "#/definitions/pointsType"
+        },
+        "rateSuppressed": {
+          "description": "Whether this rate should be suppressed from view",
+          "type": "boolean"
+        },
+        "reservationBlock": {
+          "description": "Key information about the block for this reservation.",
+          "$ref": "#/definitions/reservationBlockType"
+        },
+        "bookingChannelCode": {
+          "description": "Booking channel code",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "linkCode": {
+          "description": "Party code",
+          "type": "string",
+          "maxLength": 2000
+        },
+        "fixedRate": {
+          "description": "True if the rate is a fixed rate, otherwise false",
+          "type": "boolean"
+        },
+        "totalAmount": {
+          "description": "The total amount charged for the Room Stay including additional occupant amounts and fees. If TaxInclusive is set to True, then taxes are included in the total amount.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "guarantee": {
+          "description": "The guarantee information associated to the Room Stay. A maximum of 5 occurances are available for use depending on the context.",
+          "$ref": "#/definitions/resGuaranteeType"
+        },
+        "promotion": {
+          "description": "Promotion Codes",
+          "$ref": "#/definitions/promotionType"
+        },
+        "marketCode": {
+          "description": "Market code",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "marketDescription": {
+          "description": "Description of Market code",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 4000
+        },
+        "sourceCode": {
+          "description": "Source of business",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "sourceCodeDescription": {
+          "description": "Description of the source of business.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 4000
+        },
+        "balance": {
+          "description": "Balance amount",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "compBalance": {
+          "description": "Comp Balance amount",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "roomTypeCharged": {
+          "description": "Room type code that was charged",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "depositPayments": {
+          "description": "A collection of deposit and/or payments for the Room Stay.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "guestServiceStatus": {
+          "description": "Service Status of In House guest like DND or MUP",
+          "$ref": "#/definitions/guestHousekeepingServiceRequestType"
+        },
+        "scheduledCheckoutTime": {
+          "description": "Indicates that this reservation is scheduled for automated check out.",
+          "type": "string",
+          "format": "date"
+        },
+        "roomNumberLocked": {
+          "description": "When true, indicates a room number cannot be changed. When false, indicates a room number may be changed.",
+          "type": "boolean"
+        },
+        "pseudoRoom": {
+          "description": "True indicates as pseudo room type. This is usually used for a posting master reservation.",
+          "type": "boolean"
+        },
+        "assignedByAI": {
+          "description": "Represents the room was assigned by AI Room Assignment.",
+          "type": "boolean"
+        },
+        "upgradedByAI": {
+          "description": "Represents the room was assigned by AI Room Assignment.",
+          "type": "boolean"
+        },
+        "backToBackSequence": {
+          "description": "This attribute represents Back To Back Sequence of Linked Reservations(e.g. '1,2' i.e, 1 indicates Sequence Position of total count 2). This is applicable when OPERA control Back to Back Handling for Linked Reservations is active.",
+          "$ref": "#/definitions/backToBackResSequenceType"
+        },
+        "backToBack": {
+          "description": "This attribute indicates if the linked reservation is marked as Back to Back or not.",
+          "type": "boolean"
+        },
+        "backToBackGroupId": {
+          "description": "This attribute represents a common identifier for a subgroup of linked reservations marked as Back to Back in a group of linked reservations.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        }
+      }
+    },
+    "surnameType": {
+      "type": "string",
+      "description": "Family name, last name.",
+      "minLength": 0,
+      "maxLength": 40
+    },
+    "taxTypeType": {
+      "type": "object",
+      "description": "Provides information about the Tax Type.",
+      "properties": {
+        "hotelId": {
+          "description": "Code of the Hotel.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "code": {
+          "description": "Code of the Tax Type.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "description": {
+          "description": "Description of the Tax Type.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "collectingAgentTax": {
+          "description": "A boolean flag for Collecting Agent Tax",
+          "type": "boolean"
+        },
+        "printAutoAdjust": {
+          "description": "Print auto adjust information for this tax type on the tax exempt report.",
+          "type": "boolean"
+        },
+        "reportExemptDays": {
+          "description": "Number of days after which the guest will be tax exempt. Only used for tax exempt report.",
+          "type": "integer"
+        },
+        "reportTaxPercentage": {
+          "description": "Tax percentage. Only used for tax exempt report.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "minimumLengthOfStay": {
+          "description": "Minimun Length of Stay.",
+          "type": "integer"
+        }
+      }
+    },
+    "telephoneInfoType": {
+      "type": "object",
+      "description": "Information on a telephone number for the customer.",
+      "properties": {
+        "telephone": {
+          "description": "Phone details for the profile.",
+          "$ref": "#/definitions/telephoneType"
+        },
+        "id": {
+          "description": "A unique identifying value assigned by the creating system. The ID attribute may be used to reference a primary-key value within a database or in a particular implementation.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "type": {
+          "description": "A reference to the type of object defined by the UniqueID element.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        }
+      }
+    },
+    "telephoneType": {
+      "type": "object",
+      "description": "Information on a telephone number for the customer.",
+      "properties": {
+        "phoneTechType": {
+          "description": "Indicates type of technology associated with this telephone number, such as Voice, Data, Fax, Pager, Mobile, TTY, etc.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "phoneUseType": {
+          "description": "Describes the type of telephone number, in the context of its general use (e.g. Home, Business, Emergency Contact, Travel Arranger, Day, Evening).",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "phoneUseTypeDescription": {
+          "description": "Description of the PhoneUseType code",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "phoneNumber": {
+          "description": "Telephone number assigned to a single location.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "extension": {
+          "description": "Extension to reach a specific party at the phone number.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "primaryInd": {
+          "description": "When true, indicates a primary information.",
+          "type": "boolean"
+        },
+        "orderSequence": {
+          "description": "Display Order sequence.",
+          "type": "number"
+        },
+        "createDateTime": {
+          "description": "Time stamp of the creation. Uses database time zone.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "creatorId": {
+          "description": "ID of creator. The creator could be a software system identifier or an identifier of an employee responsible for the creation.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "lastModifyDateTime": {
+          "description": "Time stamp of last modification. Uses database time zone.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastModifierId": {
+          "description": "Identifies the last software system or person to modify a record.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "purgeDate": {
+          "description": "Date an item will be purged from a database (e.g., from a live database to an archive).",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        }
+      }
+    },
+    "transactionServiceTypeType": {
+      "type": "object",
+      "description": "Containsts service type posting information.",
+      "properties": {
+        "serviceType": {
+          "description": "Contains service type code attached with transaction code.",
+          "$ref": "#/definitions/codeDescriptionType"
+        },
+        "revenue": {
+          "description": "Revenue amount of the service type.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "payment": {
+          "description": "Payment amount of the service type.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "balance": {
+          "description": "Running balance of the service type.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "totalPostings": {
+          "description": "Running total number of the service type.",
+          "type": "integer"
+        }
+      }
+    },
+    "transactionServiceTypesType": {
+      "type": "array",
+      "description": "Details about service type postings.",
+      "maxItems": 4000,
+      "items": {
+        "$ref": "#/definitions/transactionServiceTypeType"
+      }
+    },
+    "trxCodesInfoType": {
+      "type": "array",
+      "description": "List of Transaction codes info.",
+      "maxItems": 4000,
+      "items": {
+        "$ref": "#/definitions/trxInfoType"
+      }
+    },
+    "trxInfoType": {
+      "type": "object",
+      "description": "Transaction codes info.",
+      "properties": {
+        "description": {
+          "description": "Transaction codes info.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "transactionGroup": {
+          "description": "Category of the transaction code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "transactionSubGroup": {
+          "description": "Sub category of the transaction code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "universalProductCode": {
+          "description": "Unique Universal product code of the transaction code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "routingInstructionsId": {
+          "description": "This is the Routing Instruction Id attached with Reservation. It is only used for internal purpose. It should not be used by external vendor or consumer.",
+          "type": "number"
+        },
+        "articles": {
+          "description": "The List of Articles defined for this transaction code, when using the Articles functionality.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/articleInfoType"
+          }
+        },
+        "otaTaxType": {
+          "description": "Open Travel Alliance(OTA) tax type for the given transaction code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "trxServiceType": {
+          "description": "Contains service type for transaction code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "transactionCode": {
+          "description": "Unique identifier for the Transaction code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "hotelId": {
+          "description": "Hotel context of the Transaction code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "printTrxReceipt": {
+          "description": "Print receipt flag that tells whether the transaction receipt is to be printed or not. This is based on the transaction code.",
+          "type": "boolean"
+        },
+        "redeemMembershipPoints": {
+          "description": "This flag indicates that the transaction is eligible to redeem points (guest can use their points to pay for transactions posted with this transaction code)",
+          "type": "boolean"
+        },
+        "earnMembershipPoints": {
+          "description": "This flag indicates that the transaction is eligible to earn points (guest can earn points on the revenue posted to this transaction code)",
+          "type": "boolean"
+        }
+      }
+    },
+    "turndownStatusType": {
+      "type": "string",
+      "description": "Simple type for turndown status instructions to be used in requests for fetching housekeeping rooms. Valid status values are Required, Not Required and Completed.",
+      "enum": [
+        "Required",
+        "NotRequired",
+        "Compeleted"
+      ]
+    },
+    "vIPType": {
+      "type": "object",
+      "description": "The supplier's ranking of the customer.",
+      "properties": {
+        "vipCode": {
+          "description": "VIP Code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "vipDescription": {
+          "description": "VIP Description.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        }
+      }
+    },
+    "waitlistResType": {
+      "type": "object",
+      "description": "Information regarding why reservation is being /has been waitlisted.",
+      "properties": {
+        "reasonDescription": {
+          "description": "Waitlist Reason Description.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "priorityDescription": {
+          "description": "Waitlist priority Description.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "description": {
+          "description": "Description why the reservation is being /has been waitlisted.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "reasonCode": {
+          "description": "Waitlist Reason Code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "priorityCode": {
+          "description": "Waitlist Priority Code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "telephone": {
+          "description": "Guest telephone number.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
         }
       }
     }

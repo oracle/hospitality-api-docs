@@ -2,8 +2,8 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Price Availability Rate API",
-    "description": "APIs to cater for Price and Rate Availability functionality in OPERA Cloud. <br /><br />Availability enables you to manage your room inventory by providing a detailed view of all available and sold rooms at a property. Some of the tasks you can perform include defining conditions for stay restrictions, setting room sell limits, and searching for and viewing room availability.<br /><br /> Compatible with OPERA Cloud release 26.3.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.3.0.0",
+    "description": "APIs to cater for Price and Rate Availability functionality in OPERA Cloud. <br /><br />Availability enables you to manage your room inventory by providing a detailed view of all available and sold rooms at a property. Some of the tasks you can perform include defining conditions for stay restrictions, setting room sell limits, and searching for and viewing room availability.<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
+    "version": "26.4.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
       "email": "hospitality-integrations_ww@oracle.com"
@@ -287,6 +287,18 @@
               "type": "string"
             },
             "required": false
+          },
+          {
+            "name": "inventorySegmentCode",
+            "in": "query",
+            "type": "array",
+            "maxItems": 20,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Filters hotel availability results to the specified inventory segment codes. Applicable when Inventory Segmentation is active."
           },
           {
             "name": "roomClass",
@@ -4428,6 +4440,13 @@
             "type": "string"
           },
           {
+            "name": "inventorySegmentCode",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Filters rate availability analysis results to the specified inventory segment codes. Applicable when Inventory Segmentation is active."
+          },
+          {
             "name": "startDate",
             "in": "query",
             "required": false,
@@ -5048,6 +5067,18 @@
               "type": "string"
             },
             "required": false
+          },
+          {
+            "name": "inventorySegmentCode",
+            "in": "query",
+            "type": "array",
+            "maxItems": 20,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Filters hotel availability results to the specified inventory segment codes. Applicable when Inventory Segmentation is active."
           },
           {
             "name": "feature",
@@ -12072,6 +12103,13 @@
             "type": "string"
           },
           {
+            "name": "inventorySegmentCode",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Filters alternate availability results to the specified inventory segment codes. Applicable when Inventory Segmentation is active."
+          },
+          {
             "name": "roomNumber",
             "in": "query",
             "required": false,
@@ -13729,6 +13767,763 @@
         ]
       }
     },
+    "/hotels/{hotelId}/inventorySegmentation/roomTypes/changeSegment": {
+      "put": {
+        "summary": "Update the inventory segment for a specified number of rooms of a room type over a specified date range.",
+        "description": "Use this API to update a quantity of rooms for a room type from one Inventory Segment to another for a specific date range. <p><strong>OperationId:</strong>changeSegmentByRoomType</p>",
+        "operationId": "changeSegmentByRoomType",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of hotel."
+          },
+          {
+            "name": "roomTypeInvSegmentChangeRequest",
+            "in": "body",
+            "required": true,
+            "description": "Request object that contains one or more room quantity changes between Room Type Inventory Segments.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/roomTypeInvSegmentChangeRequest"
+                },
+                {
+                  "example": {
+                    "roomTypeInvSegmentChangeCriteria": [
+                      {
+                        "sourceInventorySegmentCode": "RNT",
+                        "targetInventorySegmentCode": "VAC",
+                        "roomType": "STDK",
+                        "numberOfRooms": 2,
+                        "beginDate": "2026-06-25"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "Response Body.",
+            "schema": {
+              "$ref": "#/definitions/roomTypeInventorySegmentChange"
+            },
+            "examples": {
+              "application/json": {
+                "roomTypeInventorySegmentChanges": [
+                  {
+                    "roomType": "STDK",
+                    "numberOfRoomsChanged": 2,
+                    "inventorySegmentBalances": [
+                      {
+                        "date": "2026-06-25",
+                        "sourceInventorySegment": {
+                          "segmentCode": "RNT",
+                          "totalRooms": 10,
+                          "availableRooms": 4
+                        },
+                        "targetInventorySegment": {
+                          "segmentCode": "VAC",
+                          "totalRooms": 8,
+                          "availableRooms": 3
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "links": [],
+                "warnings": []
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "Availability"
+        ]
+      }
+    },
+    "/hotels/{hotelId}/inventorySegmentation/rooms": {
+      "get": {
+        "summary": "Get Room Inventory Segmentation",
+        "description": "Use this API to get Room Inventory Segmentation assignment details for a hotel. Results can be filtered by room, room type, room class, Inventory Segment, and date range. <p><strong>OperationId:</strong> getRoomInventorySegmentation</p>",
+        "operationId": "getRoomInventorySegmentation",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of hotel."
+          },
+          {
+            "name": "rooms",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Filters Inventory Segmentation records by the specified room(s)."
+          },
+          {
+            "name": "beginDate",
+            "in": "query",
+            "required": false,
+            "description": "Begin date filter to return Inventory Segmentation records by room.",
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "description": "End date filter to return Inventory Segmentation records by room.",
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "roomClasses",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Filters Inventory Segmentation records by room class(es)."
+          },
+          {
+            "name": "roomTypes",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Filters Inventory Segmentation records by the specified room type(s)."
+          },
+          {
+            "name": "inventorySegmentCodes",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Filters Inventory Segmentation records by the specified Inventory Segment code(s)."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Indicates maximum number of records a Web Service should return.",
+            "type": "integer",
+            "maximum": 100
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "required": false,
+            "description": "Index or initial index of the set(page) being requested. If the index goes out of the bounds of the total set count then no data will be returned.",
+            "type": "integer"
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Response for fetch Inventory Segmentation room assignments.",
+            "schema": {
+              "$ref": "#/definitions/roomInventorySegmentation"
+            },
+            "examples": {
+              "application/json": {
+                "roomInventorySegmentations": [
+                  {
+                    "room": "101",
+                    "roomType": "STDK",
+                    "roomClass": "STD",
+                    "beginDate": "2026-06-25",
+                    "endDate": "2026-06-30",
+                    "inventorySegmentCode": "RNT",
+                    "inventorySegmentDescription": "Rental"
+                  },
+                  {
+                    "room": "102",
+                    "roomType": "STDK",
+                    "roomClass": "STD",
+                    "beginDate": "2026-06-25",
+                    "inventorySegmentCode": "VAC",
+                    "inventorySegmentDescription": "Vacation"
+                  }
+                ],
+                "totalPages": 1,
+                "offset": 1,
+                "limit": 100,
+                "hasMore": false,
+                "totalResults": 2,
+                "count": 2,
+                "links": [],
+                "warnings": []
+              }
+            }
+          },
+          "204": {
+            "description": "roomInventorySegmentation not found."
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "Availability"
+        ]
+      },
+      "put": {
+        "summary": "Change Segment By Room",
+        "description": "Use this API to change the Inventory Segment for one or more rooms for a specified date range. <p><strong>OperationId:</strong> changeSegmentByRoom</p>",
+        "operationId": "changeSegmentByRoom",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of hotel."
+          },
+          {
+            "name": "changeSegmentByRoomRequest",
+            "in": "body",
+            "required": true,
+            "description": "Request object that contains one or more Room Inventory Segmentation changes.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/changeSegmentByRoomRequest"
+                },
+                {
+                  "example": {
+                    "changeSegmentByRoomCriteria": [
+                      {
+                        "targetInventorySegmentCode": "RNT",
+                        "rooms": [
+                          "101",
+                          "102"
+                        ],
+                        "beginDate": "2026-06-25"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "Response Body.",
+            "schema": {
+              "$ref": "#/definitions/roomInventorySegmentChange"
+            },
+            "examples": {
+              "application/json": {
+                "roomInventorySegmentChangeResults": [
+                  {
+                    "targetInventorySegmentCode": "RNT",
+                    "rooms": [
+                      "101",
+                      "102"
+                    ],
+                    "beginDate": "2026-06-25"
+                  }
+                ],
+                "links": [],
+                "warnings": []
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "Availability"
+        ]
+      }
+    },
+    "/hotels/{hotelId}/inventorySegmentation/statistics": {
+      "get": {
+        "summary": "Get Inventory Segmentation Statistics",
+        "description": "Use this API to get Inventory Segmentation statistics for a hotel and date range. Results can be filtered by room types and Inventory Segment codes. The search date range cannot exceed 31 days. <p><strong>OperationId:</strong>getInventorySegmentationStatistics</p>",
+        "operationId": "getInventorySegmentationStatistics",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of hotel."
+          },
+          {
+            "name": "beginDate",
+            "in": "query",
+            "required": true,
+            "description": "Begin date for Inventory Segmentation statistics.",
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "description": "End date for the Inventory Segmentation statistics search. If omitted, the API returns statistics for up to 31 days starting from the begin date. The date range cannot exceed 31 days.",
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "roomTypes",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Filters Inventory Segmentation statistics to the specified room types."
+          },
+          {
+            "name": "inventorySegmentCodes",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Filters Inventory Segmentation statistics to the specified Inventory Segment codes."
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Response for fetch Inventory Segmentation statistics.",
+            "schema": {
+              "$ref": "#/definitions/inventorySegmentationStatistics"
+            },
+            "examples": {
+              "application/json": {
+                "inventorySegmentationStatistics": [
+                  {
+                    "hotelId": "BEDROCK",
+                    "statistics": [
+                      {
+                        "statCode": "HOUSE",
+                        "statCategoryCode": "House",
+                        "statisticDate": [
+                          {
+                            "statisticDate": "2026-06-25",
+                            "inventorySegments": [
+                              {
+                                "segmentCode": "RNT",
+                                "totalRooms": 120,
+                                "availableRooms": 42
+                              },
+                              {
+                                "segmentCode": "VAC",
+                                "totalRooms": 30,
+                                "availableRooms": 8
+                              },
+                              {
+                                "segmentCode": "Total",
+                                "totalRooms": 150,
+                                "availableRooms": 50
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "statCode": "STDK",
+                        "statCategoryCode": "RoomType",
+                        "statisticDate": [
+                          {
+                            "statisticDate": "2026-06-25",
+                            "inventorySegments": [
+                              {
+                                "segmentCode": "RNT",
+                                "totalRooms": 40,
+                                "availableRooms": 12
+                              },
+                              {
+                                "segmentCode": "VAC",
+                                "totalRooms": 10,
+                                "availableRooms": 3
+                              },
+                              {
+                                "segmentCode": "Total",
+                                "totalRooms": 50,
+                                "availableRooms": 15
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "masterInfo": {
+                      "inventorySegments": [
+                        {
+                          "code": "RNT",
+                          "description": "Rental"
+                        },
+                        {
+                          "code": "VAC",
+                          "description": "Vacation"
+                        }
+                      ],
+                      "statCode": [
+                        {
+                          "code": "HOUSE",
+                          "description": "Summary of all room types"
+                        },
+                        {
+                          "code": "STDK",
+                          "description": "Standard King"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "links": [],
+                "warnings": []
+              }
+            }
+          },
+          "204": {
+            "description": "InventorySegmentationStatistics not found."
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "Availability"
+        ]
+      }
+    },
     "/hotels/{hotelId}/rates": {
       "get": {
         "summary": "Get the Rate Plan Information ",
@@ -14095,6 +14890,18 @@
             "maxItems": 4000,
             "collectionFormat": "multi",
             "description": "Defines BookingChannelCode, RoomClass, RoomType, RatePlanCategory or RatePlanCode to filter the Restriction.",
+            "items": {
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "inventorySegmentCodes",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "description": "Indicates restriction is applicable to specified Inventory Segment codes in conjunction with other codes, if specified.",
             "items": {
               "type": "string"
             },
@@ -14510,6 +15317,13 @@
             "type": "string"
           },
           {
+            "name": "inventorySegmentCode",
+            "in": "query",
+            "required": false,
+            "description": "Indicates restriction is applicable to specified Inventory Segment code in conjunction with other codes, if specified.",
+            "type": "string"
+          },
+          {
             "$ref": "#/parameters/authKey"
           },
           {
@@ -14696,6 +15510,18 @@
             "type": "array",
             "collectionFormat": "multi",
             "description": "Indicates restriction is applicable to specified Room Type in conjunction with other codes, if specified.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "required": false
+          },
+          {
+            "name": "inventorySegmentCodes",
+            "in": "query",
+            "type": "array",
+            "collectionFormat": "multi",
+            "description": "Indicates restriction is applicable to specified Inventory Segment codes in conjunction with other codes, if specified.",
             "items": {
               "type": "string"
             },
@@ -26947,6 +27773,12 @@
           "type": "string",
           "minLength": 0,
           "maxLength": 20
+        },
+        "inventorySegmentCode": {
+          "description": "Indicates restriction is applicable to specified Inventory Segment code in conjunction with other codes, if specified.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
         }
       }
     },
@@ -27066,6 +27898,16 @@
         },
         "ratePlanCategories": {
           "description": "The rate category for which the restriction will be applied.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20
+          }
+        },
+        "inventorySegmentCodes": {
+          "description": "The inventory segment codes for which the restriction will be applied.",
           "type": "array",
           "maxItems": 4000,
           "items": {
@@ -28264,6 +29106,10 @@
           "type": "string",
           "description": "The Room Type for which the Analysis is requested. Analysis is done to determine whether the Rate Code is available for this Room Type."
         },
+        "inventorySegmentCode": {
+          "type": "string",
+          "description": "Filters rate availability analysis results to the specified inventory segment codes. Applicable when Inventory Segmentation is active."
+        },
         "startDate": {
           "type": "string",
           "format": "date"
@@ -28360,6 +29206,10 @@
         "roomType": {
           "type": "string",
           "description": "Requested Room type."
+        },
+        "inventorySegmentCode": {
+          "type": "string",
+          "description": "Filters alternate availability results to the specified inventory segment codes. Applicable when Inventory Segmentation is active."
         },
         "roomId": {
           "type": "string",
@@ -28628,6 +29478,13 @@
           "items": {
             "type": "string"
           }
+        },
+        "inventorySegmentCode": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Filters hotel availability results to the specified inventory segment codes. Applicable when Inventory Segmentation is active."
         },
         "feature": {
           "type": "array",
@@ -28916,6 +29773,13 @@
             "type": "string"
           }
         },
+        "inventorySegmentCode": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Filters hotel availability results to the specified inventory segment codes. Applicable when Inventory Segmentation is active."
+        },
         "roomClass": {
           "type": "array",
           "items": {
@@ -29156,6 +30020,488 @@
         "Weekly",
         "Monthly"
       ]
+    },
+    "roomTypeInvSegmentChangeRequest": {
+      "type": "object",
+      "description": "Request object that contains one or more Room Type Inventory Segment changes.",
+      "required": [
+        "roomTypeInvSegmentChangeCriteria"
+      ],
+      "properties": {
+        "roomTypeInvSegmentChangeCriteria": {
+          "description": "Collection of room type Inventory Segment changes to process.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "$ref": "#/definitions/roomTypeInvSegmentChangeCriteria"
+          }
+        }
+      }
+    },
+    "roomTypeInvSegmentChangeCriteria": {
+      "type": "object",
+      "description": "Request object that contains the details for changing a room quantity between Room Type Inventory Segments for a room type and date range.",
+      "required": [
+        "sourceInventorySegmentCode",
+        "targetInventorySegmentCode",
+        "roomType",
+        "numberOfRooms",
+        "beginDate"
+      ],
+      "properties": {
+        "sourceInventorySegmentCode": {
+          "description": "Inventory Segment code from which the room quantity is changed.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "targetInventorySegmentCode": {
+          "description": "Inventory Segment code to which the room quantity is changed.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "roomType": {
+          "description": "Room type for which the room quantity is changed.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "numberOfRooms": {
+          "description": "Number of rooms to change between Room Type Inventory Segments.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "beginDate": {
+          "description": "Begin date for changing the room quantity.",
+          "type": "string",
+          "format": "date"
+        },
+        "endDate": {
+          "description": "End date for changing the room quantity.",
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "roomTypeInventorySegmentChange": {
+      "type": "object",
+      "description": "Response for changing one or more room quantities between Room Type Inventory Segments.",
+      "properties": {
+        "roomTypeInventorySegmentChanges": {
+          "description": "Collection of Room Type Inventory Segment changes processed.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/roomTypeInventorySegmentChangeType"
+          }
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "roomTypeInventorySegmentChangeType": {
+      "type": "object",
+      "description": "Details of the Room Type Inventory Segment change.",
+      "properties": {
+        "roomType": {
+          "description": "Room type for which the room quantity was changed.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "numberOfRoomsChanged": {
+          "description": "Number of rooms changed between Inventory Segments.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "inventorySegmentBalances": {
+          "description": "Collection of Inventory Segment balances by date after the update. Returns balances for up to 30 dates. If the requested update spans more than 30 days, the response includes up to 30 date entries and returns a warning.",
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/definitions/roomTypeInventorySegmentBalanceDateType"
+          }
+        }
+      }
+    },
+    "roomTypeInventorySegmentBalanceDateType": {
+      "type": "object",
+      "description": "Inventory Segment balances for one date after the Room Type Inventory Segment update.",
+      "properties": {
+        "date": {
+          "description": "Date for the Inventory Segment balances.",
+          "type": "string",
+          "format": "date"
+        },
+        "sourceInventorySegment": {
+          "description": "Inventory Segment from which rooms were moved. Counts reflect the source Inventory Segment after the update.",
+          "$ref": "#/definitions/roomTypeInventorySegmentBalanceType"
+        },
+        "targetInventorySegment": {
+          "description": "Inventory Segment to which rooms were moved. Counts reflect the target Inventory Segment after the update.",
+          "$ref": "#/definitions/roomTypeInventorySegmentBalanceType"
+        }
+      }
+    },
+    "roomTypeInventorySegmentBalanceType": {
+      "type": "object",
+      "description": "Inventory Segment balance for a room type and date after the update.",
+      "properties": {
+        "segmentCode": {
+          "description": "Inventory Segment code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "totalRooms": {
+          "description": "Total room count for the Inventory Segment after the update.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "availableRooms": {
+          "description": "Available room count for the Inventory Segment after the update.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "roomInventorySegmentation": {
+      "type": "object",
+      "description": "Response containing Room Inventory Segmentation assignment details.",
+      "properties": {
+        "roomInventorySegmentations": {
+          "description": "Collection of Room Inventory Segmentation assignment rows.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/roomInventorySegmentationType"
+          }
+        },
+        "totalPages": {
+          "description": "Evaluated total page count based on the requested max fetch count.",
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Index or initial index of the set(page) being requested. If the index goes out of the bounds of the total set count then no data will be returned.",
+          "type": "integer"
+        },
+        "limit": {
+          "description": "Indicates maximum number of records a Web Service should return.",
+          "type": "integer"
+        },
+        "hasMore": {
+          "description": "Indicates whether all the records are included in the response or not. Absence of the attribute values should be consider as all rows fetched in the response.",
+          "type": "boolean"
+        },
+        "totalResults": {
+          "description": "Total number of rows queried",
+          "type": "integer"
+        },
+        "count": {
+          "description": "Total number of rows returned",
+          "type": "integer"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "roomInventorySegmentationType": {
+      "type": "object",
+      "description": "Specifies one Room Inventory Segmentation assignment row.",
+      "properties": {
+        "room": {
+          "description": "Room of the returned Inventory Segmentation record.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "roomType": {
+          "description": "Room Type of the returned Inventory Segmentation record.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "roomClass": {
+          "description": "Room Class of the returned Inventory Segmentation record.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "beginDate": {
+          "description": "Begin date for the Inventory Segmentation record.",
+          "type": "string",
+          "format": "date"
+        },
+        "endDate": {
+          "description": "End date for the Inventory Segmentation record. If omitted, the record is valid indefinitely.",
+          "type": "string",
+          "format": "date"
+        },
+        "inventorySegmentCode": {
+          "description": "Inventory Segment code for the Inventory Segmentation record.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "inventorySegmentDescription": {
+          "description": "Description of the Inventory Segment.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      }
+    },
+    "changeSegmentByRoomRequest": {
+      "type": "object",
+      "description": "Request object that contains one or more Room Inventory Segmentation changes.",
+      "required": [
+        "changeSegmentByRoomCriteria"
+      ],
+      "properties": {
+        "changeSegmentByRoomCriteria": {
+          "description": "Collection of Room Inventory Segmentation changes to process.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "$ref": "#/definitions/changeSegmentByRoomCriteria"
+          }
+        }
+      }
+    },
+    "changeSegmentByRoomCriteria": {
+      "type": "object",
+      "description": "Request object that contains the rooms, Inventory Segment, and date range needed to change Room Inventory Segmentation.",
+      "required": [
+        "targetInventorySegmentCode",
+        "rooms",
+        "beginDate"
+      ],
+      "properties": {
+        "targetInventorySegmentCode": {
+          "description": "Inventory Segment for the specified room(s) and date range.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "rooms": {
+          "description": "Room(s) to update Inventory Segment for the specified date range.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          }
+        },
+        "beginDate": {
+          "description": "Begin date for the Inventory Segmentation to be updated for the specified room(s) and date range.",
+          "type": "string",
+          "format": "date"
+        },
+        "endDate": {
+          "description": "End date for the Inventory Segmentation to be updated for the specified room(s) and date range.",
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "roomInventorySegmentChange": {
+      "type": "object",
+      "description": "Response for changing the Inventory Segment for one or more room change requests.",
+      "properties": {
+        "roomInventorySegmentChangeResults": {
+          "description": "Collection of Room Inventory Segment change results processed.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/roomInventorySegmentChangeResultType"
+          }
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "roomInventorySegmentChangeResultType": {
+      "type": "object",
+      "description": "Result of one Room Inventory Segmentation change request.",
+      "properties": {
+        "targetInventorySegmentCode": {
+          "description": "Inventory Segment assigned to the specified room(s).",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "rooms": {
+          "description": "Room(s) updated for the specified date range.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20
+          }
+        },
+        "beginDate": {
+          "description": "Begin date for the Room Inventory Segmentation assignment.",
+          "type": "string",
+          "format": "date"
+        },
+        "endDate": {
+          "description": "End date for the Room Inventory Segmentation assignment.",
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "inventorySegmentationStatistics": {
+      "type": "object",
+      "description": "Response for fetch Inventory Segmentation statistics.",
+      "properties": {
+        "inventorySegmentationStatistics": {
+          "description": "Collection of Inventory Segmentation statistics by hotel.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/inventorySegmentationStatisticsType"
+          }
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "inventorySegmentationStatisticsType": {
+      "type": "object",
+      "description": "Specifies Inventory Segmentation statistics for one hotel.",
+      "properties": {
+        "hotelId": {
+          "description": "Hotel code for the Inventory Segmentation statistics.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "statistics": {
+          "description": "Collection of Inventory Segmentation statistics.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/inventorySegmentationStatisticType"
+          }
+        },
+        "masterInfo": {
+          "description": "Master information for Inventory Segmentation statistics.",
+          "$ref": "#/definitions/inventorySegmentationStatisticsMasterInfoType"
+        }
+      }
+    },
+    "inventorySegmentationStatisticsMasterInfoType": {
+      "type": "object",
+      "description": "Master information for Inventory Segmentation statistics code descriptions.",
+      "properties": {
+        "inventorySegments": {
+          "description": "Collection of Inventory Segment code descriptions.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/codeDescriptionType"
+          }
+        },
+        "statCode": {
+          "description": "Collection of statistic code descriptions. Includes the static HOUSE summary code and property room type codes.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/codeDescriptionType"
+          }
+        }
+      }
+    },
+    "inventorySegmentationStatisticType": {
+      "type": "object",
+      "description": "Specifies Inventory Segmentation statistics for a house or room type.",
+      "properties": {
+        "statCode": {
+          "description": "Statistic code for the Inventory Segmentation statistics. When statCategoryCode is House, this value is HOUSE and represents the summary of all room types. When statCategoryCode is RoomType, this value is a property room type code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "statCategoryCode": {
+          "description": "Category of the Inventory Segmentation statistic. Indicates whether the statistic is for House or Room Type.",
+          "type": "string",
+          "enum": [
+            "House",
+            "RoomType"
+          ]
+        },
+        "statisticDate": {
+          "description": "Collection of Inventory Segmentation statistics by date.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/inventorySegmentationStatisticDateType"
+          }
+        }
+      }
+    },
+    "inventorySegmentationStatisticDateType": {
+      "type": "object",
+      "description": "Specifies Inventory Segmentation statistics for one date.",
+      "properties": {
+        "statisticDate": {
+          "description": "Statistic date for the Inventory Segmentation statistics.",
+          "type": "string",
+          "format": "date"
+        },
+        "inventorySegments": {
+          "description": "Collection of Inventory Segment statistics for the date.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/inventorySegmentationStatisticInventoryType"
+          }
+        }
+      }
+    },
+    "inventorySegmentationStatisticInventoryType": {
+      "type": "object",
+      "description": "Specifies Inventory Segment statistics for one code.",
+      "properties": {
+        "segmentCode": {
+          "description": "Inventory Segment code or Total.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "totalRooms": {
+          "description": "Total room count for the Inventory Segment code.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "availableRooms": {
+          "description": "Available room count for the Inventory Segment code.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
     }
   },
   "tags": [
