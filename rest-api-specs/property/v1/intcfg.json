@@ -2,8 +2,8 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Integration Configuration API",
-    "description": "APIs catering to Integration Configuration in OPERA Cloud.  Operations such as get Hotel Interface Types, or get UDF mappings can be found in this module.<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.4.0.0",
+    "description": "APIs catering to Integration Configuration in OPERA Cloud.  Operations such as get Hotel Interface Types, or get UDF mappings can be found in this module.<br /><br /> Compatible with OPERA Cloud release 26.5.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates.</p>",
+    "version": "26.5.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
       "email": "hospitality-integrations_ww@oracle.com"
@@ -2519,6 +2519,142 @@
         ]
       }
     },
+    "/hotels/{hotelId}/creditCardInterfaces/{interfaceType}": {
+      "post": {
+        "summary": "Create an initial credit card configuration",
+        "description": "Creates the authenticated resort's initial credit card configuration without updating an existing configuration. The path hotelId and interfaceType are authoritative; conflicting values in the body are rejected. For eft, translationInfo.configuation contains the merchant configuration and opiOnboardingInfo identifies the token, credit-card, and optional pay-by-link endpoints. For nonEft, OPI onboarding information is not applicable and the request routes to eligible Internal Token configuration. Existing or ineligible configuration is rejected without changing the resort. Write requests are not automatically retried after an ambiguous timeout. <p><strong>OperationId:</strong>createCreditCardInterfaceByType</p>",
+        "operationId": "createCreditCardInterfaceByType",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique OPERA Id used to find a property in OPERA. Must match x-hotelid."
+          },
+          {
+            "name": "interfaceType",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "enum": [
+              "eft",
+              "nonEft"
+            ],
+            "description": "Credit card configuration route. eft creates EFT and PSP configuration; nonEft enables eligible Internal Token configuration."
+          },
+          {
+            "name": "hotelInterface",
+            "in": "body",
+            "required": true,
+            "description": "Credit card configuration request. EFT onboarding fields are used only when interfaceType is eft and are rejected when interfaceType is nonEft.",
+            "schema": {
+              "$ref": "#/definitions/createHotelInterface"
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "201": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of the created credit card configuration"
+              }
+            },
+            "description": "Initial credit card configuration created.",
+            "schema": {
+              "$ref": "#/definitions/createdHotelInterface"
+            },
+            "examples": {
+              "application/json": {
+                "hotelId": "HOTEL1",
+                "interfaceType": "eft",
+                "interfaceName": "PAYMENT INTERFACE"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "ExternalSystemsConfig"
+        ]
+      }
+    },
     "/hotels/{hotelId}/hotelInerface": {
       "delete": {
         "summary": "Operation to remove hotel interface.",
@@ -4652,6 +4788,261 @@
         ]
       }
     },
+    "/hotels/{hotelId}/paymentConfiguration": {
+      "get": {
+        "summary": "Get hotel payment configuration",
+        "description": "Returns a complete, sanitized payment configuration status for the authenticated resort. A dependency error is returned instead of a partial or unclassified response. <p><strong>OperationId:</strong>getHotelPaymentConfiguration</p>",
+        "operationId": "getHotelPaymentConfiguration",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique OPERA Id used to find a property in OPERA. Must match x-hotelid."
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Complete payment configuration status for the hotel.",
+            "schema": {
+              "$ref": "#/definitions/opiConfiguration"
+            },
+            "examples": {
+              "application/json": {
+                "eftConfigured": true,
+                "opiCloudInternalTokenEnabled": false,
+                "opiCloudOnboarded": true,
+                "pspConfigured": true,
+                "customTokenEnabled": false,
+                "opiCreditCardProcessingEnabled": true
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "ExternalSystemsConfig"
+        ]
+      }
+    },
+    "/hotels/{hotelId}/paymentServiceProviders": {
+      "get": {
+        "summary": "Get payment service providers",
+        "description": "Returns the bounded intersection of payment service providers allowed for the authenticated resort's enterprise and active in its derived OPI environment. Endpoint URLs and endpoint parameter values are not returned. <p><strong>OperationId:</strong>getPaymentServiceProviders</p>",
+        "operationId": "getPaymentServiceProviders",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique OPERA Id used to find a property in OPERA. Must match x-hotelid."
+          },
+          {
+            "name": "pspName",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "pattern": ".*\\S.*",
+            "maxLength": 200,
+            "description": "Non-blank payment service provider name. Matching is case-insensitive contains matching; SQL % and _ are supported wildcards, while * is literal.",
+            "x-example": "Example Payments"
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Payment service providers available to the authenticated resort.",
+            "schema": {
+              "$ref": "#/definitions/paymentServiceProviders"
+            },
+            "examples": {
+              "application/json": {
+                "items": [
+                  {
+                    "pspId": "PSP1",
+                    "name": "Example PSP",
+                    "endpoints": [
+                      {
+                        "id": "ENDPOINT1",
+                        "pspId": "PSP1",
+                        "name": "Token and payment endpoint",
+                        "supportsFinancialTransactions": true,
+                        "supportsTokenExchangeTransactions": true,
+                        "supportsPblTransactions": false,
+                        "supportsEodTransactions": false,
+                        "supportsOpera9TerminalWsNo": false,
+                        "params": [
+                          {
+                            "id": "XrY",
+                            "name": "x-api-key"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "ExternalSystemsConfig"
+        ]
+      }
+    },
     "/interfaceControllerRegistry": {
       "get": {
         "summary": "Operation to fetch hotel interface controller registry.",
@@ -4838,6 +5229,22 @@
             "type": "boolean"
           },
           {
+            "name": "fromDate",
+            "in": "query",
+            "required": false,
+            "description": "Inclusive start date for interface log entries.",
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "required": false,
+            "description": "Inclusive end date for interface log entries.",
+            "type": "string",
+            "format": "date"
+          },
+          {
             "$ref": "#/parameters/authKey"
           },
           {
@@ -5008,6 +5415,22 @@
             "required": false,
             "description": "If true this will set the criteria to include inactive records.",
             "type": "boolean"
+          },
+          {
+            "name": "fromDate",
+            "in": "query",
+            "required": false,
+            "description": "Inclusive start date for interface log entries.",
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "required": false,
+            "description": "Inclusive end date for interface log entries.",
+            "type": "string",
+            "format": "date"
           },
           {
             "$ref": "#/parameters/authKey"
@@ -7167,8 +7590,7 @@
         },
         "body": {
           "type": "string",
-          "minLength": 0,
-          "maxLength": 2000
+          "minLength": 0
         },
         "format": {
           "description": "EMAIL Format: HTML, RTF, PDF. Fax Format: TIF",
@@ -7778,6 +8200,10 @@
           "type": "string",
           "minLength": 0,
           "maxLength": 40
+        },
+        "allowKeysForArrivalsWithoutRoom": {
+          "description": "Indicator if keys can be created for arrival reservations without an assigned room. It is supported only for online outbound Hotel Interfaces.",
+          "type": "boolean"
         }
       }
     },
@@ -9861,6 +10287,10 @@
         "sequence": {
           "description": "Display Order sequence for Interfaces",
           "type": "number"
+        },
+        "allowKeysForArrivalsWithoutRoom": {
+          "description": "Indicator if keys can be created for arrival reservations without an assigned room. It is supported only for online outbound Hotel Interfaces.",
+          "type": "boolean"
         }
       }
     },
@@ -12649,6 +13079,273 @@
         },
         "warnings": {
           "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "createHotelInterface": {
+        "type": "object",
+        "description": "Create-only request derived from the existing generic hotelInterface model.",
+        "required": [
+            "details"
+        ],
+        "properties": {
+            "details": {
+                "$ref": "#/definitions/createHotelInterfaceDetail"
+            }
+        }
+    },
+    "createHotelInterfaceDetail": {
+        "type": "object",
+        "properties": {
+            "primaryInfo": {
+                "description": "Primary information of a Hotel Interface.",
+                "$ref": "#/definitions/interfacePrimaryInfoType"
+            },
+            "additionalInfo": {
+                "description": "Additional information of a Hotel Interface.",
+                "$ref": "#/definitions/interfaceAdditionalInfoType"
+            },
+            "generalInfo": {
+                "description": "General information of a Hotel Interface.",
+                "$ref": "#/definitions/generalInfoType"
+            },
+            "communicationInfo": {
+                "description": "Communication related information of a Hotel Interface.",
+                "$ref": "#/definitions/interfaceCommunicationInfoType"
+            },
+            "translationInfo": {
+                "description": "Communication related information of a Hotel Interface.",
+                "$ref": "#/definitions/translationType"
+            },
+            "classOfServiceInfo": {
+                "description": "Information related to Class of Service of a Hotel Interface.",
+                "$ref": "#/definitions/classOfServiceType"
+            },
+            "importRoomsInfo": {
+                "description": "Information related to Import Rooms of a Hotel Interface.",
+                "$ref": "#/definitions/importRoomsType"
+            },
+            "workstationSetupInfo": {
+                "description": "Workstation setup of a hotel interface.",
+                "$ref": "#/definitions/workstationSetupType"
+            },
+            "postingsInfo": {
+                "description": "Postings of a hotel interface.",
+                "$ref": "#/definitions/postingInfoType"
+            },
+            "customDataInfo": {
+                "description": "Information related to Custom Data of a Hotel Interface.",
+                "$ref": "#/definitions/interfaceCustomDataInfoType"
+            },
+            "exportDataInfo": {
+                "description": "Information related to Export Data of a Hotel Interface.",
+                "$ref": "#/definitions/interfaceExportDataInfoType"
+            },
+            "transactionsInfo": {
+                "description": "Postings of a hotel interface.",
+                "$ref": "#/definitions/transactionCodeInfoType"
+            },
+            "opiOnboardingInfo": {
+                "description": "Information required to onboard OPI",
+                "$ref": "#/definitions/opiInfoType"
+            }
+        }
+    },
+    "paymentServiceProviders": {
+        "type": "object",
+        "required": [
+            "items"
+        ],
+        "properties": {
+            "items": {
+                "type": "array",
+                "description": "Bounded collection of enterprise-allowed, active payment service providers.",
+                "maxItems": 100,
+                "items": {
+                    "$ref": "#/definitions/paymentServiceProviderOption"
+                }
+            },
+            "links": {
+                "$ref": "#/definitions/links"
+            },
+            "warnings": {
+                "$ref": "#/definitions/warningsType"
+            }
+        }
+    },
+    "paymentServiceProviderOption": {
+        "type": "object",
+        "required": [
+            "pspId",
+            "name",
+            "endpoints"
+        ],
+        "properties": {
+            "pspId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+            },
+            "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+            },
+            "endpoints": {
+                "type": "array",
+                "description": "Bounded collection of active endpoints. Endpoint URLs and configured parameter values are excluded.",
+                "minItems": 1,
+                "maxItems": 100,
+                "items": {
+                    "$ref": "#/definitions/paymentServiceProviderEndpoint"
+                }
+            }
+        }
+    },
+    "paymentServiceProviderEndpoint": {
+        "type": "object",
+        "required": [
+            "id",
+            "pspId",
+            "name",
+            "supportsFinancialTransactions",
+            "supportsTokenExchangeTransactions",
+            "supportsPblTransactions",
+            "supportsEodTransactions",
+            "supportsOpera9TerminalWsNo"
+        ],
+        "properties": {
+            "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+            },
+            "pspId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+            },
+            "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+            },
+            "supportsFinancialTransactions": {
+                "type": "boolean"
+            },
+            "supportsTokenExchangeTransactions": {
+                "type": "boolean"
+            },
+            "supportsPblTransactions": {
+                "type": "boolean"
+            },
+            "supportsEodTransactions": {
+                "type": "boolean"
+            },
+            "supportsOpera9TerminalWsNo": {
+                "type": "boolean"
+            },
+            "params": {
+                "type": "array",
+                "description": "Custom-header parameter identifiers accepted by the endpoint. Configured values are never returned.",
+                "maxItems": 100,
+                "items": {
+                    "$ref": "#/definitions/paymentEndpointParameterDefinition"
+                }
+            }
+        }
+    },
+    "paymentEndpointParameterDefinition": {
+        "type": "object",
+        "required": [
+            "id",
+            "name"
+        ],
+        "properties": {
+            "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+            },
+            "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+            }
+        }
+    },
+    "creditCardInterfaceType": {
+        "type": "string",
+        "description": "Credit card configuration route.",
+        "enum": [
+            "eft",
+            "nonEft"
+        ]
+    },
+    "createdHotelInterface": {
+        "type": "object",
+        "required": [
+            "hotelId",
+            "interfaceType"
+        ],
+        "properties": {
+            "hotelId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+            },
+            "interfaceType": {
+                "$ref": "#/definitions/creditCardInterfaceType",
+                "description": "Credit card configuration route."
+            },
+            "interfaceName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+            },
+            "links": {
+                "$ref": "#/definitions/links"
+            },
+            "warnings": {
+                "$ref": "#/definitions/warningsType"
+            }
+        }
+    },
+    "opiConfiguration": {
+      "type": "object",
+      "description": "Read-only payment configuration status for the hotel. All status fields are always returned at the top level.",
+      "required": [
+        "eftConfigured",
+        "opiCloudInternalTokenEnabled",
+        "opiCloudOnboarded",
+        "pspConfigured",
+        "customTokenEnabled",
+        "opiCreditCardProcessingEnabled"
+      ],
+      "properties": {
+        "eftConfigured": {
+          "type": "boolean",
+          "description": "Indicates whether an EFT interface is configured for the hotel."
+        },
+        "opiCloudInternalTokenEnabled": {
+          "type": "boolean",
+          "description": "Indicates whether OPI Cloud Internal Token is enabled for the hotel."
+        },
+        "opiCloudOnboarded": {
+          "type": "boolean",
+          "description": "Indicates whether the hotel is onboarded in OPI Cloud."
+        },
+        "pspConfigured": {
+          "type": "boolean",
+          "description": "Indicates whether a PSP configuration is present for the hotel."
+        },
+        "opiCreditCardProcessingEnabled": {
+            "type": "boolean",
+            "description": "Indicates whether the OPI Credit Card Processing control (OPI_CREDIT_CARD_PROCESSING) is enabled for the hotel."
+        },
+        "customTokenEnabled": {
+          "type": "boolean",
+          "description": "Indicates whether a custom-token configuration is enabled for the hotel."
         }
       }
     },

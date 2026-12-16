@@ -2,8 +2,8 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Block API",
-    "description": "APIs to cater for Business Block functionality in OPERA Cloud. <br /><br /> A block is a group of rooms held for guests who are attending an event, meeting, or function. You can create blocks for family reunions, business conferences, weddings, and so on. You can also set aside rooms for the event (block).<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.4.0.0",
+    "description": "APIs to cater for Business Block functionality in OPERA Cloud. <br /><br /> A block is a group of rooms held for guests who are attending an event, meeting, or function. You can create blocks for family reunions, business conferences, weddings, and so on. You can also set aside rooms for the event (block).<br /><br /> Compatible with OPERA Cloud release 26.5.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates.</p>",
+    "version": "26.5.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
       "email": "hospitality-integrations_ww@oracle.com"
@@ -20958,6 +20958,7 @@
                 "CatStatusHistory",
                 "CentralSalesLeads",
                 "Comments",
+                "ContractBillingInstructions",
                 "DateProtect",
                 "ExternalReferences",
                 "GenericRateGrid",
@@ -32384,6 +32385,7 @@
                 "CatStatusHistory",
                 "CentralSalesLeads",
                 "Comments",
+                "ContractBillingInstructions",
                 "DateProtect",
                 "ExternalReferences",
                 "GenericRateGrid",
@@ -43239,6 +43241,54 @@
         }
       }
     },
+    "contractBillingInstructionType": {
+      "type": "object",
+      "description": "A simple Contract Billing Instruction assigned to a Block. The database resolves a selected collection to active simple instructions before saving legacy R/C billing rows. instructionType and description are returned from persisted/catalog values; when supplied in a change request, description is informational and instructionType must match the configured type. In a merge request, a code-only simple instruction creates a new assignment and is rejected when it is already assigned; supply a changed comment, routing code, or sequence to edit an existing assignment. Existing members resolved from a collection are not added a second time; explicit collection sequence placement can still move existing assignments. Removals require fullOverlay on the enclosing collection.",
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "instructionType": {
+          "description": "Legacy applicability type of the persisted simple instruction. R represents Rooms and C represents Events.",
+          "type": "string",
+          "enum": [
+            "R",
+            "C"
+          ]
+        },
+        "routingCode": {
+          "description": "Routing destination for the Contract Billing Instruction on this Block.",
+          "type": "string",
+          "enum": [
+            "Master",
+            "Individual"
+          ]
+        },
+        "code": {
+          "description": "Contract Billing Instruction or collection code selected from the authorized chain catalog.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "description": {
+          "description": "Catalog description of the persisted simple Contract Billing Instruction.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "comments": {
+          "description": "Block-specific comments for a persisted simple Contract Billing Instruction.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "sequence": {
+          "description": "Non-negative display sequence of the persisted simple Contract Billing Instruction. For a collection, this is the starting sequence; its resolved simple members are assigned consecutive sequences in configured collection-detail order.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
     "packageCodeHeaderType": {
       "type": "object",
       "properties": {
@@ -45332,6 +45382,7 @@
         "CatStatusHistory",
         "CentralSalesLeads",
         "Comments",
+        "ContractBillingInstructions",
         "DateProtect",
         "ExternalReferences",
         "GenericRateGrid",
@@ -46321,6 +46372,14 @@
           "description": "Boolean flag that identifies the request as a Block Notification request. By default, this value is false.",
           "type": "boolean",
           "default": false
+        },
+        "contractBillingInstructions": {
+          "description": "Saved simple Contract Billing Instruction assignments returned for the Block, including configured type, catalog description, Block-specific comments, and sequence. Routing and collection provenance are not exposed.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/contractBillingInstructionType"
+          }
         },
         "reservationDetails": {
           "description": "Details of room Information for the Block.",
@@ -55657,6 +55716,25 @@
           "maxItems": 4000,
           "items": {
             "$ref": "#/definitions/blockPackageType"
+          }
+        },
+        "contractBillingInstructions": {
+          "description": "Saved simple Contract Billing Instruction assignments for the Block, including configured type, catalog description, Block-specific comments, and sequence. Omit the property to preserve assignments. Use fullOverlay only when the supplied assignments are the final desired set; it permits removal of assignments omitted from the list. Routing and collection provenance are not exposed.",
+          "type": "object",
+          "properties": {
+            "contractBillingInstruction": {
+              "description": "Assignments to add or update. With fullOverlay true, this is the complete desired assignment set.",
+              "type": "array",
+              "maxItems": 4000,
+              "items": {
+                "$ref": "#/definitions/contractBillingInstructionType"
+              }
+            },
+            "fullOverlay": {
+              "description": "When true, remove existing Contract Billing Instruction assignments omitted from contractBillingInstruction. An empty list with fullOverlay true removes all assignments.",
+              "type": "boolean",
+              "default": false
+            }
           }
         },
         "inventoryItems": {

@@ -2,8 +2,8 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Price Availability Rate API",
-    "description": "APIs to cater for Price and Rate Availability functionality in OPERA Cloud. <br /><br />Availability enables you to manage your room inventory by providing a detailed view of all available and sold rooms at a property. Some of the tasks you can perform include defining conditions for stay restrictions, setting room sell limits, and searching for and viewing room availability.<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.4.0.0",
+    "description": "APIs to cater for Price and Rate Availability functionality in OPERA Cloud. <br /><br />Availability enables you to manage your room inventory by providing a detailed view of all available and sold rooms at a property. Some of the tasks you can perform include defining conditions for stay restrictions, setting room sell limits, and searching for and viewing room availability.<br /><br /> Compatible with OPERA Cloud release 26.5.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates.</p>",
+    "version": "26.5.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
       "email": "hospitality-integrations_ww@oracle.com"
@@ -56,6 +56,17 @@
             "type": "array",
             "collectionFormat": "multi",
             "description": "Used to indicate if closed rates are to be included in the Rate Plan set.",
+            "items": {
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "name": "includeOnRequest",
+            "in": "query",
+            "type": "array",
+            "collectionFormat": "multi",
+            "description": "Used to indicate if availability subject to an On Request restriction is to be included.",
             "items": {
               "type": "boolean"
             },
@@ -1228,6 +1239,42 @@
             "required": false,
             "description": "Block Id to query for sell messages.",
             "type": "number"
+          },
+          {
+            "name": "matchAmenitiesBy",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "A collection of supported operators for Amenities",
+            "uniqueItems": true,
+            "enum": [
+              "All",
+              "Any"
+            ]
+          },
+          {
+            "name": "hotelCategory",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "description": "Hotel category to filter the search result.",
+            "items": {
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "brandCode",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "description": "Brand code to filter the search result.",
+            "items": {
+              "type": "string"
+            },
+            "required": false
           },
           {
             "$ref": "#/parameters/authKey"
@@ -4836,6 +4883,17 @@
             "type": "array",
             "collectionFormat": "multi",
             "description": "Used to indicate if closed rates are to be included in the Rate Plan set.",
+            "items": {
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "name": "includeOnRequest",
+            "in": "query",
+            "type": "array",
+            "collectionFormat": "multi",
+            "description": "Used to indicate if availability subject to an On Request restriction is to be included.",
             "items": {
               "type": "boolean"
             },
@@ -12110,6 +12168,13 @@
             "description": "Filters alternate availability results to the specified inventory segment codes. Applicable when Inventory Segmentation is active."
           },
           {
+            "name": "includeOnRequest",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "description": "Used to indicate if alternate dates subject to an On Request restriction are to be included."
+          },
+          {
             "name": "roomNumber",
             "in": "query",
             "required": false,
@@ -14407,13 +14472,12 @@
                                 "segmentCode": "VAC",
                                 "totalRooms": 30,
                                 "availableRooms": 8
-                              },
-                              {
-                                "segmentCode": "Total",
-                                "totalRooms": 150,
-                                "availableRooms": 50
                               }
-                            ]
+                            ],
+                            "summary": {
+                              "summaryTotalRooms": 150,
+                              "summaryAvailableRooms": 50
+                            }
                           }
                         ]
                       },
@@ -14433,13 +14497,12 @@
                                 "segmentCode": "VAC",
                                 "totalRooms": 10,
                                 "availableRooms": 3
-                              },
-                              {
-                                "segmentCode": "Total",
-                                "totalRooms": 50,
-                                "availableRooms": 15
                               }
-                            ]
+                            ],
+                            "summary": {
+                              "summaryTotalRooms": 50,
+                              "summaryAvailableRooms": 15
+                            }
                           }
                         ]
                       }
@@ -15006,7 +15069,7 @@
       },
       "post": {
         "summary": "Create a Restriction ",
-        "description": "This API allows you to create restrictions on various levels such as house level, rate class, rate category, rate plan, room class, room type, and booking channel code. <p><strong>OperationId:</strong>postRestriction</p>",
+        "description": "This API allows you to create restrictions on various levels such as house level, rate class, rate category, rate plan, room class, room type, and booking channel code. For OnRequest restrictions, booking channel inputs are ignored and inHouse=true is rejected. <p><strong>OperationId:</strong>postRestriction</p>",
         "operationId": "postRestriction",
         "parameters": [
           {
@@ -16825,6 +16888,10 @@
           "description": "Used to specify an availability status for the room rate. When available value could be either not specified or \"Available\".",
           "$ref": "#/definitions/roomRateAvailReasonType"
         },
+        "onRequestRestriction": {
+          "type": "boolean",
+          "description": "True when this returned room rate matches an active On Request restriction."
+        },
         "suppressRate": {
           "type": "boolean"
         },
@@ -16973,6 +17040,10 @@
         },
         "amountAfterTax": {
           "description": "The total amount including all associated taxes (e.g., sales tax, VAT, GST or any associated tax).",
+          "type": "number"
+        },
+        "hurdleRateableValue": {
+          "description": "Average nightly rateable value used for hurdle evaluation. This value is omitted when hurdle evaluation is not performed.",
           "type": "number"
         },
         "currencyCode": {
@@ -27020,6 +27091,16 @@
           "description": "Website address for a resort or property",
           "type": "string",
           "maxLength": 200
+        },
+        "brandCode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "hotelCategory": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
         }
       }
     },
@@ -27143,6 +27224,15 @@
         "status": {
           "description": "Status of the availability for the date.",
           "$ref": "#/definitions/availabilityStatusType"
+        },
+        "onRequestRestriction": {
+          "type": "boolean",
+          "description": "True when this returned alternate date matches an active On Request restriction."
+        },
+        "restrictionReason": {
+          "description": "Optional reason for a restricted date. BOOKING_LIMIT identifies a closure caused by a Booking Limit Reaches or Booking Limit Is Less rate strategy, for either Reservations or Nights. Absent when no specific reason is available.",
+          "type": "string",
+          "maxLength": 30
         }
       }
     },
@@ -27174,7 +27264,8 @@
         "MaximumAdvanceBooking",
         "Open",
         "OpenForArrival",
-        "OpenForDeparture"
+        "OpenForDeparture",
+        "OnRequest"
       ]
     },
     "availableUpsells": {
@@ -27885,6 +27976,10 @@
             "minLength": 0,
             "maxLength": 20
           }
+        },
+        "inHouse": {
+          "description": "Indicates a house-level restriction request. This is not supported when restrictionStatus is OnRequest.",
+          "type": "boolean"
         },
         "roomTypes": {
           "description": "The room type for which the restriction will be applied.",
@@ -29211,6 +29306,10 @@
           "type": "string",
           "description": "Filters alternate availability results to the specified inventory segment codes. Applicable when Inventory Segmentation is active."
         },
+        "includeOnRequest": {
+          "type": "boolean",
+          "description": "Used to indicate if alternate dates subject to an On Request restriction are to be included. When omitted or false, On Request availability is excluded."
+        },
         "roomId": {
           "type": "string",
           "description": "Requested Room Number."
@@ -29344,6 +29443,13 @@
             "type": "boolean"
           },
           "description": "Used to indicate if closed rates are to be included in the Rate Plan set."
+        },
+        "includeOnRequest": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          },
+          "description": "Used to indicate if availability subject to an On Request restriction is to be included. When omitted or false, On Request availability is excluded."
         },
         "includeDefaultRatePlanSet": {
           "type": "array",
@@ -29638,6 +29744,13 @@
             "type": "boolean"
           },
           "description": "Used to indicate if closed rates are to be included in the Rate Plan set."
+        },
+        "includeOnRequest": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          },
+          "description": "Used to indicate if availability subject to an On Request restriction is to be included. When omitted or false, On Request availability is excluded."
         },
         "includeDefaultRatePlanSet": {
           "type": "array",
@@ -30478,6 +30591,10 @@
           "items": {
             "$ref": "#/definitions/inventorySegmentationStatisticInventoryType"
           }
+        },
+        "summary": {
+          "description": "Summary of room counts across all Inventory Segments for the date, independent of any Inventory Segment code filters.",
+          "$ref": "#/definitions/inventorySegmentationStatisticSummaryType"
         }
       }
     },
@@ -30486,7 +30603,7 @@
       "description": "Specifies Inventory Segment statistics for one code.",
       "properties": {
         "segmentCode": {
-          "description": "Inventory Segment code or Total.",
+          "description": "Inventory Segment code.",
           "type": "string",
           "minLength": 0,
           "maxLength": 20
@@ -30498,6 +30615,22 @@
         },
         "availableRooms": {
           "description": "Available room count for the Inventory Segment code.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "inventorySegmentationStatisticSummaryType": {
+      "type": "object",
+      "description": "Specifies summary room counts across all Inventory Segments for one date.",
+      "properties": {
+        "summaryTotalRooms": {
+          "description": "Total room count across all Inventory Segments for the house or room type.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "summaryAvailableRooms": {
+          "description": "Available room count across all Inventory Segments for the house or room type.",
           "type": "integer",
           "minimum": 0
         }

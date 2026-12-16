@@ -2,8 +2,8 @@
   "swagger" : "2.0",
   "info" : {
     "title" : "OPERA Cloud Leisure Management Configuration API",
-    "description" : "This API enables developers and integrators to build applications or interfaces that interact with the leisure management system's core features and data.<br /><br />Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p>This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version" : "26.4.0.0",
+    "description" : "This API enables developers and integrators to build applications or interfaces that interact with the leisure management system's core features and data.<br /><br />Compatible with OPERA Cloud release 26.5.0.0.<br /><br /><p>This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates.</p>",
+    "version" : "26.5.0.0",
     "termsOfService" : "https://www.oracle.com/legal/terms.html",
     "contact" : {
       "email" : "hospitality-integrations_ww@oracle.com"
@@ -1634,6 +1634,13 @@
           "required" : false,
           "description" : "Determines wether to include inactive records or not.",
           "type" : "boolean"
+        }, {
+          "name" : "includeFeatures",
+          "in" : "query",
+          "required" : false,
+          "description" : "Include the configured features of each returned resource. When omitted or false, feature details are not returned.",
+          "type" : "boolean",
+          "default" : false
         }, {
           "name" : "limit",
           "in" : "query",
@@ -4862,6 +4869,14 @@
             "$ref" : "#/definitions/experienceResourceInfo"
           },
           "maxItems" : 1000
+        },
+        "experienceSchedules" : {
+          "type" : "array",
+          "description" : "List of schedules associated with the leisure experience.",
+          "items" : {
+            "$ref" : "#/definitions/experienceScheduleInfo"
+          },
+          "maxItems" : 1000
         }
       }
     },
@@ -4877,6 +4892,14 @@
           "description" : "List of resources associated with the leisure experience.",
           "items" : {
             "$ref" : "#/definitions/experienceResourceInfo"
+          },
+          "maxItems" : 1000
+        },
+        "experienceSchedules" : {
+          "type" : "array",
+          "description" : "List of schedules associated with the leisure experience.",
+          "items" : {
+            "$ref" : "#/definitions/experienceScheduleInfo"
           },
           "maxItems" : 1000
         },
@@ -4946,6 +4969,35 @@
           "description" : "Flag indicating whether the resource is primary. Primary resource can be filtered by features for availability. (Maximum one resource can be configured as primary per experience.)",
           "type" : "boolean",
           "default" : false
+        }
+      }
+    },
+    "experienceScheduleInfo" : {
+      "type" : "object",
+      "description" : "Schedule configuration associated with a leisure experience.",
+      "properties" : {
+        "startDate" : {
+          "description" : "Start date of the leisure experience schedule.",
+          "type" : "string",
+          "format" : "date"
+        },
+        "endDate" : {
+          "description" : "End date of the leisure experience schedule.",
+          "type" : "string",
+          "format" : "date"
+        },
+        "startTime" : {
+          "description" : "Start time of the leisure experience schedule.",
+          "type" : "string",
+          "format" : "date-time"
+        },
+        "endTime" : {
+          "description" : "End time of the leisure experience schedule.",
+          "type" : "string",
+          "format" : "date-time"
+        },
+        "daysofWeek" : {
+          "$ref" : "#/definitions/daysOfWeek"
         }
       }
     },
@@ -5045,6 +5097,25 @@
           "description" : "Duration of the leisure experience.",
           "type" : "number"
         },
+        "minimumAge" : {
+          "description" : "Minimum age required for the leisure experience.",
+          "type" : "integer",
+          "minimum" : 0,
+          "maximum" : 150
+        },
+        "maximumAge" : {
+          "description" : "Maximum age allowed for the leisure experience.",
+          "type" : "integer",
+          "minimum" : 0,
+          "maximum" : 150
+        },
+        "isCourseExperience" : {
+          "description" : "Indicates whether the leisure experience is configured as a course.",
+          "type" : "boolean"
+        },
+        "course" : {
+          "$ref" : "#/definitions/courseExperienceInfo"
+        },
         "pricePackage" : {
           "description" : "Price package attached to the leisure experience.",
           "type" : "string",
@@ -5060,6 +5131,30 @@
         "inactive" : {
           "description" : "Flag indicating whether the leisure experience is inactive.",
           "type" : "boolean"
+        }
+      }
+    },
+    "courseExperienceInfo" : {
+      "description" : "Course configuration for the leisure experience.",
+      "type" : "object",
+      "properties" : {
+        "courseLength" : {
+          "description" : "Number of sessions in the course.",
+          "type" : "integer"
+        },
+        "allowIndividualSessions" : {
+          "description" : "Indicates whether individual course sessions may be scheduled.",
+          "type" : "boolean"
+        },
+        "fullCoursePricePackage" : {
+          "description" : "Package code for the complete course price.",
+          "type" : "string",
+          "maxLength" : 20
+        },
+        "individualSessionPricePackage" : {
+          "description" : "Package code for an individual course session.",
+          "type" : "string",
+          "maxLength" : 20
         }
       }
     },
@@ -5173,6 +5268,14 @@
       "type" : "object",
       "description" : "Leisure Resource Code Primary details.",
       "properties" : {
+        "leisureResourceFeatures" : {
+          "description" : "Configured resource features, grouped by feature type. Returned only when includeFeatures is true. An empty list means the resource has no configured features.",
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/resourceFeatures"
+          },
+          "maxItems" : 1000
+        },
         "hotelId" : {
           "description" : "Unique Opera Hotel Code.",
           "type" : "string",
