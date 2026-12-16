@@ -1,0 +1,639 @@
+
+# title : OPERA Cloud RnA TableStayRecords GraphQL API,
+# description : GraphQL API to cater for Table-Stay Records.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpStayRecordsDetailsChainCode 
+# 		 - raexpStayRecordsDetailsResort 
+# Pair - [2] 
+# 		 - raexpStayRecordsDetailsAllotmentHeaderId 
+# 		 - raexpStayRecordsDetailsArrivalDate 
+# 		 - raexpStayRecordsDetailsCompanyNameId 
+# 		 - raexpStayRecordsDetailsDepartureDate 
+# 		 - raexpStayRecordsDetailsGroupNameId 
+# 		 - raexpStayRecordsDetailsGuestNameId 
+# 		 - raexpStayRecordsDetailsInternalShareId 
+# 		 - raexpStayRecordsDetailsLegNo 
+# 		 - raexpStayRecordsDetailsLocalResvNameId 
+# 		 - raexpStayRecordsDetailsMembershipTrxLinkId 
+# 		 - raexpStayRecordsDetailsMiscNameId 
+# 		 - raexpStayRecordsDetailsPmsCompanyId 
+# 		 - raexpStayRecordsDetailsPmsGroupId 
+# 		 - raexpStayRecordsDetailsPmsMiscId 
+# 		 - raexpStayRecordsDetailsPmsNameId 
+# 		 - raexpStayRecordsDetailsPmsResvNameId 
+# 		 - raexpStayRecordsDetailsPmsResvNo 
+# 		 - raexpStayRecordsDetailsPmsTravelId 
+# 		 - raexpStayRecordsDetailsPmsWholesalerId 
+# 		 - raexpStayRecordsDetailsPosCode 
+# 		 - raexpStayRecordsDetailsRoomNumber 
+# 		 - raexpStayRecordsDetailsStayRecordId 
+# 		 - raexpStayRecordsDetailsTravelNameId 
+# 		 - raexpStayRecordsDetailsUpdateDate 
+# 		 - raexpStayRecordsDetailsWholesalerNameId 
+
+input TableStayRecordsQueryArgumentsType {
+  """Unique identifier for the record."""
+  raexpStayRecordsDetailsStayRecordId: FloatInput                       @conditionalInputPair(pair: 2)
+  """Property that uploaded the stay record."""
+  raexpStayRecordsDetailsResort: StringInput                            @conditionalInputPair(pair: 1)
+  """property confirmation number."""
+  raexpStayRecordsDetailsPmsResvNo: StringInput                         @conditionalInputPair(pair: 2)
+  """type of record uploaded: Stay cancellation noshow."""
+  raexpStayRecordsDetailsRecordType: StringInput
+  """Date the guest arrived."""
+  raexpStayRecordsDetailsArrivalDate: DateInput                         @conditionalInputPair(pair: 2)
+  """Date the guest departed."""
+  raexpStayRecordsDetailsDepartureDate: DateInput                       @conditionalInputPair(pair: 2)
+  """Date the guest booked the reservation."""
+  raexpStayRecordsDetailsBookDate: DateInput
+  """Original arrival date booked by the guest."""
+  raexpStayRecordsDetailsBookedArrivalDate: DateInput
+  """Original departure date booked by the guest."""
+  raexpStayRecordsDetailsBookedDepartureDate: DateInput
+  """If the reservation was a share it holds the share identifier."""
+  raexpStayRecordsDetailsShareNo: StringInput
+  """Indicates whether the guest was the primary sharer or not."""
+  raexpStayRecordsDetailsPrimarySharer: StringInput
+  """Date reservation was canceled."""
+  raexpStayRecordsDetailsCancellationDate: DateInput
+  """number of room nights canceled."""
+  raexpStayRecordsDetailsCancelledRoomNights: FloatInput
+  """number of no show room nights."""
+  raexpStayRecordsDetailsNoshowRoomNights: FloatInput
+  """number adults."""
+  raexpStayRecordsDetailsAdults: FloatInput
+  """number children."""
+  raexpStayRecordsDetailsChildren: FloatInput
+  """ORS confirmation number."""
+  raexpStayRecordsDetailsCrsBookNo: StringInput
+  """Room description."""
+  raexpStayRecordsDetailsRoomLabel: StringInput
+  """room number."""
+  raexpStayRecordsDetailsRoomNumber: StringInput                        @conditionalInputPair(pair: 2)
+  """Property currency code.  Revenue uploaded is on this currency code."""
+  raexpStayRecordsDetailsPmsCurrencyCode: StringInput
+  """Source code for the reservation."""
+  raexpStayRecordsDetailsSourceCode: StringInput
+  """channel for the reservation."""
+  raexpStayRecordsDetailsChannel: StringInput
+  """Payment method used on the reservation."""
+  raexpStayRecordsDetailsPaymentMethod: StringInput
+  """Indicates whether the reservation was complimentary or not."""
+  raexpStayRecordsDetailsCompYn: StringInput
+  """Central internal id for the guest."""
+  raexpStayRecordsDetailsGuestNameId: FloatInput                        @conditionalInputPair(pair: 2)
+  """Central internal id for the company."""
+  raexpStayRecordsDetailsCompanyNameId: FloatInput                      @conditionalInputPair(pair: 2)
+  """Central internal id for the Travel Agent."""
+  raexpStayRecordsDetailsTravelNameId: FloatInput                       @conditionalInputPair(pair: 2)
+  """Central internal id for the wholesaler."""
+  raexpStayRecordsDetailsWholesalerNameId: FloatInput                   @conditionalInputPair(pair: 2)
+  """Central internal id for the group."""
+  raexpStayRecordsDetailsGroupNameId: FloatInput                        @conditionalInputPair(pair: 2)
+  """Central internal id for a miscellaneous profile."""
+  raexpStayRecordsDetailsMiscNameId: FloatInput                         @conditionalInputPair(pair: 2)
+  """Property internal id for the guest."""
+  raexpStayRecordsDetailsPmsNameId: StringInput                         @conditionalInputPair(pair: 2)
+  """Property internal id for the Company."""
+  raexpStayRecordsDetailsPmsCompanyId: StringInput                      @conditionalInputPair(pair: 2)
+  """Property internal id for the Travel Agent."""
+  raexpStayRecordsDetailsPmsTravelId: StringInput                       @conditionalInputPair(pair: 2)
+  """Property internal id for the Wholesaler."""
+  raexpStayRecordsDetailsPmsWholesalerId: StringInput                   @conditionalInputPair(pair: 2)
+  """Property internal id for the Group."""
+  raexpStayRecordsDetailsPmsGroupId: StringInput                        @conditionalInputPair(pair: 2)
+  """Property internal id for a miscellaneous profile."""
+  raexpStayRecordsDetailsPmsMiscId: StringInput                         @conditionalInputPair(pair: 2)
+  """Reservation source."""
+  raexpStayRecordsDetailsResInsertSource: StringInput
+  """Reservation source type."""
+  raexpStayRecordsDetailsResInsertSourceType: StringInput
+  """Total revenue for the reservation. This is derived from revenue group seq 1."""
+  raexpStayRecordsDetailsTotalRevenue: FloatInput
+  """Room revenue for the reservation. This is derived from revenue group seq 2."""
+  raexpStayRecordsDetailsRoomRevenue: FloatInput
+  """Food and beverage revenue for the reservation.This is derived from revenue group seq 3."""
+  raexpStayRecordsDetailsFbRevenue: FloatInput
+  """Exchange rate use on the reservation."""
+  raexpStayRecordsDetailsExchangeRate: FloatInput
+  """If the reservation was part of a group then the group code is shown."""
+  raexpStayRecordsDetailsAllotmentCode: StringInput
+  """The date the record was created."""
+  raexpStayRecordsDetailsInsertDate: DateTimeInput
+  """The user that created the record."""
+  raexpStayRecordsDetailsInsertUser: FloatInput
+  """The date the record was last modified."""
+  raexpStayRecordsDetailsUpdateDate: DateTimeInput                      @conditionalInputPair(pair: 2)
+  """The last user that modified the record."""
+  raexpStayRecordsDetailsUpdateUser: FloatInput
+  """User defined character field."""
+  raexpStayRecordsDetailsUdfc01: StringInput
+  """User defined character field."""
+  raexpStayRecordsDetailsUdfc02: StringInput
+  """User defined character field."""
+  raexpStayRecordsDetailsUdfc03: StringInput
+  """User defined character field."""
+  raexpStayRecordsDetailsUdfc04: StringInput
+  """User defined character field."""
+  raexpStayRecordsDetailsUdfc05: StringInput
+  """User defined character field."""
+  raexpStayRecordsDetailsUdfc06: StringInput
+  """User defined character field."""
+  raexpStayRecordsDetailsUdfc07: StringInput
+  """User defined character field."""
+  raexpStayRecordsDetailsUdfc08: StringInput
+  """User defined character field."""
+  raexpStayRecordsDetailsUdfc09: StringInput
+  """User defined character field."""
+  raexpStayRecordsDetailsUdfc10: StringInput
+  """User defined number field."""
+  raexpStayRecordsDetailsUdfn01: FloatInput
+  """User defined number field."""
+  raexpStayRecordsDetailsUdfn02: FloatInput
+  """User defined number field."""
+  raexpStayRecordsDetailsUdfn03: FloatInput
+  """User defined number field."""
+  raexpStayRecordsDetailsUdfn04: FloatInput
+  """User defined number field."""
+  raexpStayRecordsDetailsUdfn05: FloatInput
+  """User defined date field."""
+  raexpStayRecordsDetailsUdfd01: DateInput
+  """User defined date field."""
+  raexpStayRecordsDetailsUdfd02: DateInput
+  """User defined date field."""
+  raexpStayRecordsDetailsUdfd03: DateInput
+  """User defined date field."""
+  raexpStayRecordsDetailsUdfd04: DateInput
+  """User defined date field."""
+  raexpStayRecordsDetailsUdfd05: DateInput
+  """Unique identifier for the reservation at the property."""
+  raexpStayRecordsDetailsPmsResvNameId: StringInput                     @conditionalInputPair(pair: 2)
+  """Membership Trx Link Id"""
+  raexpStayRecordsDetailsMembershipTrxLinkId: FloatInput                @conditionalInputPair(pair: 2)
+  """Indicate whether points are calculated or not for the stay"""
+  raexpStayRecordsDetailsPointsYn: StringInput
+  """This is derived from revenue group seq 4."""
+  raexpStayRecordsDetailsMiscRevenue: FloatInput
+  """This is derived from revenue group seq 5."""
+  raexpStayRecordsDetailsOtherRevenue: FloatInput
+  """Number Stay"""
+  raexpStayRecordsDetailsNumberStay: FloatInput
+  """Number Nights"""
+  raexpStayRecordsDetailsNumberNights: FloatInput
+  """Promotion code assigned on reservation."""
+  raexpStayRecordsDetailsPromotionCode1: StringInput
+  """Promotion code assigned on reservation."""
+  raexpStayRecordsDetailsPromotionCode2: StringInput
+  """Promotion code assigned on reservation."""
+  raexpStayRecordsDetailsPromotionCode3: StringInput
+  """Indicated if the record was inserted manually adjusted form the screen or thru interface."""
+  raexpStayRecordsDetailsAdjustmentYn: StringInput
+  """User Notes for the passer by records."""
+  raexpStayRecordsDetailsUserNotes: StringInput
+  """Point of sale where the record was generated for the passerby."""
+  raexpStayRecordsDetailsPosCode: StringInput                           @conditionalInputPair(pair: 2)
+  """Consortia for the IATA number."""
+  raexpStayRecordsDetailsIataConsortia: StringInput
+  """Wholesaler Record Locator"""
+  raexpStayRecordsDetailsWholesalerRecordLocator: StringInput
+  """Allotment Header Id"""
+  raexpStayRecordsDetailsAllotmentHeaderId: FloatInput                  @conditionalInputPair(pair: 2)
+  """Room Revenue Tax"""
+  raexpStayRecordsDetailsRoomRevenueTax: FloatInput
+  """Fb Revenue Tax"""
+  raexpStayRecordsDetailsFbRevenueTax: FloatInput
+  """Misc Revenue Tax"""
+  raexpStayRecordsDetailsMiscRevenueTax: FloatInput
+  """Other Revenue Tax"""
+  raexpStayRecordsDetailsOtherRevenueTax: FloatInput
+  """Pseudo room?"""
+  raexpStayRecordsDetailsPseudoYn: StringInput
+  """Leg no of the reservation."""
+  raexpStayRecordsDetailsLegNo: FloatInput                              @conditionalInputPair(pair: 2)
+  """Local reservation name id."""
+  raexpStayRecordsDetailsLocalResvNameId: FloatInput                    @conditionalInputPair(pair: 2)
+  """Internal number to group share reservation together. May be used for reporting purpose at some later stage. This number may change every time share is computed."""
+  raexpStayRecordsDetailsInternalShareId: FloatInput                    @conditionalInputPair(pair: 2)
+  """Daily room details included flag."""
+  raexpStayRecordsDetailsDailyRoomDetailsYn: StringInput
+  """Central currency code."""
+  raexpStayRecordsDetailsCentralCurrencyCode: StringInput
+  """Rate Code used to calculate current Rate Code dynamically."""
+  raexpStayRecordsDetailsBaseRateCode: StringInput
+  """Currency Code of the Base Rate Code."""
+  raexpStayRecordsDetailsBaseRateCurrencyCode: StringInput
+  """Base Rate Amount expressed in property's currency."""
+  raexpStayRecordsDetailsLocalBaseRateAmount: FloatInput
+  """Base Rate Amount expressed in CRS currency."""
+  raexpStayRecordsDetailsCentralBaseRateAmount: FloatInput
+  """Holds the category of room originally booked."""
+  raexpStayRecordsDetailsBookedRoomLabel: StringInput
+  """Jrn Flag"""
+  raexpStayRecordsDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpStayRecordsDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpStayRecordsDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpStayRecordsDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpStayRecordsDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpStayRecordsDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpStayRecordsDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpStayRecordsDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpStayRecordsDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpStayRecordsDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpStayRecordsDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpStayRecordsDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpStayRecordsDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpStayRecordsDetailsDeletedFlag: StringInput
+  """C Central Base Rate Amount"""
+  raexpStayRecordsDetailsCCentralBaseRateAmount: FloatInput
+  """C Fb Revenue"""
+  raexpStayRecordsDetailsCFbRevenue: FloatInput
+  """C Fb Revenue Tax"""
+  raexpStayRecordsDetailsCFbRevenueTax: FloatInput
+  """C Local Base Rate Amount"""
+  raexpStayRecordsDetailsCLocalBaseRateAmount: FloatInput
+  """C Misc Revenue"""
+  raexpStayRecordsDetailsCMiscRevenue: FloatInput
+  """C Misc Revenue Tax"""
+  raexpStayRecordsDetailsCMiscRevenueTax: FloatInput
+  """C Other Revenue"""
+  raexpStayRecordsDetailsCOtherRevenue: FloatInput
+  """C Other Revenue Tax"""
+  raexpStayRecordsDetailsCOtherRevenueTax: FloatInput
+  """C Room Revenue"""
+  raexpStayRecordsDetailsCRoomRevenue: FloatInput
+  """C Room Revenue Tax"""
+  raexpStayRecordsDetailsCRoomRevenueTax: FloatInput
+  """C Total Revenue"""
+  raexpStayRecordsDetailsCTotalRevenue: FloatInput
+  """C Xchange Date"""
+  raexpStayRecordsDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpStayRecordsDetailsCXchangeRate: FloatInput
+  """Stores the original value from RESORT column if the resort is not a true resort."""
+  raexpStayRecordsDetailsOriginalSource: StringInput
+  """Stores the chain code."""
+  raexpStayRecordsDetailsChainCode: StringInput                         @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Stay Records"""
+  tableStayRecords(input: TableStayRecordsQueryArgumentsType! async: Boolean): [TableStayRecordsType]
+}
+type TableStayRecordsType {
+  """Table-Stay Records"""
+  stayRecordsDetails: TableStayRecordsStayRecordsDetailsType
+  tableStayRecordsRecordCount: Int
+  asyncJobId: String
+}
+type TableStayRecordsStayRecordsDetailsType {
+  """Unique identifier for the record."""
+  stayRecordId: Float
+  """Property that uploaded the stay record."""
+  resort: String
+  """property confirmation number."""
+  pmsResvNo: String
+  """type of record uploaded: Stay cancellation noshow."""
+  recordType: String
+  """Date the guest arrived."""
+  arrivalDate: Date
+  """Date the guest departed."""
+  departureDate: Date
+  """Date the guest booked the reservation."""
+  bookDate: Date
+  """Original arrival date booked by the guest."""
+  bookedArrivalDate: Date
+  """Original departure date booked by the guest."""
+  bookedDepartureDate: Date
+  """If the reservation was a share it holds the share identifier."""
+  shareNo: String
+  """Indicates whether the guest was the primary sharer or not."""
+  primarySharer: String
+  """Date reservation was canceled."""
+  cancellationDate: Date
+  """number of room nights canceled."""
+  cancelledRoomNights: Float
+  """number of no show room nights."""
+  noshowRoomNights: Float
+  """number adults."""
+  adults: Float
+  """number children."""
+  children: Float
+  """ORS confirmation number."""
+  crsBookNo: String
+  """Room description."""
+  roomLabel: String
+  """room number."""
+  roomNumber: String
+  """Property currency code.  Revenue uploaded is on this currency code."""
+  pmsCurrencyCode: String
+  """Source code for the reservation."""
+  sourceCode: String
+  """channel for the reservation."""
+  channel: String
+  """Payment method used on the reservation."""
+  paymentMethod: String
+  """Indicates whether the reservation was complimentary or not."""
+  compYn: String
+  """Central internal id for the guest."""
+  guestNameId: Float
+  """Central internal id for the company."""
+  companyNameId: Float
+  """Central internal id for the Travel Agent."""
+  travelNameId: Float
+  """Central internal id for the wholesaler."""
+  wholesalerNameId: Float
+  """Central internal id for the group."""
+  groupNameId: Float
+  """Central internal id for a miscellaneous profile."""
+  miscNameId: Float
+  """Property internal id for the guest."""
+  pmsNameId: String
+  """Property internal id for the Company."""
+  pmsCompanyId: String
+  """Property internal id for the Travel Agent."""
+  pmsTravelId: String
+  """Property internal id for the Wholesaler."""
+  pmsWholesalerId: String
+  """Property internal id for the Group."""
+  pmsGroupId: String
+  """Property internal id for a miscellaneous profile."""
+  pmsMiscId: String
+  """Reservation source."""
+  resInsertSource: String
+  """Reservation source type."""
+  resInsertSourceType: String
+  """Total revenue for the reservation. This is derived from revenue group seq 1."""
+  totalRevenue: Float
+  """Room revenue for the reservation. This is derived from revenue group seq 2."""
+  roomRevenue: Float
+  """Food and beverage revenue for the reservation.This is derived from revenue group seq 3."""
+  fbRevenue: Float
+  """Exchange rate use on the reservation."""
+  exchangeRate: Float
+  """If the reservation was part of a group then the group code is shown."""
+  allotmentCode: String
+  """The date the record was created."""
+  insertDateAndTime: DateTime
+  """The user that created the record."""
+  insertUser: Float
+  """The date the record was last modified."""
+  updateDateAndTime: DateTime
+  """The last user that modified the record."""
+  updateUser: Float
+  """User defined character field."""
+  udfc01: String
+  """User defined character field."""
+  udfc02: String
+  """User defined character field."""
+  udfc03: String
+  """User defined character field."""
+  udfc04: String
+  """User defined character field."""
+  udfc05: String
+  """User defined character field."""
+  udfc06: String
+  """User defined character field."""
+  udfc07: String
+  """User defined character field."""
+  udfc08: String
+  """User defined character field."""
+  udfc09: String
+  """User defined character field."""
+  udfc10: String
+  """User defined number field."""
+  udfn01: Float
+  """User defined number field."""
+  udfn02: Float
+  """User defined number field."""
+  udfn03: Float
+  """User defined number field."""
+  udfn04: Float
+  """User defined number field."""
+  udfn05: Float
+  """User defined date field."""
+  udfd01: Date
+  """User defined date field."""
+  udfd02: Date
+  """User defined date field."""
+  udfd03: Date
+  """User defined date field."""
+  udfd04: Date
+  """User defined date field."""
+  udfd05: Date
+  """Unique identifier for the reservation at the property."""
+  pmsResvNameId: String
+  """Membership Trx Link Id"""
+  membershipTrxLinkId: Float
+  """Indicate whether points are calculated or not for the stay"""
+  pointsYn: String
+  """This is derived from revenue group seq 4."""
+  miscRevenue: Float
+  """This is derived from revenue group seq 5."""
+  otherRevenue: Float
+  """Number Stay"""
+  numberStay: Float
+  """Number Nights"""
+  numberNights: Float
+  """Promotion code assigned on reservation."""
+  promotionCode1: String
+  """Promotion code assigned on reservation."""
+  promotionCode2: String
+  """Promotion code assigned on reservation."""
+  promotionCode3: String
+  """Indicated if the record was inserted manually adjusted form the screen or thru interface."""
+  adjustmentYn: String
+  """User Notes for the passer by records."""
+  userNotes: String
+  """Point of sale where the record was generated for the passerby."""
+  posCode: String
+  """Consortia for the IATA number."""
+  iataConsortia: String
+  """Wholesaler Record Locator"""
+  wholesalerRecordLocator: String
+  """Allotment Header Id"""
+  allotmentHeaderId: Float
+  """Room Revenue Tax"""
+  roomRevenueTax: Float
+  """Fb Revenue Tax"""
+  fbRevenueTax: Float
+  """Misc Revenue Tax"""
+  miscRevenueTax: Float
+  """Other Revenue Tax"""
+  otherRevenueTax: Float
+  """Pseudo room?"""
+  pseudoYn: String
+  """Leg no of the reservation."""
+  legNo: Float
+  """Local reservation name id."""
+  localResvNameId: Float
+  """Internal number to group share reservation together. May be used for reporting purpose at some later stage. This number may change every time share is computed."""
+  internalShareId: Float
+  """Daily room details included flag."""
+  dailyRoomDetailsYn: String
+  """Central currency code."""
+  centralCurrencyCode: String
+  """Rate Code used to calculate current Rate Code dynamically."""
+  baseRateCode: String
+  """Currency Code of the Base Rate Code."""
+  baseRateCurrencyCode: String
+  """Base Rate Amount expressed in property's currency."""
+  localBaseRateAmount: Float
+  """Base Rate Amount expressed in CRS currency."""
+  centralBaseRateAmount: Float
+  """Holds the category of room originally booked."""
+  bookedRoomLabel: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Central Base Rate Amount"""
+  cCentralBaseRateAmount: Float
+  """C Fb Revenue"""
+  cFbRevenue: Float
+  """C Fb Revenue Tax"""
+  cFbRevenueTax: Float
+  """C Local Base Rate Amount"""
+  cLocalBaseRateAmount: Float
+  """C Misc Revenue"""
+  cMiscRevenue: Float
+  """C Misc Revenue Tax"""
+  cMiscRevenueTax: Float
+  """C Other Revenue"""
+  cOtherRevenue: Float
+  """C Other Revenue Tax"""
+  cOtherRevenueTax: Float
+  """C Room Revenue"""
+  cRoomRevenue: Float
+  """C Room Revenue Tax"""
+  cRoomRevenueTax: Float
+  """C Total Revenue"""
+  cTotalRevenue: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Stores the original value from RESORT column if the resort is not a true resort."""
+  originalSource: String
+  """Stores the chain code."""
+  chainCode: String
+}

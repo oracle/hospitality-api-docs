@@ -1,0 +1,281 @@
+
+# title : OPERA Cloud RnA TableIfcWake GraphQL API,
+# description : GraphQL API to cater for Table-Ifc Wake.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpIfcWakeDetailsChainCode 
+# 		 - raexpIfcWakeDetailsResort 
+# Pair - [2] 
+# 		 - raexpIfcWakeDetailsExtnNum 
+# 		 - raexpIfcWakeDetailsExtnType 
+# 		 - raexpIfcWakeDetailsLineNum 
+# 		 - raexpIfcWakeDetailsParentCallId 
+# 		 - raexpIfcWakeDetailsResult 
+# 		 - raexpIfcWakeDetailsResvNameId 
+# 		 - raexpIfcWakeDetailsRoomNum 
+# 		 - raexpIfcWakeDetailsWakeDate 
+# 		 - raexpIfcWakeDetailsWakeDest 
+# 		 - raexpIfcWakeDetailsWakeTime 
+# 		 - raexpIfcWakeDetailsWakeupCallId 
+
+input TableIfcWakeQueryArgumentsType {
+  """Links to IFC_CTRL.ROW_ID of the interface that this wake up call is being sent to. Can be NULL when there is no such interface configured."""
+  raexpIfcWakeDetailsWakeDest: StringInput                              @conditionalInputPair(pair: 2)
+  """Interface command for wake up calls"""
+  raexpIfcWakeDetailsCommand: StringInput
+  """Result of a wake up call"""
+  raexpIfcWakeDetailsResult: StringInput                                @conditionalInputPair(pair: 2)
+  """Tells us why the wake up call failed if it is failed"""
+  raexpIfcWakeDetailsFailCause: StringInput
+  """Room number for which wake up call is set"""
+  raexpIfcWakeDetailsRoomNum: StringInput                               @conditionalInputPair(pair: 2)
+  """Line  number for which wake up call is set"""
+  raexpIfcWakeDetailsLineNum: StringInput                               @conditionalInputPair(pair: 2)
+  """Date for which wake up call is set"""
+  raexpIfcWakeDetailsWakeDate: DateInput                                @conditionalInputPair(pair: 2)
+  """Time for which wake up call is set"""
+  raexpIfcWakeDetailsWakeTime: DateInput                                @conditionalInputPair(pair: 2)
+  """Language Code."""
+  raexpIfcWakeDetailsWakeLang: StringInput
+  """Date on which the wake up call was entered"""
+  raexpIfcWakeDetailsSetDate: DateInput
+  """Time at which the wake up call was entered"""
+  raexpIfcWakeDetailsSetTime: DateInput
+  """User who entered the wake up call"""
+  raexpIfcWakeDetailsSetLogin: StringInput
+  """The date when the wakeup call was processed."""
+  raexpIfcWakeDetailsResDate: DateInput
+  """The time when the wakeup call was processed."""
+  raexpIfcWakeDetailsResTime: DateInput
+  """Logged in user."""
+  raexpIfcWakeDetailsResLogin: StringInput
+  """Retry Count."""
+  raexpIfcWakeDetailsWakeRetry: FloatInput
+  """Start time of the wakeup call (normally 3 minutes before)."""
+  raexpIfcWakeDetailsWakeStart: StringInput
+  """The group code to which the guest belongs"""
+  raexpIfcWakeDetailsGroupCode: StringInput
+  """The property that the record belongs to"""
+  raexpIfcWakeDetailsResort: StringInput                                @conditionalInputPair(pair: 1)
+  """Extension number"""
+  raexpIfcWakeDetailsExtnNum: StringInput                               @conditionalInputPair(pair: 2)
+  """Extension Type. ( Linked to the column FKT_LOGO in ifc_ctrl table )."""
+  raexpIfcWakeDetailsExtnType: StringInput                              @conditionalInputPair(pair: 2)
+  """Special Instructions."""
+  raexpIfcWakeDetailsSpecialInstructions: StringInput
+  """Internal ID for the reservation this record applies to."""
+  raexpIfcWakeDetailsResvNameId: FloatInput                             @conditionalInputPair(pair: 2)
+  """Unique Sequence Number for each Wakeup Call."""
+  raexpIfcWakeDetailsWakeupCallId: FloatInput                           @conditionalInputPair(pair: 2)
+  """Flag to indicate the Follow up Wakeup Call."""
+  raexpIfcWakeDetailsFollowUpCallYn: StringInput
+  """Links to WAKEUP_CALL_ID."""
+  raexpIfcWakeDetailsParentCallId: FloatInput                           @conditionalInputPair(pair: 2)
+  """Jrn Flag"""
+  raexpIfcWakeDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpIfcWakeDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpIfcWakeDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpIfcWakeDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpIfcWakeDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpIfcWakeDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpIfcWakeDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpIfcWakeDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpIfcWakeDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpIfcWakeDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpIfcWakeDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpIfcWakeDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpIfcWakeDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpIfcWakeDetailsDeletedFlag: StringInput
+  """Chain Code"""
+  raexpIfcWakeDetailsChainCode: StringInput                             @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Ifc Wake"""
+  tableIfcWake(input: TableIfcWakeQueryArgumentsType! async: Boolean): [TableIfcWakeType]
+}
+type TableIfcWakeType {
+  """Table-Ifc Wake"""
+  ifcWakeDetails: TableIfcWakeIfcWakeDetailsType
+  tableIfcWakeRecordCount: Int
+  asyncJobId: String
+}
+type TableIfcWakeIfcWakeDetailsType {
+  """Links to IFC_CTRL.ROW_ID of the interface that this wake up call is being sent to. Can be NULL when there is no such interface configured."""
+  wakeDest: String
+  """Interface command for wake up calls"""
+  command: String
+  """Result of a wake up call"""
+  result: String
+  """Tells us why the wake up call failed if it is failed"""
+  failCause: String
+  """Room number for which wake up call is set"""
+  roomNum: String
+  """Line  number for which wake up call is set"""
+  lineNum: String
+  """Date for which wake up call is set"""
+  wakeDate: Date
+  """Time for which wake up call is set"""
+  wakeTime: Date
+  """Language Code."""
+  wakeLang: String
+  """Date on which the wake up call was entered"""
+  setDate: Date
+  """Time at which the wake up call was entered"""
+  setTime: Date
+  """User who entered the wake up call"""
+  setLogin: String
+  """The date when the wakeup call was processed."""
+  resDate: Date
+  """The time when the wakeup call was processed."""
+  resTime: Date
+  """Logged in user."""
+  resLogin: String
+  """Retry Count."""
+  wakeRetry: Float
+  """Start time of the wakeup call (normally 3 minutes before)."""
+  wakeStart: String
+  """The group code to which the guest belongs"""
+  groupCode: String
+  """The property that the record belongs to"""
+  resort: String
+  """Extension number"""
+  extnNum: String
+  """Extension Type. ( Linked to the column FKT_LOGO in ifc_ctrl table )."""
+  extnType: String
+  """Special Instructions."""
+  specialInstructions: String
+  """Internal ID for the reservation this record applies to."""
+  resvNameId: Float
+  """Unique Sequence Number for each Wakeup Call."""
+  wakeupCallId: Float
+  """Flag to indicate the Follow up Wakeup Call."""
+  followUpCallYn: String
+  """Links to WAKEUP_CALL_ID."""
+  parentCallId: Float
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """Chain Code"""
+  chainCode: String
+}

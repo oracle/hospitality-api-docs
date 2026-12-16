@@ -1,0 +1,214 @@
+
+# title : OPERA Cloud RnA TableNvConfigTemplate GraphQL API,
+# description : GraphQL API to cater for Table-Nv Config Template.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpNvConfigTemplateDetailsChainCode 
+# Pair - [2] 
+# 		 - raexpNvConfigTemplateDetailsNvConfigName 
+
+input TableNvConfigTemplateQueryArgumentsType {
+  """Chain code record belongs to chain code 'CHA' indicates a global record."""
+  raexpNvConfigTemplateDetailsChainCode: StringInput                    @conditionalInputPair(pair: 1)
+  """Module of this dynamic name-value UI configuration e.g. RESERVATION PROFILE FOLIO etc."""
+  raexpNvConfigTemplateDetailsNvModule: StringInput
+  """Code describing the type the dynamic name-value UI configuration e.g. BEFORE_SETTLEMENT RESERVATION_OPTION etc."""
+  raexpNvConfigTemplateDetailsNvType: StringInput
+  """Unique name of the dynamic name-value UI configuration record."""
+  raexpNvConfigTemplateDetailsNvConfigName: StringInput                 @conditionalInputPair(pair: 2)
+  """Description of the dynamic name-value UI configuration record."""
+  raexpNvConfigTemplateDetailsNvConfigDescription: StringInput
+  """Number of days after which a record of this type can be purged based on INSERT_DATE. A NULL value indicates that records will not be purged."""
+  raexpNvConfigTemplateDetailsPurgeDayThreshold: FloatInput
+  """The user who created the record."""
+  raexpNvConfigTemplateDetailsInsertUser: FloatInput
+  """The date the record was created."""
+  raexpNvConfigTemplateDetailsInsertDate: DateTimeInput
+  """The user who modified the record."""
+  raexpNvConfigTemplateDetailsUpdateUser: FloatInput
+  """The date the record was modified."""
+  raexpNvConfigTemplateDetailsUpdateDate: DateTimeInput
+  """Indicates if this record was created as seeded data and is therefore considered to be global."""
+  raexpNvConfigTemplateDetailsSidYn: StringInput
+  """Indicates if this NV configuration includes a UI component."""
+  raexpNvConfigTemplateDetailsHasUiYn: StringInput
+  """Version of the NV_CONFIG_TEMPLATE."""
+  raexpNvConfigTemplateDetailsTemplateVersion: StringInput
+  """Jrn Flag"""
+  raexpNvConfigTemplateDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpNvConfigTemplateDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpNvConfigTemplateDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpNvConfigTemplateDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpNvConfigTemplateDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpNvConfigTemplateDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpNvConfigTemplateDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpNvConfigTemplateDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpNvConfigTemplateDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpNvConfigTemplateDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpNvConfigTemplateDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpNvConfigTemplateDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpNvConfigTemplateDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpNvConfigTemplateDetailsDeletedFlag: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Nv Config Template"""
+  tableNvConfigTemplate(input: TableNvConfigTemplateQueryArgumentsType! async: Boolean): [TableNvConfigTemplateType]
+}
+type TableNvConfigTemplateType {
+  """Table-Nv Config Template"""
+  nvConfigTemplateDetails: TableNvConfigTemplateNvConfigTemplateDetailsType
+  tableNvConfigTemplateRecordCount: Int
+  asyncJobId: String
+}
+type TableNvConfigTemplateNvConfigTemplateDetailsType {
+  """Chain code record belongs to chain code 'CHA' indicates a global record."""
+  chainCode: String
+  """Module of this dynamic name-value UI configuration e.g. RESERVATION PROFILE FOLIO etc."""
+  nvModule: String
+  """Code describing the type the dynamic name-value UI configuration e.g. BEFORE_SETTLEMENT RESERVATION_OPTION etc."""
+  nvType: String
+  """Unique name of the dynamic name-value UI configuration record."""
+  nvConfigName: String
+  """Description of the dynamic name-value UI configuration record."""
+  nvConfigDescription: String
+  """Number of days after which a record of this type can be purged based on INSERT_DATE. A NULL value indicates that records will not be purged."""
+  purgeDayThreshold: Float
+  """The user who created the record."""
+  insertUser: Float
+  """The date the record was created."""
+  insertDateAndTime: DateTime
+  """The user who modified the record."""
+  updateUser: Float
+  """The date the record was modified."""
+  updateDateAndTime: DateTime
+  """Indicates if this record was created as seeded data and is therefore considered to be global."""
+  sidYn: String
+  """Indicates if this NV configuration includes a UI component."""
+  hasUiYn: String
+  """Version of the NV_CONFIG_TEMPLATE."""
+  templateVersion: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+}

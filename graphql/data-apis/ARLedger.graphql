@@ -1,10 +1,10 @@
 
 # title : OPERA Cloud RnA ARLedger GraphQL API,
-# description : GraphQL API to cater for Ledger details showing activity in accounts receivables including reservation and transaction details.
-#               Compatible with OPERA Cloud RnA release 26.4.0.0.
+# description : GraphQL API to cater for Financial transactions on folios with an accounts-receivable ledger debit provide a view of receivable activity and its associated booking context. Available information includes transaction codes, accounts, reservations and property details, together with transaction amounts, currencies, cashier information, payment references and comments where recorded. Calendar and fiscal-period information is available for considering that activity over time. Deleted transactions and transactions whose folio has no accounts-receivable ledger debit are excluded. The debit condition applies to the folio as a whole, so a returned transaction does not need to have its own accounts-receivable debit.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
 #               This document and all content within is available under the Universal Permissive License v 1.0 
 #               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
-# version : 26.4.0.0
+# version : 26.5.0.0
 # termsOfService : https://www.oracle.com/legal/terms.html
 # contact_email : hospitality_apis_ww_grp@oracle.com
 # license : https://opensource.org/licenses/upl
@@ -1005,10 +1005,11 @@ input ARLedgerQueryArgumentsType {
   gregeriancalendarDetailsYearcode: FloatInput
   """Yearpkid"""
   gregeriancalendarDetailsYearpkid: FloatInput
+  asyncJobId: String
 }
 type Query {
-  """Ledger details showing activity in accounts receivables including reservation and transaction details."""
-  aRLedger(input: ARLedgerQueryArgumentsType!): [ARLedgerType]
+  """Financial transactions on folios with an accounts-receivable ledger debit provide a view of receivable activity and its associated booking context. Available information includes transaction codes accounts reservations and property details together with transaction amounts currencies cashier information payment references and comments where recorded. Calendar and fiscal-period information is available for considering that activity over time. Deleted transactions and transactions whose folio has no accounts-receivable ledger debit are excluded. The debit condition applies to the folio as a whole so a returned transaction does not need to have its own accounts-receivable debit."""
+  aRLedger(input: ARLedgerQueryArgumentsType! async: Boolean): [ARLedgerType]
 }
 type ARLedgerType {
   """AR Ledger"""
@@ -1026,6 +1027,7 @@ type ARLedgerType {
   """Gregerian Calendar"""
   gregerianCalendarDetails: ARLedgerGregerianCalendarDetailsType
   aRLedgerRecordCount: Int
+  asyncJobId: String
 }
 type ARLedgerARLedgerDetailsType {
   """CHAIN_CODE"""
@@ -3034,6 +3036,14 @@ type ARLedgerReservationDetailsType {
   resInsertSource: String
   """Reservation Insert Source Type"""
   resInsertSourceType: String
+  """Commission amount for the reservation."""
+  reservationCommissionAmount: Float
+  """Commission code for the reservation."""
+  reservationCommissionCode: String
+  """Currency code for the reservation commission amount."""
+  reservationCommissionCurrencyCode: String
+  """Commission percentage for the reservation."""
+  reservationCommissionPercentage: Float
   """Resv Contact ID"""
   reservationContactId: Float
   """Reservation Date"""

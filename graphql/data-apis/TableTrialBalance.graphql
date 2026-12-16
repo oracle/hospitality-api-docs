@@ -1,0 +1,868 @@
+
+# title : OPERA Cloud RnA TableTrialBalance GraphQL API,
+# description : GraphQL API to cater for Table-Trial Balance.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpTrialBalanceDetailsChainCode 
+# 		 - raexpTrialBalanceDetailsResort 
+# Pair - [2] 
+# 		 - raexpTrialBalanceDetailsTrxCode 
+# 		 - raexpTrialBalanceDetailsTrxDate 
+
+input TableTrialBalanceQueryArgumentsType {
+  """The property that the record belongs to."""
+  raexpTrialBalanceDetailsResort: StringInput                           @conditionalInputPair(pair: 1)
+  """Description of the Transaction Code to which this record applies."""
+  raexpTrialBalanceDetailsDescription: StringInput
+  """The Transaction Date to which this record applies. Part of Primary key."""
+  raexpTrialBalanceDetailsTrxDate: DateInput                            @conditionalInputPair(pair: 2)
+  """Room Class to which this record applies. Part of primary key."""
+  raexpTrialBalanceDetailsRoomClass: StringInput
+  """Transaction Code to which this record applies. Part of primary key."""
+  raexpTrialBalanceDetailsTrxCode: StringInput                          @conditionalInputPair(pair: 2)
+  """Total Debit amount of the Deposit Ledger for the key value of this record."""
+  raexpTrialBalanceDetailsDepLedDebit: FloatInput
+  """Total Credit amount of the Deposit Ledger for the key value of this record."""
+  raexpTrialBalanceDetailsDepLedCredit: FloatInput
+  """Total Debit amount of the Guest Ledger for the key value of this record."""
+  raexpTrialBalanceDetailsGuestLedDebit: FloatInput
+  """Total Credit amount of the Guest Ledger for the key value of this record."""
+  raexpTrialBalanceDetailsGuestLedCredit: FloatInput
+  """Total Debit amount of the Package  Ledger for the key value of this record."""
+  raexpTrialBalanceDetailsPackageLedDebit: FloatInput
+  """Total Credit amount of the Package  Ledger for the key value of this record."""
+  raexpTrialBalanceDetailsPackageLedCredit: FloatInput
+  """Total Debit amount of the A/R Ledger for the key value of this record."""
+  raexpTrialBalanceDetailsArLedDebit: FloatInput
+  """Total Credit amount of the A/R Ledger for the key value of this record."""
+  raexpTrialBalanceDetailsArLedCredit: FloatInput
+  """Total Revenue amount  for the key value of this record."""
+  raexpTrialBalanceDetailsRevenue: FloatInput
+  """Total Transaction amount  for the key value of this record."""
+  raexpTrialBalanceDetailsTrxAmount: FloatInput
+  """Total Net amount  for the key value of this record."""
+  raexpTrialBalanceDetailsNetAmount: FloatInput
+  """Total Gross amount  for the key value of this record."""
+  raexpTrialBalanceDetailsGrossAmount: FloatInput
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  raexpTrialBalanceDetailsDepLedDebitMm: FloatInput
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  raexpTrialBalanceDetailsDepLedCreditMm: FloatInput
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  raexpTrialBalanceDetailsGuestLedDebitMm: FloatInput
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  raexpTrialBalanceDetailsGuestLedCreditMm: FloatInput
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  raexpTrialBalanceDetailsPackageLedDebitMm: FloatInput
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  raexpTrialBalanceDetailsPackageLedCreditMm: FloatInput
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  raexpTrialBalanceDetailsArLedDebitMm: FloatInput
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  raexpTrialBalanceDetailsArLedCreditMm: FloatInput
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  raexpTrialBalanceDetailsRevenueMm: FloatInput
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  raexpTrialBalanceDetailsTrxAmountMm: FloatInput
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  raexpTrialBalanceDetailsNetAmountMm: FloatInput
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  raexpTrialBalanceDetailsGrossAmountMm: FloatInput
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  raexpTrialBalanceDetailsDepLedDebitYy: FloatInput
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  raexpTrialBalanceDetailsDepLedCreditYy: FloatInput
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  raexpTrialBalanceDetailsGuestLedDebitYy: FloatInput
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  raexpTrialBalanceDetailsGuestLedCreditYy: FloatInput
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  raexpTrialBalanceDetailsPackageLedDebitYy: FloatInput
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  raexpTrialBalanceDetailsPackageLedCreditYy: FloatInput
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  raexpTrialBalanceDetailsArLedDebitYy: FloatInput
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  raexpTrialBalanceDetailsArLedCreditYy: FloatInput
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  raexpTrialBalanceDetailsRevenueYy: FloatInput
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  raexpTrialBalanceDetailsTrxAmountYy: FloatInput
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  raexpTrialBalanceDetailsNetAmountYy: FloatInput
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  raexpTrialBalanceDetailsGrossAmountYy: FloatInput
+  """Total Non-Revenue Amount for the key value of this record."""
+  raexpTrialBalanceDetailsNonRevenueAmt: FloatInput
+  """Total Credit amount of the Inhouse  Ledger for the key value of this record."""
+  raexpTrialBalanceDetailsInhCredit: FloatInput
+  """Total Debit amount of the Inhouse  Ledger for the key value of this record."""
+  raexpTrialBalanceDetailsInhDebit: FloatInput
+  """Internal DB settlement Amount for Invoices Created in A/R excluding Credit Card Compressions."""
+  raexpTrialBalanceDetailsInternalDbPayments: FloatInput
+  """Tax of a package allowance product."""
+  raexpTrialBalanceDetailsPackageLedTax: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX1."""
+  raexpTrialBalanceDetailsTax1Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX2."""
+  raexpTrialBalanceDetailsTax2Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX3."""
+  raexpTrialBalanceDetailsTax3Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX4."""
+  raexpTrialBalanceDetailsTax4Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX5."""
+  raexpTrialBalanceDetailsTax5Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX6."""
+  raexpTrialBalanceDetailsTax6Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX7."""
+  raexpTrialBalanceDetailsTax7Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX8."""
+  raexpTrialBalanceDetailsTax8Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX9."""
+  raexpTrialBalanceDetailsTax9Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX10."""
+  raexpTrialBalanceDetailsTax10Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX1 is attached."""
+  raexpTrialBalanceDetailsNet1Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX2 is attached."""
+  raexpTrialBalanceDetailsNet2Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX3 is attached."""
+  raexpTrialBalanceDetailsNet3Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX4 is attached."""
+  raexpTrialBalanceDetailsNet4Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX5 is attached."""
+  raexpTrialBalanceDetailsNet5Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX6 is attached."""
+  raexpTrialBalanceDetailsNet6Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX7 is attached."""
+  raexpTrialBalanceDetailsNet7Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX8 is attached."""
+  raexpTrialBalanceDetailsNet8Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX9 is attached."""
+  raexpTrialBalanceDetailsNet9Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX10 is attached."""
+  raexpTrialBalanceDetailsNet10Amt: FloatInput
+  """Total debit amount of the Owner Ledger for the key value of this record."""
+  raexpTrialBalanceDetailsOwnerLedDebit: FloatInput
+  """Total credit amount of the Owner Ledger for the key value of this record."""
+  raexpTrialBalanceDetailsOwnerLedCredit: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX11."""
+  raexpTrialBalanceDetailsTax11Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX12."""
+  raexpTrialBalanceDetailsTax12Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX13."""
+  raexpTrialBalanceDetailsTax13Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX14."""
+  raexpTrialBalanceDetailsTax14Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX15."""
+  raexpTrialBalanceDetailsTax15Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX16."""
+  raexpTrialBalanceDetailsTax16Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX17."""
+  raexpTrialBalanceDetailsTax17Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX18."""
+  raexpTrialBalanceDetailsTax18Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX19."""
+  raexpTrialBalanceDetailsTax19Amt: FloatInput
+  """Tax generated by tax transaction codes belonging to tax code TAX20."""
+  raexpTrialBalanceDetailsTax20Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX11 is attached."""
+  raexpTrialBalanceDetailsNet11Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX12 is attached."""
+  raexpTrialBalanceDetailsNet12Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX13 is attached."""
+  raexpTrialBalanceDetailsNet13Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX14 is attached."""
+  raexpTrialBalanceDetailsNet14Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX15 is attached."""
+  raexpTrialBalanceDetailsNet15Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX16 is attached."""
+  raexpTrialBalanceDetailsNet16Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX17 is attached."""
+  raexpTrialBalanceDetailsNet17Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX18 is attached."""
+  raexpTrialBalanceDetailsNet18Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX19 is attached."""
+  raexpTrialBalanceDetailsNet19Amt: FloatInput
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX20 is attached."""
+  raexpTrialBalanceDetailsNet20Amt: FloatInput
+  """Deposit ledger debit of consumption records from Deposit Folios."""
+  raexpTrialBalanceDetailsDepFolioDebit: FloatInput
+  """Jrn Flag"""
+  raexpTrialBalanceDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpTrialBalanceDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpTrialBalanceDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpTrialBalanceDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpTrialBalanceDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpTrialBalanceDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpTrialBalanceDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpTrialBalanceDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpTrialBalanceDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpTrialBalanceDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpTrialBalanceDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpTrialBalanceDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpTrialBalanceDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpTrialBalanceDetailsDeletedFlag: StringInput
+  """C Ar Led Credit"""
+  raexpTrialBalanceDetailsCArLedCredit: FloatInput
+  """C Ar Led Credit Mm"""
+  raexpTrialBalanceDetailsCArLedCreditMm: FloatInput
+  """C Ar Led Credit Yy"""
+  raexpTrialBalanceDetailsCArLedCreditYy: FloatInput
+  """C Ar Led Debit"""
+  raexpTrialBalanceDetailsCArLedDebit: FloatInput
+  """C Ar Led Debit Mm"""
+  raexpTrialBalanceDetailsCArLedDebitMm: FloatInput
+  """C Ar Led Debit Yy"""
+  raexpTrialBalanceDetailsCArLedDebitYy: FloatInput
+  """C Dep Folio Debit"""
+  raexpTrialBalanceDetailsCDepFolioDebit: FloatInput
+  """C Dep Led Credit"""
+  raexpTrialBalanceDetailsCDepLedCredit: FloatInput
+  """C Dep Led Credit Mm"""
+  raexpTrialBalanceDetailsCDepLedCreditMm: FloatInput
+  """C Dep Led Credit Yy"""
+  raexpTrialBalanceDetailsCDepLedCreditYy: FloatInput
+  """C Dep Led Debit"""
+  raexpTrialBalanceDetailsCDepLedDebit: FloatInput
+  """C Dep Led Debit Mm"""
+  raexpTrialBalanceDetailsCDepLedDebitMm: FloatInput
+  """C Dep Led Debit Yy"""
+  raexpTrialBalanceDetailsCDepLedDebitYy: FloatInput
+  """C Gross Amount"""
+  raexpTrialBalanceDetailsCGrossAmount: FloatInput
+  """C Gross Amount Mm"""
+  raexpTrialBalanceDetailsCGrossAmountMm: FloatInput
+  """C Gross Amount Yy"""
+  raexpTrialBalanceDetailsCGrossAmountYy: FloatInput
+  """C Guest Led Credit"""
+  raexpTrialBalanceDetailsCGuestLedCredit: FloatInput
+  """C Guest Led Credit Mm"""
+  raexpTrialBalanceDetailsCGuestLedCreditMm: FloatInput
+  """C Guest Led Credit Yy"""
+  raexpTrialBalanceDetailsCGuestLedCreditYy: FloatInput
+  """C Guest Led Debit"""
+  raexpTrialBalanceDetailsCGuestLedDebit: FloatInput
+  """C Guest Led Debit Mm"""
+  raexpTrialBalanceDetailsCGuestLedDebitMm: FloatInput
+  """C Guest Led Debit Yy"""
+  raexpTrialBalanceDetailsCGuestLedDebitYy: FloatInput
+  """C Inh Credit"""
+  raexpTrialBalanceDetailsCInhCredit: FloatInput
+  """C Inh Debit"""
+  raexpTrialBalanceDetailsCInhDebit: FloatInput
+  """C Internal Db Payments"""
+  raexpTrialBalanceDetailsCInternalDbPayments: FloatInput
+  """C Net10 Amt"""
+  raexpTrialBalanceDetailsCNet10Amt: FloatInput
+  """C Net11 Amt"""
+  raexpTrialBalanceDetailsCNet11Amt: FloatInput
+  """C Net12 Amt"""
+  raexpTrialBalanceDetailsCNet12Amt: FloatInput
+  """C Net13 Amt"""
+  raexpTrialBalanceDetailsCNet13Amt: FloatInput
+  """C Net14 Amt"""
+  raexpTrialBalanceDetailsCNet14Amt: FloatInput
+  """C Net15 Amt"""
+  raexpTrialBalanceDetailsCNet15Amt: FloatInput
+  """C Net16 Amt"""
+  raexpTrialBalanceDetailsCNet16Amt: FloatInput
+  """C Net17 Amt"""
+  raexpTrialBalanceDetailsCNet17Amt: FloatInput
+  """C Net18 Amt"""
+  raexpTrialBalanceDetailsCNet18Amt: FloatInput
+  """C Net19 Amt"""
+  raexpTrialBalanceDetailsCNet19Amt: FloatInput
+  """C Net1 Amt"""
+  raexpTrialBalanceDetailsCNet1Amt: FloatInput
+  """C Net20 Amt"""
+  raexpTrialBalanceDetailsCNet20Amt: FloatInput
+  """C Net2 Amt"""
+  raexpTrialBalanceDetailsCNet2Amt: FloatInput
+  """C Net3 Amt"""
+  raexpTrialBalanceDetailsCNet3Amt: FloatInput
+  """C Net4 Amt"""
+  raexpTrialBalanceDetailsCNet4Amt: FloatInput
+  """C Net5 Amt"""
+  raexpTrialBalanceDetailsCNet5Amt: FloatInput
+  """C Net6 Amt"""
+  raexpTrialBalanceDetailsCNet6Amt: FloatInput
+  """C Net7 Amt"""
+  raexpTrialBalanceDetailsCNet7Amt: FloatInput
+  """C Net8 Amt"""
+  raexpTrialBalanceDetailsCNet8Amt: FloatInput
+  """C Net9 Amt"""
+  raexpTrialBalanceDetailsCNet9Amt: FloatInput
+  """C Net Amount"""
+  raexpTrialBalanceDetailsCNetAmount: FloatInput
+  """C Net Amount Mm"""
+  raexpTrialBalanceDetailsCNetAmountMm: FloatInput
+  """C Net Amount Yy"""
+  raexpTrialBalanceDetailsCNetAmountYy: FloatInput
+  """C Non Revenue Amt"""
+  raexpTrialBalanceDetailsCNonRevenueAmt: FloatInput
+  """C Owner Led Credit"""
+  raexpTrialBalanceDetailsCOwnerLedCredit: FloatInput
+  """C Owner Led Debit"""
+  raexpTrialBalanceDetailsCOwnerLedDebit: FloatInput
+  """C Package Led Credit"""
+  raexpTrialBalanceDetailsCPackageLedCredit: FloatInput
+  """C Package Led Credit Mm"""
+  raexpTrialBalanceDetailsCPackageLedCreditMm: FloatInput
+  """C Package Led Credit Yy"""
+  raexpTrialBalanceDetailsCPackageLedCreditYy: FloatInput
+  """C Package Led Debit"""
+  raexpTrialBalanceDetailsCPackageLedDebit: FloatInput
+  """C Package Led Debit Mm"""
+  raexpTrialBalanceDetailsCPackageLedDebitMm: FloatInput
+  """C Package Led Debit Yy"""
+  raexpTrialBalanceDetailsCPackageLedDebitYy: FloatInput
+  """C Package Led Tax"""
+  raexpTrialBalanceDetailsCPackageLedTax: FloatInput
+  """C Revenue"""
+  raexpTrialBalanceDetailsCRevenue: FloatInput
+  """C Revenue Mm"""
+  raexpTrialBalanceDetailsCRevenueMm: FloatInput
+  """C Revenue Yy"""
+  raexpTrialBalanceDetailsCRevenueYy: FloatInput
+  """C Tax10 Amt"""
+  raexpTrialBalanceDetailsCTax10Amt: FloatInput
+  """C Tax11 Amt"""
+  raexpTrialBalanceDetailsCTax11Amt: FloatInput
+  """C Tax12 Amt"""
+  raexpTrialBalanceDetailsCTax12Amt: FloatInput
+  """C Tax13 Amt"""
+  raexpTrialBalanceDetailsCTax13Amt: FloatInput
+  """C Tax14 Amt"""
+  raexpTrialBalanceDetailsCTax14Amt: FloatInput
+  """C Tax15 Amt"""
+  raexpTrialBalanceDetailsCTax15Amt: FloatInput
+  """C Tax16 Amt"""
+  raexpTrialBalanceDetailsCTax16Amt: FloatInput
+  """C Tax17 Amt"""
+  raexpTrialBalanceDetailsCTax17Amt: FloatInput
+  """C Tax18 Amt"""
+  raexpTrialBalanceDetailsCTax18Amt: FloatInput
+  """C Tax19 Amt"""
+  raexpTrialBalanceDetailsCTax19Amt: FloatInput
+  """C Tax1 Amt"""
+  raexpTrialBalanceDetailsCTax1Amt: FloatInput
+  """C Tax20 Amt"""
+  raexpTrialBalanceDetailsCTax20Amt: FloatInput
+  """C Tax2 Amt"""
+  raexpTrialBalanceDetailsCTax2Amt: FloatInput
+  """C Tax3 Amt"""
+  raexpTrialBalanceDetailsCTax3Amt: FloatInput
+  """C Tax4 Amt"""
+  raexpTrialBalanceDetailsCTax4Amt: FloatInput
+  """C Tax5 Amt"""
+  raexpTrialBalanceDetailsCTax5Amt: FloatInput
+  """C Tax6 Amt"""
+  raexpTrialBalanceDetailsCTax6Amt: FloatInput
+  """C Tax7 Amt"""
+  raexpTrialBalanceDetailsCTax7Amt: FloatInput
+  """C Tax8 Amt"""
+  raexpTrialBalanceDetailsCTax8Amt: FloatInput
+  """C Tax9 Amt"""
+  raexpTrialBalanceDetailsCTax9Amt: FloatInput
+  """C Trx Amount"""
+  raexpTrialBalanceDetailsCTrxAmount: FloatInput
+  """C Trx Amount Mm"""
+  raexpTrialBalanceDetailsCTrxAmountMm: FloatInput
+  """C Trx Amount Yy"""
+  raexpTrialBalanceDetailsCTrxAmountYy: FloatInput
+  """C Xchange Date"""
+  raexpTrialBalanceDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpTrialBalanceDetailsCXchangeRate: FloatInput
+  """Chain Code"""
+  raexpTrialBalanceDetailsChainCode: StringInput                        @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Trial Balance"""
+  tableTrialBalance(input: TableTrialBalanceQueryArgumentsType! async: Boolean): [TableTrialBalanceType]
+}
+type TableTrialBalanceType {
+  """Table-Trial Balance"""
+  trialBalanceTableDetails: TableTrialBalanceTrialBalanceTableDetailsType
+  tableTrialBalanceRecordCount: Int
+  asyncJobId: String
+}
+type TableTrialBalanceTrialBalanceTableDetailsType {
+  """The property that the record belongs to."""
+  resort: String
+  """Description of the Transaction Code to which this record applies."""
+  description: String
+  """The Transaction Date to which this record applies. Part of Primary key."""
+  trxDate: Date
+  """Room Class to which this record applies. Part of primary key."""
+  roomClass: String
+  """Transaction Code to which this record applies. Part of primary key."""
+  trxCode: String
+  """Total Debit amount of the Deposit Ledger for the key value of this record."""
+  depLedDebit: Float
+  """Total Credit amount of the Deposit Ledger for the key value of this record."""
+  depLedCredit: Float
+  """Total Debit amount of the Guest Ledger for the key value of this record."""
+  guestLedDebit: Float
+  """Total Credit amount of the Guest Ledger for the key value of this record."""
+  guestLedCredit: Float
+  """Total Debit amount of the Package  Ledger for the key value of this record."""
+  packageLedDebit: Float
+  """Total Credit amount of the Package  Ledger for the key value of this record."""
+  packageLedCredit: Float
+  """Total Debit amount of the A/R Ledger for the key value of this record."""
+  arLedDebit: Float
+  """Total Credit amount of the A/R Ledger for the key value of this record."""
+  arLedCredit: Float
+  """Total Revenue amount  for the key value of this record."""
+  revenue: Float
+  """Total Transaction amount  for the key value of this record."""
+  trxAmount: Float
+  """Total Net amount  for the key value of this record."""
+  netAmount: Float
+  """Total Gross amount  for the key value of this record."""
+  grossAmount: Float
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  depLedDebitMm: Float
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  depLedCreditMm: Float
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  guestLedDebitMm: Float
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  guestLedCreditMm: Float
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  packageLedDebitMm: Float
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  packageLedCreditMm: Float
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  arLedDebitMm: Float
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  arLedCreditMm: Float
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  revenueMm: Float
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  trxAmountMm: Float
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  netAmountMm: Float
+  """Month-to-Date value of the corresponding field in this table without the _MM suffix."""
+  grossAmountMm: Float
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  depLedDebitYy: Float
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  depLedCreditYy: Float
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  guestLedDebitYy: Float
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  guestLedCreditYy: Float
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  packageLedDebitYy: Float
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  packageLedCreditYy: Float
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  arLedDebitYy: Float
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  arLedCreditYy: Float
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  revenueYy: Float
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  trxAmountYy: Float
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  netAmountYy: Float
+  """Year-to-Date value of the corresponding field in this table without the _YY suffix."""
+  grossAmountYy: Float
+  """Total Non-Revenue Amount for the key value of this record."""
+  nonRevenueAmt: Float
+  """Total Credit amount of the Inhouse  Ledger for the key value of this record."""
+  inhCredit: Float
+  """Total Debit amount of the Inhouse  Ledger for the key value of this record."""
+  inhDebit: Float
+  """Internal DB settlement Amount for Invoices Created in A/R excluding Credit Card Compressions."""
+  internalDbPayments: Float
+  """Tax of a package allowance product."""
+  packageLedTax: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX1."""
+  tax1Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX2."""
+  tax2Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX3."""
+  tax3Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX4."""
+  tax4Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX5."""
+  tax5Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX6."""
+  tax6Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX7."""
+  tax7Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX8."""
+  tax8Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX9."""
+  tax9Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX10."""
+  tax10Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX1 is attached."""
+  net1Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX2 is attached."""
+  net2Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX3 is attached."""
+  net3Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX4 is attached."""
+  net4Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX5 is attached."""
+  net5Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX6 is attached."""
+  net6Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX7 is attached."""
+  net7Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX8 is attached."""
+  net8Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX9 is attached."""
+  net9Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX10 is attached."""
+  net10Amt: Float
+  """Total debit amount of the Owner Ledger for the key value of this record."""
+  ownerLedDebit: Float
+  """Total credit amount of the Owner Ledger for the key value of this record."""
+  ownerLedCredit: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX11."""
+  tax11Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX12."""
+  tax12Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX13."""
+  tax13Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX14."""
+  tax14Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX15."""
+  tax15Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX16."""
+  tax16Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX17."""
+  tax17Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX18."""
+  tax18Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX19."""
+  tax19Amt: Float
+  """Tax generated by tax transaction codes belonging to tax code TAX20."""
+  tax20Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX11 is attached."""
+  net11Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX12 is attached."""
+  net12Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX13 is attached."""
+  net13Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX14 is attached."""
+  net14Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX15 is attached."""
+  net15Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX16 is attached."""
+  net16Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX17 is attached."""
+  net17Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX18 is attached."""
+  net18Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX19 is attached."""
+  net19Amt: Float
+  """Net revenue generated by transaction codes to which a tax transaction code of tax type TAX20 is attached."""
+  net20Amt: Float
+  """Deposit ledger debit of consumption records from Deposit Folios."""
+  depFolioDebit: Float
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Ar Led Credit"""
+  cArLedCredit: Float
+  """C Ar Led Credit Mm"""
+  cArLedCreditMm: Float
+  """C Ar Led Credit Yy"""
+  cArLedCreditYy: Float
+  """C Ar Led Debit"""
+  cArLedDebit: Float
+  """C Ar Led Debit Mm"""
+  cArLedDebitMm: Float
+  """C Ar Led Debit Yy"""
+  cArLedDebitYy: Float
+  """C Dep Folio Debit"""
+  cDepFolioDebit: Float
+  """C Dep Led Credit"""
+  cDepLedCredit: Float
+  """C Dep Led Credit Mm"""
+  cDepLedCreditMm: Float
+  """C Dep Led Credit Yy"""
+  cDepLedCreditYy: Float
+  """C Dep Led Debit"""
+  cDepLedDebit: Float
+  """C Dep Led Debit Mm"""
+  cDepLedDebitMm: Float
+  """C Dep Led Debit Yy"""
+  cDepLedDebitYy: Float
+  """C Gross Amount"""
+  cGrossAmount: Float
+  """C Gross Amount Mm"""
+  cGrossAmountMm: Float
+  """C Gross Amount Yy"""
+  cGrossAmountYy: Float
+  """C Guest Led Credit"""
+  cGuestLedCredit: Float
+  """C Guest Led Credit Mm"""
+  cGuestLedCreditMm: Float
+  """C Guest Led Credit Yy"""
+  cGuestLedCreditYy: Float
+  """C Guest Led Debit"""
+  cGuestLedDebit: Float
+  """C Guest Led Debit Mm"""
+  cGuestLedDebitMm: Float
+  """C Guest Led Debit Yy"""
+  cGuestLedDebitYy: Float
+  """C Inh Credit"""
+  cInhCredit: Float
+  """C Inh Debit"""
+  cInhDebit: Float
+  """C Internal Db Payments"""
+  cInternalDbPayments: Float
+  """C Net10 Amt"""
+  cNet10Amt: Float
+  """C Net11 Amt"""
+  cNet11Amt: Float
+  """C Net12 Amt"""
+  cNet12Amt: Float
+  """C Net13 Amt"""
+  cNet13Amt: Float
+  """C Net14 Amt"""
+  cNet14Amt: Float
+  """C Net15 Amt"""
+  cNet15Amt: Float
+  """C Net16 Amt"""
+  cNet16Amt: Float
+  """C Net17 Amt"""
+  cNet17Amt: Float
+  """C Net18 Amt"""
+  cNet18Amt: Float
+  """C Net19 Amt"""
+  cNet19Amt: Float
+  """C Net1 Amt"""
+  cNet1Amt: Float
+  """C Net20 Amt"""
+  cNet20Amt: Float
+  """C Net2 Amt"""
+  cNet2Amt: Float
+  """C Net3 Amt"""
+  cNet3Amt: Float
+  """C Net4 Amt"""
+  cNet4Amt: Float
+  """C Net5 Amt"""
+  cNet5Amt: Float
+  """C Net6 Amt"""
+  cNet6Amt: Float
+  """C Net7 Amt"""
+  cNet7Amt: Float
+  """C Net8 Amt"""
+  cNet8Amt: Float
+  """C Net9 Amt"""
+  cNet9Amt: Float
+  """C Net Amount"""
+  cNetAmount: Float
+  """C Net Amount Mm"""
+  cNetAmountMm: Float
+  """C Net Amount Yy"""
+  cNetAmountYy: Float
+  """C Non Revenue Amt"""
+  cNonRevenueAmt: Float
+  """C Owner Led Credit"""
+  cOwnerLedCredit: Float
+  """C Owner Led Debit"""
+  cOwnerLedDebit: Float
+  """C Package Led Credit"""
+  cPackageLedCredit: Float
+  """C Package Led Credit Mm"""
+  cPackageLedCreditMm: Float
+  """C Package Led Credit Yy"""
+  cPackageLedCreditYy: Float
+  """C Package Led Debit"""
+  cPackageLedDebit: Float
+  """C Package Led Debit Mm"""
+  cPackageLedDebitMm: Float
+  """C Package Led Debit Yy"""
+  cPackageLedDebitYy: Float
+  """C Package Led Tax"""
+  cPackageLedTax: Float
+  """C Revenue"""
+  cRevenue: Float
+  """C Revenue Mm"""
+  cRevenueMm: Float
+  """C Revenue Yy"""
+  cRevenueYy: Float
+  """C Tax10 Amt"""
+  cTax10Amt: Float
+  """C Tax11 Amt"""
+  cTax11Amt: Float
+  """C Tax12 Amt"""
+  cTax12Amt: Float
+  """C Tax13 Amt"""
+  cTax13Amt: Float
+  """C Tax14 Amt"""
+  cTax14Amt: Float
+  """C Tax15 Amt"""
+  cTax15Amt: Float
+  """C Tax16 Amt"""
+  cTax16Amt: Float
+  """C Tax17 Amt"""
+  cTax17Amt: Float
+  """C Tax18 Amt"""
+  cTax18Amt: Float
+  """C Tax19 Amt"""
+  cTax19Amt: Float
+  """C Tax1 Amt"""
+  cTax1Amt: Float
+  """C Tax20 Amt"""
+  cTax20Amt: Float
+  """C Tax2 Amt"""
+  cTax2Amt: Float
+  """C Tax3 Amt"""
+  cTax3Amt: Float
+  """C Tax4 Amt"""
+  cTax4Amt: Float
+  """C Tax5 Amt"""
+  cTax5Amt: Float
+  """C Tax6 Amt"""
+  cTax6Amt: Float
+  """C Tax7 Amt"""
+  cTax7Amt: Float
+  """C Tax8 Amt"""
+  cTax8Amt: Float
+  """C Tax9 Amt"""
+  cTax9Amt: Float
+  """C Trx Amount"""
+  cTrxAmount: Float
+  """C Trx Amount Mm"""
+  cTrxAmountMm: Float
+  """C Trx Amount Yy"""
+  cTrxAmountYy: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Chain Code"""
+  chainCode: String
+}

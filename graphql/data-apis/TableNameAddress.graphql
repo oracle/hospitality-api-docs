@@ -1,0 +1,303 @@
+
+# title : OPERA Cloud RnA TableNameAddress GraphQL API,
+# description : GraphQL API to cater for Table-Name Address.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpNameAddressDetailsChainCode 
+# Pair - [2] 
+# 		 - raexpNameAddressDetailsAddressId 
+# 		 - raexpNameAddressDetailsCity 
+# 		 - raexpNameAddressDetailsCountry 
+# 		 - raexpNameAddressDetailsInactiveDate 
+# 		 - raexpNameAddressDetailsNameId 
+# 		 - raexpNameAddressDetailsPrimaryYn 
+
+input TableNameAddressQueryArgumentsType {
+  """The primary key for this table."""
+  raexpNameAddressDetailsAddressId: FloatInput                          @conditionalInputPair(pair: 2)
+  """The reference to the NAME record that owns this address."""
+  raexpNameAddressDetailsNameId: FloatInput                             @conditionalInputPair(pair: 2)
+  """The type of address."""
+  raexpNameAddressDetailsAddressType: StringInput
+  """The date the record was created"""
+  raexpNameAddressDetailsInsertDate: DateTimeInput
+  """The user that created the record"""
+  raexpNameAddressDetailsInsertUser: FloatInput
+  """The date the record was modified"""
+  raexpNameAddressDetailsUpdateDate: DateTimeInput
+  """The user that modified the record"""
+  raexpNameAddressDetailsUpdateUser: FloatInput
+  """Not used."""
+  raexpNameAddressDetailsBeginDate: DateInput
+  """Not used."""
+  raexpNameAddressDetailsEndDate: DateInput
+  """The first line of street address."""
+  raexpNameAddressDetailsAddress1: StringInput
+  """The second line of street address."""
+  raexpNameAddressDetailsAddress2: StringInput
+  """The third line of street address."""
+  raexpNameAddressDetailsAddress3: StringInput
+  """The fourth line of street address."""
+  raexpNameAddressDetailsAddress4: StringInput
+  """The city for this address."""
+  raexpNameAddressDetailsCity: StringInput                              @conditionalInputPair(pair: 2)
+  """Country ."""
+  raexpNameAddressDetailsCountry: StringInput                           @conditionalInputPair(pair: 2)
+  """Province."""
+  raexpNameAddressDetailsProvince: StringInput
+  """The state of this address."""
+  raexpNameAddressDetailsState: StringInput
+  """The postal code of this address."""
+  raexpNameAddressDetailsZipCode: StringInput
+  """The date the record was marked as inactive"""
+  raexpNameAddressDetailsInactiveDate: DateTimeInput                    @conditionalInputPair(pair: 2)
+  """Profile having Multiple Addresses Need to have one Primary Address for each Type."""
+  raexpNameAddressDetailsPrimaryYn: StringInput                         @conditionalInputPair(pair: 2)
+  """Not used."""
+  raexpNameAddressDetailsForeignCountry: StringInput
+  """Not used."""
+  raexpNameAddressDetailsInCareOf: StringInput
+  """City Extension mainly used for UK addresses."""
+  raexpNameAddressDetailsCityExt: StringInput
+  """Code to synchronize with Laptop. (not used)"""
+  raexpNameAddressDetailsLaptopChange: FloatInput
+  """Language Code"""
+  raexpNameAddressDetailsLanguageCode: StringInput
+  """Status of Address Cleansing. Null = Record is not cleansed. C = Cleansed. F = Failure."""
+  raexpNameAddressDetailsCleansedStatus: StringInput
+  """The Timestamp when this record was cleansed."""
+  raexpNameAddressDetailsCleansedDatetime: DateInput
+  """The error message why this record was not cleansed."""
+  raexpNameAddressDetailsCleansedErrormsg: StringInput
+  """Validation Status as returned by the Address Cleansing System."""
+  raexpNameAddressDetailsCleansedValidationstatus: StringInput
+  """Specifies how the address elements match with the postal reference data."""
+  raexpNameAddressDetailsCleansedMatchstatus: StringInput
+  """The postal barcode for the address."""
+  raexpNameAddressDetailsBarcode: StringInput
+  """Last property that updated this record."""
+  raexpNameAddressDetailsLastUpdatedResort: StringInput
+  """The Chain code of the chain for which this record belongs to."""
+  raexpNameAddressDetailsChainCode: StringInput                         @conditionalInputPair(pair: 1)
+  """Jrn Flag"""
+  raexpNameAddressDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpNameAddressDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpNameAddressDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpNameAddressDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpNameAddressDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpNameAddressDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpNameAddressDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpNameAddressDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpNameAddressDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpNameAddressDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpNameAddressDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpNameAddressDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpNameAddressDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpNameAddressDetailsDeletedFlag: StringInput
+  """The Municipality Code of this address."""
+  raexpNameAddressDetailsMunicipalityCode: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Name Address"""
+  tableNameAddress(input: TableNameAddressQueryArgumentsType! async: Boolean): [TableNameAddressType]
+}
+type TableNameAddressType {
+  """Table-Name Address"""
+  nameAddressDetails: TableNameAddressNameAddressDetailsType
+  tableNameAddressRecordCount: Int
+  asyncJobId: String
+}
+type TableNameAddressNameAddressDetailsType {
+  """The primary key for this table."""
+  addressId: Float
+  """The reference to the NAME record that owns this address."""
+  nameId: Float
+  """The type of address."""
+  addressType: String
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """Not used."""
+  beginDate: Date
+  """Not used."""
+  endDate: Date
+  """The first line of street address."""
+  address1: String
+  """The second line of street address."""
+  address2: String
+  """The third line of street address."""
+  address3: String
+  """The fourth line of street address."""
+  address4: String
+  """The city for this address."""
+  city: String
+  """Country ."""
+  country: String
+  """Province."""
+  province: String
+  """The state of this address."""
+  state: String
+  """The postal code of this address."""
+  zipCode: String
+  """The date the record was marked as inactive"""
+  inactiveDateAndTime: DateTime
+  """Profile having Multiple Addresses Need to have one Primary Address for each Type."""
+  primaryYn: String
+  """Not used."""
+  foreignCountry: String
+  """Not used."""
+  inCareOf: String
+  """City Extension mainly used for UK addresses."""
+  cityExt: String
+  """Code to synchronize with Laptop. (not used)"""
+  laptopChange: Float
+  """Language Code"""
+  languageCode: String
+  """Status of Address Cleansing. Null = Record is not cleansed. C = Cleansed. F = Failure."""
+  cleansedStatus: String
+  """The Timestamp when this record was cleansed."""
+  cleansedDatetime: Date
+  """The error message why this record was not cleansed."""
+  cleansedErrormsg: String
+  """Validation Status as returned by the Address Cleansing System."""
+  cleansedValidationstatus: String
+  """Specifies how the address elements match with the postal reference data."""
+  cleansedMatchstatus: String
+  """The postal barcode for the address."""
+  barcode: String
+  """Last property that updated this record."""
+  lastUpdatedResort: String
+  """The Chain code of the chain for which this record belongs to."""
+  chainCode: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """The Municipality Code of this address."""
+  municipalityCode: String
+}

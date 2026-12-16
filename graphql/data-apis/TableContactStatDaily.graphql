@@ -1,0 +1,410 @@
+
+# title : OPERA Cloud RnA TableContactStatDaily GraphQL API,
+# description : GraphQL API to cater for Table-Contact Stat Daily.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpContactStatDailyDetailsChainCode 
+# 		 - raexpContactStatDailyDetailsResort 
+# Pair - [2] 
+# 		 - raexpContactStatDailyDetailsBlockYn 
+# 		 - raexpContactStatDailyDetailsBusinessDate 
+# 		 - raexpContactStatDailyDetailsNameId 
+# 		 - raexpContactStatDailyDetailsRoomType 
+
+input TableContactStatDailyQueryArgumentsType {
+  """The property that the record belongs to"""
+  raexpContactStatDailyDetailsResort: StringInput                       @conditionalInputPair(pair: 1)
+  """The Business Date for which the current record applies. Part of Primary Key."""
+  raexpContactStatDailyDetailsBusinessDate: DateInput                   @conditionalInputPair(pair: 2)
+  """The system-generated Internal numeric ID that corresponds to theContact for which the current record applies. Part of Primary Key."""
+  raexpContactStatDailyDetailsNameId: FloatInput                        @conditionalInputPair(pair: 2)
+  """The Room Category to which the current record applies. Part of Primary Key."""
+  raexpContactStatDailyDetailsRoomType: StringInput                     @conditionalInputPair(pair: 2)
+  """Number of Occupied rooms for the current record's key value."""
+  raexpContactStatDailyDetailsNoOfDefinitieRooms: FloatInput
+  """Number of Guests ( Adults + Children ) for the current record's key value excluding Canceled/No-Show Reservations."""
+  raexpContactStatDailyDetailsNoOfGuests: FloatInput
+  """Number of Rooms occupied by one (and only one) guest for the current record's key value."""
+  raexpContactStatDailyDetailsSingleOccupancy: FloatInput
+  """Number of Rooms occupied by more than one guest for the current record's key value."""
+  raexpContactStatDailyDetailsMultipleOccupancy: FloatInput
+  """Total Revenue Amount for the current record's key value."""
+  raexpContactStatDailyDetailsTotalRevenue: FloatInput
+  """Total Room Revenue Amount for the current record's key value."""
+  raexpContactStatDailyDetailsTotalRoomRevenue: FloatInput
+  """Total Food/Beverage Revenue Amount for the current record's key value."""
+  raexpContactStatDailyDetailsTotalFBRevenue: FloatInput
+  """Total of All Revenue for the current record's key value that does not fall under Room/Food/Beverage category."""
+  raexpContactStatDailyDetailsTotalOtherRevenue: FloatInput
+  """Total Revenue earned through Packages for the current record's key value."""
+  raexpContactStatDailyDetailsTotalPackageRevenue: FloatInput
+  """Total Room Revenue earned through Packages for the current record's key value."""
+  raexpContactStatDailyDetailsTotalPackageRoomRevenue: FloatInput
+  """Total Food/Beverage Revenue earned through Packages for the current record's key value."""
+  raexpContactStatDailyDetailsTotalPackageFBRevenue: FloatInput
+  """Total  Revenue earned through Packages for the current record's key value that cannot be categorized as Room/Food/Beverage revenue."""
+  raexpContactStatDailyDetailsTotalPackageOtherRevenue: FloatInput
+  """Total Tax amount for the current record's key value."""
+  raexpContactStatDailyDetailsTotalTax: FloatInput
+  """Total Tax amount earned through Room Charges for the current record's key value."""
+  raexpContactStatDailyDetailsTotalRoomTax: FloatInput
+  """Total Tax amount earned through Food/Beverage charges for the current record's key value."""
+  raexpContactStatDailyDetailsTotalFBTax: FloatInput
+  """Total Tax amount earned through any charge other than Room/Food/Beverage charge for the current record's key value."""
+  raexpContactStatDailyDetailsTotalOtherTax: FloatInput
+  """Total number of rooms with Day-Use reservations for the current record's key value excluding canceled/no-show reservations."""
+  raexpContactStatDailyDetailsDayUseRooms: FloatInput
+  """Total number of persons ( Adults + Children ) with Day-Use reservations for the current record's key value excluding Canceled/No-Show Reservations."""
+  raexpContactStatDailyDetailsDayUsePersons: FloatInput
+  """Total number of rooms for which the reserved guest did not show up on the arrival date for the current record's key value."""
+  raexpContactStatDailyDetailsNoShowRooms: FloatInput
+  """Total number of persons ( Adults + Children ) who did not show up on the arrival date for the current record's key value."""
+  raexpContactStatDailyDetailsNoShowPersons: FloatInput
+  """Total number of rooms for which the reservation was canceled by the guest for the current record's key value."""
+  raexpContactStatDailyDetailsCancelRomms: FloatInput
+  """Number of cribs"""
+  raexpContactStatDailyDetailsCribs: FloatInput
+  """Number of extra beds"""
+  raexpContactStatDailyDetailsExtraBeds: FloatInput
+  """Maximum value of the Block ID of all the reservations with the current record's key value."""
+  raexpContactStatDailyDetailsAllotmentHeaderId: FloatInput
+  """Total number of Nights considering all reservations with the current record's key value  excluding No-Shows and Cancellations."""
+  raexpContactStatDailyDetailsNights: FloatInput
+  """Total number of Arrivals ( Check-In of the day ) considering all reservations with the current record's key value excluding No-Shows and Cancellations."""
+  raexpContactStatDailyDetailsArrivals: FloatInput
+  """Total number of Stays considering all reservations with the current record's key value excluding No-Shows / Cancels."""
+  raexpContactStatDailyDetailsNoOfStays: FloatInput
+  """Total Non Revenue"""
+  raexpContactStatDailyDetailsTotalNonRevenue: FloatInput
+  """Total Package Non Revenue"""
+  raexpContactStatDailyDetailsTotalPackageNonRevenue: FloatInput
+  """Total Non Revenue Tax"""
+  raexpContactStatDailyDetailsTotalNonRevenueTax: FloatInput
+  """Number of Room Nights"""
+  raexpContactStatDailyDetailsReservationNights: FloatInput
+  """Number of Arrivals"""
+  raexpContactStatDailyDetailsReservationArrivals: FloatInput
+  """Number of Stays"""
+  raexpContactStatDailyDetailsReservationNoOfStays: FloatInput
+  """Number of Day Use Reservations"""
+  raexpContactStatDailyDetailsDayUseReservations: FloatInput
+  """Number of cancelled Reservations"""
+  raexpContactStatDailyDetailsCancelledReservations: FloatInput
+  """Number of No Show Reservations"""
+  raexpContactStatDailyDetailsNoShowReservations: FloatInput
+  """Determines if the record belongs to a block or individual reservation."""
+  raexpContactStatDailyDetailsBlockYn: StringInput                      @conditionalInputPair(pair: 2)
+  """Central Currency Code used for currency conversion."""
+  raexpContactStatDailyDetailsCentralCurrencyCode: StringInput
+  """Exchange Rate between Central and Property Currency."""
+  raexpContactStatDailyDetailsCentralExchangeRate: FloatInput
+  """Jrn Flag"""
+  raexpContactStatDailyDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpContactStatDailyDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpContactStatDailyDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpContactStatDailyDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpContactStatDailyDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpContactStatDailyDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpContactStatDailyDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpContactStatDailyDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpContactStatDailyDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpContactStatDailyDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpContactStatDailyDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpContactStatDailyDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpContactStatDailyDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpContactStatDailyDetailsDeletedFlag: StringInput
+  """C Total F B Revenue"""
+  raexpContactStatDailyDetailsCTotalFBRevenue: FloatInput
+  """C Total F B Tax"""
+  raexpContactStatDailyDetailsCTotalFBTax: FloatInput
+  """C Total Non Revenue"""
+  raexpContactStatDailyDetailsCTotalNonRevenue: FloatInput
+  """C Total Non Revenue Tax"""
+  raexpContactStatDailyDetailsCTotalNonRevenueTax: FloatInput
+  """C Total Other Revenue"""
+  raexpContactStatDailyDetailsCTotalOtherRevenue: FloatInput
+  """C Total Other Tax"""
+  raexpContactStatDailyDetailsCTotalOtherTax: FloatInput
+  """C Total Package F B Revenue"""
+  raexpContactStatDailyDetailsCTotalPackageFBRevenue: FloatInput
+  """C Total Package Non Revenue"""
+  raexpContactStatDailyDetailsCTotalPackageNonRevenue: FloatInput
+  """C Total Package Other Revenue"""
+  raexpContactStatDailyDetailsCTotalPackageOtherRevenue: FloatInput
+  """C Total Package Revenue"""
+  raexpContactStatDailyDetailsCTotalPackageRevenue: FloatInput
+  """C Total Package Room Revenue"""
+  raexpContactStatDailyDetailsCTotalPackageRoomRevenue: FloatInput
+  """C Total Revenue"""
+  raexpContactStatDailyDetailsCTotalRevenue: FloatInput
+  """C Total Room Revenue"""
+  raexpContactStatDailyDetailsCTotalRoomRevenue: FloatInput
+  """C Total Room Tax"""
+  raexpContactStatDailyDetailsCTotalRoomTax: FloatInput
+  """C Total Tax"""
+  raexpContactStatDailyDetailsCTotalTax: FloatInput
+  """C Xchange Date"""
+  raexpContactStatDailyDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpContactStatDailyDetailsCXchangeRate: FloatInput
+  """Chain Code"""
+  raexpContactStatDailyDetailsChainCode: StringInput                    @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Contact Stat Daily"""
+  tableContactStatDaily(input: TableContactStatDailyQueryArgumentsType! async: Boolean): [TableContactStatDailyType]
+}
+type TableContactStatDailyType {
+  """Table-Contact Stat Daily"""
+  contactStatDailyDetails: TableContactStatDailyContactStatDailyDetailsType
+  tableContactStatDailyRecordCount: Int
+  asyncJobId: String
+}
+type TableContactStatDailyContactStatDailyDetailsType {
+  """The property that the record belongs to"""
+  resort: String
+  """The Business Date for which the current record applies. Part of Primary Key."""
+  businessDate: Date
+  """The system-generated Internal numeric ID that corresponds to theContact for which the current record applies. Part of Primary Key."""
+  nameId: Float
+  """The Room Category to which the current record applies. Part of Primary Key."""
+  roomType: String
+  """Number of Occupied rooms for the current record's key value."""
+  noOfDefinitieRooms: Float
+  """Number of Guests ( Adults + Children ) for the current record's key value excluding Canceled/No-Show Reservations."""
+  noOfGuests: Float
+  """Number of Rooms occupied by one (and only one) guest for the current record's key value."""
+  singleOccupancy: Float
+  """Number of Rooms occupied by more than one guest for the current record's key value."""
+  multipleOccupancy: Float
+  """Total Revenue Amount for the current record's key value."""
+  totalRevenue: Float
+  """Total Room Revenue Amount for the current record's key value."""
+  totalRoomRevenue: Float
+  """Total Food/Beverage Revenue Amount for the current record's key value."""
+  totalFBRevenue: Float
+  """Total of All Revenue for the current record's key value that does not fall under Room/Food/Beverage category."""
+  totalOtherRevenue: Float
+  """Total Revenue earned through Packages for the current record's key value."""
+  totalPackageRevenue: Float
+  """Total Room Revenue earned through Packages for the current record's key value."""
+  totalPackageRoomRevenue: Float
+  """Total Food/Beverage Revenue earned through Packages for the current record's key value."""
+  totalPackageFBRevenue: Float
+  """Total  Revenue earned through Packages for the current record's key value that cannot be categorized as Room/Food/Beverage revenue."""
+  totalPackageOtherRevenue: Float
+  """Total Tax amount for the current record's key value."""
+  totalTax: Float
+  """Total Tax amount earned through Room Charges for the current record's key value."""
+  totalRoomTax: Float
+  """Total Tax amount earned through Food/Beverage charges for the current record's key value."""
+  totalFBTax: Float
+  """Total Tax amount earned through any charge other than Room/Food/Beverage charge for the current record's key value."""
+  totalOtherTax: Float
+  """Total number of rooms with Day-Use reservations for the current record's key value excluding canceled/no-show reservations."""
+  dayUseRooms: Float
+  """Total number of persons ( Adults + Children ) with Day-Use reservations for the current record's key value excluding Canceled/No-Show Reservations."""
+  dayUsePersons: Float
+  """Total number of rooms for which the reserved guest did not show up on the arrival date for the current record's key value."""
+  noShowRooms: Float
+  """Total number of persons ( Adults + Children ) who did not show up on the arrival date for the current record's key value."""
+  noShowPersons: Float
+  """Total number of rooms for which the reservation was canceled by the guest for the current record's key value."""
+  cancelRomms: Float
+  """Number of cribs"""
+  cribs: Float
+  """Number of extra beds"""
+  extraBeds: Float
+  """Maximum value of the Block ID of all the reservations with the current record's key value."""
+  allotmentHeaderId: Float
+  """Total number of Nights considering all reservations with the current record's key value  excluding No-Shows and Cancellations."""
+  nights: Float
+  """Total number of Arrivals ( Check-In of the day ) considering all reservations with the current record's key value excluding No-Shows and Cancellations."""
+  arrivals: Float
+  """Total number of Stays considering all reservations with the current record's key value excluding No-Shows / Cancels."""
+  noOfStays: Float
+  """Total Non Revenue"""
+  totalNonRevenue: Float
+  """Total Package Non Revenue"""
+  totalPackageNonRevenue: Float
+  """Total Non Revenue Tax"""
+  totalNonRevenueTax: Float
+  """Number of Room Nights"""
+  reservationNights: Float
+  """Number of Arrivals"""
+  reservationArrivals: Float
+  """Number of Stays"""
+  reservationNoOfStays: Float
+  """Number of Day Use Reservations"""
+  dayUseReservations: Float
+  """Number of cancelled Reservations"""
+  cancelledReservations: Float
+  """Number of No Show Reservations"""
+  noShowReservations: Float
+  """Determines if the record belongs to a block or individual reservation."""
+  blockYn: String
+  """Central Currency Code used for currency conversion."""
+  centralCurrencyCode: String
+  """Exchange Rate between Central and Property Currency."""
+  centralExchangeRate: Float
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Total F B Revenue"""
+  cTotalFBRevenue: Float
+  """C Total F B Tax"""
+  cTotalFBTax: Float
+  """C Total Non Revenue"""
+  cTotalNonRevenue: Float
+  """C Total Non Revenue Tax"""
+  cTotalNonRevenueTax: Float
+  """C Total Other Revenue"""
+  cTotalOtherRevenue: Float
+  """C Total Other Tax"""
+  cTotalOtherTax: Float
+  """C Total Package F B Revenue"""
+  cTotalPackageFBRevenue: Float
+  """C Total Package Non Revenue"""
+  cTotalPackageNonRevenue: Float
+  """C Total Package Other Revenue"""
+  cTotalPackageOtherRevenue: Float
+  """C Total Package Revenue"""
+  cTotalPackageRevenue: Float
+  """C Total Package Room Revenue"""
+  cTotalPackageRoomRevenue: Float
+  """C Total Revenue"""
+  cTotalRevenue: Float
+  """C Total Room Revenue"""
+  cTotalRoomRevenue: Float
+  """C Total Room Tax"""
+  cTotalRoomTax: Float
+  """C Total Tax"""
+  cTotalTax: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Chain Code"""
+  chainCode: String
+}

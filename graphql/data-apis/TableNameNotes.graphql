@@ -1,0 +1,239 @@
+
+# title : OPERA Cloud RnA TableNameNotes GraphQL API,
+# description : GraphQL API to cater for Table-Name Notes.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpNameNotesDetailsChainCode 
+# 		 - raexpNameNotesDetailsResort 
+# Pair - [2] 
+# 		 - raexpNameNotesDetailsExternalNoteId 
+# 		 - raexpNameNotesDetailsInactiveDate 
+# 		 - raexpNameNotesDetailsNameId 
+# 		 - raexpNameNotesDetailsNoteId 
+# 		 - raexpNameNotesDetailsNoteTitle 
+
+input TableNameNotesQueryArgumentsType {
+  """Primary Key for the Table"""
+  raexpNameNotesDetailsNoteId: FloatInput                               @conditionalInputPair(pair: 2)
+  """Parent Name_id refers Name table."""
+  raexpNameNotesDetailsNameId: FloatInput                               @conditionalInputPair(pair: 2)
+  """Indicates the Type of Note."""
+  raexpNameNotesDetailsNoteCode: StringInput
+  """Title of the Note"""
+  raexpNameNotesDetailsNoteTitle: StringInput                           @conditionalInputPair(pair: 2)
+  """Indicates if this note should be shown to guest. Future use."""
+  raexpNameNotesDetailsInternalYn: StringInput
+  """The actual Note."""
+  raexpNameNotesDetailsNotes: StringInput
+  """Indicator for Laptop change."""
+  raexpNameNotesDetailsLaptopChange: FloatInput
+  """The date the record was created"""
+  raexpNameNotesDetailsInsertDate: DateTimeInput
+  """The user that created the record"""
+  raexpNameNotesDetailsInsertUser: FloatInput
+  """The date the record was modified"""
+  raexpNameNotesDetailsUpdateDate: DateTimeInput
+  """The user that modified the record"""
+  raexpNameNotesDetailsUpdateUser: FloatInput
+  """Resort"""
+  raexpNameNotesDetailsResort: StringInput                              @conditionalInputPair(pair: 1)
+  """Confidential Yn"""
+  raexpNameNotesDetailsConfidentialYn: StringInput
+  """Action Type"""
+  raexpNameNotesDetailsActionType: StringInput
+  """Action Due Date"""
+  raexpNameNotesDetailsActionDueDate: DateInput
+  """Inactive date of the record. This indicates that record is no longer in use and can be purged in by purge routine."""
+  raexpNameNotesDetailsInactiveDate: DateTimeInput                      @conditionalInputPair(pair: 2)
+  """Unique ID in External System."""
+  raexpNameNotesDetailsExternalNoteId: StringInput                      @conditionalInputPair(pair: 2)
+  """ASP chain code."""
+  raexpNameNotesDetailsChainCode: StringInput                           @conditionalInputPair(pair: 1)
+  """Jrn Flag"""
+  raexpNameNotesDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpNameNotesDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpNameNotesDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpNameNotesDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpNameNotesDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpNameNotesDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpNameNotesDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpNameNotesDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpNameNotesDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpNameNotesDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpNameNotesDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpNameNotesDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpNameNotesDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpNameNotesDetailsDeletedFlag: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Name Notes"""
+  tableNameNotes(input: TableNameNotesQueryArgumentsType! async: Boolean): [TableNameNotesType]
+}
+type TableNameNotesType {
+  """Table-Name Notes"""
+  nameNotesDetails: TableNameNotesNameNotesDetailsType
+  tableNameNotesRecordCount: Int
+  asyncJobId: String
+}
+type TableNameNotesNameNotesDetailsType {
+  """Primary Key for the Table"""
+  noteId: Float
+  """Parent Name_id refers Name table."""
+  nameId: Float
+  """Indicates the Type of Note."""
+  noteCode: String
+  """Title of the Note"""
+  noteTitle: String
+  """Indicates if this note should be shown to guest. Future use."""
+  internalYn: String
+  """The actual Note."""
+  notes: String
+  """Indicator for Laptop change."""
+  laptopChange: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """Resort"""
+  resort: String
+  """Confidential Yn"""
+  confidentialYn: String
+  """Action Type"""
+  actionType: String
+  """Action Due Date"""
+  actionDueDate: Date
+  """Inactive date of the record. This indicates that record is no longer in use and can be purged in by purge routine."""
+  inactiveDateAndTime: DateTime
+  """Unique ID in External System."""
+  externalNoteId: String
+  """ASP chain code."""
+  chainCode: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+}

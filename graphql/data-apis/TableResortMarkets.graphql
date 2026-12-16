@@ -1,0 +1,244 @@
+
+# title : OPERA Cloud RnA TableResortMarkets GraphQL API,
+# description : GraphQL API to cater for Table-Resort  Markets.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpResortMarketsDetailsChainCode 
+# 		 - raexpResortMarketsDetailsResort 
+# Pair - [2] 
+# 		 - raexpResortMarketsDetailsMarketCode 
+# 		 - raexpResortMarketsDetailsParentMarketCode 
+
+input TableResortMarketsQueryArgumentsType {
+  """Market code"""
+  raexpResortMarketsDetailsMarketCode: StringInput                      @conditionalInputPair(pair: 2)
+  """The property that the record belongs to"""
+  raexpResortMarketsDetailsResort: StringInput                          @conditionalInputPair(pair: 1)
+  """Market group associated with"""
+  raexpResortMarketsDetailsParentMarketCode: StringInput                @conditionalInputPair(pair: 2)
+  """Description of the market code"""
+  raexpResortMarketsDetailsDescription: StringInput
+  """Display sequence"""
+  raexpResortMarketsDetailsSellSequence: FloatInput
+  """Color to display for market code"""
+  raexpResortMarketsDetailsDisplayColor: StringInput
+  """S&.C Display Order"""
+  raexpResortMarketsDetailsScOrderby: FloatInput
+  """The date the record was marked as inactive"""
+  raexpResortMarketsDetailsInactiveDate: DateTimeInput
+  """The user that created the record"""
+  raexpResortMarketsDetailsInsertUser: FloatInput
+  """The date the record was created"""
+  raexpResortMarketsDetailsInsertDate: DateTimeInput
+  """The user that modified the record"""
+  raexpResortMarketsDetailsUpdateUser: FloatInput
+  """The date the record was modified"""
+  raexpResortMarketsDetailsUpdateDate: DateTimeInput
+  """Print Group for Nationality Report"""
+  raexpResortMarketsDetailsPrintGroup: StringInput
+  """Transaction code associated with the market code."""
+  raexpResortMarketsDetailsTrxCode: StringInput
+  """Jrn Flag"""
+  raexpResortMarketsDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpResortMarketsDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpResortMarketsDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpResortMarketsDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpResortMarketsDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpResortMarketsDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpResortMarketsDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpResortMarketsDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpResortMarketsDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpResortMarketsDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpResortMarketsDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpResortMarketsDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpResortMarketsDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpResortMarketsDetailsDeletedFlag: StringInput
+  """Rep Item"""
+  raexpResortMarketsDetailsRepItem: StringInput
+  """Rep Item Name"""
+  raexpResortMarketsDetailsRepItemName: StringInput
+  """Rep Item Orderby"""
+  raexpResortMarketsDetailsRepItemOrderby: FloatInput
+  """Rep Updatedate"""
+  raexpResortMarketsDetailsRepUpdatedate: DateTimeInput
+  """Identifies Configuration Origin."""
+  raexpResortMarketsDetailsManagedBy: StringInput
+  """Chain Code"""
+  raexpResortMarketsDetailsChainCode: StringInput                       @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Resort  Markets"""
+  tableResortMarkets(input: TableResortMarketsQueryArgumentsType! async: Boolean): [TableResortMarketsType]
+}
+type TableResortMarketsType {
+  """Table-Resort  Markets"""
+  resortMarketsDetails: TableResortMarketsResortMarketsDetailsType
+  tableResortMarketsRecordCount: Int
+  asyncJobId: String
+}
+type TableResortMarketsResortMarketsDetailsType {
+  """Market code"""
+  marketCode: String
+  """The property that the record belongs to"""
+  resort: String
+  """Market group associated with"""
+  parentMarketCode: String
+  """Description of the market code"""
+  description: String
+  """Display sequence"""
+  sellSequence: Float
+  """Color to display for market code"""
+  displayColor: String
+  """S&.C Display Order"""
+  scOrderby: Float
+  """The date the record was marked as inactive"""
+  inactiveDateAndTime: DateTime
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """Print Group for Nationality Report"""
+  printGroup: String
+  """Transaction code associated with the market code."""
+  trxCode: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """Rep Item"""
+  repItem: String
+  """Rep Item Name"""
+  repItemName: String
+  """Rep Item Orderby"""
+  repItemOrderby: Float
+  """Rep Updatedate"""
+  repUpdateDateAndTime: DateTime
+  """Identifies Configuration Origin."""
+  managedBy: String
+  """Chain Code"""
+  chainCode: String
+}

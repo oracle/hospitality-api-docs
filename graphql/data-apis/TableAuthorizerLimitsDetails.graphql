@@ -1,0 +1,219 @@
+
+# title : OPERA Cloud RnA TableAuthorizerLimitsDetails GraphQL API,
+# description : GraphQL API to cater for Table-Authorizer  Limits Details.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpAuthorizerLimitsDetailsDetailsChainCode 
+# 		 - raexpAuthorizerLimitsDetailsDetailsResort 
+# Pair - [2] 
+# 		 - raexpAuthorizerLimitsDetailsDetailsArrangementId 
+# 		 - raexpAuthorizerLimitsDetailsDetailsAuthDetailId 
+# 		 - raexpAuthorizerLimitsDetailsDetailsAuthHeaderId 
+# 		 - raexpAuthorizerLimitsDetailsDetailsAuthorizerId 
+# 		 - raexpAuthorizerLimitsDetailsDetailsTrxCode 
+
+input TableAuthorizerLimitsDetailsQueryArgumentsType {
+  """Unique ID from authorizer_limits_detail_seqno sequence"""
+  raexpAuthorizerLimitsDetailsDetailsAuthDetailId: FloatInput           @conditionalInputPair(pair: 2)
+  """Property record belongs to"""
+  raexpAuthorizerLimitsDetailsDetailsResort: StringInput                @conditionalInputPair(pair: 1)
+  """Internal app_user_id from application$_user."""
+  raexpAuthorizerLimitsDetailsDetailsAuthorizerId: FloatInput           @conditionalInputPair(pair: 2)
+  """Link from Authorizer_limits_header table."""
+  raexpAuthorizerLimitsDetailsDetailsAuthHeaderId: FloatInput           @conditionalInputPair(pair: 2)
+  """Transaction code from trx$_codes table"""
+  raexpAuthorizerLimitsDetailsDetailsTrxCode: StringInput               @conditionalInputPair(pair: 2)
+  """Arrangement_id from trx$_code_arrangement table."""
+  raexpAuthorizerLimitsDetailsDetailsArrangementId: FloatInput          @conditionalInputPair(pair: 2)
+  """Arrangement_code from trx$_code_arrangement table."""
+  raexpAuthorizerLimitsDetailsDetailsArrangementCode: StringInput
+  """The date the record was created."""
+  raexpAuthorizerLimitsDetailsDetailsInsertDate: DateTimeInput
+  """The user that created the record."""
+  raexpAuthorizerLimitsDetailsDetailsInsertUser: FloatInput
+  """The date the record was modified."""
+  raexpAuthorizerLimitsDetailsDetailsUpdateDate: DateTimeInput
+  """The user that modified the record."""
+  raexpAuthorizerLimitsDetailsDetailsUpdateUser: FloatInput
+  """Authorizer Group Code from authorizer$_groups table."""
+  raexpAuthorizerLimitsDetailsDetailsAuthGroupCode: StringInput
+  """Jrn Flag"""
+  raexpAuthorizerLimitsDetailsDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpAuthorizerLimitsDetailsDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpAuthorizerLimitsDetailsDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpAuthorizerLimitsDetailsDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpAuthorizerLimitsDetailsDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpAuthorizerLimitsDetailsDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpAuthorizerLimitsDetailsDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpAuthorizerLimitsDetailsDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpAuthorizerLimitsDetailsDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpAuthorizerLimitsDetailsDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpAuthorizerLimitsDetailsDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpAuthorizerLimitsDetailsDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpAuthorizerLimitsDetailsDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpAuthorizerLimitsDetailsDetailsDeletedFlag: StringInput
+  """Chain Code"""
+  raexpAuthorizerLimitsDetailsDetailsChainCode: StringInput             @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Authorizer  Limits Details"""
+  tableAuthorizerLimitsDetails(input: TableAuthorizerLimitsDetailsQueryArgumentsType! async: Boolean): [TableAuthorizerLimitsDetailsType]
+}
+type TableAuthorizerLimitsDetailsType {
+  """Table-Authorizer  Limits Details"""
+  authorizerLimitsDetailsDetails: TableAuthorizerLimitsDetailsAuthorizerLimitsDetailsDetailsType
+  tableAuthorizerLimitsDetailsRecordCount: Int
+  asyncJobId: String
+}
+type TableAuthorizerLimitsDetailsAuthorizerLimitsDetailsDetailsType {
+  """Unique ID from authorizer_limits_detail_seqno sequence"""
+  authDetailId: Float
+  """Property record belongs to"""
+  resort: String
+  """Internal app_user_id from application$_user."""
+  authorizerId: Float
+  """Link from Authorizer_limits_header table."""
+  authHeaderId: Float
+  """Transaction code from trx$_codes table"""
+  trxCode: String
+  """Arrangement_id from trx$_code_arrangement table."""
+  arrangementId: Float
+  """Arrangement_code from trx$_code_arrangement table."""
+  arrangementCode: String
+  """The date the record was created."""
+  insertDateAndTime: DateTime
+  """The user that created the record."""
+  insertUser: Float
+  """The date the record was modified."""
+  updateDateAndTime: DateTime
+  """The user that modified the record."""
+  updateUser: Float
+  """Authorizer Group Code from authorizer$_groups table."""
+  authGroupCode: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """Chain Code"""
+  chainCode: String
+}

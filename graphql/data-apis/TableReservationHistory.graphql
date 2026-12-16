@@ -1,0 +1,1267 @@
+
+# title : OPERA Cloud RnA TableReservationHistory GraphQL API,
+# description : GraphQL API to cater for Table-Reservation  History.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpReservationHistoryDetailsChainCode 
+# 		 - raexpReservationHistoryDetailsResort 
+# Pair - [2] 
+# 		 - raexpReservationHistoryDetailsArrival 
+# 		 - raexpReservationHistoryDetailsCompanyId 
+# 		 - raexpReservationHistoryDetailsConfirmationNo 
+# 		 - raexpReservationHistoryDetailsDeparture 
+# 		 - raexpReservationHistoryDetailsExternalReference 
+# 		 - raexpReservationHistoryDetailsGroupId 
+# 		 - raexpReservationHistoryDetailsGuestNameId 
+# 		 - raexpReservationHistoryDetailsMarketCode 
+# 		 - raexpReservationHistoryDetailsReservationDate 
+# 		 - raexpReservationHistoryDetailsResvNameId 
+# 		 - raexpReservationHistoryDetailsRoom 
+# 		 - raexpReservationHistoryDetailsSourceId 
+# 		 - raexpReservationHistoryDetailsTravelAgentId 
+
+input TableReservationHistoryQueryArgumentsType {
+  """The property that the record belongs to"""
+  raexpReservationHistoryDetailsResort: StringInput                     @conditionalInputPair(pair: 1)
+  """Reservation Name ID is a system-generated number. Part of composite primary key that uniquely identifies a reservation."""
+  raexpReservationHistoryDetailsResvNameId: FloatInput                  @conditionalInputPair(pair: 2)
+  """Arrived value of the Reservation Status."""
+  raexpReservationHistoryDetailsComputedResvStatus: StringInput
+  """This is a status of the reservation."""
+  raexpReservationHistoryDetailsResvStatus: StringInput
+  """Arrival Date of the Reservation."""
+  raexpReservationHistoryDetailsArrival: DateInput                      @conditionalInputPair(pair: 2)
+  """Arrival Time of the Reservation."""
+  raexpReservationHistoryDetailsArrivalTime: StringInput
+  """Total number of  Nights the guest stayed in that hotel for that reservation."""
+  raexpReservationHistoryDetailsNights: FloatInput
+  """The day the guest check out from the Hotel."""
+  raexpReservationHistoryDetailsDeparture: DateInput                    @conditionalInputPair(pair: 2)
+  """The actual time the guest departed or checked out from the Hotel."""
+  raexpReservationHistoryDetailsDepartureTime: StringInput
+  """Confirmation letter name is stored."""
+  raexpReservationHistoryDetailsConfirmationLetter: StringInput
+  """The method of payment."""
+  raexpReservationHistoryDetailsPaymentMethod: StringInput
+  """The credit card code if the payment method is by credit card (VA = VISA MS = MASTER AX = AMEX etc.)."""
+  raexpReservationHistoryDetailsCreditCardType: StringInput
+  """Used only in case of conversion."""
+  raexpReservationHistoryDetailsPostingAllowedYn: StringInput
+  """Used only in case of conversion."""
+  raexpReservationHistoryDetailsPrintRateYn: StringInput
+  """The confirmation number for the Reservation made."""
+  raexpReservationHistoryDetailsConfirmationNo: StringInput             @conditionalInputPair(pair: 2)
+  """Last name of the Guest who stayed in this hotel for this reservation."""
+  raexpReservationHistoryDetailsGuestName: StringInput
+  """Upper case of Last name of the Guest who stayed in this hotel for this reservation.This is for the Search purposes."""
+  raexpReservationHistoryDetailsSguestName: StringInput
+  """First name of the Guest who stayed in this hotel for this reservation."""
+  raexpReservationHistoryDetailsGuestFirstName: StringInput
+  """Upper case of First name of the Guest who stayed in this hotel for this reservation. This is used  forthe Search purposes."""
+  raexpReservationHistoryDetailsSfirstGuestName: StringInput
+  """Title of the Guest. (Mr.  Mrs.  Dr. etc.)"""
+  raexpReservationHistoryDetailsGuestTitle: StringInput
+  """Middle name of the Guest who stayed in this hotel for this reservation."""
+  raexpReservationHistoryDetailsGuestMiddleName: StringInput
+  """The code of the Guest Language  for reporting purposes."""
+  raexpReservationHistoryDetailsGuestLanguage: StringInput
+  """The Description of the Language Code. Used only during the Conversion process."""
+  raexpReservationHistoryDetailsGuestLanguageDesc: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsGuestPhone: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsGuestCountry: StringInput
+  """The Name Id the Guest who is staying for this reservation."""
+  raexpReservationHistoryDetailsGuestNameId: FloatInput                 @conditionalInputPair(pair: 2)
+  """To store the Guest type."""
+  raexpReservationHistoryDetailsNameUsageType: StringInput
+  """The color to display this reservation on room grid displays.Used only in the Conversion Process."""
+  raexpReservationHistoryDetailsRoomPlanColor: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsDoNotMoveRoom: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsFixedRateYn: StringInput
+  """This is the mode of transportation."""
+  raexpReservationHistoryDetailsArrivalTransportType: StringInput
+  """This is the Identification of guest arrival station."""
+  raexpReservationHistoryDetailsArrivalStationCode: StringInput
+  """Guest's carrier code for arrival."""
+  raexpReservationHistoryDetailsArrivalCarrierCode: StringInput
+  """The transportation code number."""
+  raexpReservationHistoryDetailsArrivalTransportCode: StringInput
+  """Guest's arrival date and time for each reservation."""
+  raexpReservationHistoryDetailsArrivalDateTime: DateInput
+  """This is the arrival estimate time of the carrier or mode of transport."""
+  raexpReservationHistoryDetailsArrivalEstimateTime: DateInput
+  """Indicates if arrival transportion is required or not ? Y/N."""
+  raexpReservationHistoryDetailsArrivalTranportationYn: StringInput
+  """Comments regarding arrival of the guest."""
+  raexpReservationHistoryDetailsArrivalComments: StringInput
+  """This is the mode of transportation for the departure of the guest."""
+  raexpReservationHistoryDetailsDepartureTransportType: StringInput
+  """This is the Identification of guest departure station."""
+  raexpReservationHistoryDetailsDepartureStationCode: StringInput
+  """Guest's carrier code for departure."""
+  raexpReservationHistoryDetailsDepartureCarrierCode: StringInput
+  """The transportation code number."""
+  raexpReservationHistoryDetailsDepartureTransportCode: StringInput
+  """Guest's departure date and time for each reservation."""
+  raexpReservationHistoryDetailsDepartureDateTime: DateInput
+  """This is the departure estimate time of the carrier or mode of transport."""
+  raexpReservationHistoryDetailsDepartureEstimateTime: DateInput
+  """Indicates if departure transportion is required or not ? Y/N."""
+  raexpReservationHistoryDetailsDepartureTransportationYn: StringInput
+  """Comments regarding departure of the guest."""
+  raexpReservationHistoryDetailsDepartureComments: StringInput
+  """Unique key for referring the Guest's primary Phone number."""
+  raexpReservationHistoryDetailsPhoneId: FloatInput
+  """Unique key for referring the Guest's primary Address."""
+  raexpReservationHistoryDetailsAddressId: FloatInput
+  """Both cancellation number and confirmation number are based on user defined algorithms and is customized at site ."""
+  raexpReservationHistoryDetailsCancellationNo: FloatInput
+  """Date on which the reservation was canceled."""
+  raexpReservationHistoryDetailsCancellationDate: DateInput
+  """Reason for the Cancellation."""
+  raexpReservationHistoryDetailsCancellationReasonCode: StringInput
+  """Waiting List Reason Code."""
+  raexpReservationHistoryDetailsWlReasonCode: StringInput
+  """Waiting List Priority Reason Code."""
+  raexpReservationHistoryDetailsWlPriority: StringInput
+  """Waiting List Reason Code Description."""
+  raexpReservationHistoryDetailsWlReasonDescription: StringInput
+  """The actual date the guest checked into the hotel for that Reservation."""
+  raexpReservationHistoryDetailsActualCheckInDate: DateInput
+  """The actual date the guest checked out from the hotel for that Reservation."""
+  raexpReservationHistoryDetailsActualCheckOutDate: DateInput
+  """- Retrofitted"""
+  raexpReservationHistoryDetailsOriginalEndDate: StringInput
+  """Guarantee code for the guest's reservation."""
+  raexpReservationHistoryDetailsGuaranteeCode: StringInput
+  """The Description of the Guarantee code."""
+  raexpReservationHistoryDetailsGuaranteeCodeDesc: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsComments: StringInput
+  """Preferences for the reservation requested by the Guest."""
+  raexpReservationHistoryDetailsSpecialRequests: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsProducts: StringInput
+  """Future use . Indicates if a consumer of the product is in reservation_detail."""
+  raexpReservationHistoryDetailsConsumerYn: StringInput
+  """Indicates if the registered guest (direct guest) is the person from whom payment is to be recovered."""
+  raexpReservationHistoryDetailsFinanciallyResponsibleYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsIntermediaryYn: StringInput
+  """This reservation name id connects this reservation with its parent reservation."""
+  raexpReservationHistoryDetailsParentResvNameId: FloatInput
+  """Not Used."""
+  raexpReservationHistoryDetailsPartyCode: StringInput
+  """External Reference identifies the source from which the reservation originated e.g. Central Reservation System (one for every hotel chain like Hilton  Starwood etc.) and CRS transactions are sent to PMS ."""
+  raexpReservationHistoryDetailsExternalReference: StringInput          @conditionalInputPair(pair: 2)
+  """Not used."""
+  raexpReservationHistoryDetailsCreditLimit: FloatInput
+  """The date the record was created"""
+  raexpReservationHistoryDetailsInsertDate: DateTimeInput
+  """The user that created the record"""
+  raexpReservationHistoryDetailsInsertUser: FloatInput
+  """The date the record was modified"""
+  raexpReservationHistoryDetailsUpdateDate: DateTimeInput
+  """The user that modified the record"""
+  raexpReservationHistoryDetailsUpdateUser: FloatInput
+  """Not used."""
+  raexpReservationHistoryDetailsNameTaxType: StringInput
+  """Number of Adults who stayed in the hotel for this reservation."""
+  raexpReservationHistoryDetailsAdults: FloatInput
+  """Number of children who stayed in the hotel for this reservation."""
+  raexpReservationHistoryDetailsChildren: FloatInput
+  """The daily rate of the room for which the guest stayed during this reservation."""
+  raexpReservationHistoryDetailsShareAmount: FloatInput
+  """Not used."""
+  raexpReservationHistoryDetailsMyRoomRate: FloatInput
+  """Not used."""
+  raexpReservationHistoryDetailsSharePrcnt: FloatInput
+  """The ID of the Company attached to that reservation if any."""
+  raexpReservationHistoryDetailsCompanyId: FloatInput                   @conditionalInputPair(pair: 2)
+  """The Name of the Company attached to that reservation if any."""
+  raexpReservationHistoryDetailsCompanyName: StringInput
+  """The Name of the Travel Agent attached to that reservation if any."""
+  raexpReservationHistoryDetailsTravelAgentName: StringInput
+  """The ID of the Travel Agent attached to that reservation if any."""
+  raexpReservationHistoryDetailsTravelAgentId: FloatInput               @conditionalInputPair(pair: 2)
+  """The Name of the Group attached to that reservation if any."""
+  raexpReservationHistoryDetailsGroupName: StringInput
+  """The ID of the Group attached to that reservation if any."""
+  raexpReservationHistoryDetailsGroupId: FloatInput                     @conditionalInputPair(pair: 2)
+  """The Name of the Source attached to that reservation if any."""
+  raexpReservationHistoryDetailsSourceName: StringInput
+  """The ID of the Source attached to that reservation if any."""
+  raexpReservationHistoryDetailsSourceId: FloatInput                    @conditionalInputPair(pair: 2)
+  """Similar to market code but shows the origin like local market or intranet etc."""
+  raexpReservationHistoryDetailsOriginOfBooking: StringInput
+  """Description of the Origin of Booking code."""
+  raexpReservationHistoryDetailsOriginOfBookingDesc: StringInput
+  """Identifies the market segment associated with the rate code on the reservation."""
+  raexpReservationHistoryDetailsMarketCode: StringInput                 @conditionalInputPair(pair: 2)
+  """Description of the Market Code."""
+  raexpReservationHistoryDetailsMarketDesc: StringInput
+  """The rate code of the rate selected for this reservation segment."""
+  raexpReservationHistoryDetailsRateCode: StringInput
+  """This column is used to identify whether it is a Group reservation or not. It is also used as a link to the Groups module."""
+  raexpReservationHistoryDetailsAllotmentHeaderId: FloatInput
+  """Block Code of a Group reservation if this reservation is a group reservation."""
+  raexpReservationHistoryDetailsBlockCode: StringInput
+  """The room category that is booked for this reservation segment."""
+  raexpReservationHistoryDetailsRoomCategory: StringInput
+  """The Description of the room category that is booked for this reservation segment."""
+  raexpReservationHistoryDetailsRoomCategoryLabel: StringInput
+  """This column holds the category of the room category originally booked not necessarily the one in which the guest stayed."""
+  raexpReservationHistoryDetailsBookedRoomCategory: StringInput
+  """This column holds the label (description) of room category originally booked not necessarily the one in which the guest stayed."""
+  raexpReservationHistoryDetailsBookedRoomCategoryLabel: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsPsuedoRoomType: StringInput
+  """Number of Rooms reserved for this reservation."""
+  raexpReservationHistoryDetailsNoOfRooms: FloatInput
+  """The Room Number in which the Guest stayed during this reservation."""
+  raexpReservationHistoryDetailsRoom: StringInput                       @conditionalInputPair(pair: 2)
+  """Not used."""
+  raexpReservationHistoryDetailsOriginalBaseRate: FloatInput
+  """The rate to charge the guest before any discounts."""
+  raexpReservationHistoryDetailsBaseRateAmount: FloatInput
+  """Not used."""
+  raexpReservationHistoryDetailsRoomCost: FloatInput
+  """Not used."""
+  raexpReservationHistoryDetailsEffectiveRateAmount: FloatInput
+  """Idendifies the currency code in which the reservation was confirmed."""
+  raexpReservationHistoryDetailsCurrencyCode: StringInput
+  """The exchange rate in effect when this reservation was confirmed."""
+  raexpReservationHistoryDetailsExchangeRate: FloatInput
+  """The date on which this reservation was made (booked)."""
+  raexpReservationHistoryDetailsReservationDate: DateInput              @conditionalInputPair(pair: 2)
+  """Not used."""
+  raexpReservationHistoryDetailsHasAnyShareFixedRateYn: StringInput
+  """This column identifies any shared reservations existing with this reservation. The Corresponding Share id is stored in this column."""
+  raexpReservationHistoryDetailsShareId: FloatInput
+  """Not used."""
+  raexpReservationHistoryDetailsSysStatus: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsMultipleYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsMultipleRoomCategoryYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsMultipleRoomYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsMultipleBookedRoomCatYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsMultipleRateCodeYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsMultipleMarketCodeYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsMultipleOriginOfBookingYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsMultipleShareAmountYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsMultipleAdultsYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsMultipleChildrenYn: StringInput
+  """Identifies if this reservation is shared or not. Y/N"""
+  raexpReservationHistoryDetailsSharedYn: StringInput
+  """Identifies if this reservation has accompanying guests Y/N"""
+  raexpReservationHistoryDetailsAccompanyingYn: StringInput
+  """Identifies if there were any messages for the Guest on this reservation."""
+  raexpReservationHistoryDetailsMessageYn: StringInput
+  """Identifies if there were any traces for the Guest on this reservation."""
+  raexpReservationHistoryDetailsTraceYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsRoutingYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsLocatorYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsMealplanYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsAuthorisedBillingYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsMultipleCommentsYn: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsPreferredRoomType: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsLastRoom: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsVip: StringInput
+  """Not used."""
+  raexpReservationHistoryDetailsContactNameId: FloatInput
+  """Not used."""
+  raexpReservationHistoryDetailsFixedCharge: FloatInput
+  """The amount payed by the guest or the respective person for this reservation."""
+  raexpReservationHistoryDetailsPaymentAmount: FloatInput
+  """Revenue earned by the Hotel from the Guest's usage of Food and Beverages."""
+  raexpReservationHistoryDetailsFbRevenue: FloatInput
+  """Total Revenue earned by the Hotel due to the Guest's stay in the reserved room."""
+  raexpReservationHistoryDetailsRoomRevenue: FloatInput
+  """Total Revenue earned by the Hotel for this reservation."""
+  raexpReservationHistoryDetailsTotalRevenue: FloatInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc01: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc02: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc03: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc04: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc05: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc06: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc07: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc08: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc09: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc10: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc11: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc12: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc13: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc14: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc15: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc16: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc17: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc18: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc19: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc20: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc21: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc22: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc23: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc24: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc25: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc26: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc27: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc28: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc29: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc30: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc31: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc32: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc33: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc34: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc35: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc36: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc37: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc38: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc39: StringInput
+  """User defined Character Field."""
+  raexpReservationHistoryDetailsUdfc40: StringInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd01: DateInput
+  """- Retrofitted"""
+  raexpReservationHistoryDetailsUdfd02: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd03: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd04: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd05: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd06: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd07: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd08: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd09: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd10: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd11: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd12: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd13: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd14: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd15: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd16: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd17: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd18: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd19: DateInput
+  """User-Defined Date field."""
+  raexpReservationHistoryDetailsUdfd20: DateInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn01: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn02: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn03: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn04: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn05: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn06: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn07: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn08: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn09: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn10: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn11: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn12: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn13: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn14: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn15: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn16: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn17: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn18: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn19: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn20: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn21: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn22: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn23: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn24: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn25: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn26: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn27: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn28: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn29: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn30: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn31: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn32: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn33: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn34: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn35: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn36: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn37: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn38: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn39: FloatInput
+  """User-Defined Number Field."""
+  raexpReservationHistoryDetailsUdfn40: FloatInput
+  """Indicates whether this record is entered by the archival (conversion) process or from the profile form. - Retrofitted"""
+  raexpReservationHistoryDetailsModifyYn: StringInput
+  """Frequent flyer type"""
+  raexpReservationHistoryDetailsFfType: StringInput
+  """Frequent flyer number"""
+  raexpReservationHistoryDetailsFfNo: StringInput
+  """Used in CRS Module."""
+  raexpReservationHistoryDetailsCrsNo: StringInput
+  """The user who canceled this Reservation."""
+  raexpReservationHistoryDetailsCancelledBy: FloatInput
+  """Indicates the commission amount paid for this reservation."""
+  raexpReservationHistoryDetailsCommissionPaid: FloatInput
+  """Indicates the reservation's commission hold code if the commission amount must be placed on hold in the commission module."""
+  raexpReservationHistoryDetailsCommissionHoldCode: StringInput
+  """The amount of commission that was prepaid for this reservation. The Commission module uses this information in its commission calculations."""
+  raexpReservationHistoryDetailsPrepaidCommission: FloatInput
+  """Channel"""
+  raexpReservationHistoryDetailsChannel: StringInput
+  """Non revenue amount"""
+  raexpReservationHistoryDetailsNonRevenue: FloatInput
+  """Temporary Expiry Date."""
+  raexpReservationHistoryDetailsTmpEds: StringInput
+  """Identifier for the Bonus Check."""
+  raexpReservationHistoryDetailsBonusCheckId: FloatInput
+  """Jrn Flag"""
+  raexpReservationHistoryDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpReservationHistoryDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpReservationHistoryDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpReservationHistoryDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpReservationHistoryDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpReservationHistoryDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpReservationHistoryDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpReservationHistoryDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpReservationHistoryDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpReservationHistoryDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpReservationHistoryDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpReservationHistoryDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpReservationHistoryDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpReservationHistoryDetailsDeletedFlag: StringInput
+  """C Base Rate Amount"""
+  raexpReservationHistoryDetailsCBaseRateAmount: FloatInput
+  """C Credit Limit"""
+  raexpReservationHistoryDetailsCCreditLimit: FloatInput
+  """C Effective Rate Amount"""
+  raexpReservationHistoryDetailsCEffectiveRateAmount: FloatInput
+  """C Fb Revenue"""
+  raexpReservationHistoryDetailsCFbRevenue: FloatInput
+  """C Fixed Charge"""
+  raexpReservationHistoryDetailsCFixedCharge: FloatInput
+  """C My Room Rate"""
+  raexpReservationHistoryDetailsCMyRoomRate: FloatInput
+  """C Non Revenue"""
+  raexpReservationHistoryDetailsCNonRevenue: FloatInput
+  """C Original Base Rate"""
+  raexpReservationHistoryDetailsCOriginalBaseRate: FloatInput
+  """C Payment Amount"""
+  raexpReservationHistoryDetailsCPaymentAmount: FloatInput
+  """C Prepaid Commission"""
+  raexpReservationHistoryDetailsCPrepaidCommission: FloatInput
+  """C Room Cost"""
+  raexpReservationHistoryDetailsCRoomCost: FloatInput
+  """C Room Revenue"""
+  raexpReservationHistoryDetailsCRoomRevenue: FloatInput
+  """C Share Amount"""
+  raexpReservationHistoryDetailsCShareAmount: FloatInput
+  """C Total Revenue"""
+  raexpReservationHistoryDetailsCTotalRevenue: FloatInput
+  """C Xchange Date"""
+  raexpReservationHistoryDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpReservationHistoryDetailsCXchangeRate: FloatInput
+  """The credit card expiration date if the payment method is credit card (VISA MASTER AMEX)."""
+  raexpReservationHistoryDetailsCreditCardExpDate: DateInput
+  """Encrypted credit card expiration date."""
+  raexpReservationHistoryDetailsCreditCardExpDateStr: StringInput
+  """Unique identification of credit card that was used for this Reservation."""
+  raexpReservationHistoryDetailsCreditCardId: FloatInput
+  """The credit card number if the payment method is by credit card (VISA MASTER AMEX)."""
+  raexpReservationHistoryDetailsCreditCardNumber: StringInput
+  """Temporary Credit Card number."""
+  raexpReservationHistoryDetailsTmpCcn: StringInput
+  """Chain Code"""
+  raexpReservationHistoryDetailsChainCode: StringInput                  @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Reservation  History"""
+  tableReservationHistory(input: TableReservationHistoryQueryArgumentsType! async: Boolean): [TableReservationHistoryType]
+}
+type TableReservationHistoryType {
+  """Table-Reservation  History"""
+  reservationHistoryTableDetails: TableReservationHistoryReservationHistoryTableDetailsType
+  tableReservationHistoryRecordCount: Int
+  asyncJobId: String
+}
+type TableReservationHistoryReservationHistoryTableDetailsType {
+  """The property that the record belongs to"""
+  resort: String
+  """Reservation Name ID is a system-generated number. Part of composite primary key that uniquely identifies a reservation."""
+  resvNameId: Float
+  """Arrived value of the Reservation Status."""
+  computedResvStatus: String
+  """This is a status of the reservation."""
+  resvStatus: String
+  """Arrival Date of the Reservation."""
+  arrival: Date
+  """Arrival Time of the Reservation."""
+  arrivalTime: String
+  """Total number of  Nights the guest stayed in that hotel for that reservation."""
+  nights: Float
+  """The day the guest check out from the Hotel."""
+  departure: Date
+  """The actual time the guest departed or checked out from the Hotel."""
+  departureTime: String
+  """Confirmation letter name is stored."""
+  confirmationLetter: String
+  """The method of payment."""
+  paymentMethod: String
+  """The credit card code if the payment method is by credit card (VA = VISA MS = MASTER AX = AMEX etc.)."""
+  creditCardType: String
+  """Used only in case of conversion."""
+  postingAllowedYn: String
+  """Used only in case of conversion."""
+  printRateYn: String
+  """The confirmation number for the Reservation made."""
+  confirmationNo: String
+  """Last name of the Guest who stayed in this hotel for this reservation."""
+  guestName: String
+  """Upper case of Last name of the Guest who stayed in this hotel for this reservation.This is for the Search purposes."""
+  sguestName: String
+  """First name of the Guest who stayed in this hotel for this reservation."""
+  guestFirstName: String
+  """Upper case of First name of the Guest who stayed in this hotel for this reservation. This is used  forthe Search purposes."""
+  sfirstGuestName: String
+  """Title of the Guest. (Mr.  Mrs.  Dr. etc.)"""
+  guestTitle: String
+  """Middle name of the Guest who stayed in this hotel for this reservation."""
+  guestMiddleName: String
+  """The code of the Guest Language  for reporting purposes."""
+  guestLanguage: String
+  """The Description of the Language Code. Used only during the Conversion process."""
+  guestLanguageDesc: String
+  """Not used."""
+  guestPhone: String
+  """Not used."""
+  guestCountry: String
+  """The Name Id the Guest who is staying for this reservation."""
+  guestNameId: Float
+  """To store the Guest type."""
+  nameUsageType: String
+  """The color to display this reservation on room grid displays.Used only in the Conversion Process."""
+  roomPlanColor: String
+  """Not used."""
+  doNotMoveRoom: String
+  """Not used."""
+  fixedRateYn: String
+  """This is the mode of transportation."""
+  arrivalTransportType: String
+  """This is the Identification of guest arrival station."""
+  arrivalStationCode: String
+  """Guest's carrier code for arrival."""
+  arrivalCarrierCode: String
+  """The transportation code number."""
+  arrivalTransportCode: String
+  """Guest's arrival date and time for each reservation."""
+  arrivalDateTime: Date
+  """This is the arrival estimate time of the carrier or mode of transport."""
+  arrivalEstimateTime: Date
+  """Indicates if arrival transportion is required or not ? Y/N."""
+  arrivalTranportationYn: String
+  """Comments regarding arrival of the guest."""
+  arrivalComments: String
+  """This is the mode of transportation for the departure of the guest."""
+  departureTransportType: String
+  """This is the Identification of guest departure station."""
+  departureStationCode: String
+  """Guest's carrier code for departure."""
+  departureCarrierCode: String
+  """The transportation code number."""
+  departureTransportCode: String
+  """Guest's departure date and time for each reservation."""
+  departureDateTime: Date
+  """This is the departure estimate time of the carrier or mode of transport."""
+  departureEstimateTime: Date
+  """Indicates if departure transportion is required or not ? Y/N."""
+  departureTransportationYn: String
+  """Comments regarding departure of the guest."""
+  departureComments: String
+  """Unique key for referring the Guest's primary Phone number."""
+  phoneId: Float
+  """Unique key for referring the Guest's primary Address."""
+  addressId: Float
+  """Both cancellation number and confirmation number are based on user defined algorithms and is customized at site ."""
+  cancellationNo: Float
+  """Date on which the reservation was canceled."""
+  cancellationDate: Date
+  """Reason for the Cancellation."""
+  cancellationReasonCode: String
+  """Waiting List Reason Code."""
+  wlReasonCode: String
+  """Waiting List Priority Reason Code."""
+  wlPriority: String
+  """Waiting List Reason Code Description."""
+  wlReasonDescription: String
+  """The actual date the guest checked into the hotel for that Reservation."""
+  actualCheckInDate: Date
+  """The actual date the guest checked out from the hotel for that Reservation."""
+  actualCheckOutDate: Date
+  """- Retrofitted"""
+  originalEndDate: String
+  """Guarantee code for the guest's reservation."""
+  guaranteeCode: String
+  """The Description of the Guarantee code."""
+  guaranteeCodeDesc: String
+  """Not used."""
+  comments: String
+  """Preferences for the reservation requested by the Guest."""
+  specialRequests: String
+  """Not used."""
+  products: String
+  """Future use . Indicates if a consumer of the product is in reservation_detail."""
+  consumerYn: String
+  """Indicates if the registered guest (direct guest) is the person from whom payment is to be recovered."""
+  financiallyResponsibleYn: String
+  """Not used."""
+  intermediaryYn: String
+  """This reservation name id connects this reservation with its parent reservation."""
+  parentResvNameId: Float
+  """Not Used."""
+  partyCode: String
+  """External Reference identifies the source from which the reservation originated e.g. Central Reservation System (one for every hotel chain like Hilton  Starwood etc.) and CRS transactions are sent to PMS ."""
+  externalReference: String
+  """Not used."""
+  creditLimit: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """Not used."""
+  nameTaxType: String
+  """Number of Adults who stayed in the hotel for this reservation."""
+  adults: Float
+  """Number of children who stayed in the hotel for this reservation."""
+  children: Float
+  """The daily rate of the room for which the guest stayed during this reservation."""
+  shareAmount: Float
+  """Not used."""
+  myRoomRate: Float
+  """Not used."""
+  sharePrcnt: Float
+  """The ID of the Company attached to that reservation if any."""
+  companyId: Float
+  """The Name of the Company attached to that reservation if any."""
+  companyName: String
+  """The Name of the Travel Agent attached to that reservation if any."""
+  travelAgentName: String
+  """The ID of the Travel Agent attached to that reservation if any."""
+  travelAgentId: Float
+  """The Name of the Group attached to that reservation if any."""
+  groupName: String
+  """The ID of the Group attached to that reservation if any."""
+  groupId: Float
+  """The Name of the Source attached to that reservation if any."""
+  sourceName: String
+  """The ID of the Source attached to that reservation if any."""
+  sourceId: Float
+  """Similar to market code but shows the origin like local market or intranet etc."""
+  originOfBooking: String
+  """Description of the Origin of Booking code."""
+  originOfBookingDesc: String
+  """Identifies the market segment associated with the rate code on the reservation."""
+  marketCode: String
+  """Description of the Market Code."""
+  marketDesc: String
+  """The rate code of the rate selected for this reservation segment."""
+  rateCode: String
+  """This column is used to identify whether it is a Group reservation or not. It is also used as a link to the Groups module."""
+  allotmentHeaderId: Float
+  """Block Code of a Group reservation if this reservation is a group reservation."""
+  blockCode: String
+  """The room category that is booked for this reservation segment."""
+  roomCategory: String
+  """The Description of the room category that is booked for this reservation segment."""
+  roomCategoryLabel: String
+  """This column holds the category of the room category originally booked not necessarily the one in which the guest stayed."""
+  bookedRoomCategory: String
+  """This column holds the label (description) of room category originally booked not necessarily the one in which the guest stayed."""
+  bookedRoomCategoryLabel: String
+  """Not used."""
+  psuedoRoomType: String
+  """Number of Rooms reserved for this reservation."""
+  noOfRooms: Float
+  """The Room Number in which the Guest stayed during this reservation."""
+  room: String
+  """Not used."""
+  originalBaseRate: Float
+  """The rate to charge the guest before any discounts."""
+  baseRateAmount: Float
+  """Not used."""
+  roomCost: Float
+  """Not used."""
+  effectiveRateAmount: Float
+  """Idendifies the currency code in which the reservation was confirmed."""
+  currencyCode: String
+  """The exchange rate in effect when this reservation was confirmed."""
+  exchangeRate: Float
+  """The date on which this reservation was made (booked)."""
+  reservationDate: Date
+  """Not used."""
+  hasAnyShareFixedRateYn: String
+  """This column identifies any shared reservations existing with this reservation. The Corresponding Share id is stored in this column."""
+  shareId: Float
+  """Not used."""
+  sysStatus: String
+  """Not used."""
+  multipleYn: String
+  """Not used."""
+  multipleRoomCategoryYn: String
+  """Not used."""
+  multipleRoomYn: String
+  """Not used."""
+  multipleBookedRoomCatYn: String
+  """Not used."""
+  multipleRateCodeYn: String
+  """Not used."""
+  multipleMarketCodeYn: String
+  """Not used."""
+  multipleOriginOfBookingYn: String
+  """Not used."""
+  multipleShareAmountYn: String
+  """Not used."""
+  multipleAdultsYn: String
+  """Not used."""
+  multipleChildrenYn: String
+  """Identifies if this reservation is shared or not. Y/N"""
+  sharedYn: String
+  """Identifies if this reservation has accompanying guests Y/N"""
+  accompanyingYn: String
+  """Identifies if there were any messages for the Guest on this reservation."""
+  messageYn: String
+  """Identifies if there were any traces for the Guest on this reservation."""
+  traceYn: String
+  """Not used."""
+  routingYn: String
+  """Not used."""
+  locatorYn: String
+  """Not used."""
+  mealplanYn: String
+  """Not used."""
+  authorisedBillingYn: String
+  """Not used."""
+  multipleCommentsYn: String
+  """Not used."""
+  preferredRoomType: String
+  """Not used."""
+  lastRoom: String
+  """Not used."""
+  vip: String
+  """Not used."""
+  contactNameId: Float
+  """Not used."""
+  fixedCharge: Float
+  """The amount payed by the guest or the respective person for this reservation."""
+  paymentAmount: Float
+  """Revenue earned by the Hotel from the Guest's usage of Food and Beverages."""
+  fbRevenue: Float
+  """Total Revenue earned by the Hotel due to the Guest's stay in the reserved room."""
+  roomRevenue: Float
+  """Total Revenue earned by the Hotel for this reservation."""
+  totalRevenue: Float
+  """User defined Character Field."""
+  udfc01: String
+  """User defined Character Field."""
+  udfc02: String
+  """User defined Character Field."""
+  udfc03: String
+  """User defined Character Field."""
+  udfc04: String
+  """User defined Character Field."""
+  udfc05: String
+  """User defined Character Field."""
+  udfc06: String
+  """User defined Character Field."""
+  udfc07: String
+  """User defined Character Field."""
+  udfc08: String
+  """User defined Character Field."""
+  udfc09: String
+  """User defined Character Field."""
+  udfc10: String
+  """User defined Character Field."""
+  udfc11: String
+  """User defined Character Field."""
+  udfc12: String
+  """User defined Character Field."""
+  udfc13: String
+  """User defined Character Field."""
+  udfc14: String
+  """User defined Character Field."""
+  udfc15: String
+  """User defined Character Field."""
+  udfc16: String
+  """User defined Character Field."""
+  udfc17: String
+  """User defined Character Field."""
+  udfc18: String
+  """User defined Character Field."""
+  udfc19: String
+  """User defined Character Field."""
+  udfc20: String
+  """User defined Character Field."""
+  udfc21: String
+  """User defined Character Field."""
+  udfc22: String
+  """User defined Character Field."""
+  udfc23: String
+  """User defined Character Field."""
+  udfc24: String
+  """User defined Character Field."""
+  udfc25: String
+  """User defined Character Field."""
+  udfc26: String
+  """User defined Character Field."""
+  udfc27: String
+  """User defined Character Field."""
+  udfc28: String
+  """User defined Character Field."""
+  udfc29: String
+  """User defined Character Field."""
+  udfc30: String
+  """User defined Character Field."""
+  udfc31: String
+  """User defined Character Field."""
+  udfc32: String
+  """User defined Character Field."""
+  udfc33: String
+  """User defined Character Field."""
+  udfc34: String
+  """User defined Character Field."""
+  udfc35: String
+  """User defined Character Field."""
+  udfc36: String
+  """User defined Character Field."""
+  udfc37: String
+  """User defined Character Field."""
+  udfc38: String
+  """User defined Character Field."""
+  udfc39: String
+  """User defined Character Field."""
+  udfc40: String
+  """User-Defined Date field."""
+  udfd01: Date
+  """- Retrofitted"""
+  udfd02: Date
+  """User-Defined Date field."""
+  udfd03: Date
+  """User-Defined Date field."""
+  udfd04: Date
+  """User-Defined Date field."""
+  udfd05: Date
+  """User-Defined Date field."""
+  udfd06: Date
+  """User-Defined Date field."""
+  udfd07: Date
+  """User-Defined Date field."""
+  udfd08: Date
+  """User-Defined Date field."""
+  udfd09: Date
+  """User-Defined Date field."""
+  udfd10: Date
+  """User-Defined Date field."""
+  udfd11: Date
+  """User-Defined Date field."""
+  udfd12: Date
+  """User-Defined Date field."""
+  udfd13: Date
+  """User-Defined Date field."""
+  udfd14: Date
+  """User-Defined Date field."""
+  udfd15: Date
+  """User-Defined Date field."""
+  udfd16: Date
+  """User-Defined Date field."""
+  udfd17: Date
+  """User-Defined Date field."""
+  udfd18: Date
+  """User-Defined Date field."""
+  udfd19: Date
+  """User-Defined Date field."""
+  udfd20: Date
+  """User-Defined Number Field."""
+  udfn01: Float
+  """User-Defined Number Field."""
+  udfn02: Float
+  """User-Defined Number Field."""
+  udfn03: Float
+  """User-Defined Number Field."""
+  udfn04: Float
+  """User-Defined Number Field."""
+  udfn05: Float
+  """User-Defined Number Field."""
+  udfn06: Float
+  """User-Defined Number Field."""
+  udfn07: Float
+  """User-Defined Number Field."""
+  udfn08: Float
+  """User-Defined Number Field."""
+  udfn09: Float
+  """User-Defined Number Field."""
+  udfn10: Float
+  """User-Defined Number Field."""
+  udfn11: Float
+  """User-Defined Number Field."""
+  udfn12: Float
+  """User-Defined Number Field."""
+  udfn13: Float
+  """User-Defined Number Field."""
+  udfn14: Float
+  """User-Defined Number Field."""
+  udfn15: Float
+  """User-Defined Number Field."""
+  udfn16: Float
+  """User-Defined Number Field."""
+  udfn17: Float
+  """User-Defined Number Field."""
+  udfn18: Float
+  """User-Defined Number Field."""
+  udfn19: Float
+  """User-Defined Number Field."""
+  udfn20: Float
+  """User-Defined Number Field."""
+  udfn21: Float
+  """User-Defined Number Field."""
+  udfn22: Float
+  """User-Defined Number Field."""
+  udfn23: Float
+  """User-Defined Number Field."""
+  udfn24: Float
+  """User-Defined Number Field."""
+  udfn25: Float
+  """User-Defined Number Field."""
+  udfn26: Float
+  """User-Defined Number Field."""
+  udfn27: Float
+  """User-Defined Number Field."""
+  udfn28: Float
+  """User-Defined Number Field."""
+  udfn29: Float
+  """User-Defined Number Field."""
+  udfn30: Float
+  """User-Defined Number Field."""
+  udfn31: Float
+  """User-Defined Number Field."""
+  udfn32: Float
+  """User-Defined Number Field."""
+  udfn33: Float
+  """User-Defined Number Field."""
+  udfn34: Float
+  """User-Defined Number Field."""
+  udfn35: Float
+  """User-Defined Number Field."""
+  udfn36: Float
+  """User-Defined Number Field."""
+  udfn37: Float
+  """User-Defined Number Field."""
+  udfn38: Float
+  """User-Defined Number Field."""
+  udfn39: Float
+  """User-Defined Number Field."""
+  udfn40: Float
+  """Indicates whether this record is entered by the archival (conversion) process or from the profile form. - Retrofitted"""
+  modifyYn: String
+  """Frequent flyer type"""
+  ffType: String
+  """Frequent flyer number"""
+  ffNo: String
+  """Used in CRS Module."""
+  crsNo: String
+  """The user who canceled this Reservation."""
+  cancelledBy: Float
+  """Indicates the commission amount paid for this reservation."""
+  commissionPaid: Float
+  """Indicates the reservation's commission hold code if the commission amount must be placed on hold in the commission module."""
+  commissionHoldCode: String
+  """The amount of commission that was prepaid for this reservation. The Commission module uses this information in its commission calculations."""
+  prepaidCommission: Float
+  """Channel"""
+  channel: String
+  """Non revenue amount"""
+  nonRevenue: Float
+  """Temporary Expiry Date."""
+  tmpEds: String
+  """Identifier for the Bonus Check."""
+  bonusCheckId: Float
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Base Rate Amount"""
+  cBaseRateAmount: Float
+  """C Credit Limit"""
+  cCreditLimit: Float
+  """C Effective Rate Amount"""
+  cEffectiveRateAmount: Float
+  """C Fb Revenue"""
+  cFbRevenue: Float
+  """C Fixed Charge"""
+  cFixedCharge: Float
+  """C My Room Rate"""
+  cMyRoomRate: Float
+  """C Non Revenue"""
+  cNonRevenue: Float
+  """C Original Base Rate"""
+  cOriginalBaseRate: Float
+  """C Payment Amount"""
+  cPaymentAmount: Float
+  """C Prepaid Commission"""
+  cPrepaidCommission: Float
+  """C Room Cost"""
+  cRoomCost: Float
+  """C Room Revenue"""
+  cRoomRevenue: Float
+  """C Share Amount"""
+  cShareAmount: Float
+  """C Total Revenue"""
+  cTotalRevenue: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """The credit card expiration date if the payment method is credit card (VISA MASTER AMEX)."""
+  creditCardExpDate: Date
+  """Encrypted credit card expiration date."""
+  creditCardExpDateStr: String
+  """Unique identification of credit card that was used for this Reservation."""
+  creditCardId: Float
+  """The credit card number if the payment method is by credit card (VISA MASTER AMEX)."""
+  creditCardNumber: String
+  """Temporary Credit Card number."""
+  tmpCcn: String
+  """Chain Code"""
+  chainCode: String
+}

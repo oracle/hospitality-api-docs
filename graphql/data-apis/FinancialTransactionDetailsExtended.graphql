@@ -1,10 +1,10 @@
 
 # title : OPERA Cloud RnA FinancialTransactionDetailsExtended GraphQL API,
-# description : GraphQL API to cater for Provide financial transaction information with extended or additional details such as routing, cashiers, currency, etc.
-#               Compatible with OPERA Cloud RnA release 26.4.0.0.
+# description : GraphQL API to cater for Extended financial posting information adds related attributes to the standard transaction details. Available information includes transaction codes, amounts and payment types, package-ledger debit and credit amounts, receipt and associated transaction references, and guest and payee profiles. Related information covers payee addresses, source and destination reservations, reservation membership, folio tax, accounts, property and room details, with additional routing, cashier and currency attributes where recorded. These details provide context for the posting without limiting the information to one financial ledger. Deleted financial transactions are excluded, and results are not restricted to a particular ledger.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
 #               This document and all content within is available under the Universal Permissive License v 1.0 
 #               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
-# version : 26.4.0.0
+# version : 26.5.0.0
 # termsOfService : https://www.oracle.com/legal/terms.html
 # contact_email : hospitality_apis_ww_grp@oracle.com
 # license : https://opensource.org/licenses/upl
@@ -869,6 +869,24 @@ input FinancialTransactionDetailsExtendedQueryArgumentsType {
   reservationunifiedDetailsResvTruncActualCheckOutDate: DateInput
   """Universal Card ID used by interfaces for key encoding purposes."""
   reservationunifiedDetailsResvUniCardId: StringInput
+  """DSI Internal Data Source ID to identify Opera Chain and instance"""
+  externalreferencesDetailsDsi: FloatInput
+  """External Reference Number"""
+  externalreferencesDetailsExternalReference: StringInput
+  """Type of external reference depending from what external system the number was passed."""
+  externalreferencesDetailsExternalReferenceType: StringInput
+  """JRN Update Date and Time"""
+  externalreferencesDetailsJrnupdatedttm: DateTimeInput
+  """Internal ID to uniquely identify the Property"""
+  externalreferencesDetailsLocationid: StringInput
+  """Internal ID to uniquely identify the Organization"""
+  externalreferencesDetailsOrganizationid: FloatInput
+  """Code to uniquely identify the Property"""
+  externalreferencesDetailsResort: StringInput
+  """Resv Name ID"""
+  externalreferencesDetailsResvNameId: FloatInput
+  """External reference stored in upper case."""
+  externalreferencesDetailsUpperExternalReference: StringInput
   """JRN Update Date and Time"""
   resvmembershipDetailsJrnupdatedttm: DateTimeInput
   """Account Code"""
@@ -1529,10 +1547,33 @@ input FinancialTransactionDetailsExtendedQueryArgumentsType {
   roomDetailsRoomid: StringInput
   """Sequence"""
   roomDetailsOrderBy: FloatInput
+  """Agent"""
+  employeeDetailsAppUser: StringInput
+  """DSI Internal Data Source ID to identify Opera Chain and instance"""
+  employeeDetailsDsi: FloatInput
+  """Cashier ID for the User"""
+  employeeDetailsDefCashierId: FloatInput
+  """Stores resort name to which user will log in every time"""
+  employeeDetailsDefaultResort: StringInput
+  """Employeeid"""
+  employeeDetailsEmployeeid: FloatInput
+  """JRN Update Date and Time"""
+  employeeDetailsJrnupdatedttm: DateTimeInput
+  """Internal ID to uniquely identify the Property"""
+  employeeDetailsLocationid: StringInput
+  """Internal ID to uniquely identify the Organization"""
+  employeeDetailsOrganizationid: FloatInput
+  """Foreign key to NAME table that links this USER to an Employee"""
+  employeeDetailsPersonNameId: FloatInput
+  """Primary Rooms Owner Code"""
+  employeeDetailsSrepCode: StringInput
+  """User ID"""
+  employeeDetailsAppUserId: FloatInput
+  asyncJobId: String
 }
 type Query {
-  """Provide financial transaction information with extended or additional details such as routing cashiers currency etc."""
-  financialTransactionDetailsExtended(input: FinancialTransactionDetailsExtendedQueryArgumentsType!): [FinancialTransactionDetailsExtendedType]
+  """Extended financial posting information adds related attributes to the standard transaction details. Available information includes transaction codes amounts and payment types package-ledger debit and credit amounts receipt and associated transaction references and guest and payee profiles. Related information covers payee addresses source and destination reservations reservation membership folio tax accounts property and room details with additional routing cashier and currency attributes where recorded. These details provide context for the posting without limiting the information to one financial ledger. Deleted financial transactions are excluded and results are not restricted to a particular ledger."""
+  financialTransactionDetailsExtended(input: FinancialTransactionDetailsExtendedQueryArgumentsType! async: Boolean): [FinancialTransactionDetailsExtendedType]
 }
 type FinancialTransactionDetailsExtendedType {
   """Financial Unified"""
@@ -1551,6 +1592,8 @@ type FinancialTransactionDetailsExtendedType {
   toReservationDetails: FinancialTransactionDetailsExtendedToReservationDetailsType
   """Reservation Unified"""
   reservationUnifiedDetails: FinancialTransactionDetailsExtendedReservationUnifiedDetailsType
+  """External References Details"""
+  externalReferencesDetails: FinancialTransactionDetailsExtendedExternalReferencesDetailsType
   """Reservation Membership"""
   reservationMembershipDetails: FinancialTransactionDetailsExtendedReservationMembershipDetailsType
   """Folio Tax Details"""
@@ -1561,7 +1604,10 @@ type FinancialTransactionDetailsExtendedType {
   propertyPropertyDetails: FinancialTransactionDetailsExtendedPropertyPropertyDetailsType
   """Room Details"""
   roomDetails: FinancialTransactionDetailsExtendedRoomDetailsType
+  """Employee Details"""
+  employeeDetails: FinancialTransactionDetailsExtendedEmployeeDetailsType
   financialTransactionDetailsExtendedRecordCount: Int
+  asyncJobId: String
 }
 type FinancialTransactionDetailsExtendedFinancialUnifiedDetailsType {
   """AR Charge Transfer YN"""
@@ -1978,6 +2024,8 @@ type FinancialTransactionDetailsExtendedFinancialUnifiedDetailsType {
   updateUser: Float
   """Tax Amount for Commission."""
   vatAmount: Float
+  """Waiver description derived from remarks when the transaction code matches the property's configured waiver transaction code"""
+  waiverDescription: String
 }
 type FinancialTransactionDetailsExtendedTransactionCodeDetailsType {
   """CHAIN_CODE"""
@@ -7705,6 +7753,54 @@ type FinancialTransactionDetailsExtendedReservationUnifiedDetailsType {
   """Ym Code"""
   ymCode: Float
 }
+type FinancialTransactionDetailsExtendedExternalReferencesDetailsType {
+  """DSI Internal Data Source ID to identify Opera Chain and instance"""
+  dSI: Float
+  """Deleted Flag"""
+  deletedFlag: String
+  """Cancellation number received from the external system."""
+  extCancellationNo: String
+  """Reservation leg number for itinerary reservations."""
+  externalReferenceLegNumber: Float
+  """External Reference Number"""
+  externalReferenceNumber: String
+  """Type of external reference depending from what external system the number was passed."""
+  externalReferenceType: String
+  """Status of the reservation in the external system 'C' -> Cancelled value NULL or 'A' -> 'Active'."""
+  externalStatus: String
+  """Insert Date"""
+  insertDate: DateTime
+  """Insert User"""
+  insertUser: Float
+  """JRN Update Date"""
+  jRNUpdateDate: Date
+  """JRN Update Date and Time"""
+  jRNUpdateDateAndTime: DateTime
+  """Internal ID to uniquely identify the Property"""
+  locationID: String
+  """Manual Y/N"""
+  manualYn: String
+  """Internal ID to uniquely identify the Organization"""
+  organizationID: Float
+  """Internal Primary Key ID to uniquely identify the row"""
+  primaryKeyID: Float
+  """Code to uniquely identify the Property"""
+  property: String
+  """RNA Insert Date"""
+  rNAInsertDate: DateTime
+  """RNA Update Date"""
+  rNAUpdateDate: DateTime
+  """Resv Name ID"""
+  reservationNameId: Float
+  """Indicates the revision of information provided by an external system that this record corresponds to. This will be used to keep information consistent between OPERA and the external system."""
+  revisionToken: String
+  """Update Date"""
+  updateDate: DateTime
+  """Update User"""
+  updateUser: Float
+  """External reference stored in upper case."""
+  upperExternalReference: String
+}
 type FinancialTransactionDetailsExtendedReservationMembershipDetailsType {
   """Card Number by Membership Class"""
   cardNumberByMembershipClass: String
@@ -10240,4 +10336,266 @@ type FinancialTransactionDetailsExtendedRoomDetailsType {
   widthF: Float
   """Width (meters)"""
   widthM: Float
+}
+type FinancialTransactionDetailsExtendedEmployeeDetailsType {
+  """Allow user access to Configuration."""
+  accessConfig: String
+  """Allow user access to End of Day."""
+  accessEod: String
+  """Allow user access to Opera BI."""
+  accessObi: String
+  """Allow user access to OCIS."""
+  accessOcis: String
+  """Allow user access to Channel Mangement."""
+  accessOcm: String
+  """Allow user access to OCRM."""
+  accessOcrm: String
+  """Allow user access to Opera Revenue Management System."""
+  accessOrms: String
+  """Allow user access to ORS."""
+  accessOrs: String
+  """Allow user access to OXI."""
+  accessOxi: String
+  """Allow user access to OXIHUB."""
+  accessOxihub: String
+  """Allow user access to PMS."""
+  accessPms: String
+  """Allow user access to SC."""
+  accessSc: String
+  """Allow user access to OPERA S&C Analytics."""
+  accessScbi: String
+  """Allow user access to SFA."""
+  accessSfa: String
+  """Allow user access to Utilities."""
+  accessUtil: String
+  """Indicates if user is allowed to login in the application."""
+  accountLockedOutYn: String
+  """Agent"""
+  agent: String
+  """Defines the type of user.Valid values: U and G U-->User :: G-->Group"""
+  appUserType: String
+  """Date the authorizer became inactive"""
+  authorizerInactiveDate: DateTime
+  """Default rate code for this authorizer."""
+  authorizerRateCode: String
+  """Denotes if this user is an authorizer. Allowable values are 'Y' and 'N'"""
+  authorizerYn: String
+  """Birth Date"""
+  birthDate: Date
+  """Business Title"""
+  businessTitle: String
+  """Business Title Description"""
+  businessTitleDescription: String
+  """Central Xchange Date"""
+  cExchangeDate: Date
+  """Central Xchange Rate"""
+  cExchangeRate: Float
+  """Central Hourly Rate"""
+  cHourlyRate: Float
+  """Central Weekly Salary"""
+  cWeeklySalary: Float
+  """DSI Internal Data Source ID to identify Opera Chain and instance"""
+  dSI: Float
+  """Date employee was hired"""
+  dateHired: Date
+  """Cashier ID for the User"""
+  defCashierId: Float
+  """Not Used"""
+  defaultForm: String
+  """Not used."""
+  defaultMfnResort: String
+  """Defaults the Report Module to this Report Group"""
+  defaultReportgroup: String
+  """Stores resort name to which user will log in every time"""
+  defaultResort: String
+  """Deleted Flag"""
+  deletedflag: String
+  """Departmentid"""
+  departmentid: String
+  """Department E-Mail Address."""
+  deptEmail: String
+  """Dept ID"""
+  deptId: String
+  """Pager number of department manager"""
+  deptManagerPager: String
+  """Description of the department"""
+  deptName: String
+  """Dept Order By"""
+  deptOrderBy: Float
+  """When account is disabled this date is set to date when account should be enabled again"""
+  disabledUntil: Date
+  """E Mail"""
+  eMail: String
+  """Employee Extension Number"""
+  empExtension: String
+  """Emp Status"""
+  empStatus: String
+  """Identifies a hotel employee for incentive programs."""
+  employeeIncentiveNumber: String
+  """This column is used by Starwood Hotels for Storing their internal employee number"""
+  employeeNumber: String
+  """Employeeid"""
+  employeeid: Float
+  """Date on which user ID will be disabled."""
+  expiresOn: Date
+  """First"""
+  first: String
+  """Requires the user to change the password at login."""
+  forcePasswordChangeYn: String
+  """Max hours for Friday"""
+  fridayMax: Float
+  """Min hours for Friday"""
+  fridayMin: Float
+  """Stores General File path for Mailmerge"""
+  generalFilepath: String
+  """Number of Logins allowed after password has expired"""
+  graceLogin: Float
+  """Type of hire: F-Full Time P-Part Time"""
+  hireType: String
+  """If RATE_TYPE=H: hourly employee rate"""
+  hourlyRate: Float
+  """Hours Per Week"""
+  hoursPerWeek: Float
+  """Inactive Description"""
+  inactiveDesc: String
+  """Inactive Start Date"""
+  inactiveFrom: Date
+  """Reason Code for inactive status from REASON table"""
+  inactiveReasonCode: String
+  """Inactive End Date"""
+  inactiveTo: Date
+  """Inactive Flag"""
+  inactiveflag: String
+  """Insert Date"""
+  insertDate: DateTime
+  """Insert User"""
+  insertUser: Float
+  """JRN Update Date"""
+  jRNUpdateDate: Date
+  """JRN Update Date and Time"""
+  jRNUpdateDateAndTime: DateTime
+  """Laptop ID"""
+  laptopId: Float
+  """Last"""
+  last: String
+  """Lead Address Code determines primary receipient"""
+  leadAddress: String
+  """Lead Address (email/fax no)"""
+  leadAddressDet: String
+  """Lead Communication Type"""
+  leadComm: String
+  """Internal ID to uniquely identify the Property"""
+  locationID: String
+  """Timestamp with the useraccount was locked out."""
+  lockoutDate: DateTime
+  """Login Cro"""
+  loginCro: String
+  """Login Domain"""
+  loginDomain: String
+  """Employee Gender"""
+  maleFemale: String
+  """Maximum number of days allowed for checkout in Laptop Module"""
+  maxCheckoutDays: Float
+  """Maximum number of Opera Sessions allowed at single point of time."""
+  maxUserSessions: Float
+  """User type for OCM mode: [C]orporate User"""
+  mfnUserType: String
+  """Middle"""
+  middle: String
+  """Indiciates if alerts are send to mobile registered guests for required action and manual checkout.."""
+  mobileAlertsYn: String
+  """Max hours for Monday"""
+  mondayMax: Float
+  """Min hours for Monday"""
+  mondayMin: Float
+  """Name Notes"""
+  nameNotes: String
+  """Internal ID to uniquely identify the Organization"""
+  organizationID: Float
+  """Overtime Multiplier"""
+  otMultiplier: Float
+  """Period of Days the Password expires"""
+  passwordChangeDays: Float
+  """TimeStamp of last Password Change"""
+  passwordLastChange: Date
+  """Foreign key to NAME table that links this USER to an Employee"""
+  personNameId: Float
+  """Phone no."""
+  phoneNo: String
+  """Phone Number"""
+  phoneNumber: String
+  """Indicates if this user can be excluded from user account lock."""
+  preventAccountLockout: String
+  """Primary Block Owner Name"""
+  primaryBlockOwnerName: String
+  """Internal Primary Key ID to uniquely identify the row"""
+  primaryKeyID: Float
+  """Primary Rooms Owner Code"""
+  primaryRoomsOwnerCode: String
+  """RNA Insert Date"""
+  rNAInsertDate: DateTime
+  """RNA Update Date"""
+  rNAUpdateDate: DateTime
+  """Rate Type"""
+  rateType: String
+  """Receive Broadcast Msg"""
+  receiveBroadcastMsg: String
+  """Indicates if a terminated employee shall be rehired"""
+  rehireYn: String
+  """Salary Interval: M-Monthly W-Weekly"""
+  salaryInterval: String
+  """Max hours for Saturday"""
+  saturdayMax: Float
+  """Min hours for Saturday"""
+  saturdayMin: Float
+  """Indicates if this Application User can receive Alerts related to Service Requests."""
+  serviceRequestAlertsYn: String
+  """Sfa Name"""
+  sfaName: String
+  """Assigned Sales Manager Group(s)"""
+  srepGroup: String
+  """Max hours for Sunday"""
+  sundayMax: Float
+  """Min hours for Sunday"""
+  sundayMin: Float
+  """Termination Reason"""
+  termReason: String
+  """Termination Date"""
+  terminatedDate: Date
+  """Territory"""
+  territory: String
+  """Max hours for Thursday"""
+  thursdayMax: Float
+  """Min hours for Thursday"""
+  thursdayMin: Float
+  """Time zone region selected by the employee."""
+  timezoneRegion: String
+  """Max hours for Tuesday"""
+  tuesdayMax: Float
+  """Min hours for Tuesday"""
+  tuesdayMin: Float
+  """Update Date"""
+  updateDate: DateTime
+  """Update User"""
+  updateUser: Float
+  """Store User File path. for Mailmerge"""
+  userFilepath: String
+  """User ID"""
+  userID: Float
+  """PBX ID - referred as password to access PBX system"""
+  userPbxId: Float
+  """Max hours for Wednesday"""
+  wednesdayMax: Float
+  """Min hours for Wednesday"""
+  wednesdayMin: Float
+  """Maximum total hours this employee can work per week"""
+  weekMax: Float
+  """Minimum total hours this employee can work per week"""
+  weekMin: Float
+  """Weekly Salary"""
+  weeklySalary: Float
+  """Workpermit Expiration date"""
+  workPermitExpdate: Date
+  """Working Permit Number"""
+  workPermitNo: String
 }

@@ -1,0 +1,379 @@
+
+# title : OPERA Cloud RnA TableAwardProfileRequests GraphQL API,
+# description : GraphQL API to cater for Table-Award Profile Requests.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpAwardProfileRequestsDetailsChainCode 
+# 		 - raexpAwardProfileRequestsDetailsResort 
+# Pair - [2] 
+# 		 - raexpAwardProfileRequestsDetailsCertificateNumber 
+# 		 - raexpAwardProfileRequestsDetailsFbaBillGenerationDate 
+# 		 - raexpAwardProfileRequestsDetailsFbaBillNo 
+# 		 - raexpAwardProfileRequestsDetailsFbaPostingBusinessDate 
+# 		 - raexpAwardProfileRequestsDetailsFbaReimburseBusinessDate 
+# 		 - raexpAwardProfileRequestsDetailsFbaSettlementBusinessDate 
+# 		 - raexpAwardProfileRequestsDetailsMasterCertificateNumber 
+# 		 - raexpAwardProfileRequestsDetailsNameId 
+# 		 - raexpAwardProfileRequestsDetailsResvNameId 
+
+input TableAwardProfileRequestsQueryArgumentsType {
+  """Resort"""
+  raexpAwardProfileRequestsDetailsResort: StringInput                   @conditionalInputPair(pair: 1)
+  """Certificate Number"""
+  raexpAwardProfileRequestsDetailsCertificateNumber: StringInput        @conditionalInputPair(pair: 2)
+  """Profile ID"""
+  raexpAwardProfileRequestsDetailsNameId: FloatInput                    @conditionalInputPair(pair: 2)
+  """MRW number"""
+  raexpAwardProfileRequestsDetailsMembershipNo: StringInput
+  """Possible values: [A]=Available [I]=In Use."""
+  raexpAwardProfileRequestsDetailsStatus: StringInput
+  """Award Category"""
+  raexpAwardProfileRequestsDetailsAwardCode: StringInput
+  """Expire Date"""
+  raexpAwardProfileRequestsDetailsExpireDate: DateInput
+  """Indicates if the certicate is a gifted certificate or not. Can be Y and N"""
+  raexpAwardProfileRequestsDetailsIsGift: StringInput
+  """Reservation name Id. Will be null when the award isnt attached to a reservation."""
+  raexpAwardProfileRequestsDetailsResvNameId: FloatInput                @conditionalInputPair(pair: 2)
+  """Indicates the lowest hotel category for which the certificate is valid"""
+  raexpAwardProfileRequestsDetailsHotelCategory: StringInput
+  """Indicates whether the category of certificate is valid or not for this resort"""
+  raexpAwardProfileRequestsDetailsIsCategoryValid: StringInput
+  """MRW : From MRW MAN:Entered manually"""
+  raexpAwardProfileRequestsDetailsSourceType: StringInput
+  """Indicates the order in which the certificates received from MRW"""
+  raexpAwardProfileRequestsDetailsOrderBy: FloatInput
+  """Insert User"""
+  raexpAwardProfileRequestsDetailsInsertUser: FloatInput
+  """Insert Date"""
+  raexpAwardProfileRequestsDetailsInsertDate: DateTimeInput
+  """Update User"""
+  raexpAwardProfileRequestsDetailsUpdateUser: FloatInput
+  """Update Date"""
+  raexpAwardProfileRequestsDetailsUpdateDate: DateTimeInput
+  """Can be P (Paper) or E (E-Certificate)."""
+  raexpAwardProfileRequestsDetailsAwardType: StringInput
+  """Description for the e-certificate."""
+  raexpAwardProfileRequestsDetailsDescription: StringInput
+  """Award Nights"""
+  raexpAwardProfileRequestsDetailsNights: FloatInput
+  """Master Certificate Number"""
+  raexpAwardProfileRequestsDetailsMasterCertificateNumber: StringInput  @conditionalInputPair(pair: 2)
+  """Indicates if the award is an Instant Redemption award."""
+  raexpAwardProfileRequestsDetailsInstantRedemptionYn: StringInput
+  """[R]eward [I]ncentive."""
+  raexpAwardProfileRequestsDetailsReservationCertificateType: StringInput
+  """[RE]=Regular Certificate [SA]=Stay Anytime Certificate [PS]=Point Saver Certificate"""
+  raexpAwardProfileRequestsDetailsRewardCertificateType: StringInput
+  """Certificate Number Char"""
+  raexpAwardProfileRequestsDetailsCertificateNumberChar: StringInput
+  """Hotel Code of the CRS application that this certificate belongs to."""
+  raexpAwardProfileRequestsDetailsCrsHotelCode: StringInput
+  """Confirmation Number given by a CRS application for this reservation."""
+  raexpAwardProfileRequestsDetailsCrsConfirmationNumber: StringInput
+  """No. of points used to order this award."""
+  raexpAwardProfileRequestsDetailsPointsCost: FloatInput
+  """Indicates if  this certificate is a Flexible Benefit Award certificate."""
+  raexpAwardProfileRequestsDetailsFbaYn: StringInput
+  """Valid Values are: [O]rdered [A]ttached [P]osted [S]ettled [R]eimbursed"""
+  raexpAwardProfileRequestsDetailsFbaStatus: StringInput
+  """Maximum allowed value for this award."""
+  raexpAwardProfileRequestsDetailsFbaMonetaryValue: FloatInput
+  """Posting Amount (and the amount which was used when searching  for and ordering the award)."""
+  raexpAwardProfileRequestsDetailsFbaAmount: FloatInput
+  """Amount that was posted to the guest folio."""
+  raexpAwardProfileRequestsDetailsFbaPostedAmount: FloatInput
+  """Amount reimbursed by Marriott Awards to the Hotel."""
+  raexpAwardProfileRequestsDetailsFbaReimbursedAmount: FloatInput
+  """System Date / Time of the posting within the guest folio."""
+  raexpAwardProfileRequestsDetailsFbaPostingDateTime: DateInput
+  """System Date / Time of settlement usually done by the End of Day process."""
+  raexpAwardProfileRequestsDetailsFbaSettlementDateTime: DateInput
+  """System Date / Time of reimbursement."""
+  raexpAwardProfileRequestsDetailsFbaReimbursementDateTime: DateInput
+  """Indicates if this certificate was ordered using the "Paid Upgrade" option in the E-Certs screen."""
+  raexpAwardProfileRequestsDetailsPaidUpgradeYn: StringInput
+  """Business Date of the posting within the guest folio."""
+  raexpAwardProfileRequestsDetailsFbaPostingBusinessDate: DateInput     @conditionalInputPair(pair: 2)
+  """Business Date of settlement usually done by the End of Day process."""
+  raexpAwardProfileRequestsDetailsFbaSettlementBusinessDate: DateInput  @conditionalInputPair(pair: 2)
+  """Business Date of reimbursement."""
+  raexpAwardProfileRequestsDetailsFbaReimburseBusinessDate: DateInput   @conditionalInputPair(pair: 2)
+  """Links to FINANCIAL_TRANSACTIONS.TRX_NO"""
+  raexpAwardProfileRequestsDetailsFbaPostingTrxNo: FloatInput
+  """Bill generation date of FBA certificate postings."""
+  raexpAwardProfileRequestsDetailsFbaBillGenerationDate: DateInput      @conditionalInputPair(pair: 2)
+  """Bill Number generated during the settlement in cashiering."""
+  raexpAwardProfileRequestsDetailsFbaBillNo: FloatInput                 @conditionalInputPair(pair: 2)
+  """Jrn Flag"""
+  raexpAwardProfileRequestsDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpAwardProfileRequestsDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpAwardProfileRequestsDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpAwardProfileRequestsDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpAwardProfileRequestsDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpAwardProfileRequestsDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpAwardProfileRequestsDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpAwardProfileRequestsDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpAwardProfileRequestsDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpAwardProfileRequestsDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpAwardProfileRequestsDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpAwardProfileRequestsDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpAwardProfileRequestsDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpAwardProfileRequestsDetailsDeletedFlag: StringInput
+  """C Fba Amount"""
+  raexpAwardProfileRequestsDetailsCFbaAmount: FloatInput
+  """C Fba Monetary Value"""
+  raexpAwardProfileRequestsDetailsCFbaMonetaryValue: FloatInput
+  """C Fba Posted Amount"""
+  raexpAwardProfileRequestsDetailsCFbaPostedAmount: FloatInput
+  """C Fba Reimbursed Amount"""
+  raexpAwardProfileRequestsDetailsCFbaReimbursedAmount: FloatInput
+  """C Points Cost"""
+  raexpAwardProfileRequestsDetailsCPointsCost: FloatInput
+  """C Xchange Date"""
+  raexpAwardProfileRequestsDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpAwardProfileRequestsDetailsCXchangeRate: FloatInput
+  """Chain Code"""
+  raexpAwardProfileRequestsDetailsChainCode: StringInput                @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Award Profile Requests"""
+  tableAwardProfileRequests(input: TableAwardProfileRequestsQueryArgumentsType! async: Boolean): [TableAwardProfileRequestsType]
+}
+type TableAwardProfileRequestsType {
+  """Table-Award Profile Requests"""
+  awardProfileRequestsDetails: TableAwardProfileRequestsAwardProfileRequestsDetailsType
+  tableAwardProfileRequestsRecordCount: Int
+  asyncJobId: String
+}
+type TableAwardProfileRequestsAwardProfileRequestsDetailsType {
+  """Resort"""
+  resort: String
+  """Certificate Number"""
+  certificateNumber: String
+  """Profile ID"""
+  nameId: Float
+  """MRW number"""
+  membershipNo: String
+  """Possible values: [A]=Available [I]=In Use."""
+  status: String
+  """Award Category"""
+  awardCode: String
+  """Expire Date"""
+  expireDate: Date
+  """Indicates if the certicate is a gifted certificate or not. Can be Y and N"""
+  isGift: String
+  """Reservation name Id. Will be null when the award isnt attached to a reservation."""
+  resvNameId: Float
+  """Indicates the lowest hotel category for which the certificate is valid"""
+  hotelCategory: String
+  """Indicates whether the category of certificate is valid or not for this resort"""
+  isCategoryValid: String
+  """MRW : From MRW MAN:Entered manually"""
+  sourceType: String
+  """Indicates the order in which the certificates received from MRW"""
+  orderBy: Float
+  """Insert User"""
+  insertUser: Float
+  """Insert Date"""
+  insertDateAndTime: DateTime
+  """Update User"""
+  updateUser: Float
+  """Update Date"""
+  updateDateAndTime: DateTime
+  """Can be P (Paper) or E (E-Certificate)."""
+  awardType: String
+  """Description for the e-certificate."""
+  description: String
+  """Award Nights"""
+  nights: Float
+  """Master Certificate Number"""
+  masterCertificateNumber: String
+  """Indicates if the award is an Instant Redemption award."""
+  instantRedemptionYn: String
+  """[R]eward [I]ncentive."""
+  reservationCertificateType: String
+  """[RE]=Regular Certificate [SA]=Stay Anytime Certificate [PS]=Point Saver Certificate"""
+  rewardCertificateType: String
+  """Certificate Number Char"""
+  certificateNumberChar: String
+  """Hotel Code of the CRS application that this certificate belongs to."""
+  crsHotelCode: String
+  """Confirmation Number given by a CRS application for this reservation."""
+  crsConfirmationNumber: String
+  """No. of points used to order this award."""
+  pointsCost: Float
+  """Indicates if  this certificate is a Flexible Benefit Award certificate."""
+  fbaYn: String
+  """Valid Values are: [O]rdered [A]ttached [P]osted [S]ettled [R]eimbursed"""
+  fbaStatus: String
+  """Maximum allowed value for this award."""
+  fbaMonetaryValue: Float
+  """Posting Amount (and the amount which was used when searching  for and ordering the award)."""
+  fbaAmount: Float
+  """Amount that was posted to the guest folio."""
+  fbaPostedAmount: Float
+  """Amount reimbursed by Marriott Awards to the Hotel."""
+  fbaReimbursedAmount: Float
+  """System Date / Time of the posting within the guest folio."""
+  fbaPostingDateTime: Date
+  """System Date / Time of settlement usually done by the End of Day process."""
+  fbaSettlementDateTime: Date
+  """System Date / Time of reimbursement."""
+  fbaReimbursementDateTime: Date
+  """Indicates if this certificate was ordered using the "Paid Upgrade" option in the E-Certs screen."""
+  paidUpgradeYn: String
+  """Business Date of the posting within the guest folio."""
+  fbaPostingBusinessDate: Date
+  """Business Date of settlement usually done by the End of Day process."""
+  fbaSettlementBusinessDate: Date
+  """Business Date of reimbursement."""
+  fbaReimburseBusinessDate: Date
+  """Links to FINANCIAL_TRANSACTIONS.TRX_NO"""
+  fbaPostingTrxNo: Float
+  """Bill generation date of FBA certificate postings."""
+  fbaBillGenerationDate: Date
+  """Bill Number generated during the settlement in cashiering."""
+  fbaBillNo: Float
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Fba Amount"""
+  cFbaAmount: Float
+  """C Fba Monetary Value"""
+  cFbaMonetaryValue: Float
+  """C Fba Posted Amount"""
+  cFbaPostedAmount: Float
+  """C Fba Reimbursed Amount"""
+  cFbaReimbursedAmount: Float
+  """C Points Cost"""
+  cPointsCost: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Chain Code"""
+  chainCode: String
+}

@@ -1,0 +1,540 @@
+
+# title : OPERA Cloud RnA TableMembershipTransactions GraphQL API,
+# description : GraphQL API to cater for Table-Membership Transactions.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpMembershipTransactionsDetailsChainCode 
+# 		 - raexpMembershipTransactionsDetailsResort 
+# Pair - [2] 
+# 		 - raexpMembershipTransactionsDetailsAdjustmentYn 
+# 		 - raexpMembershipTransactionsDetailsBaseBillingGroup 
+# 		 - raexpMembershipTransactionsDetailsBeginDate 
+# 		 - raexpMembershipTransactionsDetailsBillingGroup 
+# 		 - raexpMembershipTransactionsDetailsBonusBillingGroup 
+# 		 - raexpMembershipTransactionsDetailsDataExportedDate 
+# 		 - raexpMembershipTransactionsDetailsDataExportedYn 
+# 		 - raexpMembershipTransactionsDetailsEndDate 
+# 		 - raexpMembershipTransactionsDetailsMemberStatementId 
+# 		 - raexpMembershipTransactionsDetailsMembershipId 
+# 		 - raexpMembershipTransactionsDetailsMembershipTrxId 
+# 		 - raexpMembershipTransactionsDetailsMembershipTrxLinkId 
+# 		 - raexpMembershipTransactionsDetailsMembershipType 
+# 		 - raexpMembershipTransactionsDetailsMultipleMembershipId 
+# 		 - raexpMembershipTransactionsDetailsNameId 
+# 		 - raexpMembershipTransactionsDetailsPmsResvNameId 
+# 		 - raexpMembershipTransactionsDetailsPmsResvNo 
+# 		 - raexpMembershipTransactionsDetailsPointsAcYn 
+# 		 - raexpMembershipTransactionsDetailsPointsCalculatedYn 
+# 		 - raexpMembershipTransactionsDetailsPointsExpirationDate 
+# 		 - raexpMembershipTransactionsDetailsPosCode 
+# 		 - raexpMembershipTransactionsDetailsPromotionCode2 
+# 		 - raexpMembershipTransactionsDetailsPromotionCode3 
+# 		 - raexpMembershipTransactionsDetailsRecordType 
+# 		 - raexpMembershipTransactionsDetailsStatementId 
+# 		 - raexpMembershipTransactionsDetailsStayRecordId 
+
+input TableMembershipTransactionsQueryArgumentsType {
+  """Transaction ID."""
+  raexpMembershipTransactionsDetailsMembershipTrxId: FloatInput         @conditionalInputPair(pair: 2)
+  """Transaction date"""
+  raexpMembershipTransactionsDetailsMembershipTrxDate: DateInput
+  """Determines whether this Membership generates points based on guest Revenue Stays Nights Enrollment Tier Upgrade or Renewal."""
+  raexpMembershipTransactionsDetailsRecordType: StringInput             @conditionalInputPair(pair: 2)
+  """The property that the record belongs to"""
+  raexpMembershipTransactionsDetailsResort: StringInput                 @conditionalInputPair(pair: 1)
+  """Internal profile ID."""
+  raexpMembershipTransactionsDetailsNameId: FloatInput                  @conditionalInputPair(pair: 2)
+  """Internal membership ID."""
+  raexpMembershipTransactionsDetailsMembershipId: FloatInput            @conditionalInputPair(pair: 2)
+  """Membership type"""
+  raexpMembershipTransactionsDetailsMembershipType: StringInput         @conditionalInputPair(pair: 2)
+  """Membership card number"""
+  raexpMembershipTransactionsDetailsMembershipCardNo: StringInput
+  """Membership level"""
+  raexpMembershipTransactionsDetailsMembershipLevel: StringInput
+  """Begin date of this reservation"""
+  raexpMembershipTransactionsDetailsBeginDate: DateInput                @conditionalInputPair(pair: 2)
+  """End date of the reservation"""
+  raexpMembershipTransactionsDetailsEndDate: DateInput                  @conditionalInputPair(pair: 2)
+  """Internal name ID."""
+  raexpMembershipTransactionsDetailsPmsNameId: StringInput
+  """Confirmation number"""
+  raexpMembershipTransactionsDetailsPmsResvNo: StringInput              @conditionalInputPair(pair: 2)
+  """Internal reservation name ID."""
+  raexpMembershipTransactionsDetailsPmsResvNameId: StringInput          @conditionalInputPair(pair: 2)
+  """Not used"""
+  raexpMembershipTransactionsDetailsStayRecordId: FloatInput            @conditionalInputPair(pair: 2)
+  """Indicates if the record is [A]uto [P]rompt or [M]anual."""
+  raexpMembershipTransactionsDetailsPopulationMethod: StringInput
+  """Internal ID for the award request."""
+  raexpMembershipTransactionsDetailsAwardRequestId: FloatInput
+  """Award order number"""
+  raexpMembershipTransactionsDetailsAwardOrderNo: FloatInput
+  """Total stay"""
+  raexpMembershipTransactionsDetailsStay: FloatInput
+  """Total nights on the reservation"""
+  raexpMembershipTransactionsDetailsNights: FloatInput
+  """Currency code of the property"""
+  raexpMembershipTransactionsDetailsCurrencyCode: StringInput
+  """Promotion code assigned on reservation"""
+  raexpMembershipTransactionsDetailsPromotionCode1: StringInput
+  """Promotion code assigned on reservation"""
+  raexpMembershipTransactionsDetailsPromotionCode2: StringInput         @conditionalInputPair(pair: 2)
+  """Promotion code assigned on reservation"""
+  raexpMembershipTransactionsDetailsPromotionCode3: StringInput         @conditionalInputPair(pair: 2)
+  """Total revenue"""
+  raexpMembershipTransactionsDetailsTotalRevenue: FloatInput
+  """Total points"""
+  raexpMembershipTransactionsDetailsTotalPoints: FloatInput
+  """Total base points"""
+  raexpMembershipTransactionsDetailsTotalBasePoints: FloatInput
+  """Total bonus points"""
+  raexpMembershipTransactionsDetailsTotalBonusPoints: FloatInput
+  """Total misc points"""
+  raexpMembershipTransactionsDetailsTotalMiscPoints: FloatInput
+  """Points prior to this transaction"""
+  raexpMembershipTransactionsDetailsOldBalancePoints: FloatInput
+  """Nights eligible for base points"""
+  raexpMembershipTransactionsDetailsMembershipBaseNights: FloatInput
+  """Revenue eligible for base points"""
+  raexpMembershipTransactionsDetailsMembershipBaseRevenue: FloatInput
+  """Nights eligible for bonus points"""
+  raexpMembershipTransactionsDetailsMembershipBonusNights: FloatInput
+  """Revenue eligible for bonus points"""
+  raexpMembershipTransactionsDetailsMembershipBonusRevenue: FloatInput
+  """Total cost of the points"""
+  raexpMembershipTransactionsDetailsPointsCost: FloatInput
+  """Date when points were created"""
+  raexpMembershipTransactionsDetailsPointsCreditDate: DateInput
+  """Indicates if points are calculated."""
+  raexpMembershipTransactionsDetailsPointsCalculatedYn: StringInput     @conditionalInputPair(pair: 2)
+  """Any error messages generated during calculation"""
+  raexpMembershipTransactionsDetailsProcessingMessages: StringInput
+  """Indicates if record was exported."""
+  raexpMembershipTransactionsDetailsDataExportedYn: StringInput         @conditionalInputPair(pair: 2)
+  """Date when the record was exported"""
+  raexpMembershipTransactionsDetailsDataExportedDate: DateInput         @conditionalInputPair(pair: 2)
+  """The user that created the record"""
+  raexpMembershipTransactionsDetailsInsertUser: FloatInput
+  """The date the record was created"""
+  raexpMembershipTransactionsDetailsInsertDate: DateTimeInput
+  """The user that modified the record"""
+  raexpMembershipTransactionsDetailsUpdateUser: FloatInput
+  """The date the record was modified"""
+  raexpMembershipTransactionsDetailsUpdateDate: DateTimeInput
+  """The date the record was marked as inactive"""
+  raexpMembershipTransactionsDetailsInactiveDate: DateTimeInput
+  """Points calculated automatically"""
+  raexpMembershipTransactionsDetailsAutomaticYn: StringInput
+  """Manual adjustment."""
+  raexpMembershipTransactionsDetailsAdjustmentYn: StringInput           @conditionalInputPair(pair: 2)
+  """Ref to parent transaction in OCIS for reverting the transaction."""
+  raexpMembershipTransactionsDetailsParentMembershipTrxId: FloatInput
+  """Crs Book No"""
+  raexpMembershipTransactionsDetailsCrsBookNo: StringInput
+  """Transaction Type"""
+  raexpMembershipTransactionsDetailsTransactionType: StringInput
+  """Stay eligible for base points."""
+  raexpMembershipTransactionsDetailsMembershipBaseStay: FloatInput
+  """Membership Bonus Stay"""
+  raexpMembershipTransactionsDetailsMembershipBonusStay: FloatInput
+  """Points Rejected Reason"""
+  raexpMembershipTransactionsDetailsPointsRejectedReason: StringInput
+  """Statement batch ID."""
+  raexpMembershipTransactionsDetailsStatementId: FloatInput             @conditionalInputPair(pair: 2)
+  """Multiple Membership Id"""
+  raexpMembershipTransactionsDetailsMultipleMembershipId: FloatInput    @conditionalInputPair(pair: 2)
+  """Points Expiration Date"""
+  raexpMembershipTransactionsDetailsPointsExpirationDate: DateInput     @conditionalInputPair(pair: 2)
+  """Membership Trx Link Id"""
+  raexpMembershipTransactionsDetailsMembershipTrxLinkId: FloatInput     @conditionalInputPair(pair: 2)
+  """User Notes"""
+  raexpMembershipTransactionsDetailsUserNotes: StringInput
+  """Member statement ID."""
+  raexpMembershipTransactionsDetailsMemberStatementId: FloatInput       @conditionalInputPair(pair: 2)
+  """Indicates if exception was award points or rejected points on exception screen."""
+  raexpMembershipTransactionsDetailsExceptionType: StringInput
+  """Iindicate membership exceptions of back to back stay and multiple rooms. Valid values are YN and E."""
+  raexpMembershipTransactionsDetailsPointsAcYn: StringInput             @conditionalInputPair(pair: 2)
+  """Room label of the stay record."""
+  raexpMembershipTransactionsDetailsRoomLabel: StringInput
+  """Point of sales code."""
+  raexpMembershipTransactionsDetailsPosCode: StringInput                @conditionalInputPair(pair: 2)
+  """Exchange rate ID for 'TRF' transactions."""
+  raexpMembershipTransactionsDetailsExchRateId: FloatInput
+  """Rule code for adjustment transactions."""
+  raexpMembershipTransactionsDetailsAdjRuleCode: StringInput
+  """Date when points expired before it was extended."""
+  raexpMembershipTransactionsDetailsOrigPointsExpirationDate: DateInput
+  """Billing group attached to points accrued by points rule while doing points calculation."""
+  raexpMembershipTransactionsDetailsBillingGroup: StringInput           @conditionalInputPair(pair: 2)
+  """Claim adjustment limit code."""
+  raexpMembershipTransactionsDetailsClaimAdjLimitCode: StringInput
+  """Billing group for base award points."""
+  raexpMembershipTransactionsDetailsBaseBillingGroup: StringInput       @conditionalInputPair(pair: 2)
+  """Billing group for bonus award points."""
+  raexpMembershipTransactionsDetailsBonusBillingGroup: StringInput      @conditionalInputPair(pair: 2)
+  """Total monetary value of transactions on the guest account eligible to earn membership credits."""
+  raexpMembershipTransactionsDetailsTotalEligibleCreditEarn: FloatInput
+  """Total monetary value of transactions on the guest account eligible to redeem Instant Award payments."""
+  raexpMembershipTransactionsDetailsTotalEligibleAwardRedeem: FloatInput
+  """Number of membership qualifying nights on a reservation."""
+  raexpMembershipTransactionsDetailsQualifyingNights: FloatInput
+  """Booked Room label of the stay record."""
+  raexpMembershipTransactionsDetailsBookedRoomLabel: StringInput
+  """Type of action performed."""
+  raexpMembershipTransactionsDetailsTierAction: StringInput
+  """Used in membership tier upgrade rule to indicate original member level was upgraded to."""
+  raexpMembershipTransactionsDetailsOrigMemberLevel: StringInput
+  """Used in membership tier upgrade rule to indicate new membership level."""
+  raexpMembershipTransactionsDetailsNewMemberLevel: StringInput
+  """This flag indicate if grace renewals was done."""
+  raexpMembershipTransactionsDetailsGraceRenewalFlg: StringInput
+  """The Chain code of the chain for which this record belongs to."""
+  raexpMembershipTransactionsDetailsChainCode: StringInput              @conditionalInputPair(pair: 1)
+  """Jrn Flag"""
+  raexpMembershipTransactionsDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpMembershipTransactionsDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpMembershipTransactionsDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpMembershipTransactionsDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpMembershipTransactionsDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpMembershipTransactionsDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpMembershipTransactionsDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpMembershipTransactionsDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpMembershipTransactionsDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpMembershipTransactionsDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpMembershipTransactionsDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpMembershipTransactionsDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpMembershipTransactionsDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpMembershipTransactionsDetailsDeletedFlag: StringInput
+  """C Membership Base Revenue"""
+  raexpMembershipTransactionsDetailsCMembershipBaseRevenue: FloatInput
+  """C Membership Bonus Revenue"""
+  raexpMembershipTransactionsDetailsCMembershipBonusRevenue: FloatInput
+  """C Points Cost"""
+  raexpMembershipTransactionsDetailsCPointsCost: FloatInput
+  """C Total Eligible Credit Earn"""
+  raexpMembershipTransactionsDetailsCTotalEligibleCreditEarn: FloatInput
+  """C Total Revenue"""
+  raexpMembershipTransactionsDetailsCTotalRevenue: FloatInput
+  """C Xchange Date"""
+  raexpMembershipTransactionsDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpMembershipTransactionsDetailsCXchangeRate: FloatInput
+  """User-defined reference field for the Membership Transaction Adjustment."""
+  raexpMembershipTransactionsDetailsReference: StringInput
+  """Referred Mem Name Id"""
+  raexpMembershipTransactionsDetailsReferredMemNameId: FloatInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Membership Transactions"""
+  tableMembershipTransactions(input: TableMembershipTransactionsQueryArgumentsType! async: Boolean): [TableMembershipTransactionsType]
+}
+type TableMembershipTransactionsType {
+  """Table-Membership Transactions"""
+  membershipTransactionsTableDetails: TableMembershipTransactionsMembershipTransactionsTableDetailsType
+  tableMembershipTransactionsRecordCount: Int
+  asyncJobId: String
+}
+type TableMembershipTransactionsMembershipTransactionsTableDetailsType {
+  """Transaction ID."""
+  membershipTrxId: Float
+  """Transaction date"""
+  membershipTrxDate: Date
+  """Determines whether this Membership generates points based on guest Revenue Stays Nights Enrollment Tier Upgrade or Renewal."""
+  recordType: String
+  """The property that the record belongs to"""
+  resort: String
+  """Internal profile ID."""
+  nameId: Float
+  """Internal membership ID."""
+  membershipId: Float
+  """Membership type"""
+  membershipType: String
+  """Membership card number"""
+  membershipCardNo: String
+  """Membership level"""
+  membershipLevel: String
+  """Begin date of this reservation"""
+  beginDate: Date
+  """End date of the reservation"""
+  endDate: Date
+  """Internal name ID."""
+  pmsNameId: String
+  """Confirmation number"""
+  pmsResvNo: String
+  """Internal reservation name ID."""
+  pmsResvNameId: String
+  """Not used"""
+  stayRecordId: Float
+  """Indicates if the record is [A]uto [P]rompt or [M]anual."""
+  populationMethod: String
+  """Internal ID for the award request."""
+  awardRequestId: Float
+  """Award order number"""
+  awardOrderNo: Float
+  """Total stay"""
+  stay: Float
+  """Total nights on the reservation"""
+  nights: Float
+  """Currency code of the property"""
+  currencyCode: String
+  """Promotion code assigned on reservation"""
+  promotionCode1: String
+  """Promotion code assigned on reservation"""
+  promotionCode2: String
+  """Promotion code assigned on reservation"""
+  promotionCode3: String
+  """Total revenue"""
+  totalRevenue: Float
+  """Total points"""
+  totalPoints: Float
+  """Total base points"""
+  totalBasePoints: Float
+  """Total bonus points"""
+  totalBonusPoints: Float
+  """Total misc points"""
+  totalMiscPoints: Float
+  """Points prior to this transaction"""
+  oldBalancePoints: Float
+  """Nights eligible for base points"""
+  membershipBaseNights: Float
+  """Revenue eligible for base points"""
+  membershipBaseRevenue: Float
+  """Nights eligible for bonus points"""
+  membershipBonusNights: Float
+  """Revenue eligible for bonus points"""
+  membershipBonusRevenue: Float
+  """Total cost of the points"""
+  pointsCost: Float
+  """Date when points were created"""
+  pointsCreditDate: Date
+  """Indicates if points are calculated."""
+  pointsCalculatedYn: String
+  """Any error messages generated during calculation"""
+  processingMessages: String
+  """Indicates if record was exported."""
+  dataExportedYn: String
+  """Date when the record was exported"""
+  dataExportedDate: Date
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """The date the record was marked as inactive"""
+  inactiveDateAndTime: DateTime
+  """Points calculated automatically"""
+  automaticYn: String
+  """Manual adjustment."""
+  adjustmentYn: String
+  """Ref to parent transaction in OCIS for reverting the transaction."""
+  parentMembershipTrxId: Float
+  """Crs Book No"""
+  crsBookNo: String
+  """Transaction Type"""
+  transactionType: String
+  """Stay eligible for base points."""
+  membershipBaseStay: Float
+  """Membership Bonus Stay"""
+  membershipBonusStay: Float
+  """Points Rejected Reason"""
+  pointsRejectedReason: String
+  """Statement batch ID."""
+  statementId: Float
+  """Multiple Membership Id"""
+  multipleMembershipId: Float
+  """Points Expiration Date"""
+  pointsExpirationDate: Date
+  """Membership Trx Link Id"""
+  membershipTrxLinkId: Float
+  """User Notes"""
+  userNotes: String
+  """Member statement ID."""
+  memberStatementId: Float
+  """Indicates if exception was award points or rejected points on exception screen."""
+  exceptionType: String
+  """Iindicate membership exceptions of back to back stay and multiple rooms. Valid values are YN and E."""
+  pointsAcYn: String
+  """Room label of the stay record."""
+  roomLabel: String
+  """Point of sales code."""
+  posCode: String
+  """Exchange rate ID for 'TRF' transactions."""
+  exchRateId: Float
+  """Rule code for adjustment transactions."""
+  adjRuleCode: String
+  """Date when points expired before it was extended."""
+  origPointsExpirationDate: Date
+  """Billing group attached to points accrued by points rule while doing points calculation."""
+  billingGroup: String
+  """Claim adjustment limit code."""
+  claimAdjLimitCode: String
+  """Billing group for base award points."""
+  baseBillingGroup: String
+  """Billing group for bonus award points."""
+  bonusBillingGroup: String
+  """Total monetary value of transactions on the guest account eligible to earn membership credits."""
+  totalEligibleCreditEarn: Float
+  """Total monetary value of transactions on the guest account eligible to redeem Instant Award payments."""
+  totalEligibleAwardRedeem: Float
+  """Number of membership qualifying nights on a reservation."""
+  qualifyingNights: Float
+  """Booked Room label of the stay record."""
+  bookedRoomLabel: String
+  """Type of action performed."""
+  tierAction: String
+  """Used in membership tier upgrade rule to indicate original member level was upgraded to."""
+  origMemberLevel: String
+  """Used in membership tier upgrade rule to indicate new membership level."""
+  newMemberLevel: String
+  """This flag indicate if grace renewals was done."""
+  graceRenewalFlg: String
+  """The Chain code of the chain for which this record belongs to."""
+  chainCode: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Membership Base Revenue"""
+  cMembershipBaseRevenue: Float
+  """C Membership Bonus Revenue"""
+  cMembershipBonusRevenue: Float
+  """C Points Cost"""
+  cPointsCost: Float
+  """C Total Eligible Credit Earn"""
+  cTotalEligibleCreditEarn: Float
+  """C Total Revenue"""
+  cTotalRevenue: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """User-defined reference field for the Membership Transaction Adjustment."""
+  reference: String
+  """Referred Mem Name Id"""
+  referredMemNameId: Float
+}

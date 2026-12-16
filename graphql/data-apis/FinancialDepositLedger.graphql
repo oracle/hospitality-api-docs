@@ -1,10 +1,10 @@
 
 # title : OPERA Cloud RnA FinancialDepositLedger GraphQL API,
-# description : GraphQL API to cater for Deposit ledger details including individual transactions, folio information, calendar and financial period and the reservation details.
-#               Compatible with OPERA Cloud RnA release 26.4.0.0.
+# description : GraphQL API to cater for Financial postings associated with reservations show transactions containing a deposit-ledger debit or credit. Available information includes posting dates and types, amounts, quantities, rates, receipt and transaction references, and related transaction-code, reservation and folio details. Property, rate-season, calendar and fiscal-period information provides context for the deposit activity. Deleted transactions and transactions without a reservation identifier are excluded, as are transactions with neither a deposit-ledger credit nor a deposit-ledger debit. The amount condition requires a recorded, non-null debit or credit, so a recorded zero amount can qualify.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
 #               This document and all content within is available under the Universal Permissive License v 1.0 
 #               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
-# version : 26.4.0.0
+# version : 26.5.0.0
 # termsOfService : https://www.oracle.com/legal/terms.html
 # contact_email : hospitality_apis_ww_grp@oracle.com
 # license : https://opensource.org/licenses/upl
@@ -1016,10 +1016,11 @@ input FinancialDepositLedgerQueryArgumentsType {
   gregeriancalendarDetailsYearcode: FloatInput
   """Yearpkid"""
   gregeriancalendarDetailsYearpkid: FloatInput
+  asyncJobId: String
 }
 type Query {
-  """Deposit ledger details including individual transactions folio information calendar and financial period and the reservation details."""
-  financialDepositLedger(input: FinancialDepositLedgerQueryArgumentsType!): [FinancialDepositLedgerType]
+  """Financial postings associated with reservations show transactions containing a deposit-ledger debit or credit. Available information includes posting dates and types amounts quantities rates receipt and transaction references and related transaction-code reservation and folio details. Property rate-season calendar and fiscal-period information provides context for the deposit activity. Deleted transactions and transactions without a reservation identifier are excluded as are transactions with neither a deposit-ledger credit nor a deposit-ledger debit. The amount condition requires a recorded non-null debit or credit so a recorded zero amount can qualify."""
+  financialDepositLedger(input: FinancialDepositLedgerQueryArgumentsType! async: Boolean): [FinancialDepositLedgerType]
 }
 type FinancialDepositLedgerType {
   """Deposit Ledger Details"""
@@ -1039,6 +1040,7 @@ type FinancialDepositLedgerType {
   """Gregerian Calendar"""
   gregerianCalendarDetails: FinancialDepositLedgerGregerianCalendarDetailsType
   financialDepositLedgerRecordCount: Int
+  asyncJobId: String
 }
 type FinancialDepositLedgerDepositLedgerDetailsType {
   """CHAIN_CODE"""
@@ -2829,6 +2831,14 @@ type FinancialDepositLedgerReservationDetailsType {
   resInsertSource: String
   """Reservation Insert Source Type"""
   resInsertSourceType: String
+  """Commission amount for the reservation."""
+  reservationCommissionAmount: Float
+  """Commission code for the reservation."""
+  reservationCommissionCode: String
+  """Currency code for the reservation commission amount."""
+  reservationCommissionCurrencyCode: String
+  """Commission percentage for the reservation."""
+  reservationCommissionPercentage: Float
   """Resv Contact ID"""
   reservationContactId: Float
   """Reservation Date"""

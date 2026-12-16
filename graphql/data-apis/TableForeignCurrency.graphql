@@ -1,0 +1,238 @@
+
+# title : OPERA Cloud RnA TableForeignCurrency GraphQL API,
+# description : GraphQL API to cater for Table-Foreign Currency.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpForeignCurrencyDetailsChainCode 
+# Pair - [2] 
+# 		 - raexpForeignCurrencyDetailsCurrencyCode 
+
+input TableForeignCurrencyQueryArgumentsType {
+  """Currency Code."""
+  raexpForeignCurrencyDetailsCurrencyCode: StringInput                  @conditionalInputPair(pair: 2)
+  """Format Mask in which the numbers for of this currency to be shown."""
+  raexpForeignCurrencyDetailsFormatMask: StringInput
+  """The number of digits after the decimal to allow for this currency."""
+  raexpForeignCurrencyDetailsDecimalPositions: FloatInput
+  """A description of this currency."""
+  raexpForeignCurrencyDetailsDescription: StringInput
+  """The date the record was created"""
+  raexpForeignCurrencyDetailsInsertDate: DateTimeInput
+  """The user that created the record"""
+  raexpForeignCurrencyDetailsInsertUser: FloatInput
+  """The date the record was modified"""
+  raexpForeignCurrencyDetailsUpdateDate: DateTimeInput
+  """The user that modified the record"""
+  raexpForeignCurrencyDetailsUpdateUser: FloatInput
+  """Indicates whether the currency is Euro participant."""
+  raexpForeignCurrencyDetailsTrianMethodYn: StringInput
+  """This will be significant after EURO conversion. The currency before the Euro conversion gets a value Y."""
+  raexpForeignCurrencyDetailsPreviousLocalCurrencyYn: StringInput
+  """Internal number to identify the action performed on the Currency Code. Introduced for Business Events."""
+  raexpForeignCurrencyDetailsCurrActionId: FloatInput
+  """Decides whether the Currency Code can be deleted. The value will be Y for SID data and N for the values entered by the user."""
+  raexpForeignCurrencyDetailsCanDeleteYn: StringInput
+  """Currency Symbol like $ or EURO symbol"""
+  raexpForeignCurrencyDetailsCurrencySymbol: StringInput
+  """Indicates whether this currency code can be sold though currency exchange."""
+  raexpForeignCurrencyDetailsSellCurrencyYn: StringInput
+  """Chain Code."""
+  raexpForeignCurrencyDetailsChainCode: StringInput                     @conditionalInputPair(pair: 1)
+  """The Date that the record become inactive."""
+  raexpForeignCurrencyDetailsInactiveDate: DateTimeInput
+  """Indicates if this currency can be used for Credit Card payments."""
+  raexpForeignCurrencyDetailsUsedForCcPaymentsYn: StringInput
+  """Display Sequence."""
+  raexpForeignCurrencyDetailsOrderBy: FloatInput
+  """Indicates if this Currency Exchange Rate is available for consumer mobility."""
+  raexpForeignCurrencyDetailsMobileYn: StringInput
+  """Jrn Flag"""
+  raexpForeignCurrencyDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpForeignCurrencyDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpForeignCurrencyDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpForeignCurrencyDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpForeignCurrencyDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpForeignCurrencyDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpForeignCurrencyDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpForeignCurrencyDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpForeignCurrencyDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpForeignCurrencyDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpForeignCurrencyDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpForeignCurrencyDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpForeignCurrencyDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpForeignCurrencyDetailsDeletedFlag: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Foreign Currency"""
+  tableForeignCurrency(input: TableForeignCurrencyQueryArgumentsType! async: Boolean): [TableForeignCurrencyType]
+}
+type TableForeignCurrencyType {
+  """Table-Foreign Currency"""
+  foreignCurrencyTableDetails: TableForeignCurrencyForeignCurrencyTableDetailsType
+  tableForeignCurrencyRecordCount: Int
+  asyncJobId: String
+}
+type TableForeignCurrencyForeignCurrencyTableDetailsType {
+  """Currency Code."""
+  currencyCode: String
+  """Format Mask in which the numbers for of this currency to be shown."""
+  formatMask: String
+  """The number of digits after the decimal to allow for this currency."""
+  decimalPositions: Float
+  """A description of this currency."""
+  description: String
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """Indicates whether the currency is Euro participant."""
+  trianMethodYn: String
+  """This will be significant after EURO conversion. The currency before the Euro conversion gets a value Y."""
+  previousLocalCurrencyYn: String
+  """Internal number to identify the action performed on the Currency Code. Introduced for Business Events."""
+  currActionId: Float
+  """Decides whether the Currency Code can be deleted. The value will be Y for SID data and N for the values entered by the user."""
+  canDeleteYn: String
+  """Currency Symbol like $ or EURO symbol"""
+  currencySymbol: String
+  """Indicates whether this currency code can be sold though currency exchange."""
+  sellCurrencyYn: String
+  """Chain Code."""
+  chainCode: String
+  """The Date that the record become inactive."""
+  inactiveDateAndTime: DateTime
+  """Indicates if this currency can be used for Credit Card payments."""
+  usedForCcPaymentsYn: String
+  """Display Sequence."""
+  orderBy: Float
+  """Indicates if this Currency Exchange Rate is available for consumer mobility."""
+  mobileYn: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+}

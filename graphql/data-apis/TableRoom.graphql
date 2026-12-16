@@ -1,0 +1,650 @@
+
+# title : OPERA Cloud RnA TableRoom GraphQL API,
+# description : GraphQL API to cater for Table-Room.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpRoomDetailsChainCode 
+# 		 - raexpRoomDetailsResort 
+# Pair - [2] 
+# 		 - raexpRoomDetailsAssignReason 
+# 		 - raexpRoomDetailsHkSectionCode 
+# 		 - raexpRoomDetailsOrderBy 
+# 		 - raexpRoomDetailsOrderBy2 
+# 		 - raexpRoomDetailsOrderBy3 
+# 		 - raexpRoomDetailsRoom 
+# 		 - raexpRoomDetailsRoomCategory 
+# 		 - raexpRoomDetailsRoomClass 
+
+input TableRoomQueryArgumentsType {
+  """The property that the record belongs to"""
+  raexpRoomDetailsResort: StringInput                                   @conditionalInputPair(pair: 1)
+  """The primary key for this table. (resort building room)"""
+  raexpRoomDetailsRoom: StringInput                                     @conditionalInputPair(pair: 2)
+  """The room category this room belongs to."""
+  raexpRoomDetailsRoomCategory: StringInput                             @conditionalInputPair(pair: 2)
+  """Room class the room belongs to"""
+  raexpRoomDetailsRoomClass: StringInput                                @conditionalInputPair(pair: 2)
+  """The current status for this room (IE: Out of Order Vacant etc)"""
+  raexpRoomDetailsRoomStatus: StringInput
+  """Standard or Suite"""
+  raexpRoomDetailsSuiteType: StringInput
+  """The date till which the room_status is valid.(Used during OO and OS status of rooms )"""
+  raexpRoomDetailsRmStatusToDate: DateInput
+  """Any specific reason for changing the status of the room."""
+  raexpRoomDetailsRmStatusReason: StringInput
+  """Room status remarks"""
+  raexpRoomDetailsRmStatusRemarks: StringInput
+  """Room return status"""
+  raexpRoomDetailsReturnStatus: StringInput
+  """Number of housekeeping credits"""
+  raexpRoomDetailsCredits: FloatInput
+  """Number of houskeeping credits for a departure room"""
+  raexpRoomDetailsCreditsDeparture: FloatInput
+  """The status according to Front Office.(Changed during checkin or checkout)"""
+  raexpRoomDetailsFoStatus: StringInput
+  """The persons staying in room according to Front office."""
+  raexpRoomDetailsFoPers: FloatInput
+  """The front desk location this room should check in to."""
+  raexpRoomDetailsFrontDeskLocation: StringInput
+  """The square units for this room (IE: if a condo in the US likely the square feet of this room)"""
+  raexpRoomDetailsSquareUnits: FloatInput
+  """The unit of measurement for this square units (IE: Feet Meters etc)"""
+  raexpRoomDetailsSquareUnitMeasurement: StringInput
+  """The floor on which this room is located."""
+  raexpRoomDetailsFloor: StringInput
+  """The unit # of this room if different than room."""
+  raexpRoomDetailsUnit: StringInput
+  """The phone # for this room."""
+  raexpRoomDetailsPhoneNumber: StringInput
+  """Display sequence"""
+  raexpRoomDetailsOrderBy: FloatInput                                   @conditionalInputPair(pair: 2)
+  """The current key code for this room.  Used to create keys for a room."""
+  raexpRoomDetailsKeyCode: StringInput
+  """Not used"""
+  raexpRoomDetailsPcode: StringInput
+  """The building in which this room is located."""
+  raexpRoomDetailsBuilding: StringInput
+  """The maximum occupancy for this room."""
+  raexpRoomDetailsMaxOccupancy: FloatInput
+  """The minimum occupancy for this room."""
+  raexpRoomDetailsMinOccupancy: FloatInput
+  """The last meter reading for condos that track electrical usage of rented rooms."""
+  raexpRoomDetailsLastMeterReading: FloatInput
+  """Room assignment status"""
+  raexpRoomDetailsAssignStatus: StringInput
+  """The date as of which the room_status is valid."""
+  raexpRoomDetailsRmStatusFromDate: DateInput
+  """The type of assignment of this room.ie for housekeeping or General"""
+  raexpRoomDetailsAssignType: StringInput
+  """The reason code for assigning the room."""
+  raexpRoomDetailsAssignReason: StringInput                             @conditionalInputPair(pair: 2)
+  """Current room condition updated daily.(ie StayOverDueOutExpected etc)"""
+  raexpRoomDetailsOccupancyCondition: StringInput
+  """The status of this room according to housekeeping"""
+  raexpRoomDetailsHkStatus: StringInput
+  """The number of persons staying in the room according to housekeeping"""
+  raexpRoomDetailsHkPers: FloatInput
+  """The housekeeping inspection flag for this room"""
+  raexpRoomDetailsHkInspFlag: StringInput
+  """Housekeeping Inspected date"""
+  raexpRoomDetailsHkInspDate: DateInput
+  """Houskeeping inspected employee id"""
+  raexpRoomDetailsHkInspEmpId: StringInput
+  """The Housekeeping group code for this room."""
+  raexpRoomDetailsHkSectionCode: StringInput                            @conditionalInputPair(pair: 2)
+  """Default rate code for the room"""
+  raexpRoomDetailsRateCode: StringInput
+  """Default rate for the room"""
+  raexpRoomDetailsRackRate: FloatInput
+  """Section the room belongs to for evening housekeeping"""
+  raexpRoomDetailsHkEveningSection: StringInput
+  """Total Count of the number of days the room was used."""
+  raexpRoomDetailsRoomUseCount: FloatInput
+  """The user that created the record"""
+  raexpRoomDetailsInsertUser: FloatInput
+  """The date the record was created"""
+  raexpRoomDetailsInsertDate: DateTimeInput
+  """The user that modified the record"""
+  raexpRoomDetailsUpdateUser: FloatInput
+  """The date the record was modified"""
+  raexpRoomDetailsUpdateDate: DateTimeInput
+  """User id for the room assignment"""
+  raexpRoomDetailsAssignUid: FloatInput
+  """Room assignment date"""
+  raexpRoomDetailsAssignDate: DateInput
+  """The description of this room"""
+  raexpRoomDetailsDescription: StringInput
+  """Discrepancy between front desk and housekeeping"""
+  raexpRoomDetailsOccupantDiscrepancy: FloatInput
+  """Person discrepancy between front desk and houskeeping"""
+  raexpRoomDetailsPersonDiscrepancy: FloatInput
+  """Smoking Y/N"""
+  raexpRoomDetailsSmokingPreference: StringInput
+  """Pseudo room Y/N"""
+  raexpRoomDetailsPseudoYn: StringInput
+  """Meeting room Y/N"""
+  raexpRoomDetailsMeetingroomYn: StringInput
+  """Room remarks"""
+  raexpRoomDetailsRemarks: StringInput
+  """Shareable room Y/N"""
+  raexpRoomDetailsShareableYn: StringInput
+  """Show in the diary Y/N"""
+  raexpRoomDetailsDiaryDisplayYn: StringInput
+  """Diary name to show room in"""
+  raexpRoomDetailsDiaryName: StringInput
+  """Room area (square feet)"""
+  raexpRoomDetailsAreaF: FloatInput
+  """Room area (meters)"""
+  raexpRoomDetailsAreaM: FloatInput
+  """Length (feet)"""
+  raexpRoomDetailsLengthF: FloatInput
+  """Length (meters)"""
+  raexpRoomDetailsLengthM: FloatInput
+  """Width (feet)"""
+  raexpRoomDetailsWidthF: FloatInput
+  """Width (meters)"""
+  raexpRoomDetailsWidthM: FloatInput
+  """Minumum heigth of room (feet)"""
+  raexpRoomDetailsHeightminF: FloatInput
+  """Minumum heigth of room (meters)"""
+  raexpRoomDetailsHeightminM: FloatInput
+  """Maximum heigth of room (feet)"""
+  raexpRoomDetailsHeightmaxF: FloatInput
+  """Maximum heigth of room (meters)"""
+  raexpRoomDetailsHeightmaxM: FloatInput
+  """Room weigth (feet)"""
+  raexpRoomDetailsWeightF: FloatInput
+  """Room weigth (meters)"""
+  raexpRoomDetailsWeightM: FloatInput
+  """Internal image id"""
+  raexpRoomDetailsImageId: FloatInput
+  """Number of lights in the room"""
+  raexpRoomDetailsLight: StringInput
+  """Direction room faces"""
+  raexpRoomDetailsFacing: StringInput
+  """Number of doors"""
+  raexpRoomDetailsDoors: StringInput
+  """Equipped with loudspeakers Y/N"""
+  raexpRoomDetailsLoudspeakersYn: StringInput
+  """Number of TV or radio sockets"""
+  raexpRoomDetailsTvRadioSockets: FloatInput
+  """Number for the booth"""
+  raexpRoomDetailsTranslationboothNum: FloatInput
+  """Number of microphone sockets"""
+  raexpRoomDetailsMicrophoneSockets: FloatInput
+  """Type of microphone sockets"""
+  raexpRoomDetailsMicrophoneSocketTypes: StringInput
+  """Room is handicap Y/N"""
+  raexpRoomDetailsHandicapYn: StringInput
+  """Combination room Y/N"""
+  raexpRoomDetailsComboYn: StringInput
+  """Type of meeting room"""
+  raexpRoomDetailsMeetingroomType: StringInput
+  """Turndown room Y/N"""
+  raexpRoomDetailsTurndownYn: StringInput
+  """Maximum number of groups for a Shared function space allowed."""
+  raexpRoomDetailsMaxSharedGroups: FloatInput
+  """Display sequence 2"""
+  raexpRoomDetailsOrderBy2: FloatInput                                  @conditionalInputPair(pair: 2)
+  """Display sequence 3"""
+  raexpRoomDetailsOrderBy3: FloatInput                                  @conditionalInputPair(pair: 2)
+  """Display sequence 4"""
+  raexpRoomDetailsOrderBy4: FloatInput
+  """Display sequence 5"""
+  raexpRoomDetailsOrderBy5: FloatInput
+  """Notes for the setup of the room"""
+  raexpRoomDetailsSetupNotes: StringInput
+  """Houskeeping credits for cleaning room in pickup status"""
+  raexpRoomDetailsCreditsPickup: FloatInput
+  """Current guest service status code for this room. Example: Service status can be DND (Do Not Disturb) or MUP (Make Up Room)"""
+  raexpRoomDetailsServiceStatus: StringInput
+  """Defines if the function space needs an alternate space when booked."""
+  raexpRoomDetailsForceAlternateYn: StringInput
+  """Houskeeping credits for Turndown."""
+  raexpRoomDetailsCreditsTurndown: FloatInput
+  """Minutes occupied that define the room as 100% utilized. Maximum is 1440 minutes."""
+  raexpRoomDetailsFullUtilizationTime: FloatInput
+  """Stores event types which do not require alternate spaces."""
+  raexpRoomDetailsExcludedEventTypes: StringInput
+  """Used for pseudo rooms. If Y then this pseudo room will be included in Online Printing for reservation changes."""
+  raexpRoomDetailsOnlinePrintingYn: StringInput
+  """Date and time when room will be released from hold."""
+  raexpRoomDetailsHoldDateTime: DateInput
+  """User that is holding the room."""
+  raexpRoomDetailsHoldUser: FloatInput
+  """Hold type from resort_assignment_reasons table."""
+  raexpRoomDetailsHoldType: StringInput
+  """Free text column."""
+  raexpRoomDetailsComments: StringInput
+  """Specifies the number of beds in this room."""
+  raexpRoomDetailsNoOfBeds: FloatInput
+  """The last check out date for this room."""
+  raexpRoomDetailsLastCheckOutDate: DateInput
+  """Defines if web booking is allowed."""
+  raexpRoomDetailsWebBookingYn: StringInput
+  """Minimum number of days before the catering event date that the space can be booked on the web."""
+  raexpRoomDetailsMinAdvance: FloatInput
+  """Maximum number of days before the catering event date  that the space can be booked on the web."""
+  raexpRoomDetailsMaxAdvance: FloatInput
+  """Minimum revenue amount needed to be booked."""
+  raexpRoomDetailsMinimumRevenue: FloatInput
+  """Room can be OVOS unit."""
+  raexpRoomDetailsOvosUnitYn: StringInput
+  """Function Space Maximum Capacity."""
+  raexpRoomDetailsMaxCapacity: FloatInput
+  """Flag makes a Function Space visible on the web."""
+  raexpRoomDetailsVisibleOnWebYn: StringInput
+  """Stores a Grade associated with a unit to determine the room display order in Room Assignment and Room Plan screens."""
+  raexpRoomDetailsOvosGradeCode: StringInput
+  """Sequence for automatically generated task assignment."""
+  raexpRoomDetailsHkAssignmentOrderBy: FloatInput
+  """Room Assignment Rating."""
+  raexpRoomDetailsRoomAssignmentRating: FloatInput
+  """Facility ID for eVisitor."""
+  raexpRoomDetailsEvisitorFacilityId: StringInput
+  """Jrn Flag"""
+  raexpRoomDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpRoomDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpRoomDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpRoomDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpRoomDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpRoomDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpRoomDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpRoomDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpRoomDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpRoomDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpRoomDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpRoomDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpRoomDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpRoomDetailsDeletedFlag: StringInput
+  """C Minimum Revenue"""
+  raexpRoomDetailsCMinimumRevenue: FloatInput
+  """C Rack Rate"""
+  raexpRoomDetailsCRackRate: FloatInput
+  """C Xchange Date"""
+  raexpRoomDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpRoomDetailsCXchangeRate: FloatInput
+  """Exclude Event from Forecast Report based on Function Space"""
+  raexpRoomDetailsExcludeFromForecastYn: StringInput
+  """The last room status update date for this room."""
+  raexpRoomDetailsRoomStatusUpdateDate: DateInput
+  """Chain Code"""
+  raexpRoomDetailsChainCode: StringInput                                @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Room"""
+  tableRoom(input: TableRoomQueryArgumentsType! async: Boolean): [TableRoomType]
+}
+type TableRoomType {
+  """Table-Room"""
+  roomTableDetails: TableRoomRoomTableDetailsType
+  tableRoomRecordCount: Int
+  asyncJobId: String
+}
+type TableRoomRoomTableDetailsType {
+  """The property that the record belongs to"""
+  resort: String
+  """The primary key for this table. (resort building room)"""
+  room: String
+  """The room category this room belongs to."""
+  roomCategory: String
+  """Room class the room belongs to"""
+  roomClass: String
+  """The current status for this room (IE: Out of Order Vacant etc)"""
+  roomStatus: String
+  """Standard or Suite"""
+  suiteType: String
+  """The date till which the room_status is valid.(Used during OO and OS status of rooms )"""
+  rmStatusToDate: Date
+  """Any specific reason for changing the status of the room."""
+  rmStatusReason: String
+  """Room status remarks"""
+  rmStatusRemarks: String
+  """Room return status"""
+  returnStatus: String
+  """Number of housekeeping credits"""
+  credits: Float
+  """Number of houskeeping credits for a departure room"""
+  creditsDeparture: Float
+  """The status according to Front Office.(Changed during checkin or checkout)"""
+  foStatus: String
+  """The persons staying in room according to Front office."""
+  foPers: Float
+  """The front desk location this room should check in to."""
+  frontDeskLocation: String
+  """The square units for this room (IE: if a condo in the US likely the square feet of this room)"""
+  squareUnits: Float
+  """The unit of measurement for this square units (IE: Feet Meters etc)"""
+  squareUnitMeasurement: String
+  """The floor on which this room is located."""
+  floor: String
+  """The unit # of this room if different than room."""
+  unit: String
+  """The phone # for this room."""
+  phoneNumber: String
+  """Display sequence"""
+  orderBy: Float
+  """The current key code for this room.  Used to create keys for a room."""
+  keyCode: String
+  """Not used"""
+  pcode: String
+  """The building in which this room is located."""
+  building: String
+  """The maximum occupancy for this room."""
+  maxOccupancy: Float
+  """The minimum occupancy for this room."""
+  minOccupancy: Float
+  """The last meter reading for condos that track electrical usage of rented rooms."""
+  lastMeterReading: Float
+  """Room assignment status"""
+  assignStatus: String
+  """The date as of which the room_status is valid."""
+  rmStatusFromDate: Date
+  """The type of assignment of this room.ie for housekeeping or General"""
+  assignType: String
+  """The reason code for assigning the room."""
+  assignReason: String
+  """Current room condition updated daily.(ie StayOverDueOutExpected etc)"""
+  occupancyCondition: String
+  """The status of this room according to housekeeping"""
+  hkStatus: String
+  """The number of persons staying in the room according to housekeeping"""
+  hkPers: Float
+  """The housekeeping inspection flag for this room"""
+  hkInspFlag: String
+  """Housekeeping Inspected date"""
+  hkInspDate: Date
+  """Houskeeping inspected employee id"""
+  hkInspEmpId: String
+  """The Housekeeping group code for this room."""
+  hkSectionCode: String
+  """Default rate code for the room"""
+  rateCode: String
+  """Default rate for the room"""
+  rackRate: Float
+  """Section the room belongs to for evening housekeeping"""
+  hkEveningSection: String
+  """Total Count of the number of days the room was used."""
+  roomUseCount: Float
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """User id for the room assignment"""
+  assignUid: Float
+  """Room assignment date"""
+  assignDate: Date
+  """The description of this room"""
+  description: String
+  """Discrepancy between front desk and housekeeping"""
+  occupantDiscrepancy: Float
+  """Person discrepancy between front desk and houskeeping"""
+  personDiscrepancy: Float
+  """Smoking Y/N"""
+  smokingPreference: String
+  """Pseudo room Y/N"""
+  pseudoYn: String
+  """Meeting room Y/N"""
+  meetingroomYn: String
+  """Room remarks"""
+  remarks: String
+  """Shareable room Y/N"""
+  shareableYn: String
+  """Show in the diary Y/N"""
+  diaryDisplayYn: String
+  """Diary name to show room in"""
+  diaryName: String
+  """Room area (square feet)"""
+  areaF: Float
+  """Room area (meters)"""
+  areaM: Float
+  """Length (feet)"""
+  lengthF: Float
+  """Length (meters)"""
+  lengthM: Float
+  """Width (feet)"""
+  widthF: Float
+  """Width (meters)"""
+  widthM: Float
+  """Minumum heigth of room (feet)"""
+  heightminF: Float
+  """Minumum heigth of room (meters)"""
+  heightminM: Float
+  """Maximum heigth of room (feet)"""
+  heightmaxF: Float
+  """Maximum heigth of room (meters)"""
+  heightmaxM: Float
+  """Room weigth (feet)"""
+  weightF: Float
+  """Room weigth (meters)"""
+  weightM: Float
+  """Internal image id"""
+  imageId: Float
+  """Number of lights in the room"""
+  light: String
+  """Direction room faces"""
+  facing: String
+  """Number of doors"""
+  doors: String
+  """Equipped with loudspeakers Y/N"""
+  loudspeakersYn: String
+  """Number of TV or radio sockets"""
+  tvRadioSockets: Float
+  """Number for the booth"""
+  translationboothNum: Float
+  """Number of microphone sockets"""
+  microphoneSockets: Float
+  """Type of microphone sockets"""
+  microphoneSocketTypes: String
+  """Room is handicap Y/N"""
+  handicapYn: String
+  """Combination room Y/N"""
+  comboYn: String
+  """Type of meeting room"""
+  meetingroomType: String
+  """Turndown room Y/N"""
+  turndownYn: String
+  """Maximum number of groups for a Shared function space allowed."""
+  maxSharedGroups: Float
+  """Display sequence 2"""
+  orderBy2: Float
+  """Display sequence 3"""
+  orderBy3: Float
+  """Display sequence 4"""
+  orderBy4: Float
+  """Display sequence 5"""
+  orderBy5: Float
+  """Notes for the setup of the room"""
+  setupNotes: String
+  """Houskeeping credits for cleaning room in pickup status"""
+  creditsPickup: Float
+  """Current guest service status code for this room. Example: Service status can be DND (Do Not Disturb) or MUP (Make Up Room)"""
+  serviceStatus: String
+  """Defines if the function space needs an alternate space when booked."""
+  forceAlternateYn: String
+  """Houskeeping credits for Turndown."""
+  creditsTurndown: Float
+  """Minutes occupied that define the room as 100% utilized. Maximum is 1440 minutes."""
+  fullUtilizationTime: Float
+  """Stores event types which do not require alternate spaces."""
+  excludedEventTypes: String
+  """Used for pseudo rooms. If Y then this pseudo room will be included in Online Printing for reservation changes."""
+  onlinePrintingYn: String
+  """Date and time when room will be released from hold."""
+  holdDateTime: Date
+  """User that is holding the room."""
+  holdUser: Float
+  """Hold type from resort_assignment_reasons table."""
+  holdType: String
+  """Free text column."""
+  comments: String
+  """Specifies the number of beds in this room."""
+  noOfBeds: Float
+  """The last check out date for this room."""
+  lastCheckOutDate: Date
+  """Defines if web booking is allowed."""
+  webBookingYn: String
+  """Minimum number of days before the catering event date that the space can be booked on the web."""
+  minAdvance: Float
+  """Maximum number of days before the catering event date  that the space can be booked on the web."""
+  maxAdvance: Float
+  """Minimum revenue amount needed to be booked."""
+  minimumRevenue: Float
+  """Room can be OVOS unit."""
+  ovosUnitYn: String
+  """Function Space Maximum Capacity."""
+  maxCapacity: Float
+  """Flag makes a Function Space visible on the web."""
+  visibleOnWebYn: String
+  """Stores a Grade associated with a unit to determine the room display order in Room Assignment and Room Plan screens."""
+  ovosGradeCode: String
+  """Sequence for automatically generated task assignment."""
+  hkAssignmentOrderBy: Float
+  """Room Assignment Rating."""
+  roomAssignmentRating: Float
+  """Facility ID for eVisitor."""
+  evisitorFacilityId: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Minimum Revenue"""
+  cMinimumRevenue: Float
+  """C Rack Rate"""
+  cRackRate: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Exclude Event from Forecast Report based on Function Space"""
+  excludeFromForecastYn: String
+  """The last room status update date for this room."""
+  roomStatusUpdateDate: Date
+  """Chain Code"""
+  chainCode: String
+}

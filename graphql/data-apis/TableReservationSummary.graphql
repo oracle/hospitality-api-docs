@@ -1,0 +1,752 @@
+
+# title : OPERA Cloud RnA TableReservationSummary GraphQL API,
+# description : GraphQL API to cater for Table-Reservation Summary.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpReservationSummaryDetailsChainCode 
+# 		 - raexpReservationSummaryDetailsResort 
+# Pair - [2] 
+# 		 - raexpReservationSummaryDetailsAllotmentHeaderId 
+# 		 - raexpReservationSummaryDetailsConsideredDate 
+# 		 - raexpReservationSummaryDetailsEventId 
+# 		 - raexpReservationSummaryDetailsEventType 
+# 		 - raexpReservationSummaryDetailsMarketCode 
+# 		 - raexpReservationSummaryDetailsResvInvType 
+# 		 - raexpReservationSummaryDetailsResvStatus 
+# 		 - raexpReservationSummaryDetailsRoomCategory 
+# 		 - raexpReservationSummaryDetailsRoomClass 
+# 		 - raexpReservationSummaryDetailsUpdateBusinessDate 
+
+input TableReservationSummaryQueryArgumentsType {
+  """Internal"""
+  raexpReservationSummaryDetailsId: FloatInput
+  """The property that the record belongs to"""
+  raexpReservationSummaryDetailsResort: StringInput                     @conditionalInputPair(pair: 1)
+  """Type of event"""
+  raexpReservationSummaryDetailsEventType: StringInput                  @conditionalInputPair(pair: 2)
+  """Internal"""
+  raexpReservationSummaryDetailsEventId: StringInput                    @conditionalInputPair(pair: 2)
+  """Date"""
+  raexpReservationSummaryDetailsConsideredDate: DateInput               @conditionalInputPair(pair: 2)
+  """Internal number for Room Type"""
+  raexpReservationSummaryDetailsRoomCategory: StringInput               @conditionalInputPair(pair: 2)
+  """Room Class"""
+  raexpReservationSummaryDetailsRoomClass: StringInput                  @conditionalInputPair(pair: 2)
+  """Market code on the reservation"""
+  raexpReservationSummaryDetailsMarketCode: StringInput                 @conditionalInputPair(pair: 2)
+  """Source code on the reservation"""
+  raexpReservationSummaryDetailsSourceCode: StringInput
+  """Rate code on the reservation"""
+  raexpReservationSummaryDetailsRateCode: StringInput
+  """Region code"""
+  raexpReservationSummaryDetailsRegionCode: StringInput
+  """Internal group number"""
+  raexpReservationSummaryDetailsGroupId: FloatInput
+  """Reservation type (Block Individual)"""
+  raexpReservationSummaryDetailsResvType: StringInput
+  """Deduct or non-deduct reservation"""
+  raexpReservationSummaryDetailsResvInvType: StringInput                @conditionalInputPair(pair: 2)
+  """Type of room (psuedo=y)"""
+  raexpReservationSummaryDetailsPsuedoRoomYn: StringInput
+  """Number of rooms on the reservation"""
+  raexpReservationSummaryDetailsArrRooms: FloatInput
+  """Number of Adults"""
+  raexpReservationSummaryDetailsAdults: FloatInput
+  """Number of children on the reservation"""
+  raexpReservationSummaryDetailsChildren: FloatInput
+  """Number of rooms departing"""
+  raexpReservationSummaryDetailsDepRooms: FloatInput
+  """Number of Rooms"""
+  raexpReservationSummaryDetailsNoRooms: FloatInput
+  """Total rate"""
+  raexpReservationSummaryDetailsGrossRate: FloatInput
+  """Gross revenue minus tax"""
+  raexpReservationSummaryDetailsNetRoomRevenue: FloatInput
+  """Amount of extra revenue"""
+  raexpReservationSummaryDetailsExtraRevenue: FloatInput
+  """Number of Out of Order Rooms"""
+  raexpReservationSummaryDetailsOoRooms: FloatInput
+  """Number of Out of Service Rooms"""
+  raexpReservationSummaryDetailsOsRooms: FloatInput
+  """Available block rooms"""
+  raexpReservationSummaryDetailsRemainingBlockRooms: FloatInput
+  """Number of block rooms picked up"""
+  raexpReservationSummaryDetailsPickedupBlockRooms: FloatInput
+  """Number of adults = 1"""
+  raexpReservationSummaryDetailsSingleOccupancy: FloatInput
+  """Number of adults greater than 1"""
+  raexpReservationSummaryDetailsMultipleOccupancy: FloatInput
+  """Status of the block"""
+  raexpReservationSummaryDetailsBlockStatus: StringInput
+  """Number of Adults and Children on the reservation"""
+  raexpReservationSummaryDetailsArrPersons: FloatInput
+  """Number of persons departing"""
+  raexpReservationSummaryDetailsDepPersons: FloatInput
+  """Number of rooms waitlisted"""
+  raexpReservationSummaryDetailsWlRooms: FloatInput
+  """Number of adults and children on the waitlist"""
+  raexpReservationSummaryDetailsWlPersons: FloatInput
+  """Number of rooms marked as dayuse"""
+  raexpReservationSummaryDetailsDayUseRooms: FloatInput
+  """Number of adults and children on the reservation"""
+  raexpReservationSummaryDetailsDayUsePersons: FloatInput
+  """Booking status of the block"""
+  raexpReservationSummaryDetailsBookingStatus: StringInput
+  """Internal status of the reservation"""
+  raexpReservationSummaryDetailsResvStatus: StringInput                 @conditionalInputPair(pair: 2)
+  """Day use reservation 'Y' or 'N'"""
+  raexpReservationSummaryDetailsDayUseYn: StringInput
+  """Channel Code"""
+  raexpReservationSummaryDetailsChannel: StringInput
+  """Country Code"""
+  raexpReservationSummaryDetailsCountry: StringInput
+  """Nationality Code"""
+  raexpReservationSummaryDetailsNationality: StringInput
+  """Number of cribs"""
+  raexpReservationSummaryDetailsCribs: FloatInput
+  """Number of Extra Beds"""
+  raexpReservationSummaryDetailsExtraBeds: FloatInput
+  """Number of tax free adults"""
+  raexpReservationSummaryDetailsAdultsTaxFree: FloatInput
+  """Number of tax free children"""
+  raexpReservationSummaryDetailsChildrenTaxFree: FloatInput
+  """Rate Category"""
+  raexpReservationSummaryDetailsRateCategory: StringInput
+  """Rate Class"""
+  raexpReservationSummaryDetailsRateClass: StringInput
+  """Total net room revenue amount for the current records key value."""
+  raexpReservationSummaryDetailsRoomRevenue: FloatInput
+  """Total net food/beverage revenue amount for the current records key value."""
+  raexpReservationSummaryDetailsFoodRevenue: FloatInput
+  """Total of net revenue for the current records key value that does not fall under room/food/beverage category."""
+  raexpReservationSummaryDetailsOtherRevenue: FloatInput
+  """Total net revenue amount for the current records key value."""
+  raexpReservationSummaryDetailsTotalRevenue: FloatInput
+  """Total non-revenue amount for the current key value."""
+  raexpReservationSummaryDetailsNonRevenue: FloatInput
+  """Allotment Header Id"""
+  raexpReservationSummaryDetailsAllotmentHeaderId: FloatInput           @conditionalInputPair(pair: 2)
+  """Tax amount generated by room revenue."""
+  raexpReservationSummaryDetailsRoomRevenueTax: FloatInput
+  """Tax amount generated by food and beverage revenue."""
+  raexpReservationSummaryDetailsFoodRevenueTax: FloatInput
+  """Tax amount generated by other revenue."""
+  raexpReservationSummaryDetailsOtherRevenueTax: FloatInput
+  """Total tax amount."""
+  raexpReservationSummaryDetailsTotalRevenueTax: FloatInput
+  """Tax amount generated by non-revenue."""
+  raexpReservationSummaryDetailsNonRevenueTax: FloatInput
+  """City of the guest address."""
+  raexpReservationSummaryDetailsCity: StringInput
+  """Postal code of the guest address."""
+  raexpReservationSummaryDetailsZipCode: StringInput
+  """District the city or postal code belongs to."""
+  raexpReservationSummaryDetailsDistrict: StringInput
+  """State the city or postal code belongs to."""
+  raexpReservationSummaryDetailsState: StringInput
+  """Number of persons in rate bucket 1."""
+  raexpReservationSummaryDetailsChildren1: FloatInput
+  """Number of persons in rate bucket 2."""
+  raexpReservationSummaryDetailsChildren2: FloatInput
+  """Number of persons in rate bucket 3."""
+  raexpReservationSummaryDetailsChildren3: FloatInput
+  """Number of persons in rate bucket 4."""
+  raexpReservationSummaryDetailsChildren4: FloatInput
+  """Number of persons in rate bucket 5."""
+  raexpReservationSummaryDetailsChildren5: FloatInput
+  """Indicates [O]wner or [F]riends/family reservation."""
+  raexpReservationSummaryDetailsOwnerFfFlag: StringInput
+  """Indicates [O]wner or [R]ental Room reservation."""
+  raexpReservationSummaryDetailsOwnerRentalFlag: StringInput
+  """Gross rate converted to the currency of the reservation."""
+  raexpReservationSummaryDetailsFcGrossRate: FloatInput
+  """Net room revenue converted to the currency of the reservation."""
+  raexpReservationSummaryDetailsFcNetRoomRevenue: FloatInput
+  """Extra revenue converted to the currency of the reservation."""
+  raexpReservationSummaryDetailsFcExtraRevenue: FloatInput
+  """Room Revenue converted to the currency of the reservation."""
+  raexpReservationSummaryDetailsFcRoomRevenue: FloatInput
+  """Food and Beverage Revenue converted to the currency of the reservation"""
+  raexpReservationSummaryDetailsFcFoodRevenue: FloatInput
+  """Other Revenue converted to the currency of the reservation."""
+  raexpReservationSummaryDetailsFcOtherRevenue: FloatInput
+  """Total Revenue converted to the currency of the reservation."""
+  raexpReservationSummaryDetailsFcTotalRevenue: FloatInput
+  """Non Revenue converted to the currency of the reservation."""
+  raexpReservationSummaryDetailsFcNonRevenue: FloatInput
+  """Tax amount generated by room revenue converted to the currency of the reservation."""
+  raexpReservationSummaryDetailsFcRoomRevenueTax: FloatInput
+  """Tax amount generated by food and beverage revenue converted to the currency of the reservation."""
+  raexpReservationSummaryDetailsFcFoodRevenueTax: FloatInput
+  """Tax amount generated by other revenue converted to the currency of the reservation."""
+  raexpReservationSummaryDetailsFcOtherRevenueTax: FloatInput
+  """Total tax amount converted to the currency of the reservation."""
+  raexpReservationSummaryDetailsFcTotalRevenueTax: FloatInput
+  """Tax amount generated by non-revenue."""
+  raexpReservationSummaryDetailsFcNonRevenueTax: FloatInput
+  """Foreign currency code if the rate is not quoted in local currency."""
+  raexpReservationSummaryDetailsCurrencyCode: StringInput
+  """Date that should be used when converting between local currency and the currency of the reservation."""
+  raexpReservationSummaryDetailsExchangeDate: DateInput
+  """Business Date when this record was last Inserted / updated."""
+  raexpReservationSummaryDetailsUpdateBusinessDate: DateInput           @conditionalInputPair(pair: 2)
+  """System Date and Time when this record was last inserted / Updated."""
+  raexpReservationSummaryDetailsUpdateDate: DateTimeInput
+  """Central Currency Code used for currency conversion."""
+  raexpReservationSummaryDetailsCentralCurrencyCode: StringInput
+  """Exchange Rate between Central Currency and Property Currency Code."""
+  raexpReservationSummaryDetailsCentralExchangeRate: FloatInput
+  """Indicates gender of reservation guest.  Either [M]ale  [F]emale or [U]nknown.  NULL will be treated as [U]."""
+  raexpReservationSummaryDetailsGender: StringInput
+  """VIP status of the guest."""
+  raexpReservationSummaryDetailsVipStatus: StringInput
+  """Number of rooms for a reservation; component rooms (suites) count as one room."""
+  raexpReservationSummaryDetailsQuantity: FloatInput
+  """Trunc Begin Date"""
+  raexpReservationSummaryDetailsTruncBeginDate: DateInput
+  """Trunc End Date"""
+  raexpReservationSummaryDetailsTruncEndDate: DateInput
+  """Business Date Created"""
+  raexpReservationSummaryDetailsBusinessDateCreated: DateInput
+  """Res Insert Source"""
+  raexpReservationSummaryDetailsResInsertSource: StringInput
+  """Parent Company Id"""
+  raexpReservationSummaryDetailsParentCompanyId: FloatInput
+  """Agent Id"""
+  raexpReservationSummaryDetailsAgentId: FloatInput
+  """Turndown status of the room per reservation per day.  [C]ompleted [NR] - Not required [R]equested."""
+  raexpReservationSummaryDetailsTurndownStatus: StringInput
+  """Booked Room Category"""
+  raexpReservationSummaryDetailsBookedRoomCategory: StringInput
+  """Profile ID (NAME_ID) of the Source profile attached to the business block."""
+  raexpReservationSummaryDetailsSourceProfId: FloatInput
+  """Jrn Flag"""
+  raexpReservationSummaryDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpReservationSummaryDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpReservationSummaryDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpReservationSummaryDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpReservationSummaryDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpReservationSummaryDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpReservationSummaryDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpReservationSummaryDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpReservationSummaryDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpReservationSummaryDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpReservationSummaryDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpReservationSummaryDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpReservationSummaryDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpReservationSummaryDetailsDeletedFlag: StringInput
+  """C Extra Revenue"""
+  raexpReservationSummaryDetailsCExtraRevenue: FloatInput
+  """C Fc Extra Revenue"""
+  raexpReservationSummaryDetailsCFcExtraRevenue: FloatInput
+  """C Fc Food Revenue"""
+  raexpReservationSummaryDetailsCFcFoodRevenue: FloatInput
+  """C Fc Food Revenue Tax"""
+  raexpReservationSummaryDetailsCFcFoodRevenueTax: FloatInput
+  """C Fc Gross Rate"""
+  raexpReservationSummaryDetailsCFcGrossRate: FloatInput
+  """C Fc Net Room Revenue"""
+  raexpReservationSummaryDetailsCFcNetRoomRevenue: FloatInput
+  """C Fc Non Revenue"""
+  raexpReservationSummaryDetailsCFcNonRevenue: FloatInput
+  """C Fc Non Revenue Tax"""
+  raexpReservationSummaryDetailsCFcNonRevenueTax: FloatInput
+  """C Fc Other Revenue"""
+  raexpReservationSummaryDetailsCFcOtherRevenue: FloatInput
+  """C Fc Other Revenue Tax"""
+  raexpReservationSummaryDetailsCFcOtherRevenueTax: FloatInput
+  """C Fc Room Revenue"""
+  raexpReservationSummaryDetailsCFcRoomRevenue: FloatInput
+  """C Fc Room Revenue Tax"""
+  raexpReservationSummaryDetailsCFcRoomRevenueTax: FloatInput
+  """C Fc Total Revenue"""
+  raexpReservationSummaryDetailsCFcTotalRevenue: FloatInput
+  """C Fc Total Revenue Tax"""
+  raexpReservationSummaryDetailsCFcTotalRevenueTax: FloatInput
+  """C Food Revenue"""
+  raexpReservationSummaryDetailsCFoodRevenue: FloatInput
+  """C Food Revenue Tax"""
+  raexpReservationSummaryDetailsCFoodRevenueTax: FloatInput
+  """C Gross Rate"""
+  raexpReservationSummaryDetailsCGrossRate: FloatInput
+  """C Net Room Revenue"""
+  raexpReservationSummaryDetailsCNetRoomRevenue: FloatInput
+  """C Non Revenue"""
+  raexpReservationSummaryDetailsCNonRevenue: FloatInput
+  """C Non Revenue Tax"""
+  raexpReservationSummaryDetailsCNonRevenueTax: FloatInput
+  """C Other Revenue"""
+  raexpReservationSummaryDetailsCOtherRevenue: FloatInput
+  """C Other Revenue Tax"""
+  raexpReservationSummaryDetailsCOtherRevenueTax: FloatInput
+  """C Room Revenue"""
+  raexpReservationSummaryDetailsCRoomRevenue: FloatInput
+  """C Room Revenue Tax"""
+  raexpReservationSummaryDetailsCRoomRevenueTax: FloatInput
+  """C Total Revenue"""
+  raexpReservationSummaryDetailsCTotalRevenue: FloatInput
+  """C Total Revenue Tax"""
+  raexpReservationSummaryDetailsCTotalRevenueTax: FloatInput
+  """C Xchange Date"""
+  raexpReservationSummaryDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpReservationSummaryDetailsCXchangeRate: FloatInput
+  """Total net food/beverage revenue amount for the cancelled reservation"""
+  raexpReservationSummaryDetailsCxlFoodRevenue: FloatInput
+  """Total of net revenue for the cancelled reservation that does not fall under room/food/beverage category."""
+  raexpReservationSummaryDetailsCxlOtherRevenue: FloatInput
+  """Total net room revenue amount for the cancelled reservation"""
+  raexpReservationSummaryDetailsCxlRoomRevenue: FloatInput
+  """C Cxl Food Revenue"""
+  raexpReservationSummaryDetailsCCxlFoodRevenue: FloatInput
+  """C Cxl Other Revenue"""
+  raexpReservationSummaryDetailsCCxlOtherRevenue: FloatInput
+  """C Cxl Room Revenue"""
+  raexpReservationSummaryDetailsCCxlRoomRevenue: FloatInput
+  """Date when the reservation was canceled."""
+  raexpReservationSummaryDetailsCancellationDate: DateInput
+  """Confirmation number of the reservation. It is allocated when reservation is made and inventory is taken."""
+  raexpReservationSummaryDetailsConfirmationNo: StringInput
+  """Guarantee code of the reservation."""
+  raexpReservationSummaryDetailsGuaranteeCode: StringInput
+  """The room that is booked for this reservation leg."""
+  raexpReservationSummaryDetailsRoom: StringInput
+  """Total net room revenue amount for the cancelled reservation"""
+  raexpReservationSummaryDetailsCxlTotalRevenueTax: FloatInput
+  """Room Category being occupied prior to the scheduled room move."""
+  raexpReservationSummaryDetailsScheduledMoveOutRoomCatId: StringInput
+  """Room Class being occupied prior to the scheduled room move."""
+  raexpReservationSummaryDetailsScheduledMoveOutRoomClass: StringInput
+  """scheduled room move status. P=Pending; C=Completed; NULL=Not Applicable"""
+  raexpReservationSummaryDetailsScheduledMoveOutStatus: StringInput
+  """C Cxl Total Revenue Tax"""
+  raexpReservationSummaryDetailsCCxlTotalRevenueTax: FloatInput
+  """Chain Code"""
+  raexpReservationSummaryDetailsChainCode: StringInput                  @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Reservation Summary"""
+  tableReservationSummary(input: TableReservationSummaryQueryArgumentsType! async: Boolean): [TableReservationSummaryType]
+}
+type TableReservationSummaryType {
+  """Table-Reservation Summary"""
+  reservationSummaryTableDetails: TableReservationSummaryReservationSummaryTableDetailsType
+  tableReservationSummaryRecordCount: Int
+  asyncJobId: String
+}
+type TableReservationSummaryReservationSummaryTableDetailsType {
+  """Internal"""
+  id: Float
+  """The property that the record belongs to"""
+  resort: String
+  """Type of event"""
+  eventType: String
+  """Internal"""
+  eventId: String
+  """Date"""
+  consideredDate: Date
+  """Internal number for Room Type"""
+  roomCategory: String
+  """Room Class"""
+  roomClass: String
+  """Market code on the reservation"""
+  marketCode: String
+  """Source code on the reservation"""
+  sourceCode: String
+  """Rate code on the reservation"""
+  rateCode: String
+  """Region code"""
+  regionCode: String
+  """Internal group number"""
+  groupId: Float
+  """Reservation type (Block Individual)"""
+  resvType: String
+  """Deduct or non-deduct reservation"""
+  resvInvType: String
+  """Type of room (psuedo=y)"""
+  psuedoRoomYn: String
+  """Number of rooms on the reservation"""
+  arrRooms: Float
+  """Number of Adults"""
+  adults: Float
+  """Number of children on the reservation"""
+  children: Float
+  """Number of rooms departing"""
+  depRooms: Float
+  """Number of Rooms"""
+  noRooms: Float
+  """Total rate"""
+  grossRate: Float
+  """Gross revenue minus tax"""
+  netRoomRevenue: Float
+  """Amount of extra revenue"""
+  extraRevenue: Float
+  """Number of Out of Order Rooms"""
+  ooRooms: Float
+  """Number of Out of Service Rooms"""
+  osRooms: Float
+  """Available block rooms"""
+  remainingBlockRooms: Float
+  """Number of block rooms picked up"""
+  pickedupBlockRooms: Float
+  """Number of adults = 1"""
+  singleOccupancy: Float
+  """Number of adults greater than 1"""
+  multipleOccupancy: Float
+  """Status of the block"""
+  blockStatus: String
+  """Number of Adults and Children on the reservation"""
+  arrPersons: Float
+  """Number of persons departing"""
+  depPersons: Float
+  """Number of rooms waitlisted"""
+  wlRooms: Float
+  """Number of adults and children on the waitlist"""
+  wlPersons: Float
+  """Number of rooms marked as dayuse"""
+  dayUseRooms: Float
+  """Number of adults and children on the reservation"""
+  dayUsePersons: Float
+  """Booking status of the block"""
+  bookingStatus: String
+  """Internal status of the reservation"""
+  resvStatus: String
+  """Day use reservation 'Y' or 'N'"""
+  dayUseYn: String
+  """Channel Code"""
+  channel: String
+  """Country Code"""
+  country: String
+  """Nationality Code"""
+  nationality: String
+  """Number of cribs"""
+  cribs: Float
+  """Number of Extra Beds"""
+  extraBeds: Float
+  """Number of tax free adults"""
+  adultsTaxFree: Float
+  """Number of tax free children"""
+  childrenTaxFree: Float
+  """Rate Category"""
+  rateCategory: String
+  """Rate Class"""
+  rateClass: String
+  """Total net room revenue amount for the current records key value."""
+  roomRevenue: Float
+  """Total net food/beverage revenue amount for the current records key value."""
+  foodRevenue: Float
+  """Total of net revenue for the current records key value that does not fall under room/food/beverage category."""
+  otherRevenue: Float
+  """Total net revenue amount for the current records key value."""
+  totalRevenue: Float
+  """Total non-revenue amount for the current key value."""
+  nonRevenue: Float
+  """Allotment Header Id"""
+  allotmentHeaderId: Float
+  """Tax amount generated by room revenue."""
+  roomRevenueTax: Float
+  """Tax amount generated by food and beverage revenue."""
+  foodRevenueTax: Float
+  """Tax amount generated by other revenue."""
+  otherRevenueTax: Float
+  """Total tax amount."""
+  totalRevenueTax: Float
+  """Tax amount generated by non-revenue."""
+  nonRevenueTax: Float
+  """City of the guest address."""
+  city: String
+  """Postal code of the guest address."""
+  zipCode: String
+  """District the city or postal code belongs to."""
+  district: String
+  """State the city or postal code belongs to."""
+  state: String
+  """Number of persons in rate bucket 1."""
+  children1: Float
+  """Number of persons in rate bucket 2."""
+  children2: Float
+  """Number of persons in rate bucket 3."""
+  children3: Float
+  """Number of persons in rate bucket 4."""
+  children4: Float
+  """Number of persons in rate bucket 5."""
+  children5: Float
+  """Indicates [O]wner or [F]riends/family reservation."""
+  ownerFfFlag: String
+  """Indicates [O]wner or [R]ental Room reservation."""
+  ownerRentalFlag: String
+  """Gross rate converted to the currency of the reservation."""
+  fcGrossRate: Float
+  """Net room revenue converted to the currency of the reservation."""
+  fcNetRoomRevenue: Float
+  """Extra revenue converted to the currency of the reservation."""
+  fcExtraRevenue: Float
+  """Room Revenue converted to the currency of the reservation."""
+  fcRoomRevenue: Float
+  """Food and Beverage Revenue converted to the currency of the reservation"""
+  fcFoodRevenue: Float
+  """Other Revenue converted to the currency of the reservation."""
+  fcOtherRevenue: Float
+  """Total Revenue converted to the currency of the reservation."""
+  fcTotalRevenue: Float
+  """Non Revenue converted to the currency of the reservation."""
+  fcNonRevenue: Float
+  """Tax amount generated by room revenue converted to the currency of the reservation."""
+  fcRoomRevenueTax: Float
+  """Tax amount generated by food and beverage revenue converted to the currency of the reservation."""
+  fcFoodRevenueTax: Float
+  """Tax amount generated by other revenue converted to the currency of the reservation."""
+  fcOtherRevenueTax: Float
+  """Total tax amount converted to the currency of the reservation."""
+  fcTotalRevenueTax: Float
+  """Tax amount generated by non-revenue."""
+  fcNonRevenueTax: Float
+  """Foreign currency code if the rate is not quoted in local currency."""
+  currencyCode: String
+  """Date that should be used when converting between local currency and the currency of the reservation."""
+  exchangeDate: Date
+  """Business Date when this record was last Inserted / updated."""
+  updateBusinessDate: Date
+  """System Date and Time when this record was last inserted / Updated."""
+  updateDateAndTime: DateTime
+  """Central Currency Code used for currency conversion."""
+  centralCurrencyCode: String
+  """Exchange Rate between Central Currency and Property Currency Code."""
+  centralExchangeRate: Float
+  """Indicates gender of reservation guest.  Either [M]ale  [F]emale or [U]nknown.  NULL will be treated as [U]."""
+  gender: String
+  """VIP status of the guest."""
+  vipStatus: String
+  """Number of rooms for a reservation; component rooms (suites) count as one room."""
+  quantity: Float
+  """Trunc Begin Date"""
+  truncBeginDate: Date
+  """Trunc End Date"""
+  truncEndDate: Date
+  """Business Date Created"""
+  businessDateCreated: Date
+  """Res Insert Source"""
+  resInsertSource: String
+  """Parent Company Id"""
+  parentCompanyId: Float
+  """Agent Id"""
+  agentId: Float
+  """Turndown status of the room per reservation per day.  [C]ompleted [NR] - Not required [R]equested."""
+  turndownStatus: String
+  """Booked Room Category"""
+  bookedRoomCategory: String
+  """Profile ID (NAME_ID) of the Source profile attached to the business block."""
+  sourceProfId: Float
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Extra Revenue"""
+  cExtraRevenue: Float
+  """C Fc Extra Revenue"""
+  cFcExtraRevenue: Float
+  """C Fc Food Revenue"""
+  cFcFoodRevenue: Float
+  """C Fc Food Revenue Tax"""
+  cFcFoodRevenueTax: Float
+  """C Fc Gross Rate"""
+  cFcGrossRate: Float
+  """C Fc Net Room Revenue"""
+  cFcNetRoomRevenue: Float
+  """C Fc Non Revenue"""
+  cFcNonRevenue: Float
+  """C Fc Non Revenue Tax"""
+  cFcNonRevenueTax: Float
+  """C Fc Other Revenue"""
+  cFcOtherRevenue: Float
+  """C Fc Other Revenue Tax"""
+  cFcOtherRevenueTax: Float
+  """C Fc Room Revenue"""
+  cFcRoomRevenue: Float
+  """C Fc Room Revenue Tax"""
+  cFcRoomRevenueTax: Float
+  """C Fc Total Revenue"""
+  cFcTotalRevenue: Float
+  """C Fc Total Revenue Tax"""
+  cFcTotalRevenueTax: Float
+  """C Food Revenue"""
+  cFoodRevenue: Float
+  """C Food Revenue Tax"""
+  cFoodRevenueTax: Float
+  """C Gross Rate"""
+  cGrossRate: Float
+  """C Net Room Revenue"""
+  cNetRoomRevenue: Float
+  """C Non Revenue"""
+  cNonRevenue: Float
+  """C Non Revenue Tax"""
+  cNonRevenueTax: Float
+  """C Other Revenue"""
+  cOtherRevenue: Float
+  """C Other Revenue Tax"""
+  cOtherRevenueTax: Float
+  """C Room Revenue"""
+  cRoomRevenue: Float
+  """C Room Revenue Tax"""
+  cRoomRevenueTax: Float
+  """C Total Revenue"""
+  cTotalRevenue: Float
+  """C Total Revenue Tax"""
+  cTotalRevenueTax: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Total net food/beverage revenue amount for the cancelled reservation"""
+  cxlFoodRevenue: Float
+  """Total of net revenue for the cancelled reservation that does not fall under room/food/beverage category."""
+  cxlOtherRevenue: Float
+  """Total net room revenue amount for the cancelled reservation"""
+  cxlRoomRevenue: Float
+  """C Cxl Food Revenue"""
+  cCxlFoodRevenue: Float
+  """C Cxl Other Revenue"""
+  cCxlOtherRevenue: Float
+  """C Cxl Room Revenue"""
+  cCxlRoomRevenue: Float
+  """Date when the reservation was canceled."""
+  cancellationDate: Date
+  """Confirmation number of the reservation. It is allocated when reservation is made and inventory is taken."""
+  confirmationNo: String
+  """Guarantee code of the reservation."""
+  guaranteeCode: String
+  """The room that is booked for this reservation leg."""
+  room: String
+  """Total net room revenue amount for the cancelled reservation"""
+  cxlTotalRevenueTax: Float
+  """Room Category being occupied prior to the scheduled room move."""
+  scheduledMoveOutRoomCatId: String
+  """Room Class being occupied prior to the scheduled room move."""
+  scheduledMoveOutRoomClass: String
+  """scheduled room move status. P=Pending; C=Completed; NULL=Not Applicable"""
+  scheduledMoveOutStatus: String
+  """C Cxl Total Revenue Tax"""
+  cCxlTotalRevenueTax: Float
+  """Chain Code"""
+  chainCode: String
+}

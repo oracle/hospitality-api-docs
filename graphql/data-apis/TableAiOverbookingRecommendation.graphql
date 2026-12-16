@@ -1,0 +1,281 @@
+
+# title : OPERA Cloud RnA TableAiOverbookingRecommendation GraphQL API,
+# description : GraphQL API to cater for Table-Ai Overbooking Recommendation.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpAiOverbookingRecommendationDetailsChainCode 
+# 		 - raexpAiOverbookingRecommendationDetailsResort 
+# Pair - [2] 
+# 		 - raexpAiOverbookingRecommendationDetailsBusinessDate 
+# 		 - raexpAiOverbookingRecommendationDetailsPredictionDate 
+# 		 - raexpAiOverbookingRecommendationDetailsRoomCategory 
+
+input TableAiOverbookingRecommendationQueryArgumentsType {
+  """The property this record belongs to."""
+  raexpAiOverbookingRecommendationDetailsResort: StringInput            @conditionalInputPair(pair: 1)
+  """Business Date."""
+  raexpAiOverbookingRecommendationDetailsBusinessDate: DateInput        @conditionalInputPair(pair: 2)
+  """Date when predictions are made."""
+  raexpAiOverbookingRecommendationDetailsPredictionDate: DateInput      @conditionalInputPair(pair: 2)
+  """Room Category."""
+  raexpAiOverbookingRecommendationDetailsRoomCategory: StringInput      @conditionalInputPair(pair: 2)
+  """Room Category description."""
+  raexpAiOverbookingRecommendationDetailsRoomCategoryDesc: StringInput
+  """Physical rooms available."""
+  raexpAiOverbookingRecommendationDetailsToSellRooms: FloatInput
+  """Active Individual Reservations on Hand."""
+  raexpAiOverbookingRecommendationDetailsActiveResvTransient: FloatInput
+  """Average of Predicted Check-in Probabilities."""
+  raexpAiOverbookingRecommendationDetailsAvgCheckinProbaTransient: FloatInput
+  """Expected Number of Individual Check-in."""
+  raexpAiOverbookingRecommendationDetailsExpectedNoCheckinTransient: FloatInput
+  """Number of individual checkins with 90% of probabilities."""
+  raexpAiOverbookingRecommendationDetailsNoPredCheckinProbgt90Transient: FloatInput
+  """Number of individual checkins with 95% of probabilities."""
+  raexpAiOverbookingRecommendationDetailsNoPredCheckinProbgt95Transient: FloatInput
+  """Number of individual checkins with 99% of probabilities."""
+  raexpAiOverbookingRecommendationDetailsNoPredCheckinProbgt99Transient: FloatInput
+  """Allocated Rooms for this day/roomtype for groups."""
+  raexpAiOverbookingRecommendationDetailsAllotmentToSell: FloatInput
+  """Reservations has already made for allotments"""
+  raexpAiOverbookingRecommendationDetailsActiveResvAllotment: FloatInput
+  """Expected number of checkins for allotments"""
+  raexpAiOverbookingRecommendationDetailsExpectedNoCheckinAllotment: FloatInput
+  """Standard deviation of expected number of checkins for allotments"""
+  raexpAiOverbookingRecommendationDetailsExpectedNoCheckinAllotmentSd: FloatInput
+  """Number of allotment checkins with 90% of probabilities."""
+  raexpAiOverbookingRecommendationDetailsNoPredCheckinProbgt90Allotment: FloatInput
+  """Number of allotment checkins with 95% of probabilities."""
+  raexpAiOverbookingRecommendationDetailsNoPredCheckinProbgt95Allotment: FloatInput
+  """Number of allotment checkins with 99% of probabilities."""
+  raexpAiOverbookingRecommendationDetailsNoPredCheckinProbgt99Allotment: FloatInput
+  """Number of total checkins with 90% of probabilities."""
+  raexpAiOverbookingRecommendationDetailsNoPredCheckinProbgt90Total: FloatInput
+  """Number of total checkins with 95% of probabilities."""
+  raexpAiOverbookingRecommendationDetailsNoPredCheckinProbgt95Total: FloatInput
+  """Number of total checkins with 99% of probabilities."""
+  raexpAiOverbookingRecommendationDetailsNoPredCheckinProbgt99Total: FloatInput
+  """Actual number of individual checkins."""
+  raexpAiOverbookingRecommendationDetailsActualInd: FloatInput
+  """Actual number of groups checkins."""
+  raexpAiOverbookingRecommendationDetailsActualBlock: FloatInput
+  """Estimated overbooking limit."""
+  raexpAiOverbookingRecommendationDetailsOverbookingRec: FloatInput
+  """Penalty of walking a guest."""
+  raexpAiOverbookingRecommendationDetailsWalkPenalty: FloatInput
+  """Individual model Id."""
+  raexpAiOverbookingRecommendationDetailsIndividualModelId: StringInput
+  """List of groups model Ids."""
+  raexpAiOverbookingRecommendationDetailsGroupModelId: StringInput
+  """Internal to R&.A."""
+  raexpAiOverbookingRecommendationDetailsOrganizationid: FloatInput
+  """Internal to R&.A."""
+  raexpAiOverbookingRecommendationDetailsDsi: FloatInput
+  """Jrn Flag"""
+  raexpAiOverbookingRecommendationDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpAiOverbookingRecommendationDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpAiOverbookingRecommendationDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpAiOverbookingRecommendationDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpAiOverbookingRecommendationDetailsJrnUpdateDate: DateInput
+  """Context Cd"""
+  raexpAiOverbookingRecommendationDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpAiOverbookingRecommendationDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpAiOverbookingRecommendationDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpAiOverbookingRecommendationDetailsPkid: FloatInput
+  """Rna Insertdate"""
+  raexpAiOverbookingRecommendationDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpAiOverbookingRecommendationDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpAiOverbookingRecommendationDetailsDeletedFlag: StringInput
+  """Chain Code"""
+  raexpAiOverbookingRecommendationDetailsChainCode: StringInput         @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Ai Overbooking Recommendation"""
+  tableAiOverbookingRecommendation(input: TableAiOverbookingRecommendationQueryArgumentsType! async: Boolean): [TableAiOverbookingRecommendationType]
+}
+type TableAiOverbookingRecommendationType {
+  """Table-Ai Overbooking Recommendation"""
+  aiOverbookingRecommendationDetails: TableAiOverbookingRecommendationAiOverbookingRecommendationDetailsType
+  tableAiOverbookingRecommendationRecordCount: Int
+  asyncJobId: String
+}
+type TableAiOverbookingRecommendationAiOverbookingRecommendationDetailsType {
+  """The property this record belongs to."""
+  resort: String
+  """Business Date."""
+  businessDate: Date
+  """Date when predictions are made."""
+  predictionDate: Date
+  """Room Category."""
+  roomCategory: String
+  """Room Category description."""
+  roomCategoryDesc: String
+  """Physical rooms available."""
+  toSellRooms: Float
+  """Active Individual Reservations on Hand."""
+  activeResvTransient: Float
+  """Average of Predicted Check-in Probabilities."""
+  avgCheckinProbaTransient: Float
+  """Expected Number of Individual Check-in."""
+  expectedNoCheckinTransient: Float
+  """Number of individual checkins with 90% of probabilities."""
+  noPredCheckinProbgt90Transient: Float
+  """Number of individual checkins with 95% of probabilities."""
+  noPredCheckinProbgt95Transient: Float
+  """Number of individual checkins with 99% of probabilities."""
+  noPredCheckinProbgt99Transient: Float
+  """Allocated Rooms for this day/roomtype for groups."""
+  allotmentToSell: Float
+  """Reservations has already made for allotments"""
+  activeResvAllotment: Float
+  """Expected number of checkins for allotments"""
+  expectedNoCheckinAllotment: Float
+  """Standard deviation of expected number of checkins for allotments"""
+  expectedNoCheckinAllotmentSd: Float
+  """Number of allotment checkins with 90% of probabilities."""
+  noPredCheckinProbgt90Allotment: Float
+  """Number of allotment checkins with 95% of probabilities."""
+  noPredCheckinProbgt95Allotment: Float
+  """Number of allotment checkins with 99% of probabilities."""
+  noPredCheckinProbgt99Allotment: Float
+  """Number of total checkins with 90% of probabilities."""
+  noPredCheckinProbgt90Total: Float
+  """Number of total checkins with 95% of probabilities."""
+  noPredCheckinProbgt95Total: Float
+  """Number of total checkins with 99% of probabilities."""
+  noPredCheckinProbgt99Total: Float
+  """Actual number of individual checkins."""
+  actualInd: Float
+  """Actual number of groups checkins."""
+  actualBlock: Float
+  """Estimated overbooking limit."""
+  overbookingRec: Float
+  """Penalty of walking a guest."""
+  walkPenalty: Float
+  """Individual model Id."""
+  individualModelId: String
+  """List of groups model Ids."""
+  groupModelId: String
+  """Internal to R&.A."""
+  organizationid: Float
+  """Internal to R&.A."""
+  dsi: Float
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """Chain Code"""
+  chainCode: String
+}

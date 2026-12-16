@@ -1,10 +1,10 @@
 
 # title : OPERA Cloud RnA FinancialTransactionDetails GraphQL API,
-# description : GraphQL API to cater for Detailed information on all posted transactions including net and gross amounts, currency, calendar and financial period, market and rate code.
-#               Compatible with OPERA Cloud RnA release 26.4.0.0.
+# description : GraphQL API to cater for Financial posting information includes transaction amounts, transaction attributes and associated business context across ledgers. Available information covers net and gross amounts, currency, posting dates, transaction codes, accounts, invoices, folios, reservations, profiles, rooms, rates and packages. Related details also include cashiers, employees, routing instructions, refund links, event postings, budget and forecast information, export mappings, and calendar and financial periods. Transaction transfer references can identify the associated source and destination accounts or reservations where recorded. Deleted financial transactions are excluded; there is no general inactive-date exclusion and no restriction to a particular ledger.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
 #               This document and all content within is available under the Universal Permissive License v 1.0 
 #               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
-# version : 26.4.0.0
+# version : 26.5.0.0
 # termsOfService : https://www.oracle.com/legal/terms.html
 # contact_email : hospitality_apis_ww_grp@oracle.com
 # license : https://opensource.org/licenses/upl
@@ -1840,10 +1840,11 @@ input FinancialTransactionDetailsQueryArgumentsType {
   toReservationDetailsUpdateDate: DateTimeInput
   """Update Datetime"""
   toReservationDetailsUpdatedatetime: DateTimeInput
+  asyncJobId: String
 }
 type Query {
-  """Detailed information on all posted transactions including net and gross amounts currency calendar and financial period market and rate code"""
-  financialTransactionDetails(input: FinancialTransactionDetailsQueryArgumentsType!): [FinancialTransactionDetailsType]
+  """Financial posting information includes transaction amounts transaction attributes and associated business context across ledgers. Available information covers net and gross amounts currency posting dates transaction codes accounts invoices folios reservations profiles rooms rates and packages. Related details also include cashiers employees routing instructions refund links event postings budget and forecast information export mappings and calendar and financial periods. Transaction transfer references can identify the associated source and destination accounts or reservations where recorded. Deleted financial transactions are excluded; there is no general inactive-date exclusion and no restriction to a particular ledger."""
+  financialTransactionDetails(input: FinancialTransactionDetailsQueryArgumentsType! async: Boolean): [FinancialTransactionDetailsType]
 }
 type FinancialTransactionDetailsType {
   """Financial Transaction"""
@@ -1905,6 +1906,7 @@ type FinancialTransactionDetailsType {
   """Financial Transaction Refund Link Details"""
   financialTransactionRefundLinkDetails: FinancialTransactionDetailsFinancialTransactionRefundLinkDetailsType
   financialTransactionDetailsRecordCount: Int
+  asyncJobId: String
 }
 type FinancialTransactionDetailsFinancialTransactionDetailsType {
   """AR Charge Transfer YN"""
@@ -1949,6 +1951,8 @@ type FinancialTransactionDetailsFinancialTransactionDetailsType {
   advgentranscodeid: String
   """Distinguish "Same day" package from a next day package by storing N/S."""
   allowanceType: String
+  """Alternate transaction reference associated with the financial transaction"""
+  alternateTransRef: String
   """Indicates ASB transactions: Rental charge for an [A]partment Style Rental Cycle [O]ffsetting transaction for Rental charge for an Apartment Style Rental Cycle [N]ightly Rental Posting [W]aived Nights Rental Posting"""
   apartmentStyleBillingType: String
   """Approval Code"""
@@ -2135,6 +2139,8 @@ type FinancialTransactionDetailsFinancialTransactionDetailsType {
   covers: String
   """Credit Card ID"""
   creditCardId: Float
+  """Last four digits of the credit card number associated with the financial transaction"""
+  creditCardNumber4Digits: String
   """Fee (surcharge) amount for a credit card transaction."""
   creditCardSurcharge: Float
   """Credit YN"""
@@ -8251,6 +8257,14 @@ type FinancialTransactionDetailsReservationDetailsType {
   resInsertSource: String
   """Reservation Insert Source Type"""
   resInsertSourceType: String
+  """Commission amount for the reservation."""
+  reservationCommissionAmount: Float
+  """Commission code for the reservation."""
+  reservationCommissionCode: String
+  """Currency code for the reservation commission amount."""
+  reservationCommissionCurrencyCode: String
+  """Commission percentage for the reservation."""
+  reservationCommissionPercentage: Float
   """Resv Contact ID"""
   reservationContactId: Float
   """Reservation Date"""
@@ -9293,6 +9307,8 @@ type FinancialTransactionDetailsRoutingInstructionDetailsType {
   primaryKeyID: Float
   """Flag to indicate if a receipt has to be printed on posting the transaction used in Opera 9."""
   printReceiptYn: String
+  """Payee profile type."""
+  profileType: String
   """Code to uniquely identify the Property"""
   property: String
   """Application user who requested the report."""

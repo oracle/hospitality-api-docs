@@ -1,0 +1,281 @@
+
+# title : OPERA Cloud RnA TableCashierClosures GraphQL API,
+# description : GraphQL API to cater for Table-Cashier  Closures.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpCashierClosuresDetailsChainCode 
+# 		 - raexpCashierClosuresDetailsResort 
+# Pair - [2] 
+# 		 - raexpCashierClosuresDetailsBusinessDate 
+# 		 - raexpCashierClosuresDetailsCashierId 
+# 		 - raexpCashierClosuresDetailsClosureNo 
+
+input TableCashierClosuresQueryArgumentsType {
+  """Property this record belongs to."""
+  raexpCashierClosuresDetailsResort: StringInput                        @conditionalInputPair(pair: 1)
+  """Cashier ID from cashiers$ table."""
+  raexpCashierClosuresDetailsCashierId: FloatInput                      @conditionalInputPair(pair: 2)
+  """Cashier closure number for this cashier_id."""
+  raexpCashierClosuresDetailsClosureNo: FloatInput                      @conditionalInputPair(pair: 2)
+  """Business Date of cashier closure."""
+  raexpCashierClosuresDetailsBusinessDate: DateInput                    @conditionalInputPair(pair: 2)
+  """Date and time cashier was opened."""
+  raexpCashierClosuresDetailsOpenDate: DateInput
+  """Date and time cashier was closed."""
+  raexpCashierClosuresDetailsCloseDate: DateInput
+  """Action ID from financial_transactions for the first transaction posted by this cashier for this closure."""
+  raexpCashierClosuresDetailsFromTranActionId: FloatInput
+  """Action ID from financial_transactions for the last transaction posted by this cashier for this closure."""
+  raexpCashierClosuresDetailsToTranActionId: FloatInput
+  """User ID who closed the cashier."""
+  raexpCashierClosuresDetailsClosedBy: FloatInput
+  """No of times this cashier closure has been reprinted."""
+  raexpCashierClosuresDetailsReprints: FloatInput
+  """The user that created the record."""
+  raexpCashierClosuresDetailsInsertUser: FloatInput
+  """The date the record was created."""
+  raexpCashierClosuresDetailsInsertDate: DateTimeInput
+  """The user that modified the record."""
+  raexpCashierClosuresDetailsUpdateUser: FloatInput
+  """The date the record was modified."""
+  raexpCashierClosuresDetailsUpdateDate: DateTimeInput
+  """Total cash amount received during the shift."""
+  raexpCashierClosuresDetailsTotalCashReceived: FloatInput
+  """Total check amount received during the shift."""
+  raexpCashierClosuresDetailsTotalCheckReceived: FloatInput
+  """Total amount which was given out as paidouts during the shift."""
+  raexpCashierClosuresDetailsTotalPaidouts: FloatInput
+  """Actual Cash amount which was dropped during the shift closure."""
+  raexpCashierClosuresDetailsActualCashDrop: FloatInput
+  """Actual Check amount which was dropped during the shift closure."""
+  raexpCashierClosuresDetailsActualCheckDrop: FloatInput
+  """Indicates if the cashier was closed automatically via the EOD."""
+  raexpCashierClosuresDetailsAutoClosedDuringEodYn: StringInput
+  """Cashier Shift drop location used while closing the shift."""
+  raexpCashierClosuresDetailsCashierShiftDropLocation: StringInput
+  """Jrn Flag"""
+  raexpCashierClosuresDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpCashierClosuresDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpCashierClosuresDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpCashierClosuresDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpCashierClosuresDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpCashierClosuresDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpCashierClosuresDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpCashierClosuresDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpCashierClosuresDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpCashierClosuresDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpCashierClosuresDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpCashierClosuresDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpCashierClosuresDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpCashierClosuresDetailsDeletedFlag: StringInput
+  """C Actual Cash Drop"""
+  raexpCashierClosuresDetailsCActualCashDrop: FloatInput
+  """C Actual Check Drop"""
+  raexpCashierClosuresDetailsCActualCheckDrop: FloatInput
+  """C Total Cash Received"""
+  raexpCashierClosuresDetailsCTotalCashReceived: FloatInput
+  """C Total Check Received"""
+  raexpCashierClosuresDetailsCTotalCheckReceived: FloatInput
+  """C Total Paidouts"""
+  raexpCashierClosuresDetailsCTotalPaidouts: FloatInput
+  """C Xchange Date"""
+  raexpCashierClosuresDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpCashierClosuresDetailsCXchangeRate: FloatInput
+  """Chain Code"""
+  raexpCashierClosuresDetailsChainCode: StringInput                     @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Cashier  Closures"""
+  tableCashierClosures(input: TableCashierClosuresQueryArgumentsType! async: Boolean): [TableCashierClosuresType]
+}
+type TableCashierClosuresType {
+  """Table-Cashier  Closures"""
+  cashierClosuresDetails: TableCashierClosuresCashierClosuresDetailsType
+  tableCashierClosuresRecordCount: Int
+  asyncJobId: String
+}
+type TableCashierClosuresCashierClosuresDetailsType {
+  """Property this record belongs to."""
+  resort: String
+  """Cashier ID from cashiers$ table."""
+  cashierId: Float
+  """Cashier closure number for this cashier_id."""
+  closureNo: Float
+  """Business Date of cashier closure."""
+  businessDate: Date
+  """Date and time cashier was opened."""
+  openDate: Date
+  """Date and time cashier was closed."""
+  closeDate: Date
+  """Action ID from financial_transactions for the first transaction posted by this cashier for this closure."""
+  fromTranActionId: Float
+  """Action ID from financial_transactions for the last transaction posted by this cashier for this closure."""
+  toTranActionId: Float
+  """User ID who closed the cashier."""
+  closedBy: Float
+  """No of times this cashier closure has been reprinted."""
+  reprints: Float
+  """The user that created the record."""
+  insertUser: Float
+  """The date the record was created."""
+  insertDateAndTime: DateTime
+  """The user that modified the record."""
+  updateUser: Float
+  """The date the record was modified."""
+  updateDateAndTime: DateTime
+  """Total cash amount received during the shift."""
+  totalCashReceived: Float
+  """Total check amount received during the shift."""
+  totalCheckReceived: Float
+  """Total amount which was given out as paidouts during the shift."""
+  totalPaidouts: Float
+  """Actual Cash amount which was dropped during the shift closure."""
+  actualCashDrop: Float
+  """Actual Check amount which was dropped during the shift closure."""
+  actualCheckDrop: Float
+  """Indicates if the cashier was closed automatically via the EOD."""
+  autoClosedDuringEodYn: String
+  """Cashier Shift drop location used while closing the shift."""
+  cashierShiftDropLocation: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Actual Cash Drop"""
+  cActualCashDrop: Float
+  """C Actual Check Drop"""
+  cActualCheckDrop: Float
+  """C Total Cash Received"""
+  cTotalCashReceived: Float
+  """C Total Check Received"""
+  cTotalCheckReceived: Float
+  """C Total Paidouts"""
+  cTotalPaidouts: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Chain Code"""
+  chainCode: String
+}

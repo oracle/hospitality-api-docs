@@ -1,0 +1,218 @@
+
+# title : OPERA Cloud RnA TableMailQuery GraphQL API,
+# description : GraphQL API to cater for Table-Mail Query.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpMailQueryDetailsChainCode 
+# 		 - raexpMailQueryDetailsResort 
+# Pair - [2] 
+# 		 - raexpMailQueryDetailsMailQueryCode 
+# 		 - raexpMailQueryDetailsQueryCode 
+# 		 - raexpMailQueryDetailsQueryId 
+# 		 - raexpMailQueryDetailsSourceId 
+
+input TableMailQueryQueryArgumentsType {
+  """Query Id"""
+  raexpMailQueryDetailsQueryId: FloatInput                              @conditionalInputPair(pair: 2)
+  """Description"""
+  raexpMailQueryDetailsDescription: StringInput
+  """Source Id"""
+  raexpMailQueryDetailsSourceId: FloatInput                             @conditionalInputPair(pair: 2)
+  """Internal Yn"""
+  raexpMailQueryDetailsInternalYn: StringInput
+  """Insert User"""
+  raexpMailQueryDetailsInsertUser: FloatInput
+  """Insert Date"""
+  raexpMailQueryDetailsInsertDate: DateTimeInput
+  """Update User"""
+  raexpMailQueryDetailsUpdateUser: FloatInput
+  """Update Date"""
+  raexpMailQueryDetailsUpdateDate: DateTimeInput
+  """Query created by user is stored permanently Query created by mail merge from ACCOUNT or BOOKING form is temporary."""
+  raexpMailQueryDetailsTemporaryYn: StringInput
+  """Code allows to distinguish between query created by user and predefined queries inserted with SID data"""
+  raexpMailQueryDetailsQueryCode: StringInput                           @conditionalInputPair(pair: 2)
+  """Chain Code."""
+  raexpMailQueryDetailsChainCode: StringInput                           @conditionalInputPair(pair: 1)
+  """The property this record belongs to."""
+  raexpMailQueryDetailsResort: StringInput                              @conditionalInputPair(pair: 1)
+  """Globally unique ID using SYS_GUID() as the source."""
+  raexpMailQueryDetailsMailQueryCode: StringInput                       @conditionalInputPair(pair: 2)
+  """Jrn Flag"""
+  raexpMailQueryDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpMailQueryDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpMailQueryDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpMailQueryDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpMailQueryDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpMailQueryDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpMailQueryDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpMailQueryDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpMailQueryDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpMailQueryDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpMailQueryDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpMailQueryDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpMailQueryDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpMailQueryDetailsDeletedFlag: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Mail Query"""
+  tableMailQuery(input: TableMailQueryQueryArgumentsType! async: Boolean): [TableMailQueryType]
+}
+type TableMailQueryType {
+  """Table-Mail Query"""
+  mailQueryDetails: TableMailQueryMailQueryDetailsType
+  tableMailQueryRecordCount: Int
+  asyncJobId: String
+}
+type TableMailQueryMailQueryDetailsType {
+  """Query Id"""
+  queryId: Float
+  """Description"""
+  description: String
+  """Source Id"""
+  sourceId: Float
+  """Internal Yn"""
+  internalYn: String
+  """Insert User"""
+  insertUser: Float
+  """Insert Date"""
+  insertDateAndTime: DateTime
+  """Update User"""
+  updateUser: Float
+  """Update Date"""
+  updateDateAndTime: DateTime
+  """Query created by user is stored permanently Query created by mail merge from ACCOUNT or BOOKING form is temporary."""
+  temporaryYn: String
+  """Code allows to distinguish between query created by user and predefined queries inserted with SID data"""
+  queryCode: String
+  """Chain Code."""
+  chainCode: String
+  """The property this record belongs to."""
+  resort: String
+  """Globally unique ID using SYS_GUID() as the source."""
+  mailQueryCode: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+}

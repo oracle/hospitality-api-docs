@@ -1,0 +1,279 @@
+
+# title : OPERA Cloud RnA TableKioskIfcSetup GraphQL API,
+# description : GraphQL API to cater for Table-Kiosk Ifc Setup.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpKioskIfcSetupDetailsChainCode 
+# 		 - raexpKioskIfcSetupDetailsResort 
+# Pair - [2] 
+# 		 - raexpKioskIfcSetupDetailsChannelCode 
+
+input TableKioskIfcSetupQueryArgumentsType {
+  """The property this record belongs to."""
+  raexpKioskIfcSetupDetailsResort: StringInput                          @conditionalInputPair(pair: 1)
+  """Credit Card Authorization by 3rd party systems YN."""
+  raexpKioskIfcSetupDetailsExtCcAuthorizationYn: StringInput
+  """Advance bill at checkin by KIOSK YN."""
+  raexpKioskIfcSetupDetailsAdvanceBillAtCheckinYn: StringInput
+  """The date the record was created."""
+  raexpKioskIfcSetupDetailsInsertDate: DateTimeInput
+  """The user that created the record."""
+  raexpKioskIfcSetupDetailsInsertUser: FloatInput
+  """The date the record was modified."""
+  raexpKioskIfcSetupDetailsUpdateDate: DateTimeInput
+  """The user that modified the record."""
+  raexpKioskIfcSetupDetailsUpdateUser: FloatInput
+  """Contains folio window numbers separated by comma.."""
+  raexpKioskIfcSetupDetailsAllowCheckoutWindows: StringInput
+  """Allow checkout for reservations that are paid only by Guest."""
+  raexpKioskIfcSetupDetailsCheckoutPayeeGuestYn: StringInput
+  """Allow Check-In from Kiosk."""
+  raexpKioskIfcSetupDetailsAllowCheckinYn: StringInput
+  """Allow Check-Out from Kiosk."""
+  raexpKioskIfcSetupDetailsAllowCheckoutYn: StringInput
+  """Enforce validation of guest name received from the Kiosk against reservation."""
+  raexpKioskIfcSetupDetailsNameValidationYn: StringInput
+  """Allowed Rate Codes to be used by Kiosk."""
+  raexpKioskIfcSetupDetailsAllowedRateCodes: StringInput
+  """Report Generation Type(PRINT/FILE/DATA)."""
+  raexpKioskIfcSetupDetailsReportGenerationType: StringInput
+  """Allows Check-in from the start time in format HH24:mi:ss."""
+  raexpKioskIfcSetupDetailsCheckinStartTime: DateInput
+  """Allows check-in until stop time in format HH24:mi:ss."""
+  raexpKioskIfcSetupDetailsCheckinStopTime: DateInput
+  """Allows check-out operations from start time in format HH24:mi:ss."""
+  raexpKioskIfcSetupDetailsCheckoutStartTime: DateInput
+  """Allows check-out until stop time in format HH24:mi:ss."""
+  raexpKioskIfcSetupDetailsCheckoutStopTime: DateInput
+  """Default market code used by kiosk if market code on rate code setup is left blank."""
+  raexpKioskIfcSetupDetailsDefaultMarketCode: StringInput
+  """Default source code used by kiosk if source code on rate code setup is left blank."""
+  raexpKioskIfcSetupDetailsDefaultSourceCode: StringInput
+  """Allowed Package Codes to be used by Kiosk."""
+  raexpKioskIfcSetupDetailsAvailablePackageCodes: StringInput
+  """Allow room type change through kiosk only if the same rate code available."""
+  raexpKioskIfcSetupDetailsRmtyUpdRateChngYn: StringInput
+  """Allow room type change through kiosk only if no multiple rate codes on the reservation."""
+  raexpKioskIfcSetupDetailsRmtyUpdMultRateYn: StringInput
+  """Price tolerance for reservation modification - upper bound."""
+  raexpKioskIfcSetupDetailsPriceDeltaUpPct: FloatInput
+  """Price tolerance for reservation modification - lower bound."""
+  raexpKioskIfcSetupDetailsPriceDeltaLowPct: FloatInput
+  """Methods of payments that are valid for the KIOSK to check in a guest."""
+  raexpKioskIfcSetupDetailsCkinPaymentMethods: StringInput
+  """Print only those windows paid by guest"""
+  raexpKioskIfcSetupDetailsPrintPayeeGuestYn: StringInput
+  """Contains value "KIOSK" for all Kiosk setup records and all other records will have a valid GDS Host ID."""
+  raexpKioskIfcSetupDetailsChannelCode: StringInput                     @conditionalInputPair(pair: 2)
+  """Jrn Flag"""
+  raexpKioskIfcSetupDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpKioskIfcSetupDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpKioskIfcSetupDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpKioskIfcSetupDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpKioskIfcSetupDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpKioskIfcSetupDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpKioskIfcSetupDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpKioskIfcSetupDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpKioskIfcSetupDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpKioskIfcSetupDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpKioskIfcSetupDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpKioskIfcSetupDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpKioskIfcSetupDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpKioskIfcSetupDetailsDeletedFlag: StringInput
+  """Chain Code"""
+  raexpKioskIfcSetupDetailsChainCode: StringInput                       @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Kiosk Ifc Setup"""
+  tableKioskIfcSetup(input: TableKioskIfcSetupQueryArgumentsType! async: Boolean): [TableKioskIfcSetupType]
+}
+type TableKioskIfcSetupType {
+  """Table-Kiosk Ifc Setup"""
+  kioskIfcSetupDetails: TableKioskIfcSetupKioskIfcSetupDetailsType
+  tableKioskIfcSetupRecordCount: Int
+  asyncJobId: String
+}
+type TableKioskIfcSetupKioskIfcSetupDetailsType {
+  """The property this record belongs to."""
+  resort: String
+  """Credit Card Authorization by 3rd party systems YN."""
+  extCcAuthorizationYn: String
+  """Advance bill at checkin by KIOSK YN."""
+  advanceBillAtCheckinYn: String
+  """The date the record was created."""
+  insertDateAndTime: DateTime
+  """The user that created the record."""
+  insertUser: Float
+  """The date the record was modified."""
+  updateDateAndTime: DateTime
+  """The user that modified the record."""
+  updateUser: Float
+  """Contains folio window numbers separated by comma.."""
+  allowCheckoutWindows: String
+  """Allow checkout for reservations that are paid only by Guest."""
+  checkoutPayeeGuestYn: String
+  """Allow Check-In from Kiosk."""
+  allowCheckinYn: String
+  """Allow Check-Out from Kiosk."""
+  allowCheckoutYn: String
+  """Enforce validation of guest name received from the Kiosk against reservation."""
+  nameValidationYn: String
+  """Allowed Rate Codes to be used by Kiosk."""
+  allowedRateCodes: String
+  """Report Generation Type(PRINT/FILE/DATA)."""
+  reportGenerationType: String
+  """Allows Check-in from the start time in format HH24:mi:ss."""
+  checkinStartTime: Date
+  """Allows check-in until stop time in format HH24:mi:ss."""
+  checkinStopTime: Date
+  """Allows check-out operations from start time in format HH24:mi:ss."""
+  checkoutStartTime: Date
+  """Allows check-out until stop time in format HH24:mi:ss."""
+  checkoutStopTime: Date
+  """Default market code used by kiosk if market code on rate code setup is left blank."""
+  defaultMarketCode: String
+  """Default source code used by kiosk if source code on rate code setup is left blank."""
+  defaultSourceCode: String
+  """Allowed Package Codes to be used by Kiosk."""
+  availablePackageCodes: String
+  """Allow room type change through kiosk only if the same rate code available."""
+  rmtyUpdRateChngYn: String
+  """Allow room type change through kiosk only if no multiple rate codes on the reservation."""
+  rmtyUpdMultRateYn: String
+  """Price tolerance for reservation modification - upper bound."""
+  priceDeltaUpPct: Float
+  """Price tolerance for reservation modification - lower bound."""
+  priceDeltaLowPct: Float
+  """Methods of payments that are valid for the KIOSK to check in a guest."""
+  ckinPaymentMethods: String
+  """Print only those windows paid by guest"""
+  printPayeeGuestYn: String
+  """Contains value "KIOSK" for all Kiosk setup records and all other records will have a valid GDS Host ID."""
+  channelCode: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """Chain Code"""
+  chainCode: String
+}

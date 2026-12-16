@@ -1,0 +1,309 @@
+
+# title : OPERA Cloud RnA TableCcAuthLog GraphQL API,
+# description : GraphQL API to cater for Table-Cc  Auth Log.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpCcAuthLogDetailsChainCode 
+# 		 - raexpCcAuthLogDetailsResort 
+# Pair - [2] 
+# 		 - raexpCcAuthLogDetailsBatchId 
+# 		 - raexpCcAuthLogDetailsBusinessDate 
+# 		 - raexpCcAuthLogDetailsResvNameId 
+
+input TableCcAuthLogQueryArgumentsType {
+  """The property that the record belongs to"""
+  raexpCcAuthLogDetailsResort: StringInput                              @conditionalInputPair(pair: 1)
+  """Business Date that this record corresponds to."""
+  raexpCcAuthLogDetailsBusinessDate: DateInput                          @conditionalInputPair(pair: 2)
+  """Room Number that this record corresponds to."""
+  raexpCcAuthLogDetailsRoom: StringInput
+  """Reservation Id. that this record corresponds to."""
+  raexpCcAuthLogDetailsResvNameId: FloatInput                           @conditionalInputPair(pair: 2)
+  """Credit Card Number"""
+  raexpCcAuthLogDetailsCreditCardNumber: StringInput
+  """Credit Card Type  ( VA / MC / AX / DI etc )."""
+  raexpCcAuthLogDetailsCreditCardType: StringInput
+  """Expiry Date of the credit card."""
+  raexpCcAuthLogDetailsExpiryDate: DateInput
+  """The authorization attempt count."""
+  raexpCcAuthLogDetailsAuthorizationCount: FloatInput
+  """Amount for which the authorization is sought."""
+  raexpCcAuthLogDetailsApprovalAmount: FloatInput
+  """Total amount approved on the credit card before this authorization attempt"""
+  raexpCcAuthLogDetailsTotalApprovalAmount: FloatInput
+  """Status of authorization.  ( S for Success and F for Failure )."""
+  raexpCcAuthLogDetailsAuthStatus: StringInput
+  """Approval Code sent by the credit card company ( Applicable only for Successful Attempts )."""
+  raexpCcAuthLogDetailsApprovalCode: StringInput
+  """Reason for Failure ( Applicable only for failed attempts )"""
+  raexpCcAuthLogDetailsReasonText: StringInput
+  """The date the record was created"""
+  raexpCcAuthLogDetailsInsertDate: DateTimeInput
+  """The user that created the record"""
+  raexpCcAuthLogDetailsInsertUser: StringInput
+  """The date the record was modified"""
+  raexpCcAuthLogDetailsUpdateDate: DateTimeInput
+  """The user that modified the record"""
+  raexpCcAuthLogDetailsUpdateUser: StringInput
+  """Credit Card Batch Authorization Identifier."""
+  raexpCcAuthLogDetailsBatchId: FloatInput                              @conditionalInputPair(pair: 2)
+  """Encrypted credit card expiration date."""
+  raexpCcAuthLogDetailsExpiryDateStr: StringInput
+  """Folio Window that this record corresponds to."""
+  raexpCcAuthLogDetailsFolioView: FloatInput
+  """Internal ID for the credit card. Links to NAME$_CREDIT_CARD table."""
+  raexpCcAuthLogDetailsCreditCardId: FloatInput
+  """Temporary Credit Card number."""
+  raexpCcAuthLogDetailsTmpCcn: StringInput
+  """Temporary Expiry Date."""
+  raexpCcAuthLogDetailsTmpEds: StringInput
+  """Process that went out for authorization/Settlement."""
+  raexpCcAuthLogDetailsTransactionType: StringInput
+  """[A]uthorization / [S]ettlement Flag."""
+  raexpCcAuthLogDetailsAuthSettleFlag: StringInput
+  """Reference to Profile ID."""
+  raexpCcAuthLogDetailsNameId: FloatInput
+  """Reference to AR Account ID."""
+  raexpCcAuthLogDetailsArNumber: FloatInput
+  """Authorization?s Sequence Number."""
+  raexpCcAuthLogDetailsAuthSequenceNo: FloatInput
+  """Currency in which approval / settlement amount is obtained. Applicable only when ADVANCED_CREDIT_CARD_HANDLING is active."""
+  raexpCcAuthLogDetailsCurrencyCode: StringInput
+  """Approval amount in foreign currency."""
+  raexpCcAuthLogDetailsApprovalAmountFc: FloatInput
+  """Jrn Flag"""
+  raexpCcAuthLogDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpCcAuthLogDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpCcAuthLogDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpCcAuthLogDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpCcAuthLogDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpCcAuthLogDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpCcAuthLogDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpCcAuthLogDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpCcAuthLogDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpCcAuthLogDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpCcAuthLogDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpCcAuthLogDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpCcAuthLogDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpCcAuthLogDetailsDeletedFlag: StringInput
+  """C Approval Amount"""
+  raexpCcAuthLogDetailsCApprovalAmount: FloatInput
+  """C Total Approval Amount"""
+  raexpCcAuthLogDetailsCTotalApprovalAmount: FloatInput
+  """C Approval Amount Fc"""
+  raexpCcAuthLogDetailsCApprovalAmountFc: FloatInput
+  """C Xchange Date"""
+  raexpCcAuthLogDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpCcAuthLogDetailsCXchangeRate: FloatInput
+  """Chain Code"""
+  raexpCcAuthLogDetailsChainCode: StringInput                           @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Cc  Auth Log"""
+  tableCcAuthLog(input: TableCcAuthLogQueryArgumentsType! async: Boolean): [TableCcAuthLogType]
+}
+type TableCcAuthLogType {
+  """Table-Cc  Auth Log"""
+  ccAuthLogDetails: TableCcAuthLogCcAuthLogDetailsType
+  tableCcAuthLogRecordCount: Int
+  asyncJobId: String
+}
+type TableCcAuthLogCcAuthLogDetailsType {
+  """The property that the record belongs to"""
+  resort: String
+  """Business Date that this record corresponds to."""
+  businessDate: Date
+  """Room Number that this record corresponds to."""
+  room: String
+  """Reservation Id. that this record corresponds to."""
+  resvNameId: Float
+  """Credit Card Number"""
+  creditCardNumber: String
+  """Credit Card Type  ( VA / MC / AX / DI etc )."""
+  creditCardType: String
+  """Expiry Date of the credit card."""
+  expiryDate: Date
+  """The authorization attempt count."""
+  authorizationCount: Float
+  """Amount for which the authorization is sought."""
+  approvalAmount: Float
+  """Total amount approved on the credit card before this authorization attempt"""
+  totalApprovalAmount: Float
+  """Status of authorization.  ( S for Success and F for Failure )."""
+  authStatus: String
+  """Approval Code sent by the credit card company ( Applicable only for Successful Attempts )."""
+  approvalCode: String
+  """Reason for Failure ( Applicable only for failed attempts )"""
+  reasonText: String
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that created the record"""
+  insertUser: String
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: String
+  """Credit Card Batch Authorization Identifier."""
+  batchId: Float
+  """Encrypted credit card expiration date."""
+  expiryDateStr: String
+  """Folio Window that this record corresponds to."""
+  folioView: Float
+  """Internal ID for the credit card. Links to NAME$_CREDIT_CARD table."""
+  creditCardId: Float
+  """Temporary Credit Card number."""
+  tmpCcn: String
+  """Temporary Expiry Date."""
+  tmpEds: String
+  """Process that went out for authorization/Settlement."""
+  transactionType: String
+  """[A]uthorization / [S]ettlement Flag."""
+  authSettleFlag: String
+  """Reference to Profile ID."""
+  nameId: Float
+  """Reference to AR Account ID."""
+  arNumber: Float
+  """Authorization?s Sequence Number."""
+  authSequenceNo: Float
+  """Currency in which approval / settlement amount is obtained. Applicable only when ADVANCED_CREDIT_CARD_HANDLING is active."""
+  currencyCode: String
+  """Approval amount in foreign currency."""
+  approvalAmountFc: Float
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Approval Amount"""
+  cApprovalAmount: Float
+  """C Total Approval Amount"""
+  cTotalApprovalAmount: Float
+  """C Approval Amount Fc"""
+  cApprovalAmountFc: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Chain Code"""
+  chainCode: String
+}

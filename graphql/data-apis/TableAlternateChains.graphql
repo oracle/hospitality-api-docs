@@ -1,0 +1,210 @@
+
+# title : OPERA Cloud RnA TableAlternateChains GraphQL API,
+# description : GraphQL API to cater for Table-Alternate Chains.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpAlternateChainsDetailsChainCode 
+# Pair - [2] 
+# 		 - raexpAlternateChainsDetailsAlternateChainCode 
+
+input TableAlternateChainsQueryArgumentsType {
+  """The chain that owns the list of alternates."""
+  raexpAlternateChainsDetailsChainCode: StringInput                     @conditionalInputPair(pair: 1)
+  """The alternate for this chain."""
+  raexpAlternateChainsDetailsAlternateChainCode: StringInput            @conditionalInputPair(pair: 2)
+  """The date this record becomes active for use in the system."""
+  raexpAlternateChainsDetailsBeginDate: DateInput
+  """The date this record is no longer active for use in the system."""
+  raexpAlternateChainsDetailsEndDate: DateInput
+  """To flag the availability of the alternate chain on the first day of the week."""
+  raexpAlternateChainsDetailsDay1: StringInput
+  """To flag the availability of the alternate chain on the second day of the week."""
+  raexpAlternateChainsDetailsDay2: StringInput
+  """To flag the availability of the alternate chain on the third day of the week."""
+  raexpAlternateChainsDetailsDay3: StringInput
+  """To flag the availability of the alternate chain on the fourth day of the week."""
+  raexpAlternateChainsDetailsDay4: StringInput
+  """To flag the availability of the alternate chain on the fifth day of the week."""
+  raexpAlternateChainsDetailsDay5: StringInput
+  """To flag the availability of the alternate chain on the sixth day of the week."""
+  raexpAlternateChainsDetailsDay6: StringInput
+  """To flag the availability of the alternate chain on the seventh day of the week."""
+  raexpAlternateChainsDetailsDay7: StringInput
+  """To flag the alternate to sell across chains."""
+  raexpAlternateChainsDetailsCrossSell: StringInput
+  """Jrn Flag"""
+  raexpAlternateChainsDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpAlternateChainsDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpAlternateChainsDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpAlternateChainsDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpAlternateChainsDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpAlternateChainsDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpAlternateChainsDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpAlternateChainsDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpAlternateChainsDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpAlternateChainsDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpAlternateChainsDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpAlternateChainsDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpAlternateChainsDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpAlternateChainsDetailsDeletedFlag: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Alternate Chains"""
+  tableAlternateChains(input: TableAlternateChainsQueryArgumentsType! async: Boolean): [TableAlternateChainsType]
+}
+type TableAlternateChainsType {
+  """Table-Alternate Chains"""
+  alternateChainsDetails: TableAlternateChainsAlternateChainsDetailsType
+  tableAlternateChainsRecordCount: Int
+  asyncJobId: String
+}
+type TableAlternateChainsAlternateChainsDetailsType {
+  """The chain that owns the list of alternates."""
+  chainCode: String
+  """The alternate for this chain."""
+  alternateChainCode: String
+  """The date this record becomes active for use in the system."""
+  beginDate: Date
+  """The date this record is no longer active for use in the system."""
+  endDate: Date
+  """To flag the availability of the alternate chain on the first day of the week."""
+  day1: String
+  """To flag the availability of the alternate chain on the second day of the week."""
+  day2: String
+  """To flag the availability of the alternate chain on the third day of the week."""
+  day3: String
+  """To flag the availability of the alternate chain on the fourth day of the week."""
+  day4: String
+  """To flag the availability of the alternate chain on the fifth day of the week."""
+  day5: String
+  """To flag the availability of the alternate chain on the sixth day of the week."""
+  day6: String
+  """To flag the availability of the alternate chain on the seventh day of the week."""
+  day7: String
+  """To flag the alternate to sell across chains."""
+  crossSell: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+}

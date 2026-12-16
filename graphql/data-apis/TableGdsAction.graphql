@@ -1,0 +1,223 @@
+
+# title : OPERA Cloud RnA TableGdsAction GraphQL API,
+# description : GraphQL API to cater for Table-Gds Action.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpGdsActionDetailsChainCode 
+# 		 - raexpGdsActionDetailsResort 
+# Pair - [2] 
+# 		 - raexpGdsActionDetailsActionId 
+# 		 - raexpGdsActionDetailsGdsHost 
+# 		 - raexpGdsActionDetailsInsertDate 
+# 		 - raexpGdsActionDetailsModuleType 
+# 		 - raexpGdsActionDetailsModuleTypeKeyValue 
+
+input TableGdsActionQueryArgumentsType {
+  """Internal Action ID number"""
+  raexpGdsActionDetailsActionId: FloatInput                             @conditionalInputPair(pair: 2)
+  """Action Type"""
+  raexpGdsActionDetailsActionType: StringInput
+  """Action Description"""
+  raexpGdsActionDetailsActionDescription: StringInput
+  """Internal module type for user log"""
+  raexpGdsActionDetailsModuleType: StringInput                          @conditionalInputPair(pair: 2)
+  """Value of code which identifies alongwith GDS_HOST and RESORT a record in the table being logged"""
+  raexpGdsActionDetailsModuleTypeKeyValue: StringInput                  @conditionalInputPair(pair: 2)
+  """Channel for which user log created"""
+  raexpGdsActionDetailsGdsHost: StringInput                             @conditionalInputPair(pair: 2)
+  """Resort for which user log created"""
+  raexpGdsActionDetailsResort: StringInput                              @conditionalInputPair(pair: 1)
+  """Terminal on which the action is performed"""
+  raexpGdsActionDetailsTerminal: StringInput
+  """Machine name on which the action is performed"""
+  raexpGdsActionDetailsMachine: StringInput
+  """The user that created the record"""
+  raexpGdsActionDetailsInsertUser: FloatInput
+  """The date the record was created"""
+  raexpGdsActionDetailsInsertDate: DateTimeInput                        @conditionalInputPair(pair: 2)
+  """Chain code."""
+  raexpGdsActionDetailsChainCode: StringInput                           @conditionalInputPair(pair: 1)
+  """IP Address of the client."""
+  raexpGdsActionDetailsIpAddress: StringInput
+  """Jrn Flag"""
+  raexpGdsActionDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpGdsActionDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpGdsActionDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpGdsActionDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpGdsActionDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpGdsActionDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpGdsActionDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpGdsActionDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpGdsActionDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpGdsActionDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpGdsActionDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpGdsActionDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpGdsActionDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpGdsActionDetailsDeletedFlag: StringInput
+  """The Device code from where the action was performed."""
+  raexpGdsActionDetailsDeviceCode: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Gds Action"""
+  tableGdsAction(input: TableGdsActionQueryArgumentsType! async: Boolean): [TableGdsActionType]
+}
+type TableGdsActionType {
+  """Table-Gds Action"""
+  gdsActionDetails: TableGdsActionGdsActionDetailsType
+  tableGdsActionRecordCount: Int
+  asyncJobId: String
+}
+type TableGdsActionGdsActionDetailsType {
+  """Internal Action ID number"""
+  actionId: Float
+  """Action Type"""
+  actionType: String
+  """Action Description"""
+  actionDescription: String
+  """Internal module type for user log"""
+  moduleType: String
+  """Value of code which identifies alongwith GDS_HOST and RESORT a record in the table being logged"""
+  moduleTypeKeyValue: String
+  """Channel for which user log created"""
+  gdsHost: String
+  """Resort for which user log created"""
+  resort: String
+  """Terminal on which the action is performed"""
+  terminal: String
+  """Machine name on which the action is performed"""
+  machine: String
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """Chain code."""
+  chainCode: String
+  """IP Address of the client."""
+  ipAddress: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """The Device code from where the action was performed."""
+  deviceCode: String
+}
