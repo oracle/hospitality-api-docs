@@ -1,0 +1,216 @@
+
+# title : OPERA Cloud RnA TableRavDependentRate GraphQL API,
+# description : GraphQL API to cater for Table-Rav Dependent Rate.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpRavDependentRateDetailsChainCode 
+# Pair - [2] 
+# 		 - raexpRavDependentRateDetailsEnterpriseId 
+# 		 - raexpRavDependentRateDetailsHotelId 
+# 		 - raexpRavDependentRateDetailsId 
+
+input TableRavDependentRateQueryArgumentsType {
+  """UUID"""
+  raexpRavDependentRateDetailsId: StringInput                           @conditionalInputPair(pair: 2)
+  """Hotel Id"""
+  raexpRavDependentRateDetailsHotelId: StringInput                      @conditionalInputPair(pair: 2)
+  """Enterprise Id"""
+  raexpRavDependentRateDetailsEnterpriseId: StringInput                 @conditionalInputPair(pair: 2)
+  """Link to the rate header that this dependent rate belongs to"""
+  raexpRavDependentRateDetailsChildRateId: StringInput
+  """Link to the rate detail that this dependent rate belongs to"""
+  raexpRavDependentRateDetailsChildDetailId: StringInput
+  """If the given rate is considered as alias in which case it can only override code and description of the parent rate."""
+  raexpRavDependentRateDetailsAlias: FloatInput
+  """Parent rate of the given dependent."""
+  raexpRavDependentRateDetailsParentRateId: StringInput
+  """Possible values are: PERCENTAGE or AMOUNT."""
+  raexpRavDependentRateDetailsPercentageOrAmount: StringInput
+  """The value in percentage or amount. If percentage values must be between -100 and 100."""
+  raexpRavDependentRateDetailsValue: FloatInput
+  """Possible values are: MATHEMATICAL (1 to 4 down and 5 to 9 up) UP (1 to 9 up) or DOWN (1 to 9 down)."""
+  raexpRavDependentRateDetailsRoundingRule: StringInput
+  """Option to define to which decimals or integer the calculation is rounded."""
+  raexpRavDependentRateDetailsRoundingDecimals: FloatInput
+  """Defines if all parents are validated for restrictions."""
+  raexpRavDependentRateDetailsFollowParentsRestrictions: FloatInput
+  """Jrn Flag"""
+  raexpRavDependentRateDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpRavDependentRateDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpRavDependentRateDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpRavDependentRateDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpRavDependentRateDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpRavDependentRateDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpRavDependentRateDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpRavDependentRateDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpRavDependentRateDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpRavDependentRateDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpRavDependentRateDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpRavDependentRateDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpRavDependentRateDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpRavDependentRateDetailsDeletedFlag: StringInput
+  """Chain Code"""
+  raexpRavDependentRateDetailsChainCode: StringInput                    @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Rav Dependent Rate"""
+  tableRavDependentRate(input: TableRavDependentRateQueryArgumentsType! async: Boolean): [TableRavDependentRateType]
+}
+type TableRavDependentRateType {
+  """Table-Rav Dependent Rate"""
+  ravDependentRateDetails: TableRavDependentRateRavDependentRateDetailsType
+  tableRavDependentRateRecordCount: Int
+  asyncJobId: String
+}
+type TableRavDependentRateRavDependentRateDetailsType {
+  """UUID"""
+  id: String
+  """Hotel Id"""
+  hotelId: String
+  """Enterprise Id"""
+  enterpriseId: String
+  """Link to the rate header that this dependent rate belongs to"""
+  childRateId: String
+  """Link to the rate detail that this dependent rate belongs to"""
+  childDetailId: String
+  """If the given rate is considered as alias in which case it can only override code and description of the parent rate."""
+  alias: Float
+  """Parent rate of the given dependent."""
+  parentRateId: String
+  """Possible values are: PERCENTAGE or AMOUNT."""
+  percentageOrAmount: String
+  """The value in percentage or amount. If percentage values must be between -100 and 100."""
+  value: Float
+  """Possible values are: MATHEMATICAL (1 to 4 down and 5 to 9 up) UP (1 to 9 up) or DOWN (1 to 9 down)."""
+  roundingRule: String
+  """Option to define to which decimals or integer the calculation is rounded."""
+  roundingDecimals: Float
+  """Defines if all parents are validated for restrictions."""
+  followParentsRestrictions: Float
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """Chain Code"""
+  chainCode: String
+}

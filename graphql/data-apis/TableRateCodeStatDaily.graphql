@@ -1,0 +1,910 @@
+
+# title : OPERA Cloud RnA TableRateCodeStatDaily GraphQL API,
+# description : GraphQL API to cater for Summary table. This table stores for each property statistical information about rate codes on a daily basis. ( The Column Descriptions for this table are the same as for the table AGENT_STAT_DAILY ).
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpRateCodeStatDailyDetailsChainCode 
+# 		 - raexpRateCodeStatDailyDetailsResort 
+# Pair - [2] 
+# 		 - raexpRateCodeStatDailyDetailsBusinessDate 
+# 		 - raexpRateCodeStatDailyDetailsRateCategory 
+# 		 - raexpRateCodeStatDailyDetailsRateCode 
+# 		 - raexpRateCodeStatDailyDetailsRoomType 
+
+input TableRateCodeStatDailyQueryArgumentsType {
+  """The Hotel Name or the Property Name for which this record applies. Part of Primary Key."""
+  raexpRateCodeStatDailyDetailsResort: StringInput                      @conditionalInputPair(pair: 1)
+  """The Business Date for which the current record applies. Part of Primary Key."""
+  raexpRateCodeStatDailyDetailsBusinessDate: DateInput                  @conditionalInputPair(pair: 2)
+  """The Room Category to which the current record applies. Part of Primary Key."""
+  raexpRateCodeStatDailyDetailsRoomType: StringInput                    @conditionalInputPair(pair: 2)
+  """Rate Code that this record corresponds to."""
+  raexpRateCodeStatDailyDetailsRateCode: StringInput                    @conditionalInputPair(pair: 2)
+  """Rate Category that this record corresponds to."""
+  raexpRateCodeStatDailyDetailsRateCategory: StringInput                @conditionalInputPair(pair: 2)
+  """Number of Occupied rooms for the current record's key value."""
+  raexpRateCodeStatDailyDetailsNoOfDefinitieRooms: FloatInput
+  """Number of Guests ( Adults + Children ) for the current record's key value excluding Canceled/No-Show Reservations."""
+  raexpRateCodeStatDailyDetailsNoOfGuests: FloatInput
+  """Total number of rooms with Day-Use reservations for the current record's key value excluding canceled/no-show reservations."""
+  raexpRateCodeStatDailyDetailsDayUseRooms: FloatInput
+  """Total number of persons ( Adults + Children ) with Day-Use reservations for the current record's key value excluding Canceled/No-Show Reservations."""
+  raexpRateCodeStatDailyDetailsDayUsePersons: FloatInput
+  """Total number of rooms for which the reservation was canceled by the guest for the current record's key value."""
+  raexpRateCodeStatDailyDetailsCancelRomms: FloatInput
+  """Total number of rooms for which the reserved guest did not show up on the arrival date for the current record's key value."""
+  raexpRateCodeStatDailyDetailsNoShowRooms: FloatInput
+  """Total number of persons ( Adults + Children ) who did not show up on the arrival date for the current record's key value."""
+  raexpRateCodeStatDailyDetailsNoShowPersons: FloatInput
+  """Number of Rooms occupied by one (and only one) guest for the current record's key value."""
+  raexpRateCodeStatDailyDetailsSingleOccupancy: FloatInput
+  """Number of Rooms occupied by more than one guest for the current record's key value."""
+  raexpRateCodeStatDailyDetailsMultipleOccupancy: FloatInput
+  """Total Room Revenue Amount for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalRoomRevenue: FloatInput
+  """Total Food/Beverage Revenue Amount for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalFBRevenue: FloatInput
+  """Total of All Revenue for the current record's key value that does not fall under Room/Food/Beverage category."""
+  raexpRateCodeStatDailyDetailsTotalOtherRevenue: FloatInput
+  """Total Revenue Amount for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalRevenue: FloatInput
+  """Total Tax amount earned through Room Charges for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalRoomTax: FloatInput
+  """Total Tax amount earned through Food/Beverage charges for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalFBTax: FloatInput
+  """Total Tax amount earned through any charge other than Room/Food/Beverage charge for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalOtherTax: FloatInput
+  """Total Tax amount for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalTax: FloatInput
+  """Total Room Revenue earned through Packages for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalPackageRoomRevenue: FloatInput
+  """Total Food/Beverage Revenue earned through Packages for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalPackageFBRevenue: FloatInput
+  """Total Revenue earned through Packages for the current record's key value that cannot be categorized as Room/Food/Beverage revenue."""
+  raexpRateCodeStatDailyDetailsTotalPackageOtherRevenue: FloatInput
+  """Total Revenue earned through Packages for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalPackageRevenue: FloatInput
+  """Month-To-Date value of the corresponding column in this table without the _MTD suffix."""
+  raexpRateCodeStatDailyDetailsNoOfDefiniteRoomsMtd: FloatInput
+  """Month-to-Date Number of Guests ( Adults + Children ) for the current record's key value excluding Canceled/No-Show Reservations."""
+  raexpRateCodeStatDailyDetailsNoOfGuestsMtd: FloatInput
+  """Month-To-Date Total number of rooms with Day-Use reservations for the current record's key value excluding canceled/no-show reservations."""
+  raexpRateCodeStatDailyDetailsDayUseRoomsMtd: FloatInput
+  """Month-to-Date Total number of persons ( Adults + Children ) with Day-Use reservations for the current record's key value excluding Canceled/No-Show Reservations."""
+  raexpRateCodeStatDailyDetailsDayUsePersonsMtd: FloatInput
+  """Month-To-Date Total number of rooms for which the reservation was canceled by the guest for the current record's key value."""
+  raexpRateCodeStatDailyDetailsCancelRommsMtd: FloatInput
+  """Month-To-Date Total number of rooms for which the reserved guest did not show up on the arrival date for the current record's key value."""
+  raexpRateCodeStatDailyDetailsNoShowRoomsMtd: FloatInput
+  """Month-To-Date Total number of persons ( Adults + Children ) who did not show up on the arrival date for the current record's key value."""
+  raexpRateCodeStatDailyDetailsNoShowPersonsMtd: FloatInput
+  """Month-To-Date Number of Rooms occupied by one (and only one) guest for the current record's key value."""
+  raexpRateCodeStatDailyDetailsSingleOccupancyMtd: FloatInput
+  """Month-To-Date Number of Rooms occupied by more than one guest for the current record's key value."""
+  raexpRateCodeStatDailyDetailsMultipleOccupancyMtd: FloatInput
+  """Month-To-Date Total Room Revenue Amount for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalRoomRevenueMtd: FloatInput
+  """Month-To-Date Total Food/Beverage Revenue Amount for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalFBRevenueMtd: FloatInput
+  """Month-To-Date Total of All Revenue for the current record's key value that does not fall under Room/Food/Beverage category."""
+  raexpRateCodeStatDailyDetailsTotalOtherRevenueMtd: FloatInput
+  """Month-To-Date Total Revenue Amount for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalRevenueMtd: FloatInput
+  """Month-To-Date Total Tax amount earned through Room Charges for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalRoomTaxMtd: FloatInput
+  """Month-To-Date Total Tax amount earned through Food/Beverage charges for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalFBTaxMtd: FloatInput
+  """Month-To-Date Total Tax amount earned through any charge other than Room/Food/Beverage charge for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalOtherTaxMtd: FloatInput
+  """Month-To-Date Total Tax amount for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalTaxMtd: FloatInput
+  """Month-To-Date Total Room Revenue earned through Packages for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalPackageRoomRevenueMtd: FloatInput
+  """Month-To-Date Total Food/Beverage Revenue earned through Packages for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalPackageFBRevenueMtd: FloatInput
+  """Month-To-Date Total Revenue earned through Packages for the current record's key value that cannot be categorized as Room/Food/Beverage revenue."""
+  raexpRateCodeStatDailyDetailsTotalPackageOtherRevMtd: FloatInput
+  """Month-To-Date Total Revenue earned through Packages for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalPackageRevenueMtd: FloatInput
+  """Year-To-Date Number of Occupied rooms for the current record's key value."""
+  raexpRateCodeStatDailyDetailsNoOfDefiniteRoomsYtd: FloatInput
+  """Year-To-Date Number of Guests ( Adults + Children ) for the current record's key value excluding Canceled/No-Show Reservations."""
+  raexpRateCodeStatDailyDetailsNoOfGuestsYtd: FloatInput
+  """Year-To-Date Total number of rooms with Day-Use reservations for the current record's key value excluding canceled/no-show reservations."""
+  raexpRateCodeStatDailyDetailsDayUseRoomsYtd: FloatInput
+  """Year-To-Date Total number of persons ( Adults + Children ) with Day-Use reservations for the current record's key value excluding Canceled/No-Show Reservations."""
+  raexpRateCodeStatDailyDetailsDayUsePersonsYtd: FloatInput
+  """Year-To-Date Total number of rooms for which the reservation was canceled by the guest for the current record's key value."""
+  raexpRateCodeStatDailyDetailsCancelRommsYtd: FloatInput
+  """Year-To-Date Total number of rooms for which the reserved guest did not show up on the arrival date for the current record's key value."""
+  raexpRateCodeStatDailyDetailsNoShowRoomsYtd: FloatInput
+  """Year-To-Date Total number of persons ( Adults + Children ) who did not show up on the arrival date for the current record's key value."""
+  raexpRateCodeStatDailyDetailsNoShowPersonsYtd: FloatInput
+  """Year-To-Date Number of Rooms occupied by one (and only one) guest for the current record's key value."""
+  raexpRateCodeStatDailyDetailsSingleOccupancyYtd: FloatInput
+  """Year-To-Date Number of Rooms occupied by more than one guest for the current record's key value."""
+  raexpRateCodeStatDailyDetailsMultipleOccupancyYtd: FloatInput
+  """Year-To-Date Total Room Revenue Amount for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalRoomRevenueYtd: FloatInput
+  """Year-To-Date Total Food/Beverage Revenue Amount for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalFBRevenueYtd: FloatInput
+  """Year-To-Date Total of All Revenue for the current record's key value that does not fall under Room/Food/Beverage category."""
+  raexpRateCodeStatDailyDetailsTotalOtherRevenueYtd: FloatInput
+  """Year-To-Date Total Revenue Amount for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalRevenueYtd: FloatInput
+  """Year-To-Date Total Tax amount earned through Room Charges for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalRoomTaxYtd: FloatInput
+  """Year-To-Date Total Tax amount earned through Food/Beverage charges for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalFBTaxYtd: FloatInput
+  """Year-To-Date Total Tax amount earned through any charge other than Room/Food/Beverage charge for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalOtherTaxYtd: FloatInput
+  """Year-To-Date Total Tax amount for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalTaxYtd: FloatInput
+  """Year-To-Date Total Room Revenue earned through Packages for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalPackageRoomRevenueYtd: FloatInput
+  """Year-To-Date Total Food/Beverage Revenue earned through Packages for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalPackageFBRevenueYtd: FloatInput
+  """Year-To-Date Total Revenue earned through Packages for the current record's key value that cannot be categorized as Room/Food/Beverage revenue."""
+  raexpRateCodeStatDailyDetailsTotalPackageOtherRevYtd: FloatInput
+  """Year-To-Date Total Revenue earned through Packages for the current record's key value."""
+  raexpRateCodeStatDailyDetailsTotalPackageRevenueYtd: FloatInput
+  """Total Non Revenue"""
+  raexpRateCodeStatDailyDetailsTotalNonRevenue: FloatInput
+  """Total Non Revenue Tax"""
+  raexpRateCodeStatDailyDetailsTotalNonRevenueTax: FloatInput
+  """Total Package Non Revenue"""
+  raexpRateCodeStatDailyDetailsTotalPackageNonRevenue: FloatInput
+  """Total Non Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsTotalNonRevenueMtd: FloatInput
+  """Total Non Revenue Tax Mtd"""
+  raexpRateCodeStatDailyDetailsTotalNonRevenueTaxMtd: FloatInput
+  """Total Package Non Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsTotalPackageNonRevenueMtd: FloatInput
+  """Total Non Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsTotalNonRevenueYtd: FloatInput
+  """Total Non Revenue Tax Ytd"""
+  raexpRateCodeStatDailyDetailsTotalNonRevenueTaxYtd: FloatInput
+  """Total Package Non Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsTotalPackageNonRevenueYtd: FloatInput
+  """Specifies if this row was migrated from Fidelio V6."""
+  raexpRateCodeStatDailyDetailsRowMigratedFromV6Yn: StringInput
+  """Distributed Total Food Revenue"""
+  raexpRateCodeStatDailyDetailsAdvTotalFoodRevenue: FloatInput
+  """Month-To-Date Distributed Total Food Revenue"""
+  raexpRateCodeStatDailyDetailsAdvTotalFoodRevenueMtd: FloatInput
+  """Year-To-Date Distributed Total Food Revenue"""
+  raexpRateCodeStatDailyDetailsAdvTotalFoodRevenueYtd: FloatInput
+  """Distributed Total food tax."""
+  raexpRateCodeStatDailyDetailsAdvTotalFoodTax: FloatInput
+  """Month-To-Date Distributed Total food tax."""
+  raexpRateCodeStatDailyDetailsAdvTotalFoodTaxMtd: FloatInput
+  """Year-To-Date Distributed Total food tax."""
+  raexpRateCodeStatDailyDetailsAdvTotalFoodTaxYtd: FloatInput
+  """Distributed Total Non Revenue"""
+  raexpRateCodeStatDailyDetailsAdvTotalNonRevenue: FloatInput
+  """Month-To-Date Distributed Total Non Revenue"""
+  raexpRateCodeStatDailyDetailsAdvTotalNonRevenueMtd: FloatInput
+  """Distributed Total non-revenue tax."""
+  raexpRateCodeStatDailyDetailsAdvTotalNonRevenueTax: FloatInput
+  """Month-To-Date Distributed Total non-revenue tax."""
+  raexpRateCodeStatDailyDetailsAdvTotalNonRevenueTaxMtd: FloatInput
+  """Year-To-Date Distributed Total non-revenue tax."""
+  raexpRateCodeStatDailyDetailsAdvTotalNonRevenueTaxYtd: FloatInput
+  """Year-To-Date Distributed Total Non Revenue"""
+  raexpRateCodeStatDailyDetailsAdvTotalNonRevenueYtd: FloatInput
+  """Distributed Total Other Revenue"""
+  raexpRateCodeStatDailyDetailsAdvTotalOtherRevenue: FloatInput
+  """Month-To-Date Distributed Total Other Revenue"""
+  raexpRateCodeStatDailyDetailsAdvTotalOtherRevenueMtd: FloatInput
+  """Year-To-Date Distributed Total Other Revenue"""
+  raexpRateCodeStatDailyDetailsAdvTotalOtherRevenueYtd: FloatInput
+  """Distributed Total other tax."""
+  raexpRateCodeStatDailyDetailsAdvTotalOtherTax: FloatInput
+  """Month-To-Date Distributed Total other tax."""
+  raexpRateCodeStatDailyDetailsAdvTotalOtherTaxMtd: FloatInput
+  """Year-To-Date Distributed Total other tax."""
+  raexpRateCodeStatDailyDetailsAdvTotalOtherTaxYtd: FloatInput
+  """Distributed Total Revenue"""
+  raexpRateCodeStatDailyDetailsAdvTotalRevenue: FloatInput
+  """Month-To-Date Distributed Total Revenue"""
+  raexpRateCodeStatDailyDetailsAdvTotalRevenueMtd: FloatInput
+  """Year-To-Date Distributed Total Revenue"""
+  raexpRateCodeStatDailyDetailsAdvTotalRevenueYtd: FloatInput
+  """Distributed Total Room Revenue"""
+  raexpRateCodeStatDailyDetailsAdvTotalRoomRevenue: FloatInput
+  """Month-To-Date Distributed Total Room Revenue"""
+  raexpRateCodeStatDailyDetailsAdvTotalRoomRevenueMtd: FloatInput
+  """Year-To-Date Distributed Total Room Revenue"""
+  raexpRateCodeStatDailyDetailsAdvTotalRoomRevenueYtd: FloatInput
+  """Distributed Total Tax amount earned through Room Charges for the current record's key value."""
+  raexpRateCodeStatDailyDetailsAdvTotalRoomTax: FloatInput
+  """Month-To-Date Distributed Total Tax amount earned through Room Charges for the current record's key value."""
+  raexpRateCodeStatDailyDetailsAdvTotalRoomTaxMtd: FloatInput
+  """Year-To-Date Distributed Total Tax amount earned through Room Charges for the current record's key value."""
+  raexpRateCodeStatDailyDetailsAdvTotalRoomTaxYtd: FloatInput
+  """Distributed Total Tax amount for the current record's key value."""
+  raexpRateCodeStatDailyDetailsAdvTotalTax: FloatInput
+  """Month-To-Date Distributed Total Tax amount for the current record's key value."""
+  raexpRateCodeStatDailyDetailsAdvTotalTaxMtd: FloatInput
+  """Year-To-Date Distributed Total Tax amount for the current record's key value."""
+  raexpRateCodeStatDailyDetailsAdvTotalTaxYtd: FloatInput
+  """Jrn Flag"""
+  raexpRateCodeStatDailyDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpRateCodeStatDailyDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpRateCodeStatDailyDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpRateCodeStatDailyDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpRateCodeStatDailyDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpRateCodeStatDailyDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpRateCodeStatDailyDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpRateCodeStatDailyDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpRateCodeStatDailyDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpRateCodeStatDailyDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpRateCodeStatDailyDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpRateCodeStatDailyDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpRateCodeStatDailyDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpRateCodeStatDailyDetailsDeletedFlag: StringInput
+  """C Adv Total Food Revenue"""
+  raexpRateCodeStatDailyDetailsCAdvTotalFoodRevenue: FloatInput
+  """C Adv Total Food Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalFoodRevenueMtd: FloatInput
+  """C Adv Total Food Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalFoodRevenueYtd: FloatInput
+  """C Adv Total Food Tax"""
+  raexpRateCodeStatDailyDetailsCAdvTotalFoodTax: FloatInput
+  """C Adv Total Food Tax Mtd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalFoodTaxMtd: FloatInput
+  """C Adv Total Food Tax Ytd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalFoodTaxYtd: FloatInput
+  """C Adv Total Non Revenue"""
+  raexpRateCodeStatDailyDetailsCAdvTotalNonRevenue: FloatInput
+  """C Adv Total Non Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalNonRevenueMtd: FloatInput
+  """C Adv Total Non Revenue Tax"""
+  raexpRateCodeStatDailyDetailsCAdvTotalNonRevenueTax: FloatInput
+  """C Adv Total Non Revenue Tax Mtd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalNonRevenueTaxMtd: FloatInput
+  """C Adv Total Non Revenue Tax Ytd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalNonRevenueTaxYtd: FloatInput
+  """C Adv Total Non Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalNonRevenueYtd: FloatInput
+  """C Adv Total Other Revenue"""
+  raexpRateCodeStatDailyDetailsCAdvTotalOtherRevenue: FloatInput
+  """C Adv Total Other Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalOtherRevenueMtd: FloatInput
+  """C Adv Total Other Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalOtherRevenueYtd: FloatInput
+  """C Adv Total Other Tax"""
+  raexpRateCodeStatDailyDetailsCAdvTotalOtherTax: FloatInput
+  """C Adv Total Other Tax Mtd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalOtherTaxMtd: FloatInput
+  """C Adv Total Other Tax Ytd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalOtherTaxYtd: FloatInput
+  """C Adv Total Revenue"""
+  raexpRateCodeStatDailyDetailsCAdvTotalRevenue: FloatInput
+  """C Adv Total Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalRevenueMtd: FloatInput
+  """C Adv Total Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalRevenueYtd: FloatInput
+  """C Adv Total Room Revenue"""
+  raexpRateCodeStatDailyDetailsCAdvTotalRoomRevenue: FloatInput
+  """C Adv Total Room Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalRoomRevenueMtd: FloatInput
+  """C Adv Total Room Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalRoomRevenueYtd: FloatInput
+  """C Adv Total Room Tax"""
+  raexpRateCodeStatDailyDetailsCAdvTotalRoomTax: FloatInput
+  """C Adv Total Room Tax Mtd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalRoomTaxMtd: FloatInput
+  """C Adv Total Room Tax Ytd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalRoomTaxYtd: FloatInput
+  """C Adv Total Tax"""
+  raexpRateCodeStatDailyDetailsCAdvTotalTax: FloatInput
+  """C Adv Total Tax Mtd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalTaxMtd: FloatInput
+  """C Adv Total Tax Ytd"""
+  raexpRateCodeStatDailyDetailsCAdvTotalTaxYtd: FloatInput
+  """C Total F B Revenue"""
+  raexpRateCodeStatDailyDetailsCTotalFBRevenue: FloatInput
+  """C Total F B Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsCTotalFBRevenueMtd: FloatInput
+  """C Total F B Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsCTotalFBRevenueYtd: FloatInput
+  """C Total F B Tax"""
+  raexpRateCodeStatDailyDetailsCTotalFBTax: FloatInput
+  """C Total F B Tax Mtd"""
+  raexpRateCodeStatDailyDetailsCTotalFBTaxMtd: FloatInput
+  """C Total F B Tax Ytd"""
+  raexpRateCodeStatDailyDetailsCTotalFBTaxYtd: FloatInput
+  """C Total Non Revenue"""
+  raexpRateCodeStatDailyDetailsCTotalNonRevenue: FloatInput
+  """C Total Non Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsCTotalNonRevenueMtd: FloatInput
+  """C Total Non Revenue Tax"""
+  raexpRateCodeStatDailyDetailsCTotalNonRevenueTax: FloatInput
+  """C Total Non Revenue Tax Mtd"""
+  raexpRateCodeStatDailyDetailsCTotalNonRevenueTaxMtd: FloatInput
+  """C Total Non Revenue Tax Ytd"""
+  raexpRateCodeStatDailyDetailsCTotalNonRevenueTaxYtd: FloatInput
+  """C Total Non Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsCTotalNonRevenueYtd: FloatInput
+  """C Total Other Revenue"""
+  raexpRateCodeStatDailyDetailsCTotalOtherRevenue: FloatInput
+  """C Total Other Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsCTotalOtherRevenueMtd: FloatInput
+  """C Total Other Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsCTotalOtherRevenueYtd: FloatInput
+  """C Total Other Tax"""
+  raexpRateCodeStatDailyDetailsCTotalOtherTax: FloatInput
+  """C Total Other Tax Mtd"""
+  raexpRateCodeStatDailyDetailsCTotalOtherTaxMtd: FloatInput
+  """C Total Other Tax Ytd"""
+  raexpRateCodeStatDailyDetailsCTotalOtherTaxYtd: FloatInput
+  """C Total Package F B Revenue"""
+  raexpRateCodeStatDailyDetailsCTotalPackageFBRevenue: FloatInput
+  """C Total Package F B Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsCTotalPackageFBRevenueMtd: FloatInput
+  """C Total Package F B Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsCTotalPackageFBRevenueYtd: FloatInput
+  """C Total Package Non Revenue"""
+  raexpRateCodeStatDailyDetailsCTotalPackageNonRevenue: FloatInput
+  """C Total Package Non Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsCTotalPackageNonRevenueMtd: FloatInput
+  """C Total Package Non Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsCTotalPackageNonRevenueYtd: FloatInput
+  """C Total Package Other Revenue"""
+  raexpRateCodeStatDailyDetailsCTotalPackageOtherRevenue: FloatInput
+  """C Total Package Other Rev Mtd"""
+  raexpRateCodeStatDailyDetailsCTotalPackageOtherRevMtd: FloatInput
+  """C Total Package Other Rev Ytd"""
+  raexpRateCodeStatDailyDetailsCTotalPackageOtherRevYtd: FloatInput
+  """C Total Package Revenue"""
+  raexpRateCodeStatDailyDetailsCTotalPackageRevenue: FloatInput
+  """C Total Package Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsCTotalPackageRevenueMtd: FloatInput
+  """C Total Package Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsCTotalPackageRevenueYtd: FloatInput
+  """C Total Package Room Revenue"""
+  raexpRateCodeStatDailyDetailsCTotalPackageRoomRevenue: FloatInput
+  """C Total Package Room Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsCTotalPackageRoomRevenueMtd: FloatInput
+  """C Total Package Room Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsCTotalPackageRoomRevenueYtd: FloatInput
+  """C Total Revenue"""
+  raexpRateCodeStatDailyDetailsCTotalRevenue: FloatInput
+  """C Total Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsCTotalRevenueMtd: FloatInput
+  """C Total Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsCTotalRevenueYtd: FloatInput
+  """C Total Room Revenue"""
+  raexpRateCodeStatDailyDetailsCTotalRoomRevenue: FloatInput
+  """C Total Room Revenue Mtd"""
+  raexpRateCodeStatDailyDetailsCTotalRoomRevenueMtd: FloatInput
+  """C Total Room Revenue Ytd"""
+  raexpRateCodeStatDailyDetailsCTotalRoomRevenueYtd: FloatInput
+  """C Total Room Tax"""
+  raexpRateCodeStatDailyDetailsCTotalRoomTax: FloatInput
+  """C Total Room Tax Mtd"""
+  raexpRateCodeStatDailyDetailsCTotalRoomTaxMtd: FloatInput
+  """C Total Room Tax Ytd"""
+  raexpRateCodeStatDailyDetailsCTotalRoomTaxYtd: FloatInput
+  """C Total Tax"""
+  raexpRateCodeStatDailyDetailsCTotalTax: FloatInput
+  """C Total Tax Mtd"""
+  raexpRateCodeStatDailyDetailsCTotalTaxMtd: FloatInput
+  """C Total Tax Ytd"""
+  raexpRateCodeStatDailyDetailsCTotalTaxYtd: FloatInput
+  """C Xchange Date"""
+  raexpRateCodeStatDailyDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpRateCodeStatDailyDetailsCXchangeRate: FloatInput
+  """Chain Code"""
+  raexpRateCodeStatDailyDetailsChainCode: StringInput                   @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Summary table. This table stores for each property statistical information about rate codes on a daily basis. ( The Column Descriptions for this table are the same as for the table AGENT_STAT_DAILY )"""
+  tableRateCodeStatDaily(input: TableRateCodeStatDailyQueryArgumentsType! async: Boolean): [TableRateCodeStatDailyType]
+}
+type TableRateCodeStatDailyType {
+  """Summary table. This table stores for each property statistical information about rate codes on a daily basis. ( The Column Descriptions for this table are the same as for the table AGENT_STAT_DAILY )"""
+  rateCodeStatDailyDetails: TableRateCodeStatDailyRateCodeStatDailyDetailsType
+  tableRateCodeStatDailyRecordCount: Int
+  asyncJobId: String
+}
+type TableRateCodeStatDailyRateCodeStatDailyDetailsType {
+  """The Hotel Name or the Property Name for which this record applies. Part of Primary Key."""
+  resort: String
+  """The Business Date for which the current record applies. Part of Primary Key."""
+  businessDate: Date
+  """The Room Category to which the current record applies. Part of Primary Key."""
+  roomType: String
+  """Rate Code that this record corresponds to."""
+  rateCode: String
+  """Rate Category that this record corresponds to."""
+  rateCategory: String
+  """Number of Occupied rooms for the current record's key value."""
+  noOfDefinitieRooms: Float
+  """Number of Guests ( Adults + Children ) for the current record's key value excluding Canceled/No-Show Reservations."""
+  noOfGuests: Float
+  """Total number of rooms with Day-Use reservations for the current record's key value excluding canceled/no-show reservations."""
+  dayUseRooms: Float
+  """Total number of persons ( Adults + Children ) with Day-Use reservations for the current record's key value excluding Canceled/No-Show Reservations."""
+  dayUsePersons: Float
+  """Total number of rooms for which the reservation was canceled by the guest for the current record's key value."""
+  cancelRomms: Float
+  """Total number of rooms for which the reserved guest did not show up on the arrival date for the current record's key value."""
+  noShowRooms: Float
+  """Total number of persons ( Adults + Children ) who did not show up on the arrival date for the current record's key value."""
+  noShowPersons: Float
+  """Number of Rooms occupied by one (and only one) guest for the current record's key value."""
+  singleOccupancy: Float
+  """Number of Rooms occupied by more than one guest for the current record's key value."""
+  multipleOccupancy: Float
+  """Total Room Revenue Amount for the current record's key value."""
+  totalRoomRevenue: Float
+  """Total Food/Beverage Revenue Amount for the current record's key value."""
+  totalFBRevenue: Float
+  """Total of All Revenue for the current record's key value that does not fall under Room/Food/Beverage category."""
+  totalOtherRevenue: Float
+  """Total Revenue Amount for the current record's key value."""
+  totalRevenue: Float
+  """Total Tax amount earned through Room Charges for the current record's key value."""
+  totalRoomTax: Float
+  """Total Tax amount earned through Food/Beverage charges for the current record's key value."""
+  totalFBTax: Float
+  """Total Tax amount earned through any charge other than Room/Food/Beverage charge for the current record's key value."""
+  totalOtherTax: Float
+  """Total Tax amount for the current record's key value."""
+  totalTax: Float
+  """Total Room Revenue earned through Packages for the current record's key value."""
+  totalPackageRoomRevenue: Float
+  """Total Food/Beverage Revenue earned through Packages for the current record's key value."""
+  totalPackageFBRevenue: Float
+  """Total Revenue earned through Packages for the current record's key value that cannot be categorized as Room/Food/Beverage revenue."""
+  totalPackageOtherRevenue: Float
+  """Total Revenue earned through Packages for the current record's key value."""
+  totalPackageRevenue: Float
+  """Month-To-Date value of the corresponding column in this table without the _MTD suffix."""
+  noOfDefiniteRoomsMtd: Float
+  """Month-to-Date Number of Guests ( Adults + Children ) for the current record's key value excluding Canceled/No-Show Reservations."""
+  noOfGuestsMtd: Float
+  """Month-To-Date Total number of rooms with Day-Use reservations for the current record's key value excluding canceled/no-show reservations."""
+  dayUseRoomsMtd: Float
+  """Month-to-Date Total number of persons ( Adults + Children ) with Day-Use reservations for the current record's key value excluding Canceled/No-Show Reservations."""
+  dayUsePersonsMtd: Float
+  """Month-To-Date Total number of rooms for which the reservation was canceled by the guest for the current record's key value."""
+  cancelRommsMtd: Float
+  """Month-To-Date Total number of rooms for which the reserved guest did not show up on the arrival date for the current record's key value."""
+  noShowRoomsMtd: Float
+  """Month-To-Date Total number of persons ( Adults + Children ) who did not show up on the arrival date for the current record's key value."""
+  noShowPersonsMtd: Float
+  """Month-To-Date Number of Rooms occupied by one (and only one) guest for the current record's key value."""
+  singleOccupancyMtd: Float
+  """Month-To-Date Number of Rooms occupied by more than one guest for the current record's key value."""
+  multipleOccupancyMtd: Float
+  """Month-To-Date Total Room Revenue Amount for the current record's key value."""
+  totalRoomRevenueMtd: Float
+  """Month-To-Date Total Food/Beverage Revenue Amount for the current record's key value."""
+  totalFBRevenueMtd: Float
+  """Month-To-Date Total of All Revenue for the current record's key value that does not fall under Room/Food/Beverage category."""
+  totalOtherRevenueMtd: Float
+  """Month-To-Date Total Revenue Amount for the current record's key value."""
+  totalRevenueMtd: Float
+  """Month-To-Date Total Tax amount earned through Room Charges for the current record's key value."""
+  totalRoomTaxMtd: Float
+  """Month-To-Date Total Tax amount earned through Food/Beverage charges for the current record's key value."""
+  totalFBTaxMtd: Float
+  """Month-To-Date Total Tax amount earned through any charge other than Room/Food/Beverage charge for the current record's key value."""
+  totalOtherTaxMtd: Float
+  """Month-To-Date Total Tax amount for the current record's key value."""
+  totalTaxMtd: Float
+  """Month-To-Date Total Room Revenue earned through Packages for the current record's key value."""
+  totalPackageRoomRevenueMtd: Float
+  """Month-To-Date Total Food/Beverage Revenue earned through Packages for the current record's key value."""
+  totalPackageFBRevenueMtd: Float
+  """Month-To-Date Total Revenue earned through Packages for the current record's key value that cannot be categorized as Room/Food/Beverage revenue."""
+  totalPackageOtherRevMtd: Float
+  """Month-To-Date Total Revenue earned through Packages for the current record's key value."""
+  totalPackageRevenueMtd: Float
+  """Year-To-Date Number of Occupied rooms for the current record's key value."""
+  noOfDefiniteRoomsYtd: Float
+  """Year-To-Date Number of Guests ( Adults + Children ) for the current record's key value excluding Canceled/No-Show Reservations."""
+  noOfGuestsYtd: Float
+  """Year-To-Date Total number of rooms with Day-Use reservations for the current record's key value excluding canceled/no-show reservations."""
+  dayUseRoomsYtd: Float
+  """Year-To-Date Total number of persons ( Adults + Children ) with Day-Use reservations for the current record's key value excluding Canceled/No-Show Reservations."""
+  dayUsePersonsYtd: Float
+  """Year-To-Date Total number of rooms for which the reservation was canceled by the guest for the current record's key value."""
+  cancelRommsYtd: Float
+  """Year-To-Date Total number of rooms for which the reserved guest did not show up on the arrival date for the current record's key value."""
+  noShowRoomsYtd: Float
+  """Year-To-Date Total number of persons ( Adults + Children ) who did not show up on the arrival date for the current record's key value."""
+  noShowPersonsYtd: Float
+  """Year-To-Date Number of Rooms occupied by one (and only one) guest for the current record's key value."""
+  singleOccupancyYtd: Float
+  """Year-To-Date Number of Rooms occupied by more than one guest for the current record's key value."""
+  multipleOccupancyYtd: Float
+  """Year-To-Date Total Room Revenue Amount for the current record's key value."""
+  totalRoomRevenueYtd: Float
+  """Year-To-Date Total Food/Beverage Revenue Amount for the current record's key value."""
+  totalFBRevenueYtd: Float
+  """Year-To-Date Total of All Revenue for the current record's key value that does not fall under Room/Food/Beverage category."""
+  totalOtherRevenueYtd: Float
+  """Year-To-Date Total Revenue Amount for the current record's key value."""
+  totalRevenueYtd: Float
+  """Year-To-Date Total Tax amount earned through Room Charges for the current record's key value."""
+  totalRoomTaxYtd: Float
+  """Year-To-Date Total Tax amount earned through Food/Beverage charges for the current record's key value."""
+  totalFBTaxYtd: Float
+  """Year-To-Date Total Tax amount earned through any charge other than Room/Food/Beverage charge for the current record's key value."""
+  totalOtherTaxYtd: Float
+  """Year-To-Date Total Tax amount for the current record's key value."""
+  totalTaxYtd: Float
+  """Year-To-Date Total Room Revenue earned through Packages for the current record's key value."""
+  totalPackageRoomRevenueYtd: Float
+  """Year-To-Date Total Food/Beverage Revenue earned through Packages for the current record's key value."""
+  totalPackageFBRevenueYtd: Float
+  """Year-To-Date Total Revenue earned through Packages for the current record's key value that cannot be categorized as Room/Food/Beverage revenue."""
+  totalPackageOtherRevYtd: Float
+  """Year-To-Date Total Revenue earned through Packages for the current record's key value."""
+  totalPackageRevenueYtd: Float
+  """Total Non Revenue"""
+  totalNonRevenue: Float
+  """Total Non Revenue Tax"""
+  totalNonRevenueTax: Float
+  """Total Package Non Revenue"""
+  totalPackageNonRevenue: Float
+  """Total Non Revenue Mtd"""
+  totalNonRevenueMtd: Float
+  """Total Non Revenue Tax Mtd"""
+  totalNonRevenueTaxMtd: Float
+  """Total Package Non Revenue Mtd"""
+  totalPackageNonRevenueMtd: Float
+  """Total Non Revenue Ytd"""
+  totalNonRevenueYtd: Float
+  """Total Non Revenue Tax Ytd"""
+  totalNonRevenueTaxYtd: Float
+  """Total Package Non Revenue Ytd"""
+  totalPackageNonRevenueYtd: Float
+  """Specifies if this row was migrated from Fidelio V6."""
+  rowMigratedFromV6Yn: String
+  """Distributed Total Food Revenue"""
+  advTotalFoodRevenue: Float
+  """Month-To-Date Distributed Total Food Revenue"""
+  advTotalFoodRevenueMtd: Float
+  """Year-To-Date Distributed Total Food Revenue"""
+  advTotalFoodRevenueYtd: Float
+  """Distributed Total food tax."""
+  advTotalFoodTax: Float
+  """Month-To-Date Distributed Total food tax."""
+  advTotalFoodTaxMtd: Float
+  """Year-To-Date Distributed Total food tax."""
+  advTotalFoodTaxYtd: Float
+  """Distributed Total Non Revenue"""
+  advTotalNonRevenue: Float
+  """Month-To-Date Distributed Total Non Revenue"""
+  advTotalNonRevenueMtd: Float
+  """Distributed Total non-revenue tax."""
+  advTotalNonRevenueTax: Float
+  """Month-To-Date Distributed Total non-revenue tax."""
+  advTotalNonRevenueTaxMtd: Float
+  """Year-To-Date Distributed Total non-revenue tax."""
+  advTotalNonRevenueTaxYtd: Float
+  """Year-To-Date Distributed Total Non Revenue"""
+  advTotalNonRevenueYtd: Float
+  """Distributed Total Other Revenue"""
+  advTotalOtherRevenue: Float
+  """Month-To-Date Distributed Total Other Revenue"""
+  advTotalOtherRevenueMtd: Float
+  """Year-To-Date Distributed Total Other Revenue"""
+  advTotalOtherRevenueYtd: Float
+  """Distributed Total other tax."""
+  advTotalOtherTax: Float
+  """Month-To-Date Distributed Total other tax."""
+  advTotalOtherTaxMtd: Float
+  """Year-To-Date Distributed Total other tax."""
+  advTotalOtherTaxYtd: Float
+  """Distributed Total Revenue"""
+  advTotalRevenue: Float
+  """Month-To-Date Distributed Total Revenue"""
+  advTotalRevenueMtd: Float
+  """Year-To-Date Distributed Total Revenue"""
+  advTotalRevenueYtd: Float
+  """Distributed Total Room Revenue"""
+  advTotalRoomRevenue: Float
+  """Month-To-Date Distributed Total Room Revenue"""
+  advTotalRoomRevenueMtd: Float
+  """Year-To-Date Distributed Total Room Revenue"""
+  advTotalRoomRevenueYtd: Float
+  """Distributed Total Tax amount earned through Room Charges for the current record's key value."""
+  advTotalRoomTax: Float
+  """Month-To-Date Distributed Total Tax amount earned through Room Charges for the current record's key value."""
+  advTotalRoomTaxMtd: Float
+  """Year-To-Date Distributed Total Tax amount earned through Room Charges for the current record's key value."""
+  advTotalRoomTaxYtd: Float
+  """Distributed Total Tax amount for the current record's key value."""
+  advTotalTax: Float
+  """Month-To-Date Distributed Total Tax amount for the current record's key value."""
+  advTotalTaxMtd: Float
+  """Year-To-Date Distributed Total Tax amount for the current record's key value."""
+  advTotalTaxYtd: Float
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Adv Total Food Revenue"""
+  cAdvTotalFoodRevenue: Float
+  """C Adv Total Food Revenue Mtd"""
+  cAdvTotalFoodRevenueMtd: Float
+  """C Adv Total Food Revenue Ytd"""
+  cAdvTotalFoodRevenueYtd: Float
+  """C Adv Total Food Tax"""
+  cAdvTotalFoodTax: Float
+  """C Adv Total Food Tax Mtd"""
+  cAdvTotalFoodTaxMtd: Float
+  """C Adv Total Food Tax Ytd"""
+  cAdvTotalFoodTaxYtd: Float
+  """C Adv Total Non Revenue"""
+  cAdvTotalNonRevenue: Float
+  """C Adv Total Non Revenue Mtd"""
+  cAdvTotalNonRevenueMtd: Float
+  """C Adv Total Non Revenue Tax"""
+  cAdvTotalNonRevenueTax: Float
+  """C Adv Total Non Revenue Tax Mtd"""
+  cAdvTotalNonRevenueTaxMtd: Float
+  """C Adv Total Non Revenue Tax Ytd"""
+  cAdvTotalNonRevenueTaxYtd: Float
+  """C Adv Total Non Revenue Ytd"""
+  cAdvTotalNonRevenueYtd: Float
+  """C Adv Total Other Revenue"""
+  cAdvTotalOtherRevenue: Float
+  """C Adv Total Other Revenue Mtd"""
+  cAdvTotalOtherRevenueMtd: Float
+  """C Adv Total Other Revenue Ytd"""
+  cAdvTotalOtherRevenueYtd: Float
+  """C Adv Total Other Tax"""
+  cAdvTotalOtherTax: Float
+  """C Adv Total Other Tax Mtd"""
+  cAdvTotalOtherTaxMtd: Float
+  """C Adv Total Other Tax Ytd"""
+  cAdvTotalOtherTaxYtd: Float
+  """C Adv Total Revenue"""
+  cAdvTotalRevenue: Float
+  """C Adv Total Revenue Mtd"""
+  cAdvTotalRevenueMtd: Float
+  """C Adv Total Revenue Ytd"""
+  cAdvTotalRevenueYtd: Float
+  """C Adv Total Room Revenue"""
+  cAdvTotalRoomRevenue: Float
+  """C Adv Total Room Revenue Mtd"""
+  cAdvTotalRoomRevenueMtd: Float
+  """C Adv Total Room Revenue Ytd"""
+  cAdvTotalRoomRevenueYtd: Float
+  """C Adv Total Room Tax"""
+  cAdvTotalRoomTax: Float
+  """C Adv Total Room Tax Mtd"""
+  cAdvTotalRoomTaxMtd: Float
+  """C Adv Total Room Tax Ytd"""
+  cAdvTotalRoomTaxYtd: Float
+  """C Adv Total Tax"""
+  cAdvTotalTax: Float
+  """C Adv Total Tax Mtd"""
+  cAdvTotalTaxMtd: Float
+  """C Adv Total Tax Ytd"""
+  cAdvTotalTaxYtd: Float
+  """C Total F B Revenue"""
+  cTotalFBRevenue: Float
+  """C Total F B Revenue Mtd"""
+  cTotalFBRevenueMtd: Float
+  """C Total F B Revenue Ytd"""
+  cTotalFBRevenueYtd: Float
+  """C Total F B Tax"""
+  cTotalFBTax: Float
+  """C Total F B Tax Mtd"""
+  cTotalFBTaxMtd: Float
+  """C Total F B Tax Ytd"""
+  cTotalFBTaxYtd: Float
+  """C Total Non Revenue"""
+  cTotalNonRevenue: Float
+  """C Total Non Revenue Mtd"""
+  cTotalNonRevenueMtd: Float
+  """C Total Non Revenue Tax"""
+  cTotalNonRevenueTax: Float
+  """C Total Non Revenue Tax Mtd"""
+  cTotalNonRevenueTaxMtd: Float
+  """C Total Non Revenue Tax Ytd"""
+  cTotalNonRevenueTaxYtd: Float
+  """C Total Non Revenue Ytd"""
+  cTotalNonRevenueYtd: Float
+  """C Total Other Revenue"""
+  cTotalOtherRevenue: Float
+  """C Total Other Revenue Mtd"""
+  cTotalOtherRevenueMtd: Float
+  """C Total Other Revenue Ytd"""
+  cTotalOtherRevenueYtd: Float
+  """C Total Other Tax"""
+  cTotalOtherTax: Float
+  """C Total Other Tax Mtd"""
+  cTotalOtherTaxMtd: Float
+  """C Total Other Tax Ytd"""
+  cTotalOtherTaxYtd: Float
+  """C Total Package F B Revenue"""
+  cTotalPackageFBRevenue: Float
+  """C Total Package F B Revenue Mtd"""
+  cTotalPackageFBRevenueMtd: Float
+  """C Total Package F B Revenue Ytd"""
+  cTotalPackageFBRevenueYtd: Float
+  """C Total Package Non Revenue"""
+  cTotalPackageNonRevenue: Float
+  """C Total Package Non Revenue Mtd"""
+  cTotalPackageNonRevenueMtd: Float
+  """C Total Package Non Revenue Ytd"""
+  cTotalPackageNonRevenueYtd: Float
+  """C Total Package Other Revenue"""
+  cTotalPackageOtherRevenue: Float
+  """C Total Package Other Rev Mtd"""
+  cTotalPackageOtherRevMtd: Float
+  """C Total Package Other Rev Ytd"""
+  cTotalPackageOtherRevYtd: Float
+  """C Total Package Revenue"""
+  cTotalPackageRevenue: Float
+  """C Total Package Revenue Mtd"""
+  cTotalPackageRevenueMtd: Float
+  """C Total Package Revenue Ytd"""
+  cTotalPackageRevenueYtd: Float
+  """C Total Package Room Revenue"""
+  cTotalPackageRoomRevenue: Float
+  """C Total Package Room Revenue Mtd"""
+  cTotalPackageRoomRevenueMtd: Float
+  """C Total Package Room Revenue Ytd"""
+  cTotalPackageRoomRevenueYtd: Float
+  """C Total Revenue"""
+  cTotalRevenue: Float
+  """C Total Revenue Mtd"""
+  cTotalRevenueMtd: Float
+  """C Total Revenue Ytd"""
+  cTotalRevenueYtd: Float
+  """C Total Room Revenue"""
+  cTotalRoomRevenue: Float
+  """C Total Room Revenue Mtd"""
+  cTotalRoomRevenueMtd: Float
+  """C Total Room Revenue Ytd"""
+  cTotalRoomRevenueYtd: Float
+  """C Total Room Tax"""
+  cTotalRoomTax: Float
+  """C Total Room Tax Mtd"""
+  cTotalRoomTaxMtd: Float
+  """C Total Room Tax Ytd"""
+  cTotalRoomTaxYtd: Float
+  """C Total Tax"""
+  cTotalTax: Float
+  """C Total Tax Mtd"""
+  cTotalTaxMtd: Float
+  """C Total Tax Ytd"""
+  cTotalTaxYtd: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Chain Code"""
+  chainCode: String
+}

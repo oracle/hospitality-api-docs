@@ -1,0 +1,226 @@
+
+# title : OPERA Cloud RnA TableOperaEcertsAction GraphQL API,
+# description : GraphQL API to cater for Table-Opera Ecerts Action.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpOperaEcertsActionDetailsChainCode 
+# 		 - raexpOperaEcertsActionDetailsResort 
+# Pair - [2] 
+# 		 - raexpOperaEcertsActionDetailsActionInstanceId 
+# 		 - raexpOperaEcertsActionDetailsActionType 
+# 		 - raexpOperaEcertsActionDetailsCertId 
+# 		 - raexpOperaEcertsActionDetailsInsertDate 
+
+input TableOperaEcertsActionQueryArgumentsType {
+  """Internal ID."""
+  raexpOperaEcertsActionDetailsActionInstanceId: FloatInput             @conditionalInputPair(pair: 2)
+  """Property this record belongs to."""
+  raexpOperaEcertsActionDetailsResort: StringInput                      @conditionalInputPair(pair: 1)
+  """Certificate ID."""
+  raexpOperaEcertsActionDetailsCertId: FloatInput                       @conditionalInputPair(pair: 2)
+  """Type of action on the reservation."""
+  raexpOperaEcertsActionDetailsActionType: StringInput                  @conditionalInputPair(pair: 2)
+  """Workstation name where the ecertificate was changed."""
+  raexpOperaEcertsActionDetailsMachine: StringInput
+  """Terminal name where the ecertificate was changed."""
+  raexpOperaEcertsActionDetailsTerminal: StringInput
+  """Description of the action on the ecertificate."""
+  raexpOperaEcertsActionDetailsActionDescription: StringInput
+  """The form where the action took place. This will give information during post mortem analysis."""
+  raexpOperaEcertsActionDetailsModule: StringInput
+  """The business date when the record was created."""
+  raexpOperaEcertsActionDetailsBusinessDate: DateInput
+  """The user that created the record."""
+  raexpOperaEcertsActionDetailsInsertUser: FloatInput
+  """The date the record was created."""
+  raexpOperaEcertsActionDetailsInsertDate: DateTimeInput                @conditionalInputPair(pair: 2)
+  """For Chain Code"""
+  raexpOperaEcertsActionDetailsForChainCode: StringInput
+  """ASP chain code."""
+  raexpOperaEcertsActionDetailsChainCode: StringInput                   @conditionalInputPair(pair: 1)
+  """IP Address of the client."""
+  raexpOperaEcertsActionDetailsIpAddress: StringInput
+  """Jrn Flag"""
+  raexpOperaEcertsActionDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpOperaEcertsActionDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpOperaEcertsActionDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpOperaEcertsActionDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpOperaEcertsActionDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpOperaEcertsActionDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpOperaEcertsActionDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpOperaEcertsActionDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpOperaEcertsActionDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpOperaEcertsActionDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpOperaEcertsActionDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpOperaEcertsActionDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpOperaEcertsActionDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpOperaEcertsActionDetailsDeletedFlag: StringInput
+  """The Device code from where the action was performed."""
+  raexpOperaEcertsActionDetailsDeviceCode: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Opera Ecerts Action"""
+  tableOperaEcertsAction(input: TableOperaEcertsActionQueryArgumentsType! async: Boolean): [TableOperaEcertsActionType]
+}
+type TableOperaEcertsActionType {
+  """Table-Opera Ecerts Action"""
+  operaEcertsActionDetails: TableOperaEcertsActionOperaEcertsActionDetailsType
+  tableOperaEcertsActionRecordCount: Int
+  asyncJobId: String
+}
+type TableOperaEcertsActionOperaEcertsActionDetailsType {
+  """Internal ID."""
+  actionInstanceId: Float
+  """Property this record belongs to."""
+  resort: String
+  """Certificate ID."""
+  certId: Float
+  """Type of action on the reservation."""
+  actionType: String
+  """Workstation name where the ecertificate was changed."""
+  machine: String
+  """Terminal name where the ecertificate was changed."""
+  terminal: String
+  """Description of the action on the ecertificate."""
+  actionDescription: String
+  """The form where the action took place. This will give information during post mortem analysis."""
+  module: String
+  """The business date when the record was created."""
+  businessDate: Date
+  """The user that created the record."""
+  insertUser: Float
+  """The date the record was created."""
+  insertDateAndTime: DateTime
+  """For Chain Code"""
+  forChainCode: String
+  """ASP chain code."""
+  chainCode: String
+  """IP Address of the client."""
+  ipAddress: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """The Device code from where the action was performed."""
+  deviceCode: String
+}

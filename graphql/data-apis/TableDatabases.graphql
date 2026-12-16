@@ -1,0 +1,290 @@
+
+# title : OPERA Cloud RnA TableDatabases GraphQL API,
+# description : GraphQL API to cater for Table-Databases.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpDatabasesDetailsChainCode 
+# Pair - [2] 
+# 		 - raexpDatabasesDetailsDatabaseId 
+
+input TableDatabasesQueryArgumentsType {
+  """Unique Database Id from sequence"""
+  raexpDatabasesDetailsDatabaseId: StringInput                          @conditionalInputPair(pair: 2)
+  """Database Name. Used for Display and searching"""
+  raexpDatabasesDetailsDatabaseName: StringInput
+  """Indicates the type of the database (V6 V7 Opera)"""
+  raexpDatabasesDetailsDatabaseType: StringInput
+  """Type of Interface to use for distribution"""
+  raexpDatabasesDetailsInterfaceType: StringInput
+  """Connection String for ORACLE systems"""
+  raexpDatabasesDetailsDbConnectString: StringInput
+  """Indicates PMS is installed in this database"""
+  raexpDatabasesDetailsPmsInstalledYn: StringInput
+  """Indicates SC is installed in this database"""
+  raexpDatabasesDetailsScInstalledYn: StringInput
+  """Indicates CRS is installed in this database"""
+  raexpDatabasesDetailsCrsInstalledYn: StringInput
+  """The date the record was marked as inactive"""
+  raexpDatabasesDetailsInactiveDate: DateTimeInput
+  """The user that created the record"""
+  raexpDatabasesDetailsInsertUser: FloatInput
+  """The date the record was created"""
+  raexpDatabasesDetailsInsertDate: DateTimeInput
+  """The user that modified the record"""
+  raexpDatabasesDetailsUpdateUser: FloatInput
+  """The date the record was modified"""
+  raexpDatabasesDetailsUpdateDate: DateTimeInput
+  """Sfa Installed Yn"""
+  raexpDatabasesDetailsSfaInstalledYn: StringInput
+  """Pms Type"""
+  raexpDatabasesDetailsPmsType: StringInput
+  """Application server name."""
+  raexpDatabasesDetailsAppservername: StringInput
+  """JNDI Name."""
+  raexpDatabasesDetailsJndiname: StringInput
+  """Opera user name."""
+  raexpDatabasesDetailsOperausername: StringInput
+  """Opera user password."""
+  raexpDatabasesDetailsOperauserpassword: StringInput
+  """Application we will log into. ORSPMS etc."""
+  raexpDatabasesDetailsOperaapplication: StringInput
+  """Default CRO name for ORS."""
+  raexpDatabasesDetailsOperacro: StringInput
+  """Language code for login."""
+  raexpDatabasesDetailsOperalanguage: StringInput
+  """Interface Id."""
+  raexpDatabasesDetailsOperaextsystem: StringInput
+  """Not yet used."""
+  raexpDatabasesDetailsOperasecuritytoken: StringInput
+  """Not yet used."""
+  raexpDatabasesDetailsOperasecurityws: StringInput
+  """The administrators email address."""
+  raexpDatabasesDetailsEmailAddress: StringInput
+  """The administrators email subject line."""
+  raexpDatabasesDetailsEmailSubject: StringInput
+  """The administrators email text."""
+  raexpDatabasesDetailsEmailText: StringInput
+  """The frequency of retries sending the email."""
+  raexpDatabasesDetailsEmailFrequency: FloatInput
+  """Protocol URL address and port of the integration middleware server to route the outgoing real time requests through for example: http://appserver.domain.com:9004"""
+  raexpDatabasesDetailsIntegrationMwBaseUrl: StringInput
+  """Identifies to partition the applications for this OPERA schema on the middleware server for example: PRODUCTION."""
+  raexpDatabasesDetailsIntegrationMwSchemaMap: StringInput
+  """The Chain code of the chain for which this record belongs to."""
+  raexpDatabasesDetailsChainCode: StringInput                           @conditionalInputPair(pair: 1)
+  """Jrn Flag"""
+  raexpDatabasesDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpDatabasesDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpDatabasesDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpDatabasesDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpDatabasesDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpDatabasesDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpDatabasesDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpDatabasesDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpDatabasesDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpDatabasesDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpDatabasesDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpDatabasesDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpDatabasesDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpDatabasesDetailsDeletedFlag: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Databases"""
+  tableDatabases(input: TableDatabasesQueryArgumentsType! async: Boolean): [TableDatabasesType]
+}
+type TableDatabasesType {
+  """Table-Databases"""
+  databasesDetails: TableDatabasesDatabasesDetailsType
+  tableDatabasesRecordCount: Int
+  asyncJobId: String
+}
+type TableDatabasesDatabasesDetailsType {
+  """Unique Database Id from sequence"""
+  databaseId: String
+  """Database Name. Used for Display and searching"""
+  databaseName: String
+  """Indicates the type of the database (V6 V7 Opera)"""
+  databaseType: String
+  """Type of Interface to use for distribution"""
+  interfaceType: String
+  """Connection String for ORACLE systems"""
+  dbConnectString: String
+  """Indicates PMS is installed in this database"""
+  pmsInstalledYn: String
+  """Indicates SC is installed in this database"""
+  scInstalledYn: String
+  """Indicates CRS is installed in this database"""
+  crsInstalledYn: String
+  """The date the record was marked as inactive"""
+  inactiveDateAndTime: DateTime
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """Sfa Installed Yn"""
+  sfaInstalledYn: String
+  """Pms Type"""
+  pmsType: String
+  """Application server name."""
+  appservername: String
+  """JNDI Name."""
+  jndiname: String
+  """Opera user name."""
+  operausername: String
+  """Opera user password."""
+  operauserpassword: String
+  """Application we will log into. ORSPMS etc."""
+  operaapplication: String
+  """Default CRO name for ORS."""
+  operacro: String
+  """Language code for login."""
+  operalanguage: String
+  """Interface Id."""
+  operaextsystem: String
+  """Not yet used."""
+  operasecuritytoken: String
+  """Not yet used."""
+  operasecurityws: String
+  """The administrators email address."""
+  emailAddress: String
+  """The administrators email subject line."""
+  emailSubject: String
+  """The administrators email text."""
+  emailText: String
+  """The frequency of retries sending the email."""
+  emailFrequency: Float
+  """Protocol URL address and port of the integration middleware server to route the outgoing real time requests through for example: http://appserver.domain.com:9004"""
+  integrationMwBaseUrl: String
+  """Identifies to partition the applications for this OPERA schema on the middleware server for example: PRODUCTION."""
+  integrationMwSchemaMap: String
+  """The Chain code of the chain for which this record belongs to."""
+  chainCode: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+}

@@ -1,0 +1,402 @@
+
+# title : OPERA Cloud RnA TableExpFileHdr GraphQL API,
+# description : GraphQL API to cater for Table-Exp File Hdr.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpExpFileHdrDetailsChainCode 
+# 		 - raexpExpFileHdrDetailsResort 
+# Pair - [2] 
+# 		 - raexpExpFileHdrDetailsExpFileId 
+# 		 - raexpExpFileHdrDetailsFileGroupId 
+# 		 - raexpExpFileHdrDetailsFileType 
+# 		 - raexpExpFileHdrDetailsParentId 
+
+input TableExpFileHdrQueryArgumentsType {
+  """Primary  Export File Id."""
+  raexpExpFileHdrDetailsExpFileId: FloatInput                           @conditionalInputPair(pair: 2)
+  """Export File Type"""
+  raexpExpFileHdrDetailsFileType: StringInput                           @conditionalInputPair(pair: 2)
+  """Group Id to know which group the file belongs"""
+  raexpExpFileHdrDetailsFileGroupId: StringInput                        @conditionalInputPair(pair: 2)
+  """The property that the record belongs to"""
+  raexpExpFileHdrDetailsResort: StringInput                             @conditionalInputPair(pair: 1)
+  """Description of the file type"""
+  raexpExpFileHdrDetailsFileTypeDesc: StringInput
+  """Name of the program  the file belongs"""
+  raexpExpFileHdrDetailsProgramName: StringInput
+  """Name of the Company"""
+  raexpExpFileHdrDetailsCompany: StringInput
+  """Source View Name"""
+  raexpExpFileHdrDetailsSourceViewCode: StringInput
+  """Name of the file"""
+  raexpExpFileHdrDetailsFileName: StringInput
+  """Extension of the file"""
+  raexpExpFileHdrDetailsFileExtension: StringInput
+  """Location or Path of the file"""
+  raexpExpFileHdrDetailsFileLocation: StringInput
+  """Column seperatot of the export file"""
+  raexpExpFileHdrDetailsColSeperator: StringInput
+  """Where clause for the file to select data form the Source View"""
+  raexpExpFileHdrDetailsWhereClause: StringInput
+  """Should this export be run in Night Audit"""
+  raexpExpFileHdrDetailsRunInNaYn: StringInput
+  """The user that created the record"""
+  raexpExpFileHdrDetailsInsertUser: FloatInput
+  """The date the record was created"""
+  raexpExpFileHdrDetailsInsertDate: DateTimeInput
+  """The user that modified the record"""
+  raexpExpFileHdrDetailsUpdateUser: FloatInput
+  """The date the record was modified"""
+  raexpExpFileHdrDetailsUpdateDate: DateTimeInput
+  """Active or not"""
+  raexpExpFileHdrDetailsInactiveYn: StringInput
+  """Zip file location or path"""
+  raexpExpFileHdrDetailsZipFileLoc: StringInput
+  """Compress Data yes or no flag"""
+  raexpExpFileHdrDetailsCompressdataYn: StringInput
+  """Zip file name"""
+  raexpExpFileHdrDetailsZipFileName: StringInput
+  """Name of the procedure to run prior to run the export"""
+  raexpExpFileHdrDetailsPreExpProc: StringInput
+  """Name of the procedure to run post export"""
+  raexpExpFileHdrDetailsPostExpProc: StringInput
+  """Indicates which parameter form should be called before export data is generated."""
+  raexpExpFileHdrDetailsParameterForm: StringInput
+  """Internal"""
+  raexpExpFileHdrDetailsBatchSeq: FloatInput
+  """Add new line character after every row of data generated."""
+  raexpExpFileHdrDetailsAddNewlineYn: StringInput
+  """The frequency at which export should be generated. Eg. Nightly End of Month or End of Year"""
+  raexpExpFileHdrDetailsNaFrequency: StringInput
+  """Indicates if Export header and footer should always be created even if no data is generated."""
+  raexpExpFileHdrDetailsAlwaysHdrfooterYn: StringInput
+  """Export file has to be uploaded automatically by OXI to FTP site"""
+  raexpExpFileHdrDetailsFtpUploadYn: StringInput
+  """Type of FTP upload. Can be DCOREVFOLIOPA or PS"""
+  raexpExpFileHdrDetailsUploadType: StringInput
+  """Interface ID from OXI required if upload_type is not available. A valid OXI interface is required to upload to FTP"""
+  raexpExpFileHdrDetailsOxiInterfaceId: StringInput
+  """Export file has to be uploaded automatically by IAS to HTTP site."""
+  raexpExpFileHdrDetailsHttpUploadYn: StringInput
+  """URL address of HTTP server which received export file."""
+  raexpExpFileHdrDetailsHttpAddress: StringInput
+  """Day of the week when the export routine is run in the night audit and the NA_FREQUENCY is set to 'Day of Week'."""
+  raexpExpFileHdrDetailsNaWhenToExport: StringInput
+  """Indicates if this export contains export components."""
+  raexpExpFileHdrDetailsComponentExportYn: StringInput
+  """If this export is an export component this column will contain the exp_file_id of the parent export."""
+  raexpExpFileHdrDetailsParentId: FloatInput                            @conditionalInputPair(pair: 2)
+  """Sequence of running the export."""
+  raexpExpFileHdrDetailsExportSequence: FloatInput
+  """Indicates if the data should be appended to an existing file."""
+  raexpExpFileHdrDetailsAppendToFileYn: StringInput
+  """Protocol used to upload the export file to HTTP server."""
+  raexpExpFileHdrDetailsTransferMethod: StringInput
+  """Soap Action information if SOAP protocol is used to upload the export file."""
+  raexpExpFileHdrDetailsSoapAction: StringInput
+  """Indicates if the export is an XML file"""
+  raexpExpFileHdrDetailsXmlYn: StringInput
+  """Main tag for the xml document"""
+  raexpExpFileHdrDetailsXmlDocName: StringInput
+  """Configure Auto Export YN"""
+  raexpExpFileHdrDetailsAutoExportYn: StringInput
+  """SFTP Y/N"""
+  raexpExpFileHdrDetailsSftpYn: StringInput
+  """Encryption Type."""
+  raexpExpFileHdrDetailsEncryptType: StringInput
+  """Encryption Key."""
+  raexpExpFileHdrDetailsEncryptKey: StringInput
+  """Internal"""
+  raexpExpFileHdrDetailsLogLevel: FloatInput
+  """Internal Column. Used to map this export to the iteration export type in the exp_iterations table."""
+  raexpExpFileHdrDetailsExportType: StringInput
+  """Indicates if this export contains records where the data length can exceed 4k"""
+  raexpExpFileHdrDetailsLargeRecLengthYn: StringInput
+  """For XML exports this allows to add the encoding attribute to the <?xml?> file header."""
+  raexpExpFileHdrDetailsXmlEncoding: StringInput
+  """For XML exports the allows for additional processing instructions to the XML file header if needed."""
+  raexpExpFileHdrDetailsXmlProcessingInstructions: StringInput
+  """For XML exports this defines the optional document type name (<!DOCTYPE _doc_type_name SYSTEM "_system_id_" PUBLIC "_public_id_">)"""
+  raexpExpFileHdrDetailsXmlDocumentTypeName: StringInput
+  """For XML exports this defines the optional document type name (<!DOCTYPE _doc_type_name SYSTEM "_system_id_" PUBLIC "_public_id_">)"""
+  raexpExpFileHdrDetailsXmlDocumentTypeSysid: StringInput
+  """For XML exports this defines the optional document type name (<!DOCTYPE _doc_type_name SYSTEM "_system_id_" PUBLIC "_public_id_">)"""
+  raexpExpFileHdrDetailsXmlDocumentTypePubid: StringInput
+  """Multi-property Export ?"""
+  raexpExpFileHdrDetailsMultiPropertyYn: StringInput
+  """Chain code."""
+  raexpExpFileHdrDetailsChainCode: StringInput                          @conditionalInputPair(pair: 1)
+  """EXP_FILE_ID of the pre-defined delivery method."""
+  raexpExpFileHdrDetailsPreDefinedDeliveryId: FloatInput
+  """Jrn Flag"""
+  raexpExpFileHdrDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpExpFileHdrDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpExpFileHdrDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpExpFileHdrDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpExpFileHdrDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpExpFileHdrDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpExpFileHdrDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpExpFileHdrDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpExpFileHdrDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpExpFileHdrDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpExpFileHdrDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpExpFileHdrDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpExpFileHdrDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpExpFileHdrDetailsDeletedFlag: StringInput
+  """Sensitive Yn"""
+  raexpExpFileHdrDetailsSensitiveYn: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Exp File Hdr"""
+  tableExpFileHdr(input: TableExpFileHdrQueryArgumentsType! async: Boolean): [TableExpFileHdrType]
+}
+type TableExpFileHdrType {
+  """Table-Exp File Hdr"""
+  expFileHdrDetails: TableExpFileHdrExpFileHdrDetailsType
+  tableExpFileHdrRecordCount: Int
+  asyncJobId: String
+}
+type TableExpFileHdrExpFileHdrDetailsType {
+  """Primary  Export File Id."""
+  expFileId: Float
+  """Export File Type"""
+  fileType: String
+  """Group Id to know which group the file belongs"""
+  fileGroupId: String
+  """The property that the record belongs to"""
+  resort: String
+  """Description of the file type"""
+  fileTypeDesc: String
+  """Name of the program  the file belongs"""
+  programName: String
+  """Name of the Company"""
+  company: String
+  """Source View Name"""
+  sourceViewCode: String
+  """Name of the file"""
+  fileName: String
+  """Extension of the file"""
+  fileExtension: String
+  """Location or Path of the file"""
+  fileLocation: String
+  """Column seperatot of the export file"""
+  colSeperator: String
+  """Where clause for the file to select data form the Source View"""
+  whereClause: String
+  """Should this export be run in Night Audit"""
+  runInNaYn: String
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """Active or not"""
+  inactiveYn: String
+  """Zip file location or path"""
+  zipFileLoc: String
+  """Compress Data yes or no flag"""
+  compressdataYn: String
+  """Zip file name"""
+  zipFileName: String
+  """Name of the procedure to run prior to run the export"""
+  preExpProc: String
+  """Name of the procedure to run post export"""
+  postExpProc: String
+  """Indicates which parameter form should be called before export data is generated."""
+  parameterForm: String
+  """Internal"""
+  batchSeq: Float
+  """Add new line character after every row of data generated."""
+  addNewlineYn: String
+  """The frequency at which export should be generated. Eg. Nightly End of Month or End of Year"""
+  naFrequency: String
+  """Indicates if Export header and footer should always be created even if no data is generated."""
+  alwaysHdrfooterYn: String
+  """Export file has to be uploaded automatically by OXI to FTP site"""
+  ftpUploadYn: String
+  """Type of FTP upload. Can be DCOREVFOLIOPA or PS"""
+  uploadType: String
+  """Interface ID from OXI required if upload_type is not available. A valid OXI interface is required to upload to FTP"""
+  oxiInterfaceId: String
+  """Export file has to be uploaded automatically by IAS to HTTP site."""
+  httpUploadYn: String
+  """URL address of HTTP server which received export file."""
+  httpAddress: String
+  """Day of the week when the export routine is run in the night audit and the NA_FREQUENCY is set to 'Day of Week'."""
+  naWhenToExport: String
+  """Indicates if this export contains export components."""
+  componentExportYn: String
+  """If this export is an export component this column will contain the exp_file_id of the parent export."""
+  parentId: Float
+  """Sequence of running the export."""
+  exportSequence: Float
+  """Indicates if the data should be appended to an existing file."""
+  appendToFileYn: String
+  """Protocol used to upload the export file to HTTP server."""
+  transferMethod: String
+  """Soap Action information if SOAP protocol is used to upload the export file."""
+  soapAction: String
+  """Indicates if the export is an XML file"""
+  xmlYn: String
+  """Main tag for the xml document"""
+  xmlDocName: String
+  """Configure Auto Export YN"""
+  autoExportYn: String
+  """SFTP Y/N"""
+  sftpYn: String
+  """Encryption Type."""
+  encryptType: String
+  """Encryption Key."""
+  encryptKey: String
+  """Internal"""
+  logLevel: Float
+  """Internal Column. Used to map this export to the iteration export type in the exp_iterations table."""
+  exportType: String
+  """Indicates if this export contains records where the data length can exceed 4k"""
+  largeRecLengthYn: String
+  """For XML exports this allows to add the encoding attribute to the <?xml?> file header."""
+  xmlEncoding: String
+  """For XML exports the allows for additional processing instructions to the XML file header if needed."""
+  xmlProcessingInstructions: String
+  """For XML exports this defines the optional document type name (<!DOCTYPE _doc_type_name SYSTEM "_system_id_" PUBLIC "_public_id_">)"""
+  xmlDocumentTypeName: String
+  """For XML exports this defines the optional document type name (<!DOCTYPE _doc_type_name SYSTEM "_system_id_" PUBLIC "_public_id_">)"""
+  xmlDocumentTypeSysid: String
+  """For XML exports this defines the optional document type name (<!DOCTYPE _doc_type_name SYSTEM "_system_id_" PUBLIC "_public_id_">)"""
+  xmlDocumentTypePubid: String
+  """Multi-property Export ?"""
+  multiPropertyYn: String
+  """Chain code."""
+  chainCode: String
+  """EXP_FILE_ID of the pre-defined delivery method."""
+  preDefinedDeliveryId: Float
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """Sensitive Yn"""
+  sensitiveYn: String
+}

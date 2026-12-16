@@ -1,0 +1,256 @@
+
+# title : OPERA Cloud RnA TableTasks GraphQL API,
+# description : GraphQL API to cater for Table-Tasks.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpTasksDetailsChainCode 
+# 		 - raexpTasksDetailsResort 
+# Pair - [2] 
+# 		 - raexpTasksDetailsCategoryCode 
+# 		 - raexpTasksDetailsEstUotCode 
+# 		 - raexpTasksDetailsPriorityCode 
+# 		 - raexpTasksDetailsStatusAtResponse 
+# 		 - raexpTasksDetailsTaskCode 
+# 		 - raexpTasksDetailsTypeCode 
+
+input TableTasksQueryArgumentsType {
+  """The property that the record belongs to"""
+  raexpTasksDetailsResort: StringInput                                  @conditionalInputPair(pair: 1)
+  """Reason for the task if it is related to Housekeeping task in PMS"""
+  raexpTasksDetailsPmsReasonCode: StringInput
+  """Time within response is required for this task"""
+  raexpTasksDetailsResponseTime: FloatInput
+  """Unit of time for response"""
+  raexpTasksDetailsResponseTimeCode: StringInput
+  """At what status the task should at the time of response"""
+  raexpTasksDetailsStatusAtResponse: StringInput                        @conditionalInputPair(pair: 2)
+  """Status of the Room when a workorder with  this task would be created"""
+  raexpTasksDetailsRmStatusAtCreation: StringInput
+  """Status of the room at the task completion"""
+  raexpTasksDetailsRmStatusAtCompletion: StringInput
+  """Status of the room while it is being occupied by a guest"""
+  raexpTasksDetailsRmStatusIfOccupied: StringInput
+  """When the room status changes should it be informed to the Front Desk Staff"""
+  raexpTasksDetailsAlertPmsUserYn: StringInput
+  """Task Number"""
+  raexpTasksDetailsTaskCode: FloatInput                                 @conditionalInputPair(pair: 2)
+  """Description of the task"""
+  raexpTasksDetailsDescription: StringInput
+  """Estimated time in which the task can be completed"""
+  raexpTasksDetailsEstTime: FloatInput
+  """More information about the task like hints or tips to solve the problem"""
+  raexpTasksDetailsNotes: StringInput
+  """Priority assigned to this task to be completed"""
+  raexpTasksDetailsPriorityCode: StringInput                            @conditionalInputPair(pair: 2)
+  """Work Category to which this task belongs to like HOU(HouseKeeping)  FRT (Front Desk)"""
+  raexpTasksDetailsCategoryCode: StringInput                            @conditionalInputPair(pair: 2)
+  """Task Type ( PM - Preventive Maintenance QT - Quick Task....)"""
+  raexpTasksDetailsTypeCode: StringInput                                @conditionalInputPair(pair: 2)
+  """Time estimated Unit of Measurement."""
+  raexpTasksDetailsEstUotCode: StringInput                              @conditionalInputPair(pair: 2)
+  """Not Used"""
+  raexpTasksDetailsLanguageCode: StringInput
+  """Applicable only Prevenetive Maintenance Task the frequency in which this task has to repeat."""
+  raexpTasksDetailsFrequency: StringInput
+  """Whether the task is active or not (Y/N)"""
+  raexpTasksDetailsActiveYn: StringInput
+  """Whether this task canbe notified to pager or not"""
+  raexpTasksDetailsNotifyYn: StringInput
+  """ASP chain code."""
+  raexpTasksDetailsChainCode: StringInput                               @conditionalInputPair(pair: 1)
+  """Jrn Flag"""
+  raexpTasksDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpTasksDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpTasksDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpTasksDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpTasksDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpTasksDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpTasksDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpTasksDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpTasksDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpTasksDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpTasksDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpTasksDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpTasksDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpTasksDetailsDeletedFlag: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Tasks"""
+  tableTasks(input: TableTasksQueryArgumentsType! async: Boolean): [TableTasksType]
+}
+type TableTasksType {
+  """Table-Tasks"""
+  tasksDetails: TableTasksTasksDetailsType
+  tableTasksRecordCount: Int
+  asyncJobId: String
+}
+type TableTasksTasksDetailsType {
+  """The property that the record belongs to"""
+  resort: String
+  """Reason for the task if it is related to Housekeeping task in PMS"""
+  pmsReasonCode: String
+  """Time within response is required for this task"""
+  responseTime: Float
+  """Unit of time for response"""
+  responseTimeCode: String
+  """At what status the task should at the time of response"""
+  statusAtResponse: String
+  """Status of the Room when a workorder with  this task would be created"""
+  rmStatusAtCreation: String
+  """Status of the room at the task completion"""
+  rmStatusAtCompletion: String
+  """Status of the room while it is being occupied by a guest"""
+  rmStatusIfOccupied: String
+  """When the room status changes should it be informed to the Front Desk Staff"""
+  alertPmsUserYn: String
+  """Task Number"""
+  taskCode: Float
+  """Description of the task"""
+  description: String
+  """Estimated time in which the task can be completed"""
+  estTime: Float
+  """More information about the task like hints or tips to solve the problem"""
+  notes: String
+  """Priority assigned to this task to be completed"""
+  priorityCode: String
+  """Work Category to which this task belongs to like HOU(HouseKeeping)  FRT (Front Desk)"""
+  categoryCode: String
+  """Task Type ( PM - Preventive Maintenance QT - Quick Task....)"""
+  typeCode: String
+  """Time estimated Unit of Measurement."""
+  estUotCode: String
+  """Not Used"""
+  languageCode: String
+  """Applicable only Prevenetive Maintenance Task the frequency in which this task has to repeat."""
+  frequency: String
+  """Whether the task is active or not (Y/N)"""
+  activeYn: String
+  """Whether this task canbe notified to pager or not"""
+  notifyYn: String
+  """ASP chain code."""
+  chainCode: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+}

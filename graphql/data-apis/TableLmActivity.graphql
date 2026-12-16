@@ -1,0 +1,255 @@
+
+# title : OPERA Cloud RnA TableLmActivity GraphQL API,
+# description : GraphQL API to cater for Table-Lm Activity.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpLmActivityDetailsChainCode 
+# 		 - raexpLmActivityDetailsResort 
+# Pair - [2] 
+# 		 - raexpLmActivityDetailsActCode 
+
+input TableLmActivityQueryArgumentsType {
+  """Activity Code."""
+  raexpLmActivityDetailsActCode: StringInput                            @conditionalInputPair(pair: 2)
+  """Property Code."""
+  raexpLmActivityDetailsResort: StringInput                             @conditionalInputPair(pair: 1)
+  """Activity Description."""
+  raexpLmActivityDetailsActDesc: StringInput
+  """Act Type"""
+  raexpLmActivityDetailsActType: StringInput
+  """Activity Long Description."""
+  raexpLmActivityDetailsActLongDesc: StringInput
+  """Indicates if this Activity needs to be shown to the Guest/ Customer."""
+  raexpLmActivityDetailsCustomerYn: StringInput
+  """Indicates the Activity Event on which Posting will take place. Eg. Checkin or Checkout."""
+  raexpLmActivityDetailsPostOnEvent: StringInput
+  """This column will store the default interval (in minutes) to be used to display availability for this particular activity."""
+  raexpLmActivityDetailsSellInterval: FloatInput
+  """Date the record was made inactive."""
+  raexpLmActivityDetailsInactiveDate: DateTimeInput
+  """Date the record was inserted."""
+  raexpLmActivityDetailsInsertDate: DateTimeInput
+  """User who inserted this record."""
+  raexpLmActivityDetailsInsertUser: FloatInput
+  """Display Sequence."""
+  raexpLmActivityDetailsOrderBy: FloatInput
+  """Date the record was modified."""
+  raexpLmActivityDetailsUpdateDate: DateTimeInput
+  """User who modified this record."""
+  raexpLmActivityDetailsUpdateUser: FloatInput
+  """Min No Of People required for this Activity."""
+  raexpLmActivityDetailsMinNoOfPeople: FloatInput
+  """Max No Of People required for this Activity."""
+  raexpLmActivityDetailsMaxNoOfPeople: FloatInput
+  """Chain Code attached to the Leisure Activity."""
+  raexpLmActivityDetailsChainCode: StringInput                          @conditionalInputPair(pair: 1)
+  """Identifies Configuration Origin."""
+  raexpLmActivityDetailsManagedBy: StringInput
+  """Duration time of the leisure activity in minutes."""
+  raexpLmActivityDetailsDuration: FloatInput
+  """Preparation Time of the leisure activity in minutes."""
+  raexpLmActivityDetailsPrepTime: FloatInput
+  """Price code attached to the leisure activity."""
+  raexpLmActivityDetailsPricePkgCode: StringInput
+  """Location code of the leisure activity."""
+  raexpLmActivityDetailsLocationCode: StringInput
+  """Turnover Time of the leisure activity in minutes."""
+  raexpLmActivityDetailsTurnoverTime: FloatInput
+  """Jrn Flag"""
+  raexpLmActivityDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpLmActivityDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpLmActivityDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpLmActivityDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpLmActivityDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpLmActivityDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpLmActivityDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpLmActivityDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpLmActivityDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpLmActivityDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpLmActivityDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpLmActivityDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpLmActivityDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpLmActivityDetailsDeletedFlag: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Lm Activity"""
+  tableLmActivity(input: TableLmActivityQueryArgumentsType! async: Boolean): [TableLmActivityType]
+}
+type TableLmActivityType {
+  """Table-Lm Activity"""
+  lmActivityDetails: TableLmActivityLmActivityDetailsType
+  tableLmActivityRecordCount: Int
+  asyncJobId: String
+}
+type TableLmActivityLmActivityDetailsType {
+  """Activity Code."""
+  actCode: String
+  """Property Code."""
+  resort: String
+  """Activity Description."""
+  actDesc: String
+  """Act Type"""
+  actType: String
+  """Activity Long Description."""
+  actLongDesc: String
+  """Indicates if this Activity needs to be shown to the Guest/ Customer."""
+  customerYn: String
+  """Indicates the Activity Event on which Posting will take place. Eg. Checkin or Checkout."""
+  postOnEvent: String
+  """This column will store the default interval (in minutes) to be used to display availability for this particular activity."""
+  sellInterval: Float
+  """Date the record was made inactive."""
+  inactiveDateAndTime: DateTime
+  """Date the record was inserted."""
+  insertDateAndTime: DateTime
+  """User who inserted this record."""
+  insertUser: Float
+  """Display Sequence."""
+  orderBy: Float
+  """Date the record was modified."""
+  updateDateAndTime: DateTime
+  """User who modified this record."""
+  updateUser: Float
+  """Min No Of People required for this Activity."""
+  minNoOfPeople: Float
+  """Max No Of People required for this Activity."""
+  maxNoOfPeople: Float
+  """Chain Code attached to the Leisure Activity."""
+  chainCode: String
+  """Identifies Configuration Origin."""
+  managedBy: String
+  """Duration time of the leisure activity in minutes."""
+  duration: Float
+  """Preparation Time of the leisure activity in minutes."""
+  prepTime: Float
+  """Price code attached to the leisure activity."""
+  pricePkgCode: String
+  """Location code of the leisure activity."""
+  locationCode: String
+  """Turnover Time of the leisure activity in minutes."""
+  turnoverTime: Float
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+}

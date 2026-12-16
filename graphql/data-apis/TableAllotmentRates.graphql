@@ -1,0 +1,210 @@
+
+# title : OPERA Cloud RnA TableAllotmentRates GraphQL API,
+# description : GraphQL API to cater for Table-Allotment Rates.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpAllotmentRatesDetailsChainCode 
+# 		 - raexpAllotmentRatesDetailsResort 
+# Pair - [2] 
+# 		 - raexpAllotmentRatesDetailsAllotmentHeaderId 
+# 		 - raexpAllotmentRatesDetailsOffsetType 
+# 		 - raexpAllotmentRatesDetailsRateCode 
+# 		 - raexpAllotmentRatesDetailsRecordType 
+
+input TableAllotmentRatesQueryArgumentsType {
+  """The property this record belongs to."""
+  raexpAllotmentRatesDetailsResort: StringInput                         @conditionalInputPair(pair: 1)
+  """Unique Contract/Business Block ID."""
+  raexpAllotmentRatesDetailsAllotmentHeaderId: FloatInput               @conditionalInputPair(pair: 2)
+  """Stores the rate code."""
+  raexpAllotmentRatesDetailsRateCode: StringInput                       @conditionalInputPair(pair: 2)
+  """Indicates the primary rate code."""
+  raexpAllotmentRatesDetailsPrimaryYn: StringInput
+  """The date the record was created."""
+  raexpAllotmentRatesDetailsInsertDate: DateTimeInput
+  """The user that created the record."""
+  raexpAllotmentRatesDetailsInsertUser: FloatInput
+  """The allotment detail record type this rate code applies to."""
+  raexpAllotmentRatesDetailsRecordType: StringInput                     @conditionalInputPair(pair: 2)
+  """Date this rate code takes effect."""
+  raexpAllotmentRatesDetailsBeginDate: DateInput
+  """Date until this rate code is in effect."""
+  raexpAllotmentRatesDetailsEndDate: DateInput
+  """Identifies the detail record for Offset Type internal values."""
+  raexpAllotmentRatesDetailsOffsetType: StringInput                     @conditionalInputPair(pair: 2)
+  """Jrn Flag"""
+  raexpAllotmentRatesDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpAllotmentRatesDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpAllotmentRatesDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpAllotmentRatesDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpAllotmentRatesDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpAllotmentRatesDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpAllotmentRatesDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpAllotmentRatesDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpAllotmentRatesDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpAllotmentRatesDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpAllotmentRatesDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpAllotmentRatesDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpAllotmentRatesDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpAllotmentRatesDetailsDeletedFlag: StringInput
+  """Chain Code"""
+  raexpAllotmentRatesDetailsChainCode: StringInput                      @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Allotment Rates"""
+  tableAllotmentRates(input: TableAllotmentRatesQueryArgumentsType! async: Boolean): [TableAllotmentRatesType]
+}
+type TableAllotmentRatesType {
+  """Table-Allotment Rates"""
+  allotmentRatesDetails: TableAllotmentRatesAllotmentRatesDetailsType
+  tableAllotmentRatesRecordCount: Int
+  asyncJobId: String
+}
+type TableAllotmentRatesAllotmentRatesDetailsType {
+  """The property this record belongs to."""
+  resort: String
+  """Unique Contract/Business Block ID."""
+  allotmentHeaderId: Float
+  """Stores the rate code."""
+  rateCode: String
+  """Indicates the primary rate code."""
+  primaryYn: String
+  """The date the record was created."""
+  insertDateAndTime: DateTime
+  """The user that created the record."""
+  insertUser: Float
+  """The allotment detail record type this rate code applies to."""
+  recordType: String
+  """Date this rate code takes effect."""
+  beginDate: Date
+  """Date until this rate code is in effect."""
+  endDate: Date
+  """Identifies the detail record for Offset Type internal values."""
+  offsetType: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """Chain Code"""
+  chainCode: String
+}

@@ -1,0 +1,412 @@
+
+# title : OPERA Cloud RnA TableReservationDailyElements GraphQL API,
+# description : GraphQL API to cater for Table-Reservation Daily Elements.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpReservationDailyElementsDetailsChainCode 
+# 		 - raexpReservationDailyElementsDetailsResort 
+# Pair - [2] 
+# 		 - raexpReservationDailyElementsDetailsAllotmentHeaderId 
+# 		 - raexpReservationDailyElementsDetailsBlockId 
+# 		 - raexpReservationDailyElementsDetailsBlockResort 
+# 		 - raexpReservationDailyElementsDetailsDueOutYn 
+# 		 - raexpReservationDailyElementsDetailsExtSegNo 
+# 		 - raexpReservationDailyElementsDetailsExternalReference 
+# 		 - raexpReservationDailyElementsDetailsMarketCode 
+# 		 - raexpReservationDailyElementsDetailsReservationDate 
+# 		 - raexpReservationDailyElementsDetailsResvDailyElSeq 
+# 		 - raexpReservationDailyElementsDetailsResvStatus 
+# 		 - raexpReservationDailyElementsDetailsRoom 
+# 		 - raexpReservationDailyElementsDetailsRoomCategory 
+# 		 - raexpReservationDailyElementsDetailsScheduledMoveOutRoom 
+# 		 - raexpReservationDailyElementsDetailsScheduledMoveStatus 
+
+input TableReservationDailyElementsQueryArgumentsType {
+  """The property that the record belongs to"""
+  raexpReservationDailyElementsDetailsResort: StringInput               @conditionalInputPair(pair: 1)
+  """The particular day (Date) of the reservation."""
+  raexpReservationDailyElementsDetailsReservationDate: DateInput        @conditionalInputPair(pair: 2)
+  """This is reservation daily elements sequence number."""
+  raexpReservationDailyElementsDetailsResvDailyElSeq: FloatInput        @conditionalInputPair(pair: 2)
+  """The status of this reservation leg.  ( BOOKEDCANCELLEDWAITLISTNOSHOW)"""
+  raexpReservationDailyElementsDetailsResvStatus: StringInput           @conditionalInputPair(pair: 2)
+  """Not used"""
+  raexpReservationDailyElementsDetailsExternalReference: StringInput    @conditionalInputPair(pair: 2)
+  """This is the type of ROOM CLASS"""
+  raexpReservationDailyElementsDetailsRoomClass: StringInput
+  """The room category that is booked for this reservation leg."""
+  raexpReservationDailyElementsDetailsRoomCategory: StringInput         @conditionalInputPair(pair: 2)
+  """Holds the category of room originally booked."""
+  raexpReservationDailyElementsDetailsBookedRoomCategory: StringInput
+  """The room that is booked for this reservation leg."""
+  raexpReservationDailyElementsDetailsRoom: StringInput                 @conditionalInputPair(pair: 2)
+  """The cancellation number calculated by the system when a user cancele this detail record.FOR  FUTURE  ANTICIPATED USE"""
+  raexpReservationDailyElementsDetailsCancellationNo: FloatInput
+  """The date/time this reservation detail was canceled.FOR  FUTURE  ANTICIPATED USE"""
+  raexpReservationDailyElementsDetailsCancellationDate: DateInput
+  """The user entered reason this reservation line was canceled.FOR  FUTURE  ANTICIPATED USE"""
+  raexpReservationDailyElementsDetailsCancellationCode: StringInput
+  """FOR  FUTURE  ANTICIPATED USE"""
+  raexpReservationDailyElementsDetailsCancellationReasonDesc: StringInput
+  """For future use."""
+  raexpReservationDailyElementsDetailsGuaranteeCode: StringInput
+  """Identifies the market segment associated with rate code"""
+  raexpReservationDailyElementsDetailsMarketCode: StringInput           @conditionalInputPair(pair: 2)
+  """Similar to market code but shows the origin like local market or intranet etc"""
+  raexpReservationDailyElementsDetailsOriginOfBooking: StringInput
+  """Not used."""
+  raexpReservationDailyElementsDetailsExchangeRate: FloatInput
+  """Not used."""
+  raexpReservationDailyElementsDetailsOriginalBaseRate: FloatInput
+  """Not used."""
+  raexpReservationDailyElementsDetailsBaseRateAmount: FloatInput
+  """The sum of share amounts of all the reservations staying in the room."""
+  raexpReservationDailyElementsDetailsRateAmount: FloatInput
+  """Estimated costs for the rate"""
+  raexpReservationDailyElementsDetailsRoomCost: FloatInput
+  """Quantity of product for this leg.  For lodging the same amount as number_rooms."""
+  raexpReservationDailyElementsDetailsQuantity: FloatInput
+  """Number of adults on this detail line."""
+  raexpReservationDailyElementsDetailsAdults: FloatInput
+  """Number of children on this reservation line"""
+  raexpReservationDailyElementsDetailsChildren: FloatInput
+  """Physical Quantity of the reservation."""
+  raexpReservationDailyElementsDetailsPhysicalQuantity: FloatInput
+  """This is the id of the block to which this record belongs"""
+  raexpReservationDailyElementsDetailsAllotmentHeaderId: FloatInput     @conditionalInputPair(pair: 2)
+  """Tells if it is a day use reservation or not"""
+  raexpReservationDailyElementsDetailsDayUseYn: StringInput
+  """The last day of the reservation. (DUE OUT DAY)."""
+  raexpReservationDailyElementsDetailsDueOutYn: StringInput             @conditionalInputPair(pair: 2)
+  """The user that created the record"""
+  raexpReservationDailyElementsDetailsInsertUser: FloatInput
+  """The date the record was created"""
+  raexpReservationDailyElementsDetailsInsertDate: DateTimeInput
+  """The user that modified the record"""
+  raexpReservationDailyElementsDetailsUpdateUser: FloatInput
+  """The date the record was modified"""
+  raexpReservationDailyElementsDetailsUpdateDate: DateTimeInput
+  """Not used."""
+  raexpReservationDailyElementsDetailsInsertActionInstanceId: FloatInput
+  """Not used."""
+  raexpReservationDailyElementsDetailsDmlSeqNo: FloatInput
+  """Not used"""
+  raexpReservationDailyElementsDetailsExtSeqNo: FloatInput
+  """Not used"""
+  raexpReservationDailyElementsDetailsExtSegNo: FloatInput              @conditionalInputPair(pair: 2)
+  """Number of cribs on the reservation"""
+  raexpReservationDailyElementsDetailsCribs: FloatInput
+  """Number of Extra beds on the reservation"""
+  raexpReservationDailyElementsDetailsExtraBeds: FloatInput
+  """Indicates whether the room type inventory was taken from the allotment or House availabilty."""
+  raexpReservationDailyElementsDetailsAllotmentRecordType: StringInput
+  """Property this block belongs to."""
+  raexpReservationDailyElementsDetailsBlockResort: StringInput          @conditionalInputPair(pair: 2)
+  """Business Block ID."""
+  raexpReservationDailyElementsDetailsBlockId: FloatInput               @conditionalInputPair(pair: 2)
+  """Turndown status of the room per reservation per day. C-Completed NR-Not required R-Requested."""
+  raexpReservationDailyElementsDetailsTurndownStatus: StringInput
+  """Room Type  before the Upgrade Award"""
+  raexpReservationDailyElementsDetailsAwdUpgrFrom: StringInput
+  """Room Type after the Upgrade Award"""
+  raexpReservationDailyElementsDetailsAwdUpgrTo: StringInput
+  """Expected Start Time for housekeeping task(s) (HH24:MI format)"""
+  raexpReservationDailyElementsDetailsHkExpectedServiceTime: StringInput
+  """Instructions for the Housekeeper."""
+  raexpReservationDailyElementsDetailsRoomInstructions: StringInput
+  """Jrn Flag"""
+  raexpReservationDailyElementsDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpReservationDailyElementsDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpReservationDailyElementsDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpReservationDailyElementsDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpReservationDailyElementsDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpReservationDailyElementsDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpReservationDailyElementsDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpReservationDailyElementsDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpReservationDailyElementsDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpReservationDailyElementsDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpReservationDailyElementsDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpReservationDailyElementsDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpReservationDailyElementsDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpReservationDailyElementsDetailsDeletedFlag: StringInput
+  """C Base Rate Amount"""
+  raexpReservationDailyElementsDetailsCBaseRateAmount: FloatInput
+  """C Original Base Rate"""
+  raexpReservationDailyElementsDetailsCOriginalBaseRate: FloatInput
+  """C Rate Amount"""
+  raexpReservationDailyElementsDetailsCRateAmount: FloatInput
+  """C Room Cost"""
+  raexpReservationDailyElementsDetailsCRoomCost: FloatInput
+  """C Xchange Date"""
+  raexpReservationDailyElementsDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpReservationDailyElementsDetailsCXchangeRate: FloatInput
+  """Scheduled move status. P=Pending; C=Completed; NULL=Not Applicable"""
+  raexpReservationDailyElementsDetailsScheduledMoveStatus: StringInput  @conditionalInputPair(pair: 2)
+  """Estimated time when this reservation is scheduled to move."""
+  raexpReservationDailyElementsDetailsScheduledMoveTime: DateInput
+  """Room being occupied prior to the scheduled room move."""
+  raexpReservationDailyElementsDetailsScheduledMoveOutRoom: StringInput @conditionalInputPair(pair: 2)
+  """Room being occupied prior to the scheduled room move."""
+  raexpReservationDailyElementsDetailsScheduledMoveComments: StringInput
+  """Room to be occupied on completion of the scheduled room move."""
+  raexpReservationDailyElementsDetailsScheduledMoveInRoom: StringInput
+  """Room Category to be occupied on completion of the scheduled room move."""
+  raexpReservationDailyElementsDetailsScheduledMoveInRoomCat: StringInput
+  """Chain Code"""
+  raexpReservationDailyElementsDetailsChainCode: StringInput            @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Reservation Daily Elements"""
+  tableReservationDailyElements(input: TableReservationDailyElementsQueryArgumentsType! async: Boolean): [TableReservationDailyElementsType]
+}
+type TableReservationDailyElementsType {
+  """Table-Reservation Daily Elements"""
+  reservationDailyElementsTableDetails: TableReservationDailyElementsReservationDailyElementsTableDetailsType
+  tableReservationDailyElementsRecordCount: Int
+  asyncJobId: String
+}
+type TableReservationDailyElementsReservationDailyElementsTableDetailsType {
+  """The property that the record belongs to"""
+  resort: String
+  """The particular day (Date) of the reservation."""
+  reservationDate: Date
+  """This is reservation daily elements sequence number."""
+  resvDailyElSeq: Float
+  """The status of this reservation leg.  ( BOOKEDCANCELLEDWAITLISTNOSHOW)"""
+  resvStatus: String
+  """Not used"""
+  externalReference: String
+  """This is the type of ROOM CLASS"""
+  roomClass: String
+  """The room category that is booked for this reservation leg."""
+  roomCategory: String
+  """Holds the category of room originally booked."""
+  bookedRoomCategory: String
+  """The room that is booked for this reservation leg."""
+  room: String
+  """The cancellation number calculated by the system when a user cancele this detail record.FOR  FUTURE  ANTICIPATED USE"""
+  cancellationNo: Float
+  """The date/time this reservation detail was canceled.FOR  FUTURE  ANTICIPATED USE"""
+  cancellationDate: Date
+  """The user entered reason this reservation line was canceled.FOR  FUTURE  ANTICIPATED USE"""
+  cancellationCode: String
+  """FOR  FUTURE  ANTICIPATED USE"""
+  cancellationReasonDesc: String
+  """For future use."""
+  guaranteeCode: String
+  """Identifies the market segment associated with rate code"""
+  marketCode: String
+  """Similar to market code but shows the origin like local market or intranet etc"""
+  originOfBooking: String
+  """Not used."""
+  exchangeRate: Float
+  """Not used."""
+  originalBaseRate: Float
+  """Not used."""
+  baseRateAmount: Float
+  """The sum of share amounts of all the reservations staying in the room."""
+  rateAmount: Float
+  """Estimated costs for the rate"""
+  roomCost: Float
+  """Quantity of product for this leg.  For lodging the same amount as number_rooms."""
+  quantity: Float
+  """Number of adults on this detail line."""
+  adults: Float
+  """Number of children on this reservation line"""
+  children: Float
+  """Physical Quantity of the reservation."""
+  physicalQuantity: Float
+  """This is the id of the block to which this record belongs"""
+  allotmentHeaderId: Float
+  """Tells if it is a day use reservation or not"""
+  dayUseYn: String
+  """The last day of the reservation. (DUE OUT DAY)."""
+  dueOutYn: String
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """Not used."""
+  insertActionInstanceId: Float
+  """Not used."""
+  dmlSeqNo: Float
+  """Not used"""
+  extSeqNo: Float
+  """Not used"""
+  extSegNo: Float
+  """Number of cribs on the reservation"""
+  cribs: Float
+  """Number of Extra beds on the reservation"""
+  extraBeds: Float
+  """Indicates whether the room type inventory was taken from the allotment or House availabilty."""
+  allotmentRecordType: String
+  """Property this block belongs to."""
+  blockResort: String
+  """Business Block ID."""
+  blockId: Float
+  """Turndown status of the room per reservation per day. C-Completed NR-Not required R-Requested."""
+  turndownStatus: String
+  """Room Type  before the Upgrade Award"""
+  awdUpgrFrom: String
+  """Room Type after the Upgrade Award"""
+  awdUpgrTo: String
+  """Expected Start Time for housekeeping task(s) (HH24:MI format)"""
+  hkExpectedServiceTime: String
+  """Instructions for the Housekeeper."""
+  roomInstructions: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Base Rate Amount"""
+  cBaseRateAmount: Float
+  """C Original Base Rate"""
+  cOriginalBaseRate: Float
+  """C Rate Amount"""
+  cRateAmount: Float
+  """C Room Cost"""
+  cRoomCost: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Scheduled move status. P=Pending; C=Completed; NULL=Not Applicable"""
+  scheduledMoveStatus: String
+  """Estimated time when this reservation is scheduled to move."""
+  scheduledMoveTime: Date
+  """Room being occupied prior to the scheduled room move."""
+  scheduledMoveOutRoom: String
+  """Room being occupied prior to the scheduled room move."""
+  scheduledMoveComments: String
+  """Room to be occupied on completion of the scheduled room move."""
+  scheduledMoveInRoom: String
+  """Room Category to be occupied on completion of the scheduled room move."""
+  scheduledMoveInRoomCat: String
+  """Chain Code"""
+  chainCode: String
+}

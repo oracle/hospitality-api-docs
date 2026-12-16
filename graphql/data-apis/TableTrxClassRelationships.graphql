@@ -1,0 +1,303 @@
+
+# title : OPERA Cloud RnA TableTrxClassRelationships GraphQL API,
+# description : GraphQL API to cater for Table-Trx Class Relationships.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpTrxClassRelationshipsDetailsChainCode 
+# 		 - raexpTrxClassRelationshipsDetailsResort 
+# Pair - [2] 
+# 		 - raexpTrxClassRelationshipsDetailsId 
+# 		 - raexpTrxClassRelationshipsDetailsPercentage 
+# 		 - raexpTrxClassRelationshipsDetailsTcGroup 
+# 		 - raexpTrxClassRelationshipsDetailsTcGroupGenerator 
+# 		 - raexpTrxClassRelationshipsDetailsTcSubgroup 
+# 		 - raexpTrxClassRelationshipsDetailsTcSubgroupGenerator 
+# 		 - raexpTrxClassRelationshipsDetailsTclCodeGenerator 
+# 		 - raexpTrxClassRelationshipsDetailsTrxCode 
+# 		 - raexpTrxClassRelationshipsDetailsTrxCodeGenerator 
+
+input TableTrxClassRelationshipsQueryArgumentsType {
+  """Sequence to identify the entry."""
+  raexpTrxClassRelationshipsDetailsId: FloatInput                       @conditionalInputPair(pair: 2)
+  """The property this record belongs to."""
+  raexpTrxClassRelationshipsDetailsResort: StringInput                  @conditionalInputPair(pair: 1)
+  """Group."""
+  raexpTrxClassRelationshipsDetailsTcGroup: StringInput                 @conditionalInputPair(pair: 2)
+  """Subgroup."""
+  raexpTrxClassRelationshipsDetailsTcSubgroup: StringInput              @conditionalInputPair(pair: 2)
+  """Transaction Code."""
+  raexpTrxClassRelationshipsDetailsTrxCode: StringInput                 @conditionalInputPair(pair: 2)
+  """Identify if the taxes are generated on the group."""
+  raexpTrxClassRelationshipsDetailsTcGroupGenerator: StringInput        @conditionalInputPair(pair: 2)
+  """Identify if the taxes are generated on the Subgroup."""
+  raexpTrxClassRelationshipsDetailsTcSubgroupGenerator: StringInput     @conditionalInputPair(pair: 2)
+  """Identify if the taxes are generated on the Transaction Code."""
+  raexpTrxClassRelationshipsDetailsTrxCodeGenerator: StringInput        @conditionalInputPair(pair: 2)
+  """Identify if the taxes are generated on the Class."""
+  raexpTrxClassRelationshipsDetailsTclCodeGenerator: StringInput        @conditionalInputPair(pair: 2)
+  """Flag to indicate the addon tax."""
+  raexpTrxClassRelationshipsDetailsTcrType: StringInput
+  """Amount."""
+  raexpTrxClassRelationshipsDetailsAmount: FloatInput
+  """Percentage."""
+  raexpTrxClassRelationshipsDetailsPercentage: FloatInput               @conditionalInputPair(pair: 2)
+  """Indicates whether the tax is based on percentage.If yes it would have a value 0 if based on BASE amount 1 if on S1 2 if based on S2 3 if based on S3."""
+  raexpTrxClassRelationshipsDetailsPercentageBaseCode: FloatInput
+  """User defined function if any."""
+  raexpTrxClassRelationshipsDetailsUdfFunction: StringInput
+  """Sequence in which the taxes should be applied."""
+  raexpTrxClassRelationshipsDetailsCalculationSequence: FloatInput
+  """Whether to take the taxes from Price Schedules."""
+  raexpTrxClassRelationshipsDetailsAmountFromScheduleYn: StringInput
+  """Currency."""
+  raexpTrxClassRelationshipsDetailsCurrency: StringInput
+  """Three characters representing S1 S2 S3. If any of these checked in the screen it would be 1 else it would be 0 in the column population."""
+  raexpTrxClassRelationshipsDetailsResultIncludedInSumArray: StringInput
+  """Whether to print on folio."""
+  raexpTrxClassRelationshipsDetailsGeneratedPrintedOnFolioYn: StringInput
+  """Name tax type applicable."""
+  raexpTrxClassRelationshipsDetailsNameTaxType: StringInput
+  """Not used currently."""
+  raexpTrxClassRelationshipsDetailsUdfInverse: StringInput
+  """Days after which the generates will not be posted for long standing guests."""
+  raexpTrxClassRelationshipsDetailsStopDays: FloatInput
+  """Operation in which the tax will be refunded to the guest e.g. At check out time or during Night audit. This pertains to ADVANCED GENERATES functionality."""
+  raexpTrxClassRelationshipsDetailsAdjustmentType: StringInput
+  """Flag to indicate if tax brackets are used for this tax."""
+  raexpTrxClassRelationshipsDetailsUseTaxBracketYn: StringInput
+  """The user that created the record."""
+  raexpTrxClassRelationshipsDetailsInsertUser: FloatInput
+  """The date the record was created."""
+  raexpTrxClassRelationshipsDetailsInsertDate: DateTimeInput
+  """The user that modified the record."""
+  raexpTrxClassRelationshipsDetailsUpdateUser: FloatInput
+  """The date the record was modified."""
+  raexpTrxClassRelationshipsDetailsUpdateDate: DateTimeInput
+  """Rounding method to be used when calculating a generate amount. Allowed values are UP DOWN NONE and NULL."""
+  raexpTrxClassRelationshipsDetailsRoundingMethod: StringInput
+  """Jrn Flag"""
+  raexpTrxClassRelationshipsDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpTrxClassRelationshipsDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpTrxClassRelationshipsDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpTrxClassRelationshipsDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpTrxClassRelationshipsDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpTrxClassRelationshipsDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpTrxClassRelationshipsDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpTrxClassRelationshipsDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpTrxClassRelationshipsDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpTrxClassRelationshipsDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpTrxClassRelationshipsDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpTrxClassRelationshipsDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpTrxClassRelationshipsDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpTrxClassRelationshipsDetailsDeletedFlag: StringInput
+  """C Amount"""
+  raexpTrxClassRelationshipsDetailsCAmount: FloatInput
+  """C Xchange Date"""
+  raexpTrxClassRelationshipsDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpTrxClassRelationshipsDetailsCXchangeRate: FloatInput
+  """Chain Code"""
+  raexpTrxClassRelationshipsDetailsChainCode: StringInput               @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Trx Class Relationships"""
+  tableTrxClassRelationships(input: TableTrxClassRelationshipsQueryArgumentsType! async: Boolean): [TableTrxClassRelationshipsType]
+}
+type TableTrxClassRelationshipsType {
+  """Table-Trx Class Relationships"""
+  trxClassRelationshipsDetails: TableTrxClassRelationshipsTrxClassRelationshipsDetailsType
+  tableTrxClassRelationshipsRecordCount: Int
+  asyncJobId: String
+}
+type TableTrxClassRelationshipsTrxClassRelationshipsDetailsType {
+  """Sequence to identify the entry."""
+  id: Float
+  """The property this record belongs to."""
+  resort: String
+  """Group."""
+  tcGroup: String
+  """Subgroup."""
+  tcSubgroup: String
+  """Transaction Code."""
+  trxCode: String
+  """Identify if the taxes are generated on the group."""
+  tcGroupGenerator: String
+  """Identify if the taxes are generated on the Subgroup."""
+  tcSubgroupGenerator: String
+  """Identify if the taxes are generated on the Transaction Code."""
+  trxCodeGenerator: String
+  """Identify if the taxes are generated on the Class."""
+  tclCodeGenerator: String
+  """Flag to indicate the addon tax."""
+  tcrType: String
+  """Amount."""
+  amount: Float
+  """Percentage."""
+  percentage: Float
+  """Indicates whether the tax is based on percentage.If yes it would have a value 0 if based on BASE amount 1 if on S1 2 if based on S2 3 if based on S3."""
+  percentageBaseCode: Float
+  """User defined function if any."""
+  udfFunction: String
+  """Sequence in which the taxes should be applied."""
+  calculationSequence: Float
+  """Whether to take the taxes from Price Schedules."""
+  amountFromScheduleYn: String
+  """Currency."""
+  currency: String
+  """Three characters representing S1 S2 S3. If any of these checked in the screen it would be 1 else it would be 0 in the column population."""
+  resultIncludedInSumArray: String
+  """Whether to print on folio."""
+  generatedPrintedOnFolioYn: String
+  """Name tax type applicable."""
+  nameTaxType: String
+  """Not used currently."""
+  udfInverse: String
+  """Days after which the generates will not be posted for long standing guests."""
+  stopDays: Float
+  """Operation in which the tax will be refunded to the guest e.g. At check out time or during Night audit. This pertains to ADVANCED GENERATES functionality."""
+  adjustmentType: String
+  """Flag to indicate if tax brackets are used for this tax."""
+  useTaxBracketYn: String
+  """The user that created the record."""
+  insertUser: Float
+  """The date the record was created."""
+  insertDateAndTime: DateTime
+  """The user that modified the record."""
+  updateUser: Float
+  """The date the record was modified."""
+  updateDateAndTime: DateTime
+  """Rounding method to be used when calculating a generate amount. Allowed values are UP DOWN NONE and NULL."""
+  roundingMethod: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Amount"""
+  cAmount: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Chain Code"""
+  chainCode: String
+}

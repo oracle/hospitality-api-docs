@@ -1,0 +1,1580 @@
+
+# title : OPERA Cloud RnA TableRepManager GraphQL API,
+# description : GraphQL API to cater for Table-Rep Manager.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpRepManagerDetailsChainCode 
+# 		 - raexpRepManagerDetailsResort 
+# Pair - [2] 
+# 		 - raexpRepManagerDetailsBusinessDate 
+# 		 - raexpRepManagerDetailsRoomClass 
+
+input TableRepManagerQueryArgumentsType {
+  """System date"""
+  raexpRepManagerDetailsBusinessDate: DateInput                         @conditionalInputPair(pair: 2)
+  """Room Class"""
+  raexpRepManagerDetailsRoomClass: StringInput                          @conditionalInputPair(pair: 2)
+  """The property that the record belongs to"""
+  raexpRepManagerDetailsResort: StringInput                             @conditionalInputPair(pair: 1)
+  """Number of rooms In-House with a Front Office status of OCC"""
+  raexpRepManagerDetailsOccRoom: FloatInput
+  """Number of rooms that have a rate code marked as comp"""
+  raexpRepManagerDetailsCompRoom: FloatInput
+  """Number of Rooms In-House that have a rate code marked as House Use"""
+  raexpRepManagerDetailsHouseUseRoom: FloatInput
+  """Number of reservations where the arrival date and departure date equal today"""
+  raexpRepManagerDetailsDayuseRoom: FloatInput
+  """Total rooms in hotel minus rooms occupied"""
+  raexpRepManagerDetailsAvailRoom: FloatInput
+  """Number of Rooms marked as Out of Order for today"""
+  raexpRepManagerDetailsOooRooms: FloatInput
+  """Number of Rooms marked as Out of Service for today"""
+  raexpRepManagerDetailsOsRooms: FloatInput
+  """Average Daily Rate without Comp &. House"""
+  raexpRepManagerDetailsAdrRoomWoCompHouse: FloatInput
+  """Not used"""
+  raexpRepManagerDetailsAverageDailyRevenue: FloatInput
+  """Number of Adults and Children for Rooms In-House"""
+  raexpRepManagerDetailsGuestInHouse: FloatInput
+  """Rooms Occupied divided by Total Rooms in Hotel multiplied by 100"""
+  raexpRepManagerDetailsPerOccupancy: FloatInput
+  """Rooms Occupied minus Comp &.. House divided by Total Rooms in Hotel multiplied by 100"""
+  raexpRepManagerDetailsPerOccWoCompHouse: FloatInput
+  """Rooms Occupied minus Comp House and Out of Order divided by Total Rooms in Hotel multiplied by 100"""
+  raexpRepManagerDetailsPerOccWoCompHouseOo: FloatInput
+  """Number of Rooms with an arrival date today"""
+  raexpRepManagerDetailsArrivalRoom: FloatInput
+  """Number of adults and children arriving today"""
+  raexpRepManagerDetailsArrivalPrs: FloatInput
+  """Number of rooms with a departure date equal to today"""
+  raexpRepManagerDetailsDepartureRoom: FloatInput
+  """Number of persons with a departure date equal to today"""
+  raexpRepManagerDetailsDeparturePrs: FloatInput
+  """Number of rooms  where an original departure date equal to today"""
+  raexpRepManagerDetailsExtStayRoom: FloatInput
+  """Number of persons where an original departure date equal to today"""
+  raexpRepManagerDetailsExtStayPrs: FloatInput
+  """Number of  checked out rooms with an original departure date greater than today"""
+  raexpRepManagerDetailsEarlyDepRoom: FloatInput
+  """Number of persons for checked out rooms with an original departure date greater than today"""
+  raexpRepManagerDetailsEarlyDepPrs: FloatInput
+  """Number of Rooms where the Walk-In button was used to make the reservation."""
+  raexpRepManagerDetailsWalkinRoom: FloatInput
+  """Number of Adults and Children where the Walk-In button was used to make the reservation."""
+  raexpRepManagerDetailsWalkinPrs: FloatInput
+  """Number of Rooms with a Reservation Status of No Show"""
+  raexpRepManagerDetailsNoshowRoom: FloatInput
+  """Number of Adults and Children with a Reservation Status of No Show"""
+  raexpRepManagerDetailsNoshowPrs: FloatInput
+  """Number of cancelled reservations with an arrival date today."""
+  raexpRepManagerDetailsCancelReservation: FloatInput
+  """Number of cancelled rooms with an arrival date today."""
+  raexpRepManagerDetailsCancelRooms: FloatInput
+  """Number of Reservations that were cancelled today with an arrival date equal to today."""
+  raexpRepManagerDetailsLateCancelReservation: FloatInput
+  """Number of rooms that were cancelled today with an arrival date equal to today."""
+  raexpRepManagerDetailsLateCancelRooms: FloatInput
+  """Number of Reservations that were created today for any date."""
+  raexpRepManagerDetailsReservation: FloatInput
+  """Number of Turnaways recorded today for any date."""
+  raexpRepManagerDetailsTurnaway: FloatInput
+  """Number of Rooms with an Arrival Date equal to tomorrow"""
+  raexpRepManagerDetailsTomorrowArrivalRoom: FloatInput
+  """Number of Adults and Children with an Arrival Date equal to tomorrow"""
+  raexpRepManagerDetailsTomorrowArrivalPrs: FloatInput
+  """Number of Rooms with a Departure Date equal to tomorrow"""
+  raexpRepManagerDetailsTomorrowDepartureRoom: FloatInput
+  """Number of Adults and Children with a Departure Date equal to tomorrow"""
+  raexpRepManagerDetailsTomorrowDeparturePrs: FloatInput
+  """Total amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Type is  Food and Beverage ."""
+  raexpRepManagerDetailsFoodBevRevenue: FloatInput
+  """Total number of rooms reserved starting tomorrow for 7 days."""
+  raexpRepManagerDetailsOccWeek: FloatInput
+  """Total number of rooms reserved starting tomorrow for 1 calendar month."""
+  raexpRepManagerDetailsOccMonth: FloatInput
+  """Total number of rooms reserved starting tomorrow for 1 calendar year."""
+  raexpRepManagerDetailsOccYear: FloatInput
+  """Total amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Type is Lodging ."""
+  raexpRepManagerDetailsRoomRevenue: FloatInput
+  """Number of clean rooms"""
+  raexpRepManagerDetailsCleanRoom: FloatInput
+  """Number of Rooms that have a Housekeeping Status of IP"""
+  raexpRepManagerDetailsInspectedRoom: FloatInput
+  """Total amount of postings today that have a Transaction Code linked to a Group of Payment"""
+  raexpRepManagerDetailsPayment: FloatInput
+  """Total amount of postings today where the Transaction Code is marked as Revenue for reservations that have a Block Code attached"""
+  raexpRepManagerDetailsGroupRevenue: FloatInput
+  """Number of Rooms that have a block code attached to the reservation."""
+  raexpRepManagerDetailsGroupRoom: FloatInput
+  """Number of Adults and Children for Rooms In-House with a VIP code attached to the profile."""
+  raexpRepManagerDetailsVipGuest: FloatInput
+  """Number of Blocks where todays date falls between the start date and end date"""
+  raexpRepManagerDetailsNoOfGroup: FloatInput
+  """Number of Adults and Children for Rooms In-House with a Block code attached to the reservation"""
+  raexpRepManagerDetailsGroupPrs: FloatInput
+  """Total amount of postings today where the Transaction Code is marked as Revenue  and a Transaction Code Type is Lodging for reservations that have a Block Code attached"""
+  raexpRepManagerDetailsGroupRoomRev: FloatInput
+  """Number of Adults in House"""
+  raexpRepManagerDetailsAdultsInHouse: FloatInput
+  """Number of children in-house"""
+  raexpRepManagerDetailsChildrenInHouse: FloatInput
+  """Total amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Code Type is  not Lodging Food and Beverage Tax or Non Hotel Supplies"""
+  raexpRepManagerDetailsOtherRevenue: FloatInput
+  """Total amount of Room Revenue Food and Beverage Revenue and Other Revenue"""
+  raexpRepManagerDetailsTotalRevenue: FloatInput
+  """Rooms in the Hotel"""
+  raexpRepManagerDetailsPhysicalRoom: FloatInput
+  """Number of Rooms Occupied tomorrow divided by Total Rooms in Hotel multiplied by 100"""
+  raexpRepManagerDetailsOccTommorrow: FloatInput
+  """All rooms with total of 1 guest"""
+  raexpRepManagerDetailsSingleOccRoom: FloatInput
+  """All rooms with guests greater than 1"""
+  raexpRepManagerDetailsMultiOccRoom: FloatInput
+  """Total tax amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Type is Lodging"""
+  raexpRepManagerDetailsRoomTax: FloatInput
+  """Total tax amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Type is  Food and Beverage ."""
+  raexpRepManagerDetailsFoodBevTax: FloatInput
+  """Total tax amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Code Type is  not Lodging Food and Beverage Tax or Non Hotel Supplies"""
+  raexpRepManagerDetailsOtherTax: FloatInput
+  """Total tax amount of Room Revenue Food and Beverage Revenue and Other Revenue"""
+  raexpRepManagerDetailsTotalTax: FloatInput
+  """Total tax  amount of postings today where the Transaction Code is marked as Revenue for reservations that have a Block Code attached"""
+  raexpRepManagerDetailsGroupTax: FloatInput
+  """Total tax amount of postings today where the Transaction Code is marked as Revenue  and a Transaction Code Type is Lodging for reservations that have a Block Code attached"""
+  raexpRepManagerDetailsGroupRoomTax: FloatInput
+  """Number of Adults and Children for Rooms In-House with no Block code attached to the reservation"""
+  raexpRepManagerDetailsFitGuestsToday: FloatInput
+  """Number of rooms in house that have a Travel Agent attached to the reservation."""
+  raexpRepManagerDetailsAgentRoomsToday: FloatInput
+  """Number of rooms that have a company profile attached to the reservation"""
+  raexpRepManagerDetailsCompanyRoomsToday: FloatInput
+  """Number of Rooms that have a Source profile attached to the reservation."""
+  raexpRepManagerDetailsSourceRoomsToday: FloatInput
+  """Number of rooms with an arrival date euqal to today with a reservation type of deduct"""
+  raexpRepManagerDetailsDefArrivalsToday: FloatInput
+  """Number of arrivals with a previous status of non-deduct prior to check-in."""
+  raexpRepManagerDetailsTntArrivalsToday: FloatInput
+  """Number of rooms with a houskeeping status of DI"""
+  raexpRepManagerDetailsDirtyRoomsToday: FloatInput
+  """Number of rooms with birthday field equal to today"""
+  raexpRepManagerDetailsBirthdays: FloatInput
+  """Number of rooms where each room has occupancy max greater than 1 and numbe of persons in-house is 1"""
+  raexpRepManagerDetailsDblsAsSglsToday: FloatInput
+  """Number of Cancellations that were taken today for any date"""
+  raexpRepManagerDetailsCancellationsMadeToday: FloatInput
+  """Total number of nights from all Reservations Made Today"""
+  raexpRepManagerDetailsRoomNightsReservedToday: FloatInput
+  """Total amount of postings today where the Transaction Code is marked as Revenue for reservations that do not have a Block Code attached"""
+  raexpRepManagerDetailsFitRevenueToday: FloatInput
+  """Total tax amount of postings today where the Transaction Code is marked as Revenue  for reservations that have a membership number of the default membership type attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsMemberTotalTax: FloatInput
+  """Total amount of postings today where the Transaction Code is marked as Revenue  for reservations that have a membership number of the default membership type attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsMemRevenueToday: FloatInput
+  """Number of Rooms with a Departure Date equal to today and no block code attached to the reservation."""
+  raexpRepManagerDetailsFitDepToday: FloatInput
+  """Number of persons with a departure date equal to today and no block code attached"""
+  raexpRepManagerDetailsFitDepPrsToday: FloatInput
+  """Number of Adults and Children with a Departure Date equal to today and a membership number of the default membership type attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsMemDepPrsToday: FloatInput
+  """Number of Adults and Children with a Departure Date equal to today a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsFitMemDepPrs: FloatInput
+  """Number of Adults and Children for Rooms In-House with a membership number of the default membership type attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsMemInhousePrsToday: FloatInput
+  """Not Used"""
+  raexpRepManagerDetailsBedsAvlToday: FloatInput
+  """Not Used"""
+  raexpRepManagerDetailsCribsToday: FloatInput
+  """Not Used"""
+  raexpRepManagerDetailsAverageAgeToday: FloatInput
+  """Not Used"""
+  raexpRepManagerDetailsRollawaysToday: FloatInput
+  """Not Used"""
+  raexpRepManagerDetailsAdultsFreeToday: FloatInput
+  """Not Used"""
+  raexpRepManagerDetailsChildrenFreeToday: FloatInput
+  """Amount of Brochure Rate on each room with a Front Office status of OCC"""
+  raexpRepManagerDetailsRackRateOcc: FloatInput
+  """Amount of Room Revenue divided by Brochure Rate on each room multiplied by 100"""
+  raexpRepManagerDetailsYieldAllRooms: FloatInput
+  """Amount of Room Revenue divided by Brochure Rate on each room listed as a Front Office status of OCC multiplied by 100"""
+  raexpRepManagerDetailsYieldOccRooms: FloatInput
+  """Amount of Brochure Rate on each room"""
+  raexpRepManagerDetailsRackRateAll: FloatInput
+  """Number of Rooms that do not have a block code attached to the reservation."""
+  raexpRepManagerDetailsFitRoomsToday: FloatInput
+  """Number of Rooms that have a Group profile attached to the reservation."""
+  raexpRepManagerDetailsGroupRoomsToday: FloatInput
+  """Number of Rooms with a Departure Date equal to today a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsFitMemDepRooms: FloatInput
+  """Number of Rooms with a Departure Date equal to today and a membership number of the default membership type attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsMemDepRoomsToday: FloatInput
+  """Total amount of postings today where the Transaction Code is marked as Revenue  and a Transaction Code Type is Lodging for reservations that do not have a Block Code attached"""
+  raexpRepManagerDetailsFitRoomRevenue: FloatInput
+  """Amount of all MAX_OCCUPANCY columns from all rooms."""
+  raexpRepManagerDetailsInhouseMaxOccupancy: FloatInput
+  """Number of Persons Arrival extended to next day due to No Show."""
+  raexpRepManagerDetailsExtNoshowPrs: FloatInput
+  """Number of Rooms Arrival extended to next day due to No Show."""
+  raexpRepManagerDetailsExtNoshowRoom: FloatInput
+  """Number of Reservations Arrival extended to next day due to No Show."""
+  raexpRepManagerDetailsExtNoshowRes: FloatInput
+  """Number of persons in rate bucket 1."""
+  raexpRepManagerDetailsChildren1: FloatInput
+  """Number of persons in rate bucket 2."""
+  raexpRepManagerDetailsChildren2: FloatInput
+  """Number of persons in rate bucket 3."""
+  raexpRepManagerDetailsChildren3: FloatInput
+  """Number of persons in rate bucket 4."""
+  raexpRepManagerDetailsChildren4: FloatInput
+  """Number of persons in rate bucket 5."""
+  raexpRepManagerDetailsChildren5: FloatInput
+  """Total number of rooms reserved starting tomorrow for 31 days."""
+  raexpRepManagerDetailsOccNext31Days: FloatInput
+  """Total number of rooms reserved starting tomorrow for 365 days."""
+  raexpRepManagerDetailsOccNext365Days: FloatInput
+  """Total number of rooms reserved starting tomorrow for the remainder of the current calendar month."""
+  raexpRepManagerDetailsOccRestOfMonth: FloatInput
+  """Total number of rooms reserved starting tomorrow for the remainder of the current calendar year."""
+  raexpRepManagerDetailsOccRestOfYear: FloatInput
+  """Total amount of postings today where the transaction code is marked as room revenue for reservations that have a company profile attached to the reservation."""
+  raexpRepManagerDetailsCompanyRoomRevenue: FloatInput
+  """Total tax amount of postings today where the transaction code is marked as room revenue for reservations that have a company profile attached to the reservation."""
+  raexpRepManagerDetailsCompanyRoomTax: FloatInput
+  """Total amount of postings today where the transaction code is marked as revenue for reservations that have a company profile attached to the reservation."""
+  raexpRepManagerDetailsCompanyTotalRevenue: FloatInput
+  """Total tax amount of postings today where the transaction code is marked as revenue for reservations that have a company profile attached to the reservation."""
+  raexpRepManagerDetailsCompanyTotalTax: FloatInput
+  """Total amount of postings today where the transaction code is marked as room revenue for reservations that have a travel agent profile attached to the reservation."""
+  raexpRepManagerDetailsAgentRoomRevenue: FloatInput
+  """Total tax amount of postings today where the transaction code is marked as room revenue for reservations that have a travel agent profile attached to the reservation."""
+  raexpRepManagerDetailsAgentRoomTax: FloatInput
+  """Total amount of postings today where the transaction code is marked as revenue for reservations that have a travel agent profile attached to the reservation."""
+  raexpRepManagerDetailsAgentTotalRevenue: FloatInput
+  """Total tax amount of postings today where the transaction code is marked as revenue for reservations that have a travel agent profile attached to the reservation."""
+  raexpRepManagerDetailsAgentTotalTax: FloatInput
+  """Number of rooms occupied by a repeating guest"""
+  raexpRepManagerDetailsRepeatRooms: FloatInput
+  """Number of persons in-house that are repeating guests"""
+  raexpRepManagerDetailsRepeatPersons: FloatInput
+  """Total amount of postings today where the transaction code is marked as room revenue for reservations made by a repeating guest."""
+  raexpRepManagerDetailsRepeatRoomRevenue: FloatInput
+  """Total tax amount of postings today where the transaction code is marked as room revenue for reservations made by a repeating guest."""
+  raexpRepManagerDetailsRepeatRoomTax: FloatInput
+  """Total amount of postings today where the transaction code is marked as revenue for reservations made by a repeating guest."""
+  raexpRepManagerDetailsRepeatTotalRevenue: FloatInput
+  """Total tax amount of postings today where the transaction code is marked as revenue for reservations made by a repeating guest."""
+  raexpRepManagerDetailsRepeatTotalTax: FloatInput
+  """Number of noshow reservations with an arrival date of today."""
+  raexpRepManagerDetailsNoshowReservations: FloatInput
+  """Number of day-use reservations with an arrival date of today."""
+  raexpRepManagerDetailsDayUseReservations: FloatInput
+  """Number of reservations with an arrival date of today."""
+  raexpRepManagerDetailsArrivalReservations: FloatInput
+  """Number of rooms that were cancelled today for any date."""
+  raexpRepManagerDetailsRoomsCancelledToday: FloatInput
+  """Owners who are in rooms that are not part of the Rental Program."""
+  raexpRepManagerDetailsOwnerRooms: FloatInput
+  """Lodging Revenue generated by owners who are not in the Rental Program. (Revenue defined as lodging)"""
+  raexpRepManagerDetailsOwnerRoomRevenue: FloatInput
+  """Other Revenue generated by an owner who is not in the Rental Program where the transaction codes are defined as 'other'."""
+  raexpRepManagerDetailsOwnerOtherRevenue: FloatInput
+  """Food and Beverage Revenue generated by an owner who is not in the Rental Program where the transaction code is marked as 'Revenue' and the Transaction Type is 'Food and Beverage'."""
+  raexpRepManagerDetailsOwnerFoodBevRevenue: FloatInput
+  """Authorized Users who are in rooms that are not part of the Rental Program."""
+  raexpRepManagerDetailsFfRooms: FloatInput
+  """Lodging Revenue generated by Authorized Users who are in rooms that are not part of the Rental Program. (Revenue defined as lodging)"""
+  raexpRepManagerDetailsFfRoomRevenue: FloatInput
+  """Revenue generated by Authorized Users who are in rooms that are not part of the Rental Program where the transaction Codes are defined as 'other'."""
+  raexpRepManagerDetailsFfOtherRevenue: FloatInput
+  """Food and Beverage Revenue generated by Authorized Users who are in rooms that are not part of the Rental Program where the Transaction Code is marked as 'Revenue' and the Transaction Type is 'Food and Beverage'."""
+  raexpRepManagerDetailsFfFoodBevRevenue: FloatInput
+  """Central Currency Code used for currency conversion."""
+  raexpRepManagerDetailsCentralCurrencyCode: StringInput
+  """Exchange Rate between Central Currency and Property Currency Code."""
+  raexpRepManagerDetailsCentralExchangeRate: FloatInput
+  """Total beds of all rooms in the property"""
+  raexpRepManagerDetailsPhysicalBeds: FloatInput
+  """Total beds in occupied rooms"""
+  raexpRepManagerDetailsOccBeds: FloatInput
+  """Total beds in rooms that have a rate code marked as comp"""
+  raexpRepManagerDetailsCompBeds: FloatInput
+  """Total beds in rooms that have a rate code marked as house use"""
+  raexpRepManagerDetailsHouseUseBeds: FloatInput
+  """Total beds in rooms marked as out of order for today"""
+  raexpRepManagerDetailsOooBeds: FloatInput
+  """Total beds in rooms marked as out of service for today"""
+  raexpRepManagerDetailsOsBeds: FloatInput
+  """Total adults of reservations with a rate code marked as complimentary"""
+  raexpRepManagerDetailsCompAdults: FloatInput
+  """Total children of reservations with a rate code marked as complimentary"""
+  raexpRepManagerDetailsCompChildren: FloatInput
+  """Total adults of reservations with a rate code marked as house use"""
+  raexpRepManagerDetailsHouseUseAdults: FloatInput
+  """Total children of reservations with a rate code marked as house use"""
+  raexpRepManagerDetailsHouseUseChildren: FloatInput
+  """Number of rooms with a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsFitMemRooms: FloatInput
+  """Total amount of all postings today where the transaction code is marked as Revenue and the transaction type is Lodging a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsFitMemRoomRevenue: FloatInput
+  """Total tax amount of all postings today where the transaction code is marked as Revenue and the transaction type is Lodging a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsFitMemRoomRevenueTax: FloatInput
+  """Total amount of all postings today where the transaction code is marked as Revenue a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsFitMemTotalRevenue: FloatInput
+  """Total tax amount of all postings today where the transaction code is marked as Revenue a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsFitMemTotalRevenueTax: FloatInput
+  """Number of nights for all reservations that are considered for Rooms Occupied a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered. Used for Calculation of Average Length of Stay."""
+  raexpRepManagerDetailsFitMemLosNights: FloatInput
+  """Counts all reservations that are considered for Rooms Occupied a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered. Used for Calculation of Average Length of Stay."""
+  raexpRepManagerDetailsFitMemLosResv: FloatInput
+  """Number of rooms with a membership number of the default membership type attached to the reserveration with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsBlkMemRooms: FloatInput
+  """Total amount of all postings today where the transaction code is marked as Revenue and the transaction type is Lodging a membership number of the default membership type attached to the reserveration with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsBlkMemRoomRevenue: FloatInput
+  """Total tax amount of all postings today where the transaction code is marked as Revenue and the transaction type is Lodging a membership number of the default membership type attached to the reserveration with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsBlkMemRoomRevenueTax: FloatInput
+  """Total amount of all postings today where the transaction code is marked as Revenue a membership number of the default membership type attached to the reserveration with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsBlkMemTotalRevenue: FloatInput
+  """Total tax amount of all postings today where the transaction code is marked as Revenue a membership number of the default membership type attached to the reserveration with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  raexpRepManagerDetailsBlkMemTotalRevenueTax: FloatInput
+  """Number of Nights for all reservations that are considered for Rooms Occupied a membership number of the default membership type attached to the reserveration with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered. Used for Calculation of Average Length of Stay."""
+  raexpRepManagerDetailsBlkMemLosNights: FloatInput
+  """Counts all reservations that are considered for Rooms Occupied a membership number of the default membership type attached to the reserveration with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered. Used for Calculation of Average Length of Stay."""
+  raexpRepManagerDetailsBlkMemLosResv: FloatInput
+  """Distributed Food Revenue"""
+  raexpRepManagerDetailsAdvFoodRevenue: FloatInput
+  """Distributed Non Revenue"""
+  raexpRepManagerDetailsAdvNonRevenue: FloatInput
+  """Distributed Other Revenue"""
+  raexpRepManagerDetailsAdvOtherRevenue: FloatInput
+  """Distributed Room Revenue"""
+  raexpRepManagerDetailsAdvRoomRevenue: FloatInput
+  """Distributed Total food tax."""
+  raexpRepManagerDetailsAdvTotalFoodTax: FloatInput
+  """Distributed Total non-revenue tax."""
+  raexpRepManagerDetailsAdvTotalNonRevenueTax: FloatInput
+  """Distributed Total other tax."""
+  raexpRepManagerDetailsAdvTotalOtherTax: FloatInput
+  """Distributed Total Revenue"""
+  raexpRepManagerDetailsAdvTotalRevenue: FloatInput
+  """Distributed Total Tax amount earned through Room Charges for the current record's key value."""
+  raexpRepManagerDetailsAdvTotalRoomTax: FloatInput
+  """Distributed Total Tax amount for the current record's key value."""
+  raexpRepManagerDetailsAdvTotalTax: FloatInput
+  """Food and Beverage Revenue generated by Authorized Users who are in rooms that are part of the Rental Program where the Transaction Code is marked as 'Revenue' and the Transaction Type is 'Food and Beverage'."""
+  raexpRepManagerDetailsFfRentFoodBevRev: FloatInput
+  """Revenue generated by Authorized Users who are in rooms that are part of the Rental Program where the transaction Codes are defined as 'other'."""
+  raexpRepManagerDetailsFfRentOtherRev: FloatInput
+  """Authorized Users who are in rooms that are part of the Rental Program."""
+  raexpRepManagerDetailsFfRentRooms: FloatInput
+  """Lodging Revenue generated by Authorized Users who are in rooms that are part of the Rental Program. (Revenue defined as lodging)"""
+  raexpRepManagerDetailsFfRentRoomRev: FloatInput
+  """Food and Beverage Revenue generated by an owner who is in the Rental Program where the transaction code is marked as 'Revenue' and the Transaction Type is 'Food and Beverage'."""
+  raexpRepManagerDetailsOwnerRentFoodBevRev: FloatInput
+  """Other Revenue generated by an owner who is in the Rental Program where the transaction codes are defined as 'other'."""
+  raexpRepManagerDetailsOwnerRentOtherRev: FloatInput
+  """Owners who are in rooms that are part of the Rental Program."""
+  raexpRepManagerDetailsOwnerRentRooms: FloatInput
+  """Rooms that are part of the Rental Program that are out of order."""
+  raexpRepManagerDetailsOwnerRentRoomsOoo: FloatInput
+  """Lodging Revenue generated by owners who are in the Rental Program. (Revenue defined as lodging)"""
+  raexpRepManagerDetailsOwnerRentRoomRev: FloatInput
+  """Rooms that are not part of the Rental Program that are out of order."""
+  raexpRepManagerDetailsOwnerRoomsOoo: FloatInput
+  """Flagged Total Room Revenue."""
+  raexpRepManagerDetailsFlgdRoomRevenue: FloatInput
+  """Flagged Total Food Revenue."""
+  raexpRepManagerDetailsFlgdFoodRevenue: FloatInput
+  """Flagged Total Non Revenue"""
+  raexpRepManagerDetailsFlgdNonRevenue: FloatInput
+  """Flagged Total Other Revenue."""
+  raexpRepManagerDetailsFlgdOtherRevenue: FloatInput
+  """Flagged Total Room Tax."""
+  raexpRepManagerDetailsFlgdTotalRoomTax: FloatInput
+  """Flagged Total Food Tax."""
+  raexpRepManagerDetailsFlgdTotalFoodTax: FloatInput
+  """Flagged Total Non Revenue Tax."""
+  raexpRepManagerDetailsFlgdTotalNonRevenueTax: FloatInput
+  """Flagged Total Other Tax."""
+  raexpRepManagerDetailsFlgdTotalOtherTax: FloatInput
+  """Flagged Total Revenue."""
+  raexpRepManagerDetailsFlgdTotalRevenue: FloatInput
+  """Flagged Total Tax."""
+  raexpRepManagerDetailsFlgdTotalTax: FloatInput
+  """Flagged Total Payments."""
+  raexpRepManagerDetailsFlgdPayment: FloatInput
+  """Total number of day-use rooms reserved starting tomorrow for the remainder of the current calendar year."""
+  raexpRepManagerDetailsDayuseRestOfYear: FloatInput
+  """Total number of day-use rooms reserved starting tomorrow for the remainder of the current calendar month."""
+  raexpRepManagerDetailsDayuseRestOfMonth: FloatInput
+  """Total number of day-use rooms reserved starting tomorrow for 365 days."""
+  raexpRepManagerDetailsDayuseNext365Days: FloatInput
+  """Total number of day-use rooms reserved starting tomorrow for 31 days."""
+  raexpRepManagerDetailsDayuseNext31Days: FloatInput
+  """Total number of day-use rooms reserved starting tomorrow for 1 calendar year."""
+  raexpRepManagerDetailsDayuseYear: FloatInput
+  """Total number of day-use rooms reserved starting tomorrow for 1 calendar month"""
+  raexpRepManagerDetailsDayuseMonth: FloatInput
+  """Total number of day-use rooms reserved starting tomorrow for 7 days."""
+  raexpRepManagerDetailsDayuseWeek: FloatInput
+  """Number of Rooms in Hotel that are linked to an active OVOS contract."""
+  raexpRepManagerDetailsOwnerRoomsInHotel: FloatInput
+  """Number of CRS Reservations Arrival extended to next day due to No Show counting share reservations as one."""
+  raexpRepManagerDetailsExtNoshowCrsRes: FloatInput
+  """Total number of day-use rooms reserved for tomorrow."""
+  raexpRepManagerDetailsDayuseTomorrow: FloatInput
+  """Total number of rooms reserved having a rate code marked as comp starting tomorrow for the remainder of the current calendar year."""
+  raexpRepManagerDetailsCompRestOfYear: FloatInput
+  """Total number of rooms reserved having a rate code marked as comp starting tomorrow for the remainder of the current calendar month."""
+  raexpRepManagerDetailsCompRestOfMonth: FloatInput
+  """Total number of rooms reserved having a rate code marked as comp starting tomorrow for 365 days."""
+  raexpRepManagerDetailsCompNext365Days: FloatInput
+  """Total number of rooms reserved having a rate code marked as comp starting tomorrow for 31 days."""
+  raexpRepManagerDetailsCompNext31Days: FloatInput
+  """Total number of rooms reserved having a rate code marked as comp starting tomorrow for 7 days."""
+  raexpRepManagerDetailsCompWeek: FloatInput
+  """Total number of rooms reserved having a rate code marked as comp for tomorrow."""
+  raexpRepManagerDetailsCompTomorrow: FloatInput
+  """Total number of rooms reserved having a rate code marked as house-use starting tomorrow for the remainder of the current calendar year."""
+  raexpRepManagerDetailsHouseUseRestOfYear: FloatInput
+  """Total number of rooms reserved having a rate code marked as house-use starting tomorrow for the remainder of the current calendar month."""
+  raexpRepManagerDetailsHouseUseRestOfMonth: FloatInput
+  """Total number of rooms reserved having a rate code marked as house-use starting tomorrow for 365 days."""
+  raexpRepManagerDetailsHouseUseNext365Days: FloatInput
+  """Total number of rooms reserved having a rate code marked as house-use starting tomorrow for 31 days."""
+  raexpRepManagerDetailsHouseUseNext31Days: FloatInput
+  """Total number of rooms reserved having a rate code marked as house-use starting tomorrow for 7 days."""
+  raexpRepManagerDetailsHouseUseWeek: FloatInput
+  """Total number of rooms reserved having a rate code marked as house-use for tomorrow."""
+  raexpRepManagerDetailsHouseUseTomorrow: FloatInput
+  """Total number of rooms marked as Out of Order starting tomorrow for the remainder of the current calendar year."""
+  raexpRepManagerDetailsOooRoomsRestOfYear: FloatInput
+  """Total number of rooms marked as Out of Order starting tomorrow for the remainder of the current calendar month."""
+  raexpRepManagerDetailsOooRoomsRestOfMonth: FloatInput
+  """Total number of rooms marked as Out of Order starting tomorrow for 365 days."""
+  raexpRepManagerDetailsOooRoomsNext365Days: FloatInput
+  """Total number of rooms marked as Out of Order starting tomorrow for 31 days."""
+  raexpRepManagerDetailsOooRoomsNext31Days: FloatInput
+  """Total number of rooms marked as Out of Order starting tomorrow for 7 days."""
+  raexpRepManagerDetailsOooRoomsWeek: FloatInput
+  """Total number of rooms marked as Out of Order for tomorrow."""
+  raexpRepManagerDetailsOooRoomsTomorrow: FloatInput
+  """Total number of rooms marked as Out of Service starting tomorrow for the remainder of the current calendar year."""
+  raexpRepManagerDetailsOsRoomsRestOfYear: FloatInput
+  """Total number of rooms marked as Out of Service starting tomorrow for the remainder of the current calendar month."""
+  raexpRepManagerDetailsOsRoomsRestOfMonth: FloatInput
+  """Total number of rooms marked as Out of Service starting tomorrow for 365 days."""
+  raexpRepManagerDetailsOsRoomsNext365Days: FloatInput
+  """Total number of rooms marked as Out of Service starting tomorrow for 31 days."""
+  raexpRepManagerDetailsOsRoomsNext31Days: FloatInput
+  """Total number of rooms marked as Out of Service starting tomorrow for 7 days."""
+  raexpRepManagerDetailsOsRoomsWeek: FloatInput
+  """Total number of rooms marked as Out of Service for tomorrow."""
+  raexpRepManagerDetailsOsRoomsTomorrow: FloatInput
+  """Total number of adults of day-use reservations."""
+  raexpRepManagerDetailsDayuseAdults: FloatInput
+  """Total number of children of day-use reservations."""
+  raexpRepManagerDetailsDayuseChildren: FloatInput
+  """Extended stay occupied rooms."""
+  raexpRepManagerDetailsEsOccRooms: FloatInput
+  """Extended stay complimentary rooms."""
+  raexpRepManagerDetailsEsCompRooms: FloatInput
+  """Extended stay house-use rooms."""
+  raexpRepManagerDetailsEsHouseUseRooms: FloatInput
+  """Extended stay total revenue."""
+  raexpRepManagerDetailsEsTotalRevenue: FloatInput
+  """Extended stay room revenue."""
+  raexpRepManagerDetailsEsRoomRevenue: FloatInput
+  """Extended stay food and beverage revenue."""
+  raexpRepManagerDetailsEsFoodRevenue: FloatInput
+  """Extended stay other revenue."""
+  raexpRepManagerDetailsEsOtherRevenue: FloatInput
+  """Extended stay non-revenue."""
+  raexpRepManagerDetailsEsNonRevenue: FloatInput
+  """Extended stay total taxes."""
+  raexpRepManagerDetailsEsTotalTax: FloatInput
+  """Extended stay room taxes."""
+  raexpRepManagerDetailsEsRoomTax: FloatInput
+  """Extended stay food and beverage taxes."""
+  raexpRepManagerDetailsEsFoodTax: FloatInput
+  """Extended stay other taxes."""
+  raexpRepManagerDetailsEsOtherTax: FloatInput
+  """Extended stay non-revenue taxes."""
+  raexpRepManagerDetailsEsNonRevenueTax: FloatInput
+  """Extended stay distributed total revenue."""
+  raexpRepManagerDetailsEsAdvTotalRevenue: FloatInput
+  """Extended stay distributed room revenue."""
+  raexpRepManagerDetailsEsAdvRoomRevenue: FloatInput
+  """Extended stay distributed food and beverage revenue."""
+  raexpRepManagerDetailsEsAdvFoodRevenue: FloatInput
+  """Extended stay distributed other revenue."""
+  raexpRepManagerDetailsEsAdvOtherRevenue: FloatInput
+  """Extended stay distributed non-revenue."""
+  raexpRepManagerDetailsEsAdvNonRevenue: FloatInput
+  """Extended stay distributed total taxes."""
+  raexpRepManagerDetailsEsAdvTotalTax: FloatInput
+  """Extended stay distributed room taxes."""
+  raexpRepManagerDetailsEsAdvRoomTax: FloatInput
+  """Extended stay distributed food and beverage taxes."""
+  raexpRepManagerDetailsEsAdvFoodTax: FloatInput
+  """Extended stay distributed other taxes."""
+  raexpRepManagerDetailsEsAdvOtherTax: FloatInput
+  """Extended stay distributed non-revenue taxes."""
+  raexpRepManagerDetailsEsAdvNonRevenueTax: FloatInput
+  """Jrn Flag"""
+  raexpRepManagerDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpRepManagerDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpRepManagerDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpRepManagerDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpRepManagerDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpRepManagerDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpRepManagerDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpRepManagerDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpRepManagerDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpRepManagerDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpRepManagerDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpRepManagerDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpRepManagerDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpRepManagerDetailsDeletedFlag: StringInput
+  """C Adr Room Wo Comp House"""
+  raexpRepManagerDetailsCAdrRoomWoCompHouse: FloatInput
+  """C Adv Food Revenue"""
+  raexpRepManagerDetailsCAdvFoodRevenue: FloatInput
+  """C Adv Non Revenue"""
+  raexpRepManagerDetailsCAdvNonRevenue: FloatInput
+  """C Adv Other Revenue"""
+  raexpRepManagerDetailsCAdvOtherRevenue: FloatInput
+  """C Adv Room Revenue"""
+  raexpRepManagerDetailsCAdvRoomRevenue: FloatInput
+  """C Adv Total Food Tax"""
+  raexpRepManagerDetailsCAdvTotalFoodTax: FloatInput
+  """C Adv Total Non Revenue Tax"""
+  raexpRepManagerDetailsCAdvTotalNonRevenueTax: FloatInput
+  """C Adv Total Other Tax"""
+  raexpRepManagerDetailsCAdvTotalOtherTax: FloatInput
+  """C Adv Total Revenue"""
+  raexpRepManagerDetailsCAdvTotalRevenue: FloatInput
+  """C Adv Total Room Tax"""
+  raexpRepManagerDetailsCAdvTotalRoomTax: FloatInput
+  """C Adv Total Tax"""
+  raexpRepManagerDetailsCAdvTotalTax: FloatInput
+  """C Agent Room Revenue"""
+  raexpRepManagerDetailsCAgentRoomRevenue: FloatInput
+  """C Agent Room Tax"""
+  raexpRepManagerDetailsCAgentRoomTax: FloatInput
+  """C Agent Total Revenue"""
+  raexpRepManagerDetailsCAgentTotalRevenue: FloatInput
+  """C Agent Total Tax"""
+  raexpRepManagerDetailsCAgentTotalTax: FloatInput
+  """C Average Daily Revenue"""
+  raexpRepManagerDetailsCAverageDailyRevenue: FloatInput
+  """C Blk Mem Room Revenue"""
+  raexpRepManagerDetailsCBlkMemRoomRevenue: FloatInput
+  """C Blk Mem Room Revenue Tax"""
+  raexpRepManagerDetailsCBlkMemRoomRevenueTax: FloatInput
+  """C Blk Mem Total Revenue"""
+  raexpRepManagerDetailsCBlkMemTotalRevenue: FloatInput
+  """C Blk Mem Total Revenue Tax"""
+  raexpRepManagerDetailsCBlkMemTotalRevenueTax: FloatInput
+  """C Company Room Revenue"""
+  raexpRepManagerDetailsCCompanyRoomRevenue: FloatInput
+  """C Company Room Tax"""
+  raexpRepManagerDetailsCCompanyRoomTax: FloatInput
+  """C Company Total Revenue"""
+  raexpRepManagerDetailsCCompanyTotalRevenue: FloatInput
+  """C Company Total Tax"""
+  raexpRepManagerDetailsCCompanyTotalTax: FloatInput
+  """C Es Adv Food Revenue"""
+  raexpRepManagerDetailsCEsAdvFoodRevenue: FloatInput
+  """C Es Adv Food Tax"""
+  raexpRepManagerDetailsCEsAdvFoodTax: FloatInput
+  """C Es Adv Non Revenue"""
+  raexpRepManagerDetailsCEsAdvNonRevenue: FloatInput
+  """C Es Adv Non Revenue Tax"""
+  raexpRepManagerDetailsCEsAdvNonRevenueTax: FloatInput
+  """C Es Adv Other Revenue"""
+  raexpRepManagerDetailsCEsAdvOtherRevenue: FloatInput
+  """C Es Adv Other Tax"""
+  raexpRepManagerDetailsCEsAdvOtherTax: FloatInput
+  """C Es Adv Room Revenue"""
+  raexpRepManagerDetailsCEsAdvRoomRevenue: FloatInput
+  """C Es Adv Room Tax"""
+  raexpRepManagerDetailsCEsAdvRoomTax: FloatInput
+  """C Es Adv Total Revenue"""
+  raexpRepManagerDetailsCEsAdvTotalRevenue: FloatInput
+  """C Es Adv Total Tax"""
+  raexpRepManagerDetailsCEsAdvTotalTax: FloatInput
+  """C Es Food Revenue"""
+  raexpRepManagerDetailsCEsFoodRevenue: FloatInput
+  """C Es Food Tax"""
+  raexpRepManagerDetailsCEsFoodTax: FloatInput
+  """C Es Non Revenue"""
+  raexpRepManagerDetailsCEsNonRevenue: FloatInput
+  """C Es Non Revenue Tax"""
+  raexpRepManagerDetailsCEsNonRevenueTax: FloatInput
+  """C Es Other Revenue"""
+  raexpRepManagerDetailsCEsOtherRevenue: FloatInput
+  """C Es Other Tax"""
+  raexpRepManagerDetailsCEsOtherTax: FloatInput
+  """C Es Room Revenue"""
+  raexpRepManagerDetailsCEsRoomRevenue: FloatInput
+  """C Es Room Tax"""
+  raexpRepManagerDetailsCEsRoomTax: FloatInput
+  """C Es Total Revenue"""
+  raexpRepManagerDetailsCEsTotalRevenue: FloatInput
+  """C Es Total Tax"""
+  raexpRepManagerDetailsCEsTotalTax: FloatInput
+  """C Ff Food Bev Revenue"""
+  raexpRepManagerDetailsCFfFoodBevRevenue: FloatInput
+  """C Ff Other Revenue"""
+  raexpRepManagerDetailsCFfOtherRevenue: FloatInput
+  """C Ff Rent Food Bev Rev"""
+  raexpRepManagerDetailsCFfRentFoodBevRev: FloatInput
+  """C Ff Rent Other Rev"""
+  raexpRepManagerDetailsCFfRentOtherRev: FloatInput
+  """C Ff Rent Room Rev"""
+  raexpRepManagerDetailsCFfRentRoomRev: FloatInput
+  """C Ff Room Revenue"""
+  raexpRepManagerDetailsCFfRoomRevenue: FloatInput
+  """C Fit Mem Room Revenue"""
+  raexpRepManagerDetailsCFitMemRoomRevenue: FloatInput
+  """C Fit Mem Room Revenue Tax"""
+  raexpRepManagerDetailsCFitMemRoomRevenueTax: FloatInput
+  """C Fit Mem Total Revenue"""
+  raexpRepManagerDetailsCFitMemTotalRevenue: FloatInput
+  """C Fit Mem Total Revenue Tax"""
+  raexpRepManagerDetailsCFitMemTotalRevenueTax: FloatInput
+  """C Fit Revenue Today"""
+  raexpRepManagerDetailsCFitRevenueToday: FloatInput
+  """C Fit Room Revenue"""
+  raexpRepManagerDetailsCFitRoomRevenue: FloatInput
+  """C Flgd Food Revenue"""
+  raexpRepManagerDetailsCFlgdFoodRevenue: FloatInput
+  """C Flgd Non Revenue"""
+  raexpRepManagerDetailsCFlgdNonRevenue: FloatInput
+  """C Flgd Other Revenue"""
+  raexpRepManagerDetailsCFlgdOtherRevenue: FloatInput
+  """C Flgd Payment"""
+  raexpRepManagerDetailsCFlgdPayment: FloatInput
+  """C Flgd Room Revenue"""
+  raexpRepManagerDetailsCFlgdRoomRevenue: FloatInput
+  """C Flgd Total Food Tax"""
+  raexpRepManagerDetailsCFlgdTotalFoodTax: FloatInput
+  """C Flgd Total Non Revenue Tax"""
+  raexpRepManagerDetailsCFlgdTotalNonRevenueTax: FloatInput
+  """C Flgd Total Other Tax"""
+  raexpRepManagerDetailsCFlgdTotalOtherTax: FloatInput
+  """C Flgd Total Revenue"""
+  raexpRepManagerDetailsCFlgdTotalRevenue: FloatInput
+  """C Flgd Total Room Tax"""
+  raexpRepManagerDetailsCFlgdTotalRoomTax: FloatInput
+  """C Flgd Total Tax"""
+  raexpRepManagerDetailsCFlgdTotalTax: FloatInput
+  """C Food Bev Revenue"""
+  raexpRepManagerDetailsCFoodBevRevenue: FloatInput
+  """C Food Bev Tax"""
+  raexpRepManagerDetailsCFoodBevTax: FloatInput
+  """C Group Revenue"""
+  raexpRepManagerDetailsCGroupRevenue: FloatInput
+  """C Group Room Rev"""
+  raexpRepManagerDetailsCGroupRoomRev: FloatInput
+  """C Group Room Tax"""
+  raexpRepManagerDetailsCGroupRoomTax: FloatInput
+  """C Group Tax"""
+  raexpRepManagerDetailsCGroupTax: FloatInput
+  """C Member Total Tax"""
+  raexpRepManagerDetailsCMemberTotalTax: FloatInput
+  """C Mem Revenue Today"""
+  raexpRepManagerDetailsCMemRevenueToday: FloatInput
+  """C Other Revenue"""
+  raexpRepManagerDetailsCOtherRevenue: FloatInput
+  """C Other Tax"""
+  raexpRepManagerDetailsCOtherTax: FloatInput
+  """C Owner Food Bev Revenue"""
+  raexpRepManagerDetailsCOwnerFoodBevRevenue: FloatInput
+  """C Owner Other Revenue"""
+  raexpRepManagerDetailsCOwnerOtherRevenue: FloatInput
+  """C Owner Rent Food Bev Rev"""
+  raexpRepManagerDetailsCOwnerRentFoodBevRev: FloatInput
+  """C Owner Rent Other Rev"""
+  raexpRepManagerDetailsCOwnerRentOtherRev: FloatInput
+  """C Owner Rent Room Rev"""
+  raexpRepManagerDetailsCOwnerRentRoomRev: FloatInput
+  """C Owner Room Revenue"""
+  raexpRepManagerDetailsCOwnerRoomRevenue: FloatInput
+  """C Payment"""
+  raexpRepManagerDetailsCPayment: FloatInput
+  """C Rack Rate All"""
+  raexpRepManagerDetailsCRackRateAll: FloatInput
+  """C Rack Rate Occ"""
+  raexpRepManagerDetailsCRackRateOcc: FloatInput
+  """C Yield All Rooms"""
+  raexpRepManagerDetailsCYieldAllRooms: FloatInput
+  """C Yield Occ Rooms"""
+  raexpRepManagerDetailsCYieldOccRooms: FloatInput
+  """C Repeat Room Revenue"""
+  raexpRepManagerDetailsCRepeatRoomRevenue: FloatInput
+  """C Repeat Room Tax"""
+  raexpRepManagerDetailsCRepeatRoomTax: FloatInput
+  """C Repeat Total Revenue"""
+  raexpRepManagerDetailsCRepeatTotalRevenue: FloatInput
+  """C Repeat Total Tax"""
+  raexpRepManagerDetailsCRepeatTotalTax: FloatInput
+  """C Room Revenue"""
+  raexpRepManagerDetailsCRoomRevenue: FloatInput
+  """C Room Tax"""
+  raexpRepManagerDetailsCRoomTax: FloatInput
+  """C Total Revenue"""
+  raexpRepManagerDetailsCTotalRevenue: FloatInput
+  """C Total Tax"""
+  raexpRepManagerDetailsCTotalTax: FloatInput
+  """C Xchange Date"""
+  raexpRepManagerDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpRepManagerDetailsCXchangeRate: FloatInput
+  """Chain Code"""
+  raexpRepManagerDetailsChainCode: StringInput                          @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Rep Manager"""
+  tableRepManager(input: TableRepManagerQueryArgumentsType! async: Boolean): [TableRepManagerType]
+}
+type TableRepManagerType {
+  """Table-Rep Manager"""
+  repManagerDetails: TableRepManagerRepManagerDetailsType
+  tableRepManagerRecordCount: Int
+  asyncJobId: String
+}
+type TableRepManagerRepManagerDetailsType {
+  """System date"""
+  businessDate: Date
+  """Room Class"""
+  roomClass: String
+  """The property that the record belongs to"""
+  resort: String
+  """Number of rooms In-House with a Front Office status of OCC"""
+  occRoom: Float
+  """Number of rooms that have a rate code marked as comp"""
+  compRoom: Float
+  """Number of Rooms In-House that have a rate code marked as House Use"""
+  houseUseRoom: Float
+  """Number of reservations where the arrival date and departure date equal today"""
+  dayuseRoom: Float
+  """Total rooms in hotel minus rooms occupied"""
+  availRoom: Float
+  """Number of Rooms marked as Out of Order for today"""
+  oooRooms: Float
+  """Number of Rooms marked as Out of Service for today"""
+  osRooms: Float
+  """Average Daily Rate without Comp &. House"""
+  adrRoomWoCompHouse: Float
+  """Not used"""
+  averageDailyRevenue: Float
+  """Number of Adults and Children for Rooms In-House"""
+  guestInHouse: Float
+  """Rooms Occupied divided by Total Rooms in Hotel multiplied by 100"""
+  perOccupancy: Float
+  """Rooms Occupied minus Comp &.. House divided by Total Rooms in Hotel multiplied by 100"""
+  perOccWoCompHouse: Float
+  """Rooms Occupied minus Comp House and Out of Order divided by Total Rooms in Hotel multiplied by 100"""
+  perOccWoCompHouseOo: Float
+  """Number of Rooms with an arrival date today"""
+  arrivalRoom: Float
+  """Number of adults and children arriving today"""
+  arrivalPrs: Float
+  """Number of rooms with a departure date equal to today"""
+  departureRoom: Float
+  """Number of persons with a departure date equal to today"""
+  departurePrs: Float
+  """Number of rooms  where an original departure date equal to today"""
+  extStayRoom: Float
+  """Number of persons where an original departure date equal to today"""
+  extStayPrs: Float
+  """Number of  checked out rooms with an original departure date greater than today"""
+  earlyDepRoom: Float
+  """Number of persons for checked out rooms with an original departure date greater than today"""
+  earlyDepPrs: Float
+  """Number of Rooms where the Walk-In button was used to make the reservation."""
+  walkinRoom: Float
+  """Number of Adults and Children where the Walk-In button was used to make the reservation."""
+  walkinPrs: Float
+  """Number of Rooms with a Reservation Status of No Show"""
+  noshowRoom: Float
+  """Number of Adults and Children with a Reservation Status of No Show"""
+  noshowPrs: Float
+  """Number of cancelled reservations with an arrival date today."""
+  cancelReservation: Float
+  """Number of cancelled rooms with an arrival date today."""
+  cancelRooms: Float
+  """Number of Reservations that were cancelled today with an arrival date equal to today."""
+  lateCancelReservation: Float
+  """Number of rooms that were cancelled today with an arrival date equal to today."""
+  lateCancelRooms: Float
+  """Number of Reservations that were created today for any date."""
+  reservation: Float
+  """Number of Turnaways recorded today for any date."""
+  turnaway: Float
+  """Number of Rooms with an Arrival Date equal to tomorrow"""
+  tomorrowArrivalRoom: Float
+  """Number of Adults and Children with an Arrival Date equal to tomorrow"""
+  tomorrowArrivalPrs: Float
+  """Number of Rooms with a Departure Date equal to tomorrow"""
+  tomorrowDepartureRoom: Float
+  """Number of Adults and Children with a Departure Date equal to tomorrow"""
+  tomorrowDeparturePrs: Float
+  """Total amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Type is  Food and Beverage ."""
+  foodBevRevenue: Float
+  """Total number of rooms reserved starting tomorrow for 7 days."""
+  occWeek: Float
+  """Total number of rooms reserved starting tomorrow for 1 calendar month."""
+  occMonth: Float
+  """Total number of rooms reserved starting tomorrow for 1 calendar year."""
+  occYear: Float
+  """Total amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Type is Lodging ."""
+  roomRevenue: Float
+  """Number of clean rooms"""
+  cleanRoom: Float
+  """Number of Rooms that have a Housekeeping Status of IP"""
+  inspectedRoom: Float
+  """Total amount of postings today that have a Transaction Code linked to a Group of Payment"""
+  payment: Float
+  """Total amount of postings today where the Transaction Code is marked as Revenue for reservations that have a Block Code attached"""
+  groupRevenue: Float
+  """Number of Rooms that have a block code attached to the reservation."""
+  groupRoom: Float
+  """Number of Adults and Children for Rooms In-House with a VIP code attached to the profile."""
+  vipGuest: Float
+  """Number of Blocks where todays date falls between the start date and end date"""
+  noOfGroup: Float
+  """Number of Adults and Children for Rooms In-House with a Block code attached to the reservation"""
+  groupPrs: Float
+  """Total amount of postings today where the Transaction Code is marked as Revenue  and a Transaction Code Type is Lodging for reservations that have a Block Code attached"""
+  groupRoomRev: Float
+  """Number of Adults in House"""
+  adultsInHouse: Float
+  """Number of children in-house"""
+  childrenInHouse: Float
+  """Total amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Code Type is  not Lodging Food and Beverage Tax or Non Hotel Supplies"""
+  otherRevenue: Float
+  """Total amount of Room Revenue Food and Beverage Revenue and Other Revenue"""
+  totalRevenue: Float
+  """Rooms in the Hotel"""
+  physicalRoom: Float
+  """Number of Rooms Occupied tomorrow divided by Total Rooms in Hotel multiplied by 100"""
+  occTommorrow: Float
+  """All rooms with total of 1 guest"""
+  singleOccRoom: Float
+  """All rooms with guests greater than 1"""
+  multiOccRoom: Float
+  """Total tax amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Type is Lodging"""
+  roomTax: Float
+  """Total tax amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Type is  Food and Beverage ."""
+  foodBevTax: Float
+  """Total tax amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Code Type is  not Lodging Food and Beverage Tax or Non Hotel Supplies"""
+  otherTax: Float
+  """Total tax amount of Room Revenue Food and Beverage Revenue and Other Revenue"""
+  totalTax: Float
+  """Total tax  amount of postings today where the Transaction Code is marked as Revenue for reservations that have a Block Code attached"""
+  groupTax: Float
+  """Total tax amount of postings today where the Transaction Code is marked as Revenue  and a Transaction Code Type is Lodging for reservations that have a Block Code attached"""
+  groupRoomTax: Float
+  """Number of Adults and Children for Rooms In-House with no Block code attached to the reservation"""
+  fitGuestsToday: Float
+  """Number of rooms in house that have a Travel Agent attached to the reservation."""
+  agentRoomsToday: Float
+  """Number of rooms that have a company profile attached to the reservation"""
+  companyRoomsToday: Float
+  """Number of Rooms that have a Source profile attached to the reservation."""
+  sourceRoomsToday: Float
+  """Number of rooms with an arrival date euqal to today with a reservation type of deduct"""
+  defArrivalsToday: Float
+  """Number of arrivals with a previous status of non-deduct prior to check-in."""
+  tntArrivalsToday: Float
+  """Number of rooms with a houskeeping status of DI"""
+  dirtyRoomsToday: Float
+  """Number of rooms with birthday field equal to today"""
+  birthdays: Float
+  """Number of rooms where each room has occupancy max greater than 1 and numbe of persons in-house is 1"""
+  dblsAsSglsToday: Float
+  """Number of Cancellations that were taken today for any date"""
+  cancellationsMadeToday: Float
+  """Total number of nights from all Reservations Made Today"""
+  roomNightsReservedToday: Float
+  """Total amount of postings today where the Transaction Code is marked as Revenue for reservations that do not have a Block Code attached"""
+  fitRevenueToday: Float
+  """Total tax amount of postings today where the Transaction Code is marked as Revenue  for reservations that have a membership number of the default membership type attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  memberTotalTax: Float
+  """Total amount of postings today where the Transaction Code is marked as Revenue  for reservations that have a membership number of the default membership type attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  memRevenueToday: Float
+  """Number of Rooms with a Departure Date equal to today and no block code attached to the reservation."""
+  fitDepToday: Float
+  """Number of persons with a departure date equal to today and no block code attached"""
+  fitDepPrsToday: Float
+  """Number of Adults and Children with a Departure Date equal to today and a membership number of the default membership type attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  memDepPrsToday: Float
+  """Number of Adults and Children with a Departure Date equal to today a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  fitMemDepPrs: Float
+  """Number of Adults and Children for Rooms In-House with a membership number of the default membership type attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  memInhousePrsToday: Float
+  """Not Used"""
+  bedsAvlToday: Float
+  """Not Used"""
+  cribsToday: Float
+  """Not Used"""
+  averageAgeToday: Float
+  """Not Used"""
+  rollawaysToday: Float
+  """Not Used"""
+  adultsFreeToday: Float
+  """Not Used"""
+  childrenFreeToday: Float
+  """Amount of Brochure Rate on each room with a Front Office status of OCC"""
+  rackRateOcc: Float
+  """Amount of Room Revenue divided by Brochure Rate on each room multiplied by 100"""
+  yieldAllRooms: Float
+  """Amount of Room Revenue divided by Brochure Rate on each room listed as a Front Office status of OCC multiplied by 100"""
+  yieldOccRooms: Float
+  """Amount of Brochure Rate on each room"""
+  rackRateAll: Float
+  """Number of Rooms that do not have a block code attached to the reservation."""
+  fitRoomsToday: Float
+  """Number of Rooms that have a Group profile attached to the reservation."""
+  groupRoomsToday: Float
+  """Number of Rooms with a Departure Date equal to today a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  fitMemDepRooms: Float
+  """Number of Rooms with a Departure Date equal to today and a membership number of the default membership type attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  memDepRoomsToday: Float
+  """Total amount of postings today where the Transaction Code is marked as Revenue  and a Transaction Code Type is Lodging for reservations that do not have a Block Code attached"""
+  fitRoomRevenue: Float
+  """Amount of all MAX_OCCUPANCY columns from all rooms."""
+  inhouseMaxOccupancy: Float
+  """Number of Persons Arrival extended to next day due to No Show."""
+  extNoshowPrs: Float
+  """Number of Rooms Arrival extended to next day due to No Show."""
+  extNoshowRoom: Float
+  """Number of Reservations Arrival extended to next day due to No Show."""
+  extNoshowRes: Float
+  """Number of persons in rate bucket 1."""
+  children1: Float
+  """Number of persons in rate bucket 2."""
+  children2: Float
+  """Number of persons in rate bucket 3."""
+  children3: Float
+  """Number of persons in rate bucket 4."""
+  children4: Float
+  """Number of persons in rate bucket 5."""
+  children5: Float
+  """Total number of rooms reserved starting tomorrow for 31 days."""
+  occNext31Days: Float
+  """Total number of rooms reserved starting tomorrow for 365 days."""
+  occNext365Days: Float
+  """Total number of rooms reserved starting tomorrow for the remainder of the current calendar month."""
+  occRestOfMonth: Float
+  """Total number of rooms reserved starting tomorrow for the remainder of the current calendar year."""
+  occRestOfYear: Float
+  """Total amount of postings today where the transaction code is marked as room revenue for reservations that have a company profile attached to the reservation."""
+  companyRoomRevenue: Float
+  """Total tax amount of postings today where the transaction code is marked as room revenue for reservations that have a company profile attached to the reservation."""
+  companyRoomTax: Float
+  """Total amount of postings today where the transaction code is marked as revenue for reservations that have a company profile attached to the reservation."""
+  companyTotalRevenue: Float
+  """Total tax amount of postings today where the transaction code is marked as revenue for reservations that have a company profile attached to the reservation."""
+  companyTotalTax: Float
+  """Total amount of postings today where the transaction code is marked as room revenue for reservations that have a travel agent profile attached to the reservation."""
+  agentRoomRevenue: Float
+  """Total tax amount of postings today where the transaction code is marked as room revenue for reservations that have a travel agent profile attached to the reservation."""
+  agentRoomTax: Float
+  """Total amount of postings today where the transaction code is marked as revenue for reservations that have a travel agent profile attached to the reservation."""
+  agentTotalRevenue: Float
+  """Total tax amount of postings today where the transaction code is marked as revenue for reservations that have a travel agent profile attached to the reservation."""
+  agentTotalTax: Float
+  """Number of rooms occupied by a repeating guest"""
+  repeatRooms: Float
+  """Number of persons in-house that are repeating guests"""
+  repeatPersons: Float
+  """Total amount of postings today where the transaction code is marked as room revenue for reservations made by a repeating guest."""
+  repeatRoomRevenue: Float
+  """Total tax amount of postings today where the transaction code is marked as room revenue for reservations made by a repeating guest."""
+  repeatRoomTax: Float
+  """Total amount of postings today where the transaction code is marked as revenue for reservations made by a repeating guest."""
+  repeatTotalRevenue: Float
+  """Total tax amount of postings today where the transaction code is marked as revenue for reservations made by a repeating guest."""
+  repeatTotalTax: Float
+  """Number of noshow reservations with an arrival date of today."""
+  noshowReservations: Float
+  """Number of day-use reservations with an arrival date of today."""
+  dayUseReservations: Float
+  """Number of reservations with an arrival date of today."""
+  arrivalReservations: Float
+  """Number of rooms that were cancelled today for any date."""
+  roomsCancelledToday: Float
+  """Owners who are in rooms that are not part of the Rental Program."""
+  ownerRooms: Float
+  """Lodging Revenue generated by owners who are not in the Rental Program. (Revenue defined as lodging)"""
+  ownerRoomRevenue: Float
+  """Other Revenue generated by an owner who is not in the Rental Program where the transaction codes are defined as 'other'."""
+  ownerOtherRevenue: Float
+  """Food and Beverage Revenue generated by an owner who is not in the Rental Program where the transaction code is marked as 'Revenue' and the Transaction Type is 'Food and Beverage'."""
+  ownerFoodBevRevenue: Float
+  """Authorized Users who are in rooms that are not part of the Rental Program."""
+  ffRooms: Float
+  """Lodging Revenue generated by Authorized Users who are in rooms that are not part of the Rental Program. (Revenue defined as lodging)"""
+  ffRoomRevenue: Float
+  """Revenue generated by Authorized Users who are in rooms that are not part of the Rental Program where the transaction Codes are defined as 'other'."""
+  ffOtherRevenue: Float
+  """Food and Beverage Revenue generated by Authorized Users who are in rooms that are not part of the Rental Program where the Transaction Code is marked as 'Revenue' and the Transaction Type is 'Food and Beverage'."""
+  ffFoodBevRevenue: Float
+  """Central Currency Code used for currency conversion."""
+  centralCurrencyCode: String
+  """Exchange Rate between Central Currency and Property Currency Code."""
+  centralExchangeRate: Float
+  """Total beds of all rooms in the property"""
+  physicalBeds: Float
+  """Total beds in occupied rooms"""
+  occBeds: Float
+  """Total beds in rooms that have a rate code marked as comp"""
+  compBeds: Float
+  """Total beds in rooms that have a rate code marked as house use"""
+  houseUseBeds: Float
+  """Total beds in rooms marked as out of order for today"""
+  oooBeds: Float
+  """Total beds in rooms marked as out of service for today"""
+  osBeds: Float
+  """Total adults of reservations with a rate code marked as complimentary"""
+  compAdults: Float
+  """Total children of reservations with a rate code marked as complimentary"""
+  compChildren: Float
+  """Total adults of reservations with a rate code marked as house use"""
+  houseUseAdults: Float
+  """Total children of reservations with a rate code marked as house use"""
+  houseUseChildren: Float
+  """Number of rooms with a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  fitMemRooms: Float
+  """Total amount of all postings today where the transaction code is marked as Revenue and the transaction type is Lodging a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  fitMemRoomRevenue: Float
+  """Total tax amount of all postings today where the transaction code is marked as Revenue and the transaction type is Lodging a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  fitMemRoomRevenueTax: Float
+  """Total amount of all postings today where the transaction code is marked as Revenue a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  fitMemTotalRevenue: Float
+  """Total tax amount of all postings today where the transaction code is marked as Revenue a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  fitMemTotalRevenueTax: Float
+  """Number of nights for all reservations that are considered for Rooms Occupied a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered. Used for Calculation of Average Length of Stay."""
+  fitMemLosNights: Float
+  """Counts all reservations that are considered for Rooms Occupied a membership number of the default membership type attached to the reserveration with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered. Used for Calculation of Average Length of Stay."""
+  fitMemLosResv: Float
+  """Number of rooms with a membership number of the default membership type attached to the reserveration with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  blkMemRooms: Float
+  """Total amount of all postings today where the transaction code is marked as Revenue and the transaction type is Lodging a membership number of the default membership type attached to the reserveration with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  blkMemRoomRevenue: Float
+  """Total tax amount of all postings today where the transaction code is marked as Revenue and the transaction type is Lodging a membership number of the default membership type attached to the reserveration with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  blkMemRoomRevenueTax: Float
+  """Total amount of all postings today where the transaction code is marked as Revenue a membership number of the default membership type attached to the reserveration with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  blkMemTotalRevenue: Float
+  """Total tax amount of all postings today where the transaction code is marked as Revenue a membership number of the default membership type attached to the reserveration with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered."""
+  blkMemTotalRevenueTax: Float
+  """Number of Nights for all reservations that are considered for Rooms Occupied a membership number of the default membership type attached to the reserveration with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered. Used for Calculation of Average Length of Stay."""
+  blkMemLosNights: Float
+  """Counts all reservations that are considered for Rooms Occupied a membership number of the default membership type attached to the reserveration with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered. Used for Calculation of Average Length of Stay."""
+  blkMemLosResv: Float
+  """Distributed Food Revenue"""
+  advFoodRevenue: Float
+  """Distributed Non Revenue"""
+  advNonRevenue: Float
+  """Distributed Other Revenue"""
+  advOtherRevenue: Float
+  """Distributed Room Revenue"""
+  advRoomRevenue: Float
+  """Distributed Total food tax."""
+  advTotalFoodTax: Float
+  """Distributed Total non-revenue tax."""
+  advTotalNonRevenueTax: Float
+  """Distributed Total other tax."""
+  advTotalOtherTax: Float
+  """Distributed Total Revenue"""
+  advTotalRevenue: Float
+  """Distributed Total Tax amount earned through Room Charges for the current record's key value."""
+  advTotalRoomTax: Float
+  """Distributed Total Tax amount for the current record's key value."""
+  advTotalTax: Float
+  """Food and Beverage Revenue generated by Authorized Users who are in rooms that are part of the Rental Program where the Transaction Code is marked as 'Revenue' and the Transaction Type is 'Food and Beverage'."""
+  ffRentFoodBevRev: Float
+  """Revenue generated by Authorized Users who are in rooms that are part of the Rental Program where the transaction Codes are defined as 'other'."""
+  ffRentOtherRev: Float
+  """Authorized Users who are in rooms that are part of the Rental Program."""
+  ffRentRooms: Float
+  """Lodging Revenue generated by Authorized Users who are in rooms that are part of the Rental Program. (Revenue defined as lodging)"""
+  ffRentRoomRev: Float
+  """Food and Beverage Revenue generated by an owner who is in the Rental Program where the transaction code is marked as 'Revenue' and the Transaction Type is 'Food and Beverage'."""
+  ownerRentFoodBevRev: Float
+  """Other Revenue generated by an owner who is in the Rental Program where the transaction codes are defined as 'other'."""
+  ownerRentOtherRev: Float
+  """Owners who are in rooms that are part of the Rental Program."""
+  ownerRentRooms: Float
+  """Rooms that are part of the Rental Program that are out of order."""
+  ownerRentRoomsOoo: Float
+  """Lodging Revenue generated by owners who are in the Rental Program. (Revenue defined as lodging)"""
+  ownerRentRoomRev: Float
+  """Rooms that are not part of the Rental Program that are out of order."""
+  ownerRoomsOoo: Float
+  """Flagged Total Room Revenue."""
+  flgdRoomRevenue: Float
+  """Flagged Total Food Revenue."""
+  flgdFoodRevenue: Float
+  """Flagged Total Non Revenue"""
+  flgdNonRevenue: Float
+  """Flagged Total Other Revenue."""
+  flgdOtherRevenue: Float
+  """Flagged Total Room Tax."""
+  flgdTotalRoomTax: Float
+  """Flagged Total Food Tax."""
+  flgdTotalFoodTax: Float
+  """Flagged Total Non Revenue Tax."""
+  flgdTotalNonRevenueTax: Float
+  """Flagged Total Other Tax."""
+  flgdTotalOtherTax: Float
+  """Flagged Total Revenue."""
+  flgdTotalRevenue: Float
+  """Flagged Total Tax."""
+  flgdTotalTax: Float
+  """Flagged Total Payments."""
+  flgdPayment: Float
+  """Total number of day-use rooms reserved starting tomorrow for the remainder of the current calendar year."""
+  dayuseRestOfYear: Float
+  """Total number of day-use rooms reserved starting tomorrow for the remainder of the current calendar month."""
+  dayuseRestOfMonth: Float
+  """Total number of day-use rooms reserved starting tomorrow for 365 days."""
+  dayuseNext365Days: Float
+  """Total number of day-use rooms reserved starting tomorrow for 31 days."""
+  dayuseNext31Days: Float
+  """Total number of day-use rooms reserved starting tomorrow for 1 calendar year."""
+  dayuseYear: Float
+  """Total number of day-use rooms reserved starting tomorrow for 1 calendar month"""
+  dayuseMonth: Float
+  """Total number of day-use rooms reserved starting tomorrow for 7 days."""
+  dayuseWeek: Float
+  """Number of Rooms in Hotel that are linked to an active OVOS contract."""
+  ownerRoomsInHotel: Float
+  """Number of CRS Reservations Arrival extended to next day due to No Show counting share reservations as one."""
+  extNoshowCrsRes: Float
+  """Total number of day-use rooms reserved for tomorrow."""
+  dayuseTomorrow: Float
+  """Total number of rooms reserved having a rate code marked as comp starting tomorrow for the remainder of the current calendar year."""
+  compRestOfYear: Float
+  """Total number of rooms reserved having a rate code marked as comp starting tomorrow for the remainder of the current calendar month."""
+  compRestOfMonth: Float
+  """Total number of rooms reserved having a rate code marked as comp starting tomorrow for 365 days."""
+  compNext365Days: Float
+  """Total number of rooms reserved having a rate code marked as comp starting tomorrow for 31 days."""
+  compNext31Days: Float
+  """Total number of rooms reserved having a rate code marked as comp starting tomorrow for 7 days."""
+  compWeek: Float
+  """Total number of rooms reserved having a rate code marked as comp for tomorrow."""
+  compTomorrow: Float
+  """Total number of rooms reserved having a rate code marked as house-use starting tomorrow for the remainder of the current calendar year."""
+  houseUseRestOfYear: Float
+  """Total number of rooms reserved having a rate code marked as house-use starting tomorrow for the remainder of the current calendar month."""
+  houseUseRestOfMonth: Float
+  """Total number of rooms reserved having a rate code marked as house-use starting tomorrow for 365 days."""
+  houseUseNext365Days: Float
+  """Total number of rooms reserved having a rate code marked as house-use starting tomorrow for 31 days."""
+  houseUseNext31Days: Float
+  """Total number of rooms reserved having a rate code marked as house-use starting tomorrow for 7 days."""
+  houseUseWeek: Float
+  """Total number of rooms reserved having a rate code marked as house-use for tomorrow."""
+  houseUseTomorrow: Float
+  """Total number of rooms marked as Out of Order starting tomorrow for the remainder of the current calendar year."""
+  oooRoomsRestOfYear: Float
+  """Total number of rooms marked as Out of Order starting tomorrow for the remainder of the current calendar month."""
+  oooRoomsRestOfMonth: Float
+  """Total number of rooms marked as Out of Order starting tomorrow for 365 days."""
+  oooRoomsNext365Days: Float
+  """Total number of rooms marked as Out of Order starting tomorrow for 31 days."""
+  oooRoomsNext31Days: Float
+  """Total number of rooms marked as Out of Order starting tomorrow for 7 days."""
+  oooRoomsWeek: Float
+  """Total number of rooms marked as Out of Order for tomorrow."""
+  oooRoomsTomorrow: Float
+  """Total number of rooms marked as Out of Service starting tomorrow for the remainder of the current calendar year."""
+  osRoomsRestOfYear: Float
+  """Total number of rooms marked as Out of Service starting tomorrow for the remainder of the current calendar month."""
+  osRoomsRestOfMonth: Float
+  """Total number of rooms marked as Out of Service starting tomorrow for 365 days."""
+  osRoomsNext365Days: Float
+  """Total number of rooms marked as Out of Service starting tomorrow for 31 days."""
+  osRoomsNext31Days: Float
+  """Total number of rooms marked as Out of Service starting tomorrow for 7 days."""
+  osRoomsWeek: Float
+  """Total number of rooms marked as Out of Service for tomorrow."""
+  osRoomsTomorrow: Float
+  """Total number of adults of day-use reservations."""
+  dayuseAdults: Float
+  """Total number of children of day-use reservations."""
+  dayuseChildren: Float
+  """Extended stay occupied rooms."""
+  esOccRooms: Float
+  """Extended stay complimentary rooms."""
+  esCompRooms: Float
+  """Extended stay house-use rooms."""
+  esHouseUseRooms: Float
+  """Extended stay total revenue."""
+  esTotalRevenue: Float
+  """Extended stay room revenue."""
+  esRoomRevenue: Float
+  """Extended stay food and beverage revenue."""
+  esFoodRevenue: Float
+  """Extended stay other revenue."""
+  esOtherRevenue: Float
+  """Extended stay non-revenue."""
+  esNonRevenue: Float
+  """Extended stay total taxes."""
+  esTotalTax: Float
+  """Extended stay room taxes."""
+  esRoomTax: Float
+  """Extended stay food and beverage taxes."""
+  esFoodTax: Float
+  """Extended stay other taxes."""
+  esOtherTax: Float
+  """Extended stay non-revenue taxes."""
+  esNonRevenueTax: Float
+  """Extended stay distributed total revenue."""
+  esAdvTotalRevenue: Float
+  """Extended stay distributed room revenue."""
+  esAdvRoomRevenue: Float
+  """Extended stay distributed food and beverage revenue."""
+  esAdvFoodRevenue: Float
+  """Extended stay distributed other revenue."""
+  esAdvOtherRevenue: Float
+  """Extended stay distributed non-revenue."""
+  esAdvNonRevenue: Float
+  """Extended stay distributed total taxes."""
+  esAdvTotalTax: Float
+  """Extended stay distributed room taxes."""
+  esAdvRoomTax: Float
+  """Extended stay distributed food and beverage taxes."""
+  esAdvFoodTax: Float
+  """Extended stay distributed other taxes."""
+  esAdvOtherTax: Float
+  """Extended stay distributed non-revenue taxes."""
+  esAdvNonRevenueTax: Float
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Adr Room Wo Comp House"""
+  cAdrRoomWoCompHouse: Float
+  """C Adv Food Revenue"""
+  cAdvFoodRevenue: Float
+  """C Adv Non Revenue"""
+  cAdvNonRevenue: Float
+  """C Adv Other Revenue"""
+  cAdvOtherRevenue: Float
+  """C Adv Room Revenue"""
+  cAdvRoomRevenue: Float
+  """C Adv Total Food Tax"""
+  cAdvTotalFoodTax: Float
+  """C Adv Total Non Revenue Tax"""
+  cAdvTotalNonRevenueTax: Float
+  """C Adv Total Other Tax"""
+  cAdvTotalOtherTax: Float
+  """C Adv Total Revenue"""
+  cAdvTotalRevenue: Float
+  """C Adv Total Room Tax"""
+  cAdvTotalRoomTax: Float
+  """C Adv Total Tax"""
+  cAdvTotalTax: Float
+  """C Agent Room Revenue"""
+  cAgentRoomRevenue: Float
+  """C Agent Room Tax"""
+  cAgentRoomTax: Float
+  """C Agent Total Revenue"""
+  cAgentTotalRevenue: Float
+  """C Agent Total Tax"""
+  cAgentTotalTax: Float
+  """C Average Daily Revenue"""
+  cAverageDailyRevenue: Float
+  """C Blk Mem Room Revenue"""
+  cBlkMemRoomRevenue: Float
+  """C Blk Mem Room Revenue Tax"""
+  cBlkMemRoomRevenueTax: Float
+  """C Blk Mem Total Revenue"""
+  cBlkMemTotalRevenue: Float
+  """C Blk Mem Total Revenue Tax"""
+  cBlkMemTotalRevenueTax: Float
+  """C Company Room Revenue"""
+  cCompanyRoomRevenue: Float
+  """C Company Room Tax"""
+  cCompanyRoomTax: Float
+  """C Company Total Revenue"""
+  cCompanyTotalRevenue: Float
+  """C Company Total Tax"""
+  cCompanyTotalTax: Float
+  """C Es Adv Food Revenue"""
+  cEsAdvFoodRevenue: Float
+  """C Es Adv Food Tax"""
+  cEsAdvFoodTax: Float
+  """C Es Adv Non Revenue"""
+  cEsAdvNonRevenue: Float
+  """C Es Adv Non Revenue Tax"""
+  cEsAdvNonRevenueTax: Float
+  """C Es Adv Other Revenue"""
+  cEsAdvOtherRevenue: Float
+  """C Es Adv Other Tax"""
+  cEsAdvOtherTax: Float
+  """C Es Adv Room Revenue"""
+  cEsAdvRoomRevenue: Float
+  """C Es Adv Room Tax"""
+  cEsAdvRoomTax: Float
+  """C Es Adv Total Revenue"""
+  cEsAdvTotalRevenue: Float
+  """C Es Adv Total Tax"""
+  cEsAdvTotalTax: Float
+  """C Es Food Revenue"""
+  cEsFoodRevenue: Float
+  """C Es Food Tax"""
+  cEsFoodTax: Float
+  """C Es Non Revenue"""
+  cEsNonRevenue: Float
+  """C Es Non Revenue Tax"""
+  cEsNonRevenueTax: Float
+  """C Es Other Revenue"""
+  cEsOtherRevenue: Float
+  """C Es Other Tax"""
+  cEsOtherTax: Float
+  """C Es Room Revenue"""
+  cEsRoomRevenue: Float
+  """C Es Room Tax"""
+  cEsRoomTax: Float
+  """C Es Total Revenue"""
+  cEsTotalRevenue: Float
+  """C Es Total Tax"""
+  cEsTotalTax: Float
+  """C Ff Food Bev Revenue"""
+  cFfFoodBevRevenue: Float
+  """C Ff Other Revenue"""
+  cFfOtherRevenue: Float
+  """C Ff Rent Food Bev Rev"""
+  cFfRentFoodBevRev: Float
+  """C Ff Rent Other Rev"""
+  cFfRentOtherRev: Float
+  """C Ff Rent Room Rev"""
+  cFfRentRoomRev: Float
+  """C Ff Room Revenue"""
+  cFfRoomRevenue: Float
+  """C Fit Mem Room Revenue"""
+  cFitMemRoomRevenue: Float
+  """C Fit Mem Room Revenue Tax"""
+  cFitMemRoomRevenueTax: Float
+  """C Fit Mem Total Revenue"""
+  cFitMemTotalRevenue: Float
+  """C Fit Mem Total Revenue Tax"""
+  cFitMemTotalRevenueTax: Float
+  """C Fit Revenue Today"""
+  cFitRevenueToday: Float
+  """C Fit Room Revenue"""
+  cFitRoomRevenue: Float
+  """C Flgd Food Revenue"""
+  cFlgdFoodRevenue: Float
+  """C Flgd Non Revenue"""
+  cFlgdNonRevenue: Float
+  """C Flgd Other Revenue"""
+  cFlgdOtherRevenue: Float
+  """C Flgd Payment"""
+  cFlgdPayment: Float
+  """C Flgd Room Revenue"""
+  cFlgdRoomRevenue: Float
+  """C Flgd Total Food Tax"""
+  cFlgdTotalFoodTax: Float
+  """C Flgd Total Non Revenue Tax"""
+  cFlgdTotalNonRevenueTax: Float
+  """C Flgd Total Other Tax"""
+  cFlgdTotalOtherTax: Float
+  """C Flgd Total Revenue"""
+  cFlgdTotalRevenue: Float
+  """C Flgd Total Room Tax"""
+  cFlgdTotalRoomTax: Float
+  """C Flgd Total Tax"""
+  cFlgdTotalTax: Float
+  """C Food Bev Revenue"""
+  cFoodBevRevenue: Float
+  """C Food Bev Tax"""
+  cFoodBevTax: Float
+  """C Group Revenue"""
+  cGroupRevenue: Float
+  """C Group Room Rev"""
+  cGroupRoomRev: Float
+  """C Group Room Tax"""
+  cGroupRoomTax: Float
+  """C Group Tax"""
+  cGroupTax: Float
+  """C Member Total Tax"""
+  cMemberTotalTax: Float
+  """C Mem Revenue Today"""
+  cMemRevenueToday: Float
+  """C Other Revenue"""
+  cOtherRevenue: Float
+  """C Other Tax"""
+  cOtherTax: Float
+  """C Owner Food Bev Revenue"""
+  cOwnerFoodBevRevenue: Float
+  """C Owner Other Revenue"""
+  cOwnerOtherRevenue: Float
+  """C Owner Rent Food Bev Rev"""
+  cOwnerRentFoodBevRev: Float
+  """C Owner Rent Other Rev"""
+  cOwnerRentOtherRev: Float
+  """C Owner Rent Room Rev"""
+  cOwnerRentRoomRev: Float
+  """C Owner Room Revenue"""
+  cOwnerRoomRevenue: Float
+  """C Payment"""
+  cPayment: Float
+  """C Rack Rate All"""
+  cRackRateAll: Float
+  """C Rack Rate Occ"""
+  cRackRateOcc: Float
+  """C Yield All Rooms"""
+  cYieldAllRooms: Float
+  """C Yield Occ Rooms"""
+  cYieldOccRooms: Float
+  """C Repeat Room Revenue"""
+  cRepeatRoomRevenue: Float
+  """C Repeat Room Tax"""
+  cRepeatRoomTax: Float
+  """C Repeat Total Revenue"""
+  cRepeatTotalRevenue: Float
+  """C Repeat Total Tax"""
+  cRepeatTotalTax: Float
+  """C Room Revenue"""
+  cRoomRevenue: Float
+  """C Room Tax"""
+  cRoomTax: Float
+  """C Total Revenue"""
+  cTotalRevenue: Float
+  """C Total Tax"""
+  cTotalTax: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Chain Code"""
+  chainCode: String
+}

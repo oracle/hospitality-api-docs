@@ -1,0 +1,469 @@
+
+# title : OPERA Cloud RnA TableAllotmentDetail GraphQL API,
+# description : GraphQL API to cater for Table-Allotment Detail.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpAllotmentDetailDetailsChainCode 
+# 		 - raexpAllotmentDetailDetailsResort 
+# Pair - [2] 
+# 		 - raexpAllotmentDetailDetailsAllotmentDate 
+# 		 - raexpAllotmentDetailDetailsAllotmentDetailId 
+# 		 - raexpAllotmentDetailDetailsAllotmentHeaderId 
+# 		 - raexpAllotmentDetailDetailsChangeDate 
+# 		 - raexpAllotmentDetailDetailsCutoffDate 
+# 		 - raexpAllotmentDetailDetailsRecordType 
+# 		 - raexpAllotmentDetailDetailsRoomCategory 
+
+input TableAllotmentDetailQueryArgumentsType {
+  """Allotment_detail_id -- Sequence generated column."""
+  raexpAllotmentDetailDetailsAllotmentDetailId: FloatInput              @conditionalInputPair(pair: 2)
+  """Unique ID link for Allotment Header."""
+  raexpAllotmentDetailDetailsAllotmentHeaderId: FloatInput              @conditionalInputPair(pair: 2)
+  """The property that the record belongs to"""
+  raexpAllotmentDetailDetailsResort: StringInput                        @conditionalInputPair(pair: 1)
+  """This is the Room Type booked for this allotment."""
+  raexpAllotmentDetailDetailsRoomCategory: StringInput                  @conditionalInputPair(pair: 2)
+  """Sales &. Catering Room Category that is linked to ROOM_CATEGORY"""
+  raexpAllotmentDetailDetailsScRoomCategory: StringInput
+  """Date of Allotment for which the specified room category is booked."""
+  raexpAllotmentDetailDetailsAllotmentDate: DateInput                   @conditionalInputPair(pair: 2)
+  """Room Class that this record corresponds to"""
+  raexpAllotmentDetailDetailsRoomClass: StringInput
+  """Allocated Rooms for this day/roomtype."""
+  raexpAllotmentDetailDetailsToSell: FloatInput
+  """FORCASTED_TO_SELL inventory"""
+  raexpAllotmentDetailDetailsForcastedToSell: FloatInput
+  """Not Used."""
+  raexpAllotmentDetailDetailsElastic: FloatInput
+  """Number of rooms picked up by reservations."""
+  raexpAllotmentDetailDetailsSold: FloatInput
+  """Not Used."""
+  raexpAllotmentDetailDetailsElasticSold: FloatInput
+  """Number of rooms released by block cutoff"""
+  raexpAllotmentDetailDetailsReleased: FloatInput
+  """Indicates if this date is a shoulder date."""
+  raexpAllotmentDetailDetailsShoulderYn: StringInput
+  """1 person rate"""
+  raexpAllotmentDetailDetailsRateAmount1: FloatInput
+  """2 person rate"""
+  raexpAllotmentDetailDetailsRateAmount2: FloatInput
+  """3  person rate"""
+  raexpAllotmentDetailDetailsRateAmount3: FloatInput
+  """4  person rate"""
+  raexpAllotmentDetailDetailsRateAmount4: FloatInput
+  """Additional person rate."""
+  raexpAllotmentDetailDetailsRateAmountAp: FloatInput
+  """The action identification number of the last action that affected this record."""
+  raexpAllotmentDetailDetailsActionId: FloatInput
+  """Unique Identifier used internally by the system to identify the order in which records are affected in different tables within a single transaction."""
+  raexpAllotmentDetailDetailsDmlSeqNo: FloatInput
+  """Rate amount to be applied for children in this business block for the room type and date that this record corresponds to .."""
+  raexpAllotmentDetailDetailsRateAmountChild: FloatInput
+  """Not Used."""
+  raexpAllotmentDetailDetailsPhysicalConversionFactor: FloatInput
+  """Number of rooms that are in "contracted" status in this business block  for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsContract: FloatInput
+  """Projected number of rooms with Single occupancy  when the business block is in the Initial status ( not open for pickup yet ) for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsProjectedOcc1: FloatInput
+  """Projected number of rooms with Double occupancy  when the business block is in the Initial status ( not open for pickup yet ) for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsProjectedOcc2: FloatInput
+  """Projected number of rooms with Triple occupancy  when the business block is in the Initial status ( not open for pickup yet ) for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsProjectedOcc3: FloatInput
+  """Projected number of rooms with Quadruple occupancy  when the business block is in the Initial status ( not open for pickup yet ) for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsProjectedOcc4: FloatInput
+  """Number of rooms with Single occupancy that are in "Picked Up" status in this business block  for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsPickupOcc1: FloatInput
+  """Number of rooms with Double occupancy that are in "Picked Up" status in this business block  for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsPickupOcc2: FloatInput
+  """Number of rooms with Triple occupancy that are in "Picked Up" status in this business block  for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsPickupOcc3: FloatInput
+  """Number of rooms with Quadruple occupancy that are in "Picked Up" status in this business block  for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsPickupOcc4: FloatInput
+  """Rate ( Amount ) to be used for rooms with Single occupancy in this business block  for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsPickupRate1: FloatInput
+  """Rate ( Amount ) to be used for rooms with Double occupancy in this business block  for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsPickupRate2: FloatInput
+  """Rate ( Amount ) to be used for rooms with Triple occupancy in this business block  for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsPickupRate3: FloatInput
+  """Rate ( Amount ) to be used for rooms with Quadruple occupancy in this business block  for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsPickupRate4: FloatInput
+  """Rate ( Amount ) to be used for rooms with occupancy more than 4 in this business block  for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsPickupRateap: FloatInput
+  """Number of rooms with Single occupancy that are in "contracted" status in this business block  for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsContractOcc1: FloatInput
+  """Number of rooms with Double occupancy that are in "contracted" status in this business block  for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsContractOcc2: FloatInput
+  """Number of rooms with Triple occupancy that are in "contracted" status in this business block  for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsContractOcc3: FloatInput
+  """Number of rooms with Quadruple occupancy that are in "contracted" status in this business block  for the particular room type &. date that this record corresponds to."""
+  raexpAllotmentDetailDetailsContractOcc4: FloatInput
+  """Laptop change indicator"""
+  raexpAllotmentDetailDetailsLaptopChange: FloatInput
+  """The date the record was created"""
+  raexpAllotmentDetailDetailsInsertDate: DateTimeInput
+  """The user that created the record"""
+  raexpAllotmentDetailDetailsInsertUser: FloatInput
+  """The date the record was modified"""
+  raexpAllotmentDetailDetailsUpdateDate: DateTimeInput
+  """The user that modified the record"""
+  raexpAllotmentDetailDetailsUpdateUser: FloatInput
+  """Date when inventory left in the block will be cut-off."""
+  raexpAllotmentDetailDetailsCutoffDate: DateInput                      @conditionalInputPair(pair: 2)
+  """Identifies the detail record for Allotted RoomsSell Limits etc."""
+  raexpAllotmentDetailDetailsRecordType: StringInput                    @conditionalInputPair(pair: 2)
+  """Stores either forecast_to_sell/to_sell/sold column depending on Record Type."""
+  raexpAllotmentDetailDetailsInventoryDeduct: FloatInput
+  """Last date when column inventory_deduct was changed."""
+  raexpAllotmentDetailDetailsInventoryDate: DateInput
+  """Stores the Booking Position room pickup."""
+  raexpAllotmentDetailDetailsBookingPosition: FloatInput
+  """Number of rooms allotted by Sub-Allocations for the Master-Allocation."""
+  raexpAllotmentDetailDetailsSubBlockPickup: FloatInput
+  """Materialization Amnt"""
+  raexpAllotmentDetailDetailsMaterializationAmnt: FloatInput
+  """Contains the latest Business Date when changes have occured."""
+  raexpAllotmentDetailDetailsChangeDate: DateInput                      @conditionalInputPair(pair: 2)
+  """Discount Reason Code."""
+  raexpAllotmentDetailDetailsDiscountReasonCode: StringInput
+  """Discount Amount."""
+  raexpAllotmentDetailDetailsDiscountAmt: FloatInput
+  """Discount Percentage."""
+  raexpAllotmentDetailDetailsDiscountPct: FloatInput
+  """Allows the change of room block rate amounts when a rate code is attached to the business block."""
+  raexpAllotmentDetailDetailsFixedRateYn: StringInput
+  """Indicates how the inventory for this allotment date is controlled. Possible values: [K]eep in the block Release to [M]aster Release to [H]ouse."""
+  raexpAllotmentDetailDetailsInventoryControlMode: StringInput
+  """Jrn Flag"""
+  raexpAllotmentDetailDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpAllotmentDetailDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpAllotmentDetailDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpAllotmentDetailDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpAllotmentDetailDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpAllotmentDetailDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpAllotmentDetailDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpAllotmentDetailDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpAllotmentDetailDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpAllotmentDetailDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpAllotmentDetailDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpAllotmentDetailDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpAllotmentDetailDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpAllotmentDetailDetailsDeletedFlag: StringInput
+  """C Discount Amt"""
+  raexpAllotmentDetailDetailsCDiscountAmt: FloatInput
+  """C Materialization Amnt"""
+  raexpAllotmentDetailDetailsCMaterializationAmnt: FloatInput
+  """C Pickup Rate1"""
+  raexpAllotmentDetailDetailsCPickupRate1: FloatInput
+  """C Pickup Rate2"""
+  raexpAllotmentDetailDetailsCPickupRate2: FloatInput
+  """C Pickup Rate3"""
+  raexpAllotmentDetailDetailsCPickupRate3: FloatInput
+  """C Pickup Rate4"""
+  raexpAllotmentDetailDetailsCPickupRate4: FloatInput
+  """C Pickup Rateap"""
+  raexpAllotmentDetailDetailsCPickupRateap: FloatInput
+  """C Rate Amount 1"""
+  raexpAllotmentDetailDetailsCRateAmount1: FloatInput
+  """C Rate Amount 2"""
+  raexpAllotmentDetailDetailsCRateAmount2: FloatInput
+  """C Rate Amount 3"""
+  raexpAllotmentDetailDetailsCRateAmount3: FloatInput
+  """C Rate Amount 4"""
+  raexpAllotmentDetailDetailsCRateAmount4: FloatInput
+  """C Rate Amount Ap"""
+  raexpAllotmentDetailDetailsCRateAmountAp: FloatInput
+  """C Rate Amount Child"""
+  raexpAllotmentDetailDetailsCRateAmountChild: FloatInput
+  """C Xchange Date"""
+  raexpAllotmentDetailDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpAllotmentDetailDetailsCXchangeRate: FloatInput
+  """Chain Code"""
+  raexpAllotmentDetailDetailsChainCode: StringInput                     @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Allotment Detail"""
+  tableAllotmentDetail(input: TableAllotmentDetailQueryArgumentsType! async: Boolean): [TableAllotmentDetailType]
+}
+type TableAllotmentDetailType {
+  """Table-Allotment Detail"""
+  allotmentDetailDetails: TableAllotmentDetailAllotmentDetailDetailsType
+  tableAllotmentDetailRecordCount: Int
+  asyncJobId: String
+}
+type TableAllotmentDetailAllotmentDetailDetailsType {
+  """Allotment_detail_id -- Sequence generated column."""
+  allotmentDetailId: Float
+  """Unique ID link for Allotment Header."""
+  allotmentHeaderId: Float
+  """The property that the record belongs to"""
+  resort: String
+  """This is the Room Type booked for this allotment."""
+  roomCategory: String
+  """Sales &. Catering Room Category that is linked to ROOM_CATEGORY"""
+  scRoomCategory: String
+  """Date of Allotment for which the specified room category is booked."""
+  allotmentDate: Date
+  """Room Class that this record corresponds to"""
+  roomClass: String
+  """Allocated Rooms for this day/roomtype."""
+  toSell: Float
+  """FORCASTED_TO_SELL inventory"""
+  forcastedToSell: Float
+  """Not Used."""
+  elastic: Float
+  """Number of rooms picked up by reservations."""
+  sold: Float
+  """Not Used."""
+  elasticSold: Float
+  """Number of rooms released by block cutoff"""
+  released: Float
+  """Indicates if this date is a shoulder date."""
+  shoulderYn: String
+  """1 person rate"""
+  rateAmount1: Float
+  """2 person rate"""
+  rateAmount2: Float
+  """3  person rate"""
+  rateAmount3: Float
+  """4  person rate"""
+  rateAmount4: Float
+  """Additional person rate."""
+  rateAmountAp: Float
+  """The action identification number of the last action that affected this record."""
+  actionId: Float
+  """Unique Identifier used internally by the system to identify the order in which records are affected in different tables within a single transaction."""
+  dmlSeqNo: Float
+  """Rate amount to be applied for children in this business block for the room type and date that this record corresponds to .."""
+  rateAmountChild: Float
+  """Not Used."""
+  physicalConversionFactor: Float
+  """Number of rooms that are in "contracted" status in this business block  for the particular room type &. date that this record corresponds to."""
+  contract: Float
+  """Projected number of rooms with Single occupancy  when the business block is in the Initial status ( not open for pickup yet ) for the particular room type &. date that this record corresponds to."""
+  projectedOcc1: Float
+  """Projected number of rooms with Double occupancy  when the business block is in the Initial status ( not open for pickup yet ) for the particular room type &. date that this record corresponds to."""
+  projectedOcc2: Float
+  """Projected number of rooms with Triple occupancy  when the business block is in the Initial status ( not open for pickup yet ) for the particular room type &. date that this record corresponds to."""
+  projectedOcc3: Float
+  """Projected number of rooms with Quadruple occupancy  when the business block is in the Initial status ( not open for pickup yet ) for the particular room type &. date that this record corresponds to."""
+  projectedOcc4: Float
+  """Number of rooms with Single occupancy that are in "Picked Up" status in this business block  for the particular room type &. date that this record corresponds to."""
+  pickupOcc1: Float
+  """Number of rooms with Double occupancy that are in "Picked Up" status in this business block  for the particular room type &. date that this record corresponds to."""
+  pickupOcc2: Float
+  """Number of rooms with Triple occupancy that are in "Picked Up" status in this business block  for the particular room type &. date that this record corresponds to."""
+  pickupOcc3: Float
+  """Number of rooms with Quadruple occupancy that are in "Picked Up" status in this business block  for the particular room type &. date that this record corresponds to."""
+  pickupOcc4: Float
+  """Rate ( Amount ) to be used for rooms with Single occupancy in this business block  for the particular room type &. date that this record corresponds to."""
+  pickupRate1: Float
+  """Rate ( Amount ) to be used for rooms with Double occupancy in this business block  for the particular room type &. date that this record corresponds to."""
+  pickupRate2: Float
+  """Rate ( Amount ) to be used for rooms with Triple occupancy in this business block  for the particular room type &. date that this record corresponds to."""
+  pickupRate3: Float
+  """Rate ( Amount ) to be used for rooms with Quadruple occupancy in this business block  for the particular room type &. date that this record corresponds to."""
+  pickupRate4: Float
+  """Rate ( Amount ) to be used for rooms with occupancy more than 4 in this business block  for the particular room type &. date that this record corresponds to."""
+  pickupRateap: Float
+  """Number of rooms with Single occupancy that are in "contracted" status in this business block  for the particular room type &. date that this record corresponds to."""
+  contractOcc1: Float
+  """Number of rooms with Double occupancy that are in "contracted" status in this business block  for the particular room type &. date that this record corresponds to."""
+  contractOcc2: Float
+  """Number of rooms with Triple occupancy that are in "contracted" status in this business block  for the particular room type &. date that this record corresponds to."""
+  contractOcc3: Float
+  """Number of rooms with Quadruple occupancy that are in "contracted" status in this business block  for the particular room type &. date that this record corresponds to."""
+  contractOcc4: Float
+  """Laptop change indicator"""
+  laptopChange: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """Date when inventory left in the block will be cut-off."""
+  cutoffDate: Date
+  """Identifies the detail record for Allotted RoomsSell Limits etc."""
+  recordType: String
+  """Stores either forecast_to_sell/to_sell/sold column depending on Record Type."""
+  inventoryDeduct: Float
+  """Last date when column inventory_deduct was changed."""
+  inventoryDate: Date
+  """Stores the Booking Position room pickup."""
+  bookingPosition: Float
+  """Number of rooms allotted by Sub-Allocations for the Master-Allocation."""
+  subBlockPickup: Float
+  """Materialization Amnt"""
+  materializationAmnt: Float
+  """Contains the latest Business Date when changes have occured."""
+  changeDate: Date
+  """Discount Reason Code."""
+  discountReasonCode: String
+  """Discount Amount."""
+  discountAmt: Float
+  """Discount Percentage."""
+  discountPct: Float
+  """Allows the change of room block rate amounts when a rate code is attached to the business block."""
+  fixedRateYn: String
+  """Indicates how the inventory for this allotment date is controlled. Possible values: [K]eep in the block Release to [M]aster Release to [H]ouse."""
+  inventoryControlMode: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Discount Amt"""
+  cDiscountAmt: Float
+  """C Materialization Amnt"""
+  cMaterializationAmnt: Float
+  """C Pickup Rate1"""
+  cPickupRate1: Float
+  """C Pickup Rate2"""
+  cPickupRate2: Float
+  """C Pickup Rate3"""
+  cPickupRate3: Float
+  """C Pickup Rate4"""
+  cPickupRate4: Float
+  """C Pickup Rateap"""
+  cPickupRateap: Float
+  """C Rate Amount 1"""
+  cRateAmount1: Float
+  """C Rate Amount 2"""
+  cRateAmount2: Float
+  """C Rate Amount 3"""
+  cRateAmount3: Float
+  """C Rate Amount 4"""
+  cRateAmount4: Float
+  """C Rate Amount Ap"""
+  cRateAmountAp: Float
+  """C Rate Amount Child"""
+  cRateAmountChild: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Chain Code"""
+  chainCode: String
+}

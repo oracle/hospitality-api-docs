@@ -1,0 +1,1322 @@
+
+# title : OPERA Cloud RnA TableName GraphQL API,
+# description : GraphQL API to cater for Table-Name.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpNameDetailsChainCode 
+# Pair - [2] 
+# 		 - raexpNameDetailsActiveYn 
+# 		 - raexpNameDetailsAnonymizationStatus 
+# 		 - raexpNameDetailsCompany 
+# 		 - raexpNameDetailsCompanyGroupId 
+# 		 - raexpNameDetailsContactYn 
+# 		 - raexpNameDetailsCrsNameid 
+# 		 - raexpNameDetailsDirectBillBatchType 
+# 		 - raexpNameDetailsHistoryYn 
+# 		 - raexpNameDetailsInactiveDate 
+# 		 - raexpNameDetailsIndexName 
+# 		 - raexpNameDetailsLast 
+# 		 - raexpNameDetailsNameCode 
+# 		 - raexpNameDetailsNameId 
+# 		 - raexpNameDetailsNameType 
+# 		 - raexpNameDetailsResortRegistered 
+# 		 - raexpNameDetailsSfirst 
+# 		 - raexpNameDetailsSname 
+# 		 - raexpNameDetailsSrepCode 
+# 		 - raexpNameDetailsSxfirstName 
+# 		 - raexpNameDetailsSxname 
+# 		 - raexpNameDetailsUpdateDate 
+
+input TableNameQueryArgumentsType {
+  """The primary key for this table."""
+  raexpNameDetailsNameId: FloatInput                                    @conditionalInputPair(pair: 2)
+  """The unique key of this name stores IATA# Company # etc."""
+  raexpNameDetailsNameCode: StringInput                                 @conditionalInputPair(pair: 2)
+  """The user that created the record"""
+  raexpNameDetailsInsertUser: FloatInput
+  """The date the record was created"""
+  raexpNameDetailsInsertDate: DateTimeInput
+  """The user that modified the record"""
+  raexpNameDetailsUpdateUser: FloatInput
+  """The date the record was modified"""
+  raexpNameDetailsUpdateDate: DateTimeInput                             @conditionalInputPair(pair: 2)
+  """Not Used."""
+  raexpNameDetailsPrimaryNameId: FloatInput
+  """The primary membership # for this guest."""
+  raexpNameDetailsRepeatGuestId: StringInput
+  """This indicates whether the mailing list must be sent to the guest."""
+  raexpNameDetailsMailList: StringInput
+  """The type of mail this user should be sent."""
+  raexpNameDetailsMailType: StringInput
+  """The follow on for this individual (I.E: III etc)."""
+  raexpNameDetailsFollowOn: StringInput
+  """The business title for this individual."""
+  raexpNameDetailsBusinessTitle: StringInput
+  """The date the record was marked as inactive"""
+  raexpNameDetailsInactiveDate: DateTimeInput                           @conditionalInputPair(pair: 2)
+  """The date this record was last updated by the ARC update program."""
+  raexpNameDetailsArcUpdateDate: DateInput
+  """The last date this record's fax # was updated."""
+  raexpNameDetailsUpdateFaxDate: DateInput
+  """Date of Birth of the Individual Profiles."""
+  raexpNameDetailsBirthDate: DateInput
+  """The user that has been assigned to this account for collections."""
+  raexpNameDetailsCollectionUserId: FloatInput
+  """This column store the Name of the Company Profiles."""
+  raexpNameDetailsCompany: StringInput                                  @conditionalInputPair(pair: 2)
+  """The soundex value for this company record.  Used for performance reasons when finding a name based on the Sounds."""
+  raexpNameDetailsSoundExCompany: StringInput
+  """The legal company name for this company."""
+  raexpNameDetailsLegalCompany: StringInput
+  """The first name of an individual name."""
+  raexpNameDetailsFirst: StringInput
+  """The middle name of this individual."""
+  raexpNameDetailsMiddle: StringInput
+  """The last name of the individual Profile and Search name ofr the other Types of Profiles (Group Travel Agent &.. Source) are stored in this column."""
+  raexpNameDetailsLast: StringInput                                     @conditionalInputPair(pair: 2)
+  """The nickname of this individual."""
+  raexpNameDetailsNickname: StringInput
+  """The title of the individual."""
+  raexpNameDetailsTitle: StringInput
+  """The soundex value for this individual record. Used for performance reasons when finding a name based on the sounds."""
+  raexpNameDetailsSoundExLast: StringInput
+  """Not Used."""
+  raexpNameDetailsExternalReferenceRequ: StringInput
+  """VIP Status of the Individual."""
+  raexpNameDetailsVipStatus: StringInput
+  """Not Used."""
+  raexpNameDetailsVipAuthorization: StringInput
+  """For tour operators the type of billing profile for this name."""
+  raexpNameDetailsBillingProfileCode: StringInput
+  """The default rate structure for this name."""
+  raexpNameDetailsRateStructure: StringInput
+  """Not Used."""
+  raexpNameDetailsNameComment: StringInput
+  """The type of tour operator. Only valid for tour operators/wholesalers."""
+  raexpNameDetailsTourOperatorType: StringInput
+  """The region for this name."""
+  raexpNameDetailsRegion: StringInput
+  """What type of 1099 is issued to this name."""
+  raexpNameDetailsTypeOf1099: StringInput
+  """The tax id of this name.  Usually issued by a government agency.  Used by 1099 printing."""
+  raexpNameDetailsTax1No: StringInput
+  """Not used."""
+  raexpNameDetailsCompanyNameId: FloatInput
+  """During the booking process is the user required to enter the tour operator or TA record locator."""
+  raexpNameDetailsExternalReferenceRequired: StringInput
+  """The Oracle Financials vendor id for this record.  Used with the Oracle Financials A/P interface."""
+  raexpNameDetailsVendorId: FloatInput
+  """The Oracle Financial vendor site id for this record.  Used with the Oracle Financials A/P interface."""
+  raexpNameDetailsVendorSiteId: FloatInput
+  """The ARC office type (received from ARC Update program)"""
+  raexpNameDetailsArcOfficeType: StringInput
+  """Tax No"""
+  raexpNameDetailsTax2No: StringInput
+  """The ARC mailing flag (received from ARC Update program)"""
+  raexpNameDetailsArcMailFlag: StringInput
+  """Not Used."""
+  raexpNameDetailsName2: StringInput
+  """Not used."""
+  raexpNameDetailsName3: StringInput
+  """Sales Representative Code for this profile."""
+  raexpNameDetailsSalesrep: StringInput
+  """Code to Trace a record for all Triggered actions."""
+  raexpNameDetailsTracecode: StringInput
+  """Not used."""
+  raexpNameDetailsGeographicRegion: StringInput
+  """Not used."""
+  raexpNameDetailsGuestClassification: StringInput
+  """Not used."""
+  raexpNameDetailsPrimaryAddressId: FloatInput
+  """Not used."""
+  raexpNameDetailsPrimaryPhoneId: FloatInput
+  """Not used."""
+  raexpNameDetailsTaxExemptStatus: StringInput
+  """The name as communicated from the GDS. system.  Filled on names that are created during the booking."""
+  raexpNameDetailsGdsName: StringInput
+  """Not used."""
+  raexpNameDetailsGdsTransactionNo: StringInput
+  """Nationality of the individual."""
+  raexpNameDetailsNationality: StringInput
+  """Primary language used for the profile."""
+  raexpNameDetailsLanguage: StringInput
+  """Salutation Greeting"""
+  raexpNameDetailsSalutation: StringInput
+  """Keep guest in history Y/N"""
+  raexpNameDetailsHistoryYn: StringInput                                @conditionalInputPair(pair: 2)
+  """Reservation Contact person."""
+  raexpNameDetailsResvContact: StringInput
+  """Group Contract number."""
+  raexpNameDetailsContractNo: StringInput
+  """The date the group contract was received."""
+  raexpNameDetailsContractRecvDate: DateInput
+  """Billing contact person in company."""
+  raexpNameDetailsAcctContact: StringInput
+  """Priority of the account"""
+  raexpNameDetailsPriority: StringInput
+  """The Industry this profile belongs to. Used only for the Non-Individual Profiles."""
+  raexpNameDetailsIndustryCode: StringInput
+  """Potential no of rooms per year for a account"""
+  raexpNameDetailsRoomsPotential: StringInput
+  """Competaion code ."""
+  raexpNameDetailsCompetitionCode: StringInput
+  """Scope of the account"""
+  raexpNameDetailsScope: StringInput
+  """Scope City"""
+  raexpNameDetailsScopeCity: StringInput
+  """TERRITORY of  a account"""
+  raexpNameDetailsTerritory: StringInput
+  """Mailing action Codes"""
+  raexpNameDetailsActioncode: StringInput
+  """Profile is active or not."""
+  raexpNameDetailsActiveYn: StringInput                                 @conditionalInputPair(pair: 2)
+  """Is this account a master account (Y/N)?"""
+  raexpNameDetailsMasterAccountYn: StringInput
+  """The type of Profile."""
+  raexpNameDetailsNameType: StringInput                                 @conditionalInputPair(pair: 2)
+  """The Uppercase value of Last or Company."""
+  raexpNameDetailsSname: StringInput                                    @conditionalInputPair(pair: 2)
+  """Not used."""
+  raexpNameDetailsNameTaxType: StringInput
+  """Uppercase value of First Name."""
+  raexpNameDetailsSfirst: StringInput                                   @conditionalInputPair(pair: 2)
+  """Account Receivable No. of this profile."""
+  raexpNameDetailsArNo: StringInput
+  """Does profile have Availability Override Y/N"""
+  raexpNameDetailsAvailabilityOverride: StringInput
+  """The billing code for this name record."""
+  raexpNameDetailsBillingCode: StringInput
+  """Normal Restricted and Cash Only informations are stored in this column."""
+  raexpNameDetailsCashBlInd: StringInput
+  """Any Message for the Restricted profile."""
+  raexpNameDetailsBlMsg: StringInput
+  """Currency code for the Commission payment."""
+  raexpNameDetailsCurrencyCode: StringInput
+  """Commission Code for the Commission Percentage."""
+  raexpNameDetailsCommissionCode: StringInput
+  """Hold code for the Commission handling purposes."""
+  raexpNameDetailsHoldCode: StringInput
+  """Interest Code."""
+  raexpNameDetailsInterest: StringInput
+  """Summary Reference Currency for the Folio Generation."""
+  raexpNameDetailsSummRefCc: StringInput
+  """Specified whether Name_Code column has Company # or IATA #. For Company # the value will beCOMP and for IATA # the Value of this column will be IATA."""
+  raexpNameDetailsIataCompType: StringInput
+  """Used in QMS Module"""
+  raexpNameDetailsSrepCode: StringInput                                 @conditionalInputPair(pair: 2)
+  """Used in S&..C Module."""
+  raexpNameDetailsAccountsource: StringInput
+  """Used in S&..C Module."""
+  raexpNameDetailsMarkets: StringInput
+  """Used in S&..C Module."""
+  raexpNameDetailsProductInterest: StringInput
+  """Used in S&..C Module."""
+  raexpNameDetailsKeyword: StringInput
+  """Used in S&..C Module."""
+  raexpNameDetailsLetterGreeting: StringInput
+  """Used in S&..C Module."""
+  raexpNameDetailsInfluence: StringInput
+  """Used in S&..C Module."""
+  raexpNameDetailsDeptId: StringInput
+  """Used in S&..C Module."""
+  raexpNameDetailsDepartment: StringInput
+  """Used in S&..C Module."""
+  raexpNameDetailsContactYn: StringInput                                @conditionalInputPair(pair: 2)
+  """Account Type of this Profile"""
+  raexpNameDetailsAccountType: StringInput
+  """REsort name which has downloaded on the laptop."""
+  raexpNameDetailsDownloadResort: StringInput
+  """Owner of the record who downloaded on to laptop."""
+  raexpNameDetailsDownloadSrep: FloatInput
+  """Date on which the record is downloaded to laptop."""
+  raexpNameDetailsDownloadDate: DateInput
+  """Date on which the record is uploaded to laptop."""
+  raexpNameDetailsUploadDate: DateInput
+  """Code to synchronize to Laptop values are 012."""
+  raexpNameDetailsLaptopChange: FloatInput
+  """This is a  name_id (Profile number) of profiles that exist in a Central database in a typical CRS environment."""
+  raexpNameDetailsCrsNameid: FloatInput                                 @conditionalInputPair(pair: 2)
+  """This flag will be used in case Profiles are being controlled Centrally (CRS)."""
+  raexpNameDetailsCommPayCentral: StringInput
+  """This field tells whether this profile is a credit card profile or not."""
+  raexpNameDetailsCcProfileYn: StringInput
+  """Indicates gender of Individual profile. Either (M)ale or F(emale)"""
+  raexpNameDetailsGender: StringInput
+  """Place of Birth"""
+  raexpNameDetailsBirthPlace: StringInput
+  """Country of Birth"""
+  raexpNameDetailsBirthCountry: StringInput
+  """The profession of the Individual"""
+  raexpNameDetailsProfession: StringInput
+  """Identification Type. Eg Passport Driving License etc"""
+  raexpNameDetailsIdType: StringInput
+  """Identification Number"""
+  raexpNameDetailsIdNumber: StringInput
+  """Issued date of Identification"""
+  raexpNameDetailsIdDate: DateInput
+  """The place where ID was issued"""
+  raexpNameDetailsIdPlace: StringInput
+  """The country where ID was issued"""
+  raexpNameDetailsIdCountry: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc01: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc02: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc03: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc04: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc05: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc06: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc07: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc08: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc09: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc10: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc11: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc12: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc13: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc14: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc15: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc16: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc17: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc18: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc19: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc20: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc21: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc22: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc23: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc24: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc25: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc26: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc27: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc28: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc29: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc30: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc31: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc32: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc33: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc34: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc35: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc36: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc37: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc38: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc39: StringInput
+  """User defined character field."""
+  raexpNameDetailsUdfc40: StringInput
+  """User defined number field."""
+  raexpNameDetailsUdfn01: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn02: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn03: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn04: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn05: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn06: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn07: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn08: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn09: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn10: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn11: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn12: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn13: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn14: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn15: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn16: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn17: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn18: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn19: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn20: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn21: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn22: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn23: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn24: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn25: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn26: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn27: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn28: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn29: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn30: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn31: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn32: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn33: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn34: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn35: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn36: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn37: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn38: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn39: FloatInput
+  """User defined number field."""
+  raexpNameDetailsUdfn40: FloatInput
+  """User defined date field."""
+  raexpNameDetailsUdfd01: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd02: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd03: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd04: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd05: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd06: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd07: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd08: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd09: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd10: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd11: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd12: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd13: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd14: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd15: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd16: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd17: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd18: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd19: DateInput
+  """User defined date field."""
+  raexpNameDetailsUdfd20: DateInput
+  """Payment Due Days"""
+  raexpNameDetailsPaymentDueDays: FloatInput
+  """Suffix"""
+  raexpNameDetailsSuffix: StringInput
+  """External ID used for V6 Interface stores the PMS guest number"""
+  raexpNameDetailsExternalId: StringInput
+  """Guest Priv Yn"""
+  raexpNameDetailsGuestPrivYn: StringInput
+  """Email Yn"""
+  raexpNameDetailsEmailYn: StringInput
+  """Mail Yn"""
+  raexpNameDetailsMailYn: StringInput
+  """Index Name"""
+  raexpNameDetailsIndexName: StringInput                                @conditionalInputPair(pair: 2)
+  """Xlast Name"""
+  raexpNameDetailsXlastName: StringInput
+  """Xfirst Name"""
+  raexpNameDetailsXfirstName: StringInput
+  """Xcompany Name"""
+  raexpNameDetailsXcompanyName: StringInput
+  """Xtitle"""
+  raexpNameDetailsXtitle: StringInput
+  """Xsalutation"""
+  raexpNameDetailsXsalutation: StringInput
+  """Sxname"""
+  raexpNameDetailsSxname: StringInput                                   @conditionalInputPair(pair: 2)
+  """Sxfirst Name"""
+  raexpNameDetailsSxfirstName: StringInput                              @conditionalInputPair(pair: 2)
+  """Last Updated Resort"""
+  raexpNameDetailsLastUpdatedResort: StringInput
+  """Field which stores the envelop greeting used in S&..C"""
+  raexpNameDetailsEnvelopeGreeting: StringInput
+  """Field which stores the multibyte envelop greeting used in S&..C"""
+  raexpNameDetailsXenvelopeGreeting: StringInput
+  """Direct Bill Batch Type"""
+  raexpNameDetailsDirectBillBatchType: StringInput                      @conditionalInputPair(pair: 2)
+  """Resort Registered"""
+  raexpNameDetailsResortRegistered: StringInput                         @conditionalInputPair(pair: 2)
+  """Tax Office Name"""
+  raexpNameDetailsTaxOffice: StringInput
+  """Tax Type"""
+  raexpNameDetailsTaxType: StringInput
+  """Tax Category"""
+  raexpNameDetailsTaxCategory: StringInput
+  """Preferred Room No"""
+  raexpNameDetailsPreferredRoomNo: StringInput
+  """Phone Yn"""
+  raexpNameDetailsPhoneYn: StringInput
+  """Sms Yn"""
+  raexpNameDetailsSmsYn: StringInput
+  """Protected"""
+  raexpNameDetailsProtected: StringInput
+  """Xlanguage"""
+  raexpNameDetailsXlanguage: StringInput
+  """Market Research Yn"""
+  raexpNameDetailsMarketResearchYn: StringInput
+  """Third Party Yn"""
+  raexpNameDetailsThirdPartyYn: StringInput
+  """Autoenroll Member Yn"""
+  raexpNameDetailsAutoenrollMemberYn: StringInput
+  """Chain Code"""
+  raexpNameDetailsChainCode: StringInput                                @conditionalInputPair(pair: 1)
+  """Credit rating."""
+  raexpNameDetailsCreditRating: StringInput
+  """Stores the suffix value of the selected title code.  This will be used for Processing to External System."""
+  raexpNameDetailsTitleSuffix: FloatInput
+  """The company group or company group user ID in hierarchical format"""
+  raexpNameDetailsCompanyGroupId: StringInput                           @conditionalInputPair(pair: 2)
+  """Reason why record was inactivated."""
+  raexpNameDetailsInactiveReason: StringInput
+  """Consortia for the IATA number."""
+  raexpNameDetailsIataConsortia: StringInput
+  """Include travel agents/sources profile in 1099 reporting ?Y/N"""
+  raexpNameDetailsIncludeIn1099Yn: StringInput
+  """Psuedo Profile Yn"""
+  raexpNameDetailsPsuedoProfileYn: StringInput
+  """Activates auto population of routing instructions."""
+  raexpNameDetailsAutoPopulateYn: StringInput
+  """Profile privacy flag determine if the profile is marked as private for a property."""
+  raexpNameDetailsProfilePrivacyFlg: StringInput
+  """User option to replace address in ORS with one from PMS."""
+  raexpNameDetailsReplaceAddress: StringInput
+  """Country Specific Requirement for Nigeria."""
+  raexpNameDetailsAlienRegistrationNo: StringInput
+  """Country Specific Requirement for Nigeria."""
+  raexpNameDetailsImmigrationStatus: StringInput
+  """Country Specific Requirement for Nigeria."""
+  raexpNameDetailsVisaValidityType: StringInput
+  """This will store the value of LINKED_ATTACHMENTS.ATTACH_ID (Which maps to the physical table WORK_ORDERS.WO_NUMBER)"""
+  raexpNameDetailsIdDocumentAttachId: FloatInput
+  """Used in Oracle Text Index."""
+  raexpNameDetailsSuperSearchIndexText: StringInput
+  """Stores the encrypted birth date."""
+  raexpNameDetailsBirthDateStr: StringInput
+  """Stores the original NAME_ID prior to a migration."""
+  raexpNameDetailsOrigNameId: FloatInput
+  """Double Opt In for  MAIL_LIST"""
+  raexpNameDetailsDOptInMailListFlg: StringInput
+  """Double Opt In for  MARKET_RESEARCH_YN"""
+  raexpNameDetailsDOptInMarketResearchFlg: StringInput
+  """Double Opt In for  THIRD_PARTY_YN"""
+  raexpNameDetailsDOptInThirdPartyFlg: StringInput
+  """Double Opt In for  AUTOENROLL_MEMBER_YN"""
+  raexpNameDetailsDOptInAutoenrollMemberFlg: StringInput
+  """Double Opt In for  EMAIL_YN"""
+  raexpNameDetailsDOptInEmailFlg: StringInput
+  """Double Opt In for  PHONE_YN"""
+  raexpNameDetailsDOptInPhoneFlg: StringInput
+  """Double Opt In for  SMS_YN"""
+  raexpNameDetailsDOptInSmsFlg: StringInput
+  """Double Opt In for  GUEST_PRIV_YN"""
+  raexpNameDetailsDOptInGuestPrivFlg: StringInput
+  """Indicates if a Credit Limit amount on Profile level will be required."""
+  raexpNameDetailsArCreditLimitYn: StringInput
+  """Credit Limit amount for all AR accounts created in different properties for this profile."""
+  raexpNameDetailsProfileCreditLimit: FloatInput
+  """Extended Byte middle name."""
+  raexpNameDetailsXmiddleName: StringInput
+  """Turkey Country requirement: Indicated if this profile e-Invoice liable. Folios generated for this profile will be directly sent to an external system."""
+  raexpNameDetailsEInvoiceLiableYn: StringInput
+  """The date when the E-Invoice liable flag was updated for this profile."""
+  raexpNameDetailsEInvLiableLastUpdated: DateInput
+  """Indicates that this profile should be generating an internal bill instead of a regular bill during settlement."""
+  raexpNameDetailsInternalBillYn: StringInput
+  """Indicates whether the comp pre approval is required or not."""
+  raexpNameDetailsCompPreApprovalRequiredYn: StringInput
+  """Anonymization Status possible values: REQUESTED ANONYMIZED."""
+  raexpNameDetailsAnonymizationStatus: StringInput                      @conditionalInputPair(pair: 2)
+  """System Date when the guest was anonymized in OPERA."""
+  raexpNameDetailsAnonymizationDate: DateInput
+  """Jrn Flag"""
+  raexpNameDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpNameDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpNameDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpNameDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpNameDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpNameDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpNameDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpNameDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpNameDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpNameDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpNameDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpNameDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpNameDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpNameDetailsDeletedFlag: StringInput
+  """C Profile Credit Limit"""
+  raexpNameDetailsCProfileCreditLimit: FloatInput
+  """C Xchange Date"""
+  raexpNameDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpNameDetailsCXchangeRate: FloatInput
+  """Encr Birth Date"""
+  raexpNameDetailsEncrBirthDate: StringInput
+  """Iv"""
+  raexpNameDetailsIv: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Name"""
+  tableName(input: TableNameQueryArgumentsType! async: Boolean): [TableNameType]
+}
+type TableNameType {
+  """Table-Name"""
+  nameDetails: TableNameNameDetailsType
+  tableNameRecordCount: Int
+  asyncJobId: String
+}
+type TableNameNameDetailsType {
+  """The primary key for this table."""
+  nameId: Float
+  """The unique key of this name stores IATA# Company # etc."""
+  nameCode: String
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """Not Used."""
+  primaryNameId: Float
+  """The primary membership # for this guest."""
+  repeatGuestId: String
+  """This indicates whether the mailing list must be sent to the guest."""
+  mailList: String
+  """The type of mail this user should be sent."""
+  mailType: String
+  """The follow on for this individual (I.E: III etc)."""
+  followOn: String
+  """The business title for this individual."""
+  businessTitle: String
+  """The date the record was marked as inactive"""
+  inactiveDateAndTime: DateTime
+  """The date this record was last updated by the ARC update program."""
+  arcUpdateDate: Date
+  """The last date this record's fax # was updated."""
+  updateFaxDate: Date
+  """Date of Birth of the Individual Profiles."""
+  birthDate: Date
+  """The user that has been assigned to this account for collections."""
+  collectionUserId: Float
+  """This column store the Name of the Company Profiles."""
+  company: String
+  """The soundex value for this company record.  Used for performance reasons when finding a name based on the Sounds."""
+  soundExCompany: String
+  """The legal company name for this company."""
+  legalCompany: String
+  """The first name of an individual name."""
+  first: String
+  """The middle name of this individual."""
+  middle: String
+  """The last name of the individual Profile and Search name ofr the other Types of Profiles (Group Travel Agent &.. Source) are stored in this column."""
+  last: String
+  """The nickname of this individual."""
+  nickname: String
+  """The title of the individual."""
+  title: String
+  """The soundex value for this individual record. Used for performance reasons when finding a name based on the sounds."""
+  soundExLast: String
+  """Not Used."""
+  externalReferenceRequ: String
+  """VIP Status of the Individual."""
+  vipStatus: String
+  """Not Used."""
+  vipAuthorization: String
+  """For tour operators the type of billing profile for this name."""
+  billingProfileCode: String
+  """The default rate structure for this name."""
+  rateStructure: String
+  """Not Used."""
+  nameComment: String
+  """The type of tour operator. Only valid for tour operators/wholesalers."""
+  tourOperatorType: String
+  """The region for this name."""
+  region: String
+  """What type of 1099 is issued to this name."""
+  typeOf1099: String
+  """The tax id of this name.  Usually issued by a government agency.  Used by 1099 printing."""
+  tax1No: String
+  """Not used."""
+  companyNameId: Float
+  """During the booking process is the user required to enter the tour operator or TA record locator."""
+  externalReferenceRequired: String
+  """The Oracle Financials vendor id for this record.  Used with the Oracle Financials A/P interface."""
+  vendorId: Float
+  """The Oracle Financial vendor site id for this record.  Used with the Oracle Financials A/P interface."""
+  vendorSiteId: Float
+  """The ARC office type (received from ARC Update program)"""
+  arcOfficeType: String
+  """Tax No"""
+  tax2No: String
+  """The ARC mailing flag (received from ARC Update program)"""
+  arcMailFlag: String
+  """Not Used."""
+  name2: String
+  """Not used."""
+  name3: String
+  """Sales Representative Code for this profile."""
+  salesrep: String
+  """Code to Trace a record for all Triggered actions."""
+  tracecode: String
+  """Not used."""
+  geographicRegion: String
+  """Not used."""
+  guestClassification: String
+  """Not used."""
+  primaryAddressId: Float
+  """Not used."""
+  primaryPhoneId: Float
+  """Not used."""
+  taxExemptStatus: String
+  """The name as communicated from the GDS. system.  Filled on names that are created during the booking."""
+  gdsName: String
+  """Not used."""
+  gdsTransactionNo: String
+  """Nationality of the individual."""
+  nationality: String
+  """Primary language used for the profile."""
+  language: String
+  """Salutation Greeting"""
+  salutation: String
+  """Keep guest in history Y/N"""
+  historyYn: String
+  """Reservation Contact person."""
+  resvContact: String
+  """Group Contract number."""
+  contractNo: String
+  """The date the group contract was received."""
+  contractRecvDate: Date
+  """Billing contact person in company."""
+  acctContact: String
+  """Priority of the account"""
+  priority: String
+  """The Industry this profile belongs to. Used only for the Non-Individual Profiles."""
+  industryCode: String
+  """Potential no of rooms per year for a account"""
+  roomsPotential: String
+  """Competaion code ."""
+  competitionCode: String
+  """Scope of the account"""
+  scope: String
+  """Scope City"""
+  scopeCity: String
+  """TERRITORY of  a account"""
+  territory: String
+  """Mailing action Codes"""
+  actioncode: String
+  """Profile is active or not."""
+  activeYn: String
+  """Is this account a master account (Y/N)?"""
+  masterAccountYn: String
+  """The type of Profile."""
+  nameType: String
+  """The Uppercase value of Last or Company."""
+  sname: String
+  """Not used."""
+  nameTaxType: String
+  """Uppercase value of First Name."""
+  sfirst: String
+  """Account Receivable No. of this profile."""
+  arNo: String
+  """Does profile have Availability Override Y/N"""
+  availabilityOverride: String
+  """The billing code for this name record."""
+  billingCode: String
+  """Normal Restricted and Cash Only informations are stored in this column."""
+  cashBlInd: String
+  """Any Message for the Restricted profile."""
+  blMsg: String
+  """Currency code for the Commission payment."""
+  currencyCode: String
+  """Commission Code for the Commission Percentage."""
+  commissionCode: String
+  """Hold code for the Commission handling purposes."""
+  holdCode: String
+  """Interest Code."""
+  interest: String
+  """Summary Reference Currency for the Folio Generation."""
+  summRefCc: String
+  """Specified whether Name_Code column has Company # or IATA #. For Company # the value will beCOMP and for IATA # the Value of this column will be IATA."""
+  iataCompType: String
+  """Used in QMS Module"""
+  srepCode: String
+  """Used in S&..C Module."""
+  accountsource: String
+  """Used in S&..C Module."""
+  markets: String
+  """Used in S&..C Module."""
+  productInterest: String
+  """Used in S&..C Module."""
+  keyword: String
+  """Used in S&..C Module."""
+  letterGreeting: String
+  """Used in S&..C Module."""
+  influence: String
+  """Used in S&..C Module."""
+  deptId: String
+  """Used in S&..C Module."""
+  department: String
+  """Used in S&..C Module."""
+  contactYn: String
+  """Account Type of this Profile"""
+  accountType: String
+  """REsort name which has downloaded on the laptop."""
+  downloadResort: String
+  """Owner of the record who downloaded on to laptop."""
+  downloadSrep: Float
+  """Date on which the record is downloaded to laptop."""
+  downloadDate: Date
+  """Date on which the record is uploaded to laptop."""
+  uploadDate: Date
+  """Code to synchronize to Laptop values are 012."""
+  laptopChange: Float
+  """This is a  name_id (Profile number) of profiles that exist in a Central database in a typical CRS environment."""
+  crsNameid: Float
+  """This flag will be used in case Profiles are being controlled Centrally (CRS)."""
+  commPayCentral: String
+  """This field tells whether this profile is a credit card profile or not."""
+  ccProfileYn: String
+  """Indicates gender of Individual profile. Either (M)ale or F(emale)"""
+  gender: String
+  """Place of Birth"""
+  birthPlace: String
+  """Country of Birth"""
+  birthCountry: String
+  """The profession of the Individual"""
+  profession: String
+  """Identification Type. Eg Passport Driving License etc"""
+  idType: String
+  """Identification Number"""
+  idNumber: String
+  """Issued date of Identification"""
+  idDate: Date
+  """The place where ID was issued"""
+  idPlace: String
+  """The country where ID was issued"""
+  idCountry: String
+  """User defined character field."""
+  udfc01: String
+  """User defined character field."""
+  udfc02: String
+  """User defined character field."""
+  udfc03: String
+  """User defined character field."""
+  udfc04: String
+  """User defined character field."""
+  udfc05: String
+  """User defined character field."""
+  udfc06: String
+  """User defined character field."""
+  udfc07: String
+  """User defined character field."""
+  udfc08: String
+  """User defined character field."""
+  udfc09: String
+  """User defined character field."""
+  udfc10: String
+  """User defined character field."""
+  udfc11: String
+  """User defined character field."""
+  udfc12: String
+  """User defined character field."""
+  udfc13: String
+  """User defined character field."""
+  udfc14: String
+  """User defined character field."""
+  udfc15: String
+  """User defined character field."""
+  udfc16: String
+  """User defined character field."""
+  udfc17: String
+  """User defined character field."""
+  udfc18: String
+  """User defined character field."""
+  udfc19: String
+  """User defined character field."""
+  udfc20: String
+  """User defined character field."""
+  udfc21: String
+  """User defined character field."""
+  udfc22: String
+  """User defined character field."""
+  udfc23: String
+  """User defined character field."""
+  udfc24: String
+  """User defined character field."""
+  udfc25: String
+  """User defined character field."""
+  udfc26: String
+  """User defined character field."""
+  udfc27: String
+  """User defined character field."""
+  udfc28: String
+  """User defined character field."""
+  udfc29: String
+  """User defined character field."""
+  udfc30: String
+  """User defined character field."""
+  udfc31: String
+  """User defined character field."""
+  udfc32: String
+  """User defined character field."""
+  udfc33: String
+  """User defined character field."""
+  udfc34: String
+  """User defined character field."""
+  udfc35: String
+  """User defined character field."""
+  udfc36: String
+  """User defined character field."""
+  udfc37: String
+  """User defined character field."""
+  udfc38: String
+  """User defined character field."""
+  udfc39: String
+  """User defined character field."""
+  udfc40: String
+  """User defined number field."""
+  udfn01: Float
+  """User defined number field."""
+  udfn02: Float
+  """User defined number field."""
+  udfn03: Float
+  """User defined number field."""
+  udfn04: Float
+  """User defined number field."""
+  udfn05: Float
+  """User defined number field."""
+  udfn06: Float
+  """User defined number field."""
+  udfn07: Float
+  """User defined number field."""
+  udfn08: Float
+  """User defined number field."""
+  udfn09: Float
+  """User defined number field."""
+  udfn10: Float
+  """User defined number field."""
+  udfn11: Float
+  """User defined number field."""
+  udfn12: Float
+  """User defined number field."""
+  udfn13: Float
+  """User defined number field."""
+  udfn14: Float
+  """User defined number field."""
+  udfn15: Float
+  """User defined number field."""
+  udfn16: Float
+  """User defined number field."""
+  udfn17: Float
+  """User defined number field."""
+  udfn18: Float
+  """User defined number field."""
+  udfn19: Float
+  """User defined number field."""
+  udfn20: Float
+  """User defined number field."""
+  udfn21: Float
+  """User defined number field."""
+  udfn22: Float
+  """User defined number field."""
+  udfn23: Float
+  """User defined number field."""
+  udfn24: Float
+  """User defined number field."""
+  udfn25: Float
+  """User defined number field."""
+  udfn26: Float
+  """User defined number field."""
+  udfn27: Float
+  """User defined number field."""
+  udfn28: Float
+  """User defined number field."""
+  udfn29: Float
+  """User defined number field."""
+  udfn30: Float
+  """User defined number field."""
+  udfn31: Float
+  """User defined number field."""
+  udfn32: Float
+  """User defined number field."""
+  udfn33: Float
+  """User defined number field."""
+  udfn34: Float
+  """User defined number field."""
+  udfn35: Float
+  """User defined number field."""
+  udfn36: Float
+  """User defined number field."""
+  udfn37: Float
+  """User defined number field."""
+  udfn38: Float
+  """User defined number field."""
+  udfn39: Float
+  """User defined number field."""
+  udfn40: Float
+  """User defined date field."""
+  udfd01: Date
+  """User defined date field."""
+  udfd02: Date
+  """User defined date field."""
+  udfd03: Date
+  """User defined date field."""
+  udfd04: Date
+  """User defined date field."""
+  udfd05: Date
+  """User defined date field."""
+  udfd06: Date
+  """User defined date field."""
+  udfd07: Date
+  """User defined date field."""
+  udfd08: Date
+  """User defined date field."""
+  udfd09: Date
+  """User defined date field."""
+  udfd10: Date
+  """User defined date field."""
+  udfd11: Date
+  """User defined date field."""
+  udfd12: Date
+  """User defined date field."""
+  udfd13: Date
+  """User defined date field."""
+  udfd14: Date
+  """User defined date field."""
+  udfd15: Date
+  """User defined date field."""
+  udfd16: Date
+  """User defined date field."""
+  udfd17: Date
+  """User defined date field."""
+  udfd18: Date
+  """User defined date field."""
+  udfd19: Date
+  """User defined date field."""
+  udfd20: Date
+  """Payment Due Days"""
+  paymentDueDays: Float
+  """Suffix"""
+  suffix: String
+  """External ID used for V6 Interface stores the PMS guest number"""
+  externalId: String
+  """Guest Priv Yn"""
+  guestPrivYn: String
+  """Email Yn"""
+  emailYn: String
+  """Mail Yn"""
+  mailYn: String
+  """Index Name"""
+  indexName: String
+  """Xlast Name"""
+  xlastName: String
+  """Xfirst Name"""
+  xfirstName: String
+  """Xcompany Name"""
+  xcompanyName: String
+  """Xtitle"""
+  xtitle: String
+  """Xsalutation"""
+  xsalutation: String
+  """Sxname"""
+  sxname: String
+  """Sxfirst Name"""
+  sxfirstName: String
+  """Last Updated Resort"""
+  lastUpdatedResort: String
+  """Field which stores the envelop greeting used in S&..C"""
+  envelopeGreeting: String
+  """Field which stores the multibyte envelop greeting used in S&..C"""
+  xenvelopeGreeting: String
+  """Direct Bill Batch Type"""
+  directBillBatchType: String
+  """Resort Registered"""
+  resortRegistered: String
+  """Tax Office Name"""
+  taxOffice: String
+  """Tax Type"""
+  taxType: String
+  """Tax Category"""
+  taxCategory: String
+  """Preferred Room No"""
+  preferredRoomNo: String
+  """Phone Yn"""
+  phoneYn: String
+  """Sms Yn"""
+  smsYn: String
+  """Protected"""
+  protected: String
+  """Xlanguage"""
+  xlanguage: String
+  """Market Research Yn"""
+  marketResearchYn: String
+  """Third Party Yn"""
+  thirdPartyYn: String
+  """Autoenroll Member Yn"""
+  autoenrollMemberYn: String
+  """Chain Code"""
+  chainCode: String
+  """Credit rating."""
+  creditRating: String
+  """Stores the suffix value of the selected title code.  This will be used for Processing to External System."""
+  titleSuffix: Float
+  """The company group or company group user ID in hierarchical format"""
+  companyGroupId: String
+  """Reason why record was inactivated."""
+  inactiveReason: String
+  """Consortia for the IATA number."""
+  iataConsortia: String
+  """Include travel agents/sources profile in 1099 reporting ?Y/N"""
+  includeIn1099Yn: String
+  """Psuedo Profile Yn"""
+  psuedoProfileYn: String
+  """Activates auto population of routing instructions."""
+  autoPopulateYn: String
+  """Profile privacy flag determine if the profile is marked as private for a property."""
+  profilePrivacyFlg: String
+  """User option to replace address in ORS with one from PMS."""
+  replaceAddress: String
+  """Country Specific Requirement for Nigeria."""
+  alienRegistrationNo: String
+  """Country Specific Requirement for Nigeria."""
+  immigrationStatus: String
+  """Country Specific Requirement for Nigeria."""
+  visaValidityType: String
+  """This will store the value of LINKED_ATTACHMENTS.ATTACH_ID (Which maps to the physical table WORK_ORDERS.WO_NUMBER)"""
+  idDocumentAttachId: Float
+  """Used in Oracle Text Index."""
+  superSearchIndexText: String
+  """Stores the encrypted birth date."""
+  birthDateStr: String
+  """Stores the original NAME_ID prior to a migration."""
+  origNameId: Float
+  """Double Opt In for  MAIL_LIST"""
+  dOptInMailListFlg: String
+  """Double Opt In for  MARKET_RESEARCH_YN"""
+  dOptInMarketResearchFlg: String
+  """Double Opt In for  THIRD_PARTY_YN"""
+  dOptInThirdPartyFlg: String
+  """Double Opt In for  AUTOENROLL_MEMBER_YN"""
+  dOptInAutoenrollMemberFlg: String
+  """Double Opt In for  EMAIL_YN"""
+  dOptInEmailFlg: String
+  """Double Opt In for  PHONE_YN"""
+  dOptInPhoneFlg: String
+  """Double Opt In for  SMS_YN"""
+  dOptInSmsFlg: String
+  """Double Opt In for  GUEST_PRIV_YN"""
+  dOptInGuestPrivFlg: String
+  """Indicates if a Credit Limit amount on Profile level will be required."""
+  arCreditLimitYn: String
+  """Credit Limit amount for all AR accounts created in different properties for this profile."""
+  profileCreditLimit: Float
+  """Extended Byte middle name."""
+  xmiddleName: String
+  """Turkey Country requirement: Indicated if this profile e-Invoice liable. Folios generated for this profile will be directly sent to an external system."""
+  eInvoiceLiableYn: String
+  """The date when the E-Invoice liable flag was updated for this profile."""
+  eInvLiableLastUpdated: Date
+  """Indicates that this profile should be generating an internal bill instead of a regular bill during settlement."""
+  internalBillYn: String
+  """Indicates whether the comp pre approval is required or not."""
+  compPreApprovalRequiredYn: String
+  """Anonymization Status possible values: REQUESTED ANONYMIZED."""
+  anonymizationStatus: String
+  """System Date when the guest was anonymized in OPERA."""
+  anonymizationDate: Date
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Profile Credit Limit"""
+  cProfileCreditLimit: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Encr Birth Date"""
+  encrBirthDate: String
+  """Iv"""
+  iv: String
+}

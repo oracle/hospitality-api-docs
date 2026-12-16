@@ -1,10 +1,10 @@
 
 # title : OPERA Cloud RnA ChangesLog GraphQL API,
-# description : GraphQL API to cater for Provides detailed information on actions and the users who completed the action, including date, time, activity type, and description. Also providing the capability to combine with reservation, block and profile data.
-#               Compatible with OPERA Cloud RnA release 26.4.0.0.
+# description : GraphQL API to cater for Action history combines recorded activity from operational and configuration areas with available user, profile, reservation, block and event context. Available information includes action dates and times, activity descriptions, action groups, modules, users and associated work orders or business records. Deletion filtering differs by activity type, so there is no single rule excluding all deleted actions. Configuration activity is restricted by action and module type, and some profile actions require an associated application user. Night-audit events are included within financial activities; their inclusion does not limit the other types of activity available.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
 #               This document and all content within is available under the Universal Permissive License v 1.0 
 #               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
-# version : 26.4.0.0
+# version : 26.5.0.0
 # termsOfService : https://www.oracle.com/legal/terms.html
 # contact_email : hospitality_apis_ww_grp@oracle.com
 # license : https://opensource.org/licenses/upl
@@ -1039,10 +1039,11 @@ input ChangesLogQueryArgumentsType {
   resortDetailsWeekendDays: StringInput
   """Internal"""
   resortDetailsZeroInvPurDays: FloatInput
+  asyncJobId: String
 }
 type Query {
-  """Provides detailed information on actions and the users who completed the action including date time activity type and description. Also providing the capability to combine with reservation block and profile data"""
-  changesLog(input: ChangesLogQueryArgumentsType!): [ChangesLogType]
+  """Action history combines recorded activity from operational and configuration areas with available user profile reservation block and event context. Available information includes action dates and times activity descriptions action groups modules users and associated work orders or business records. Deletion filtering differs by activity type so there is no single rule excluding all deleted actions. Configuration activity is restricted by action and module type and some profile actions require an associated application user. Night-audit events are included within financial activities; their inclusion does not limit the other types of activity available."""
+  changesLog(input: ChangesLogQueryArgumentsType! async: Boolean): [ChangesLogType]
 }
 type ChangesLogType {
   """Action Details"""
@@ -1062,6 +1063,7 @@ type ChangesLogType {
   """Resort Details"""
   propertyPropertyDetails: ChangesLogPropertyPropertyDetailsType
   changesLogRecordCount: Int
+  asyncJobId: String
 }
 type ChangesLogActionDetailsType {
   """Action Date"""
@@ -2076,6 +2078,14 @@ type ChangesLogReservationDetailsType {
   resInsertSource: String
   """Reservation Insert Source Type"""
   resInsertSourceType: String
+  """Commission amount for the reservation."""
+  reservationCommissionAmount: Float
+  """Commission code for the reservation."""
+  reservationCommissionCode: String
+  """Currency code for the reservation commission amount."""
+  reservationCommissionCurrencyCode: String
+  """Commission percentage for the reservation."""
+  reservationCommissionPercentage: Float
   """Resv Contact ID"""
   reservationContactId: Float
   """Reservation Date"""

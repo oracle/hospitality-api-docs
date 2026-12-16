@@ -1,0 +1,237 @@
+
+# title : OPERA Cloud RnA TableEinAttributeType GraphQL API,
+# description : GraphQL API to cater for Attribute Types.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpEinAttributeTypeDetailsChainCode 
+# Pair - [2] 
+# 		 - raexpEinAttributeTypeDetailsCode 
+# 		 - raexpEinAttributeTypeDetailsEnterpriseId 
+# 		 - raexpEinAttributeTypeDetailsHotelId 
+# 		 - raexpEinAttributeTypeDetailsId 
+
+input TableEinAttributeTypeQueryArgumentsType {
+  """UUID"""
+  raexpEinAttributeTypeDetailsId: StringInput                           @conditionalInputPair(pair: 2)
+  """Hotel Id"""
+  raexpEinAttributeTypeDetailsHotelId: StringInput                      @conditionalInputPair(pair: 2)
+  """Enterprise Id"""
+  raexpEinAttributeTypeDetailsEnterpriseId: StringInput                 @conditionalInputPair(pair: 2)
+  """Code"""
+  raexpEinAttributeTypeDetailsCode: StringInput                         @conditionalInputPair(pair: 2)
+  """Description"""
+  raexpEinAttributeTypeDetailsDescription: StringInput
+  """Global Attribute Type Id"""
+  raexpEinAttributeTypeDetailsGlobalAttributeTypeId: StringInput
+  """Sell Type e.g. Overnight TimeIncrement OvernightTimeIncrement"""
+  raexpEinAttributeTypeDetailsSellType: StringInput
+  """Selling start time"""
+  raexpEinAttributeTypeDetailsStartTime: DateInput
+  """Selling end time."""
+  raexpEinAttributeTypeDetailsEndTime: DateInput
+  """Linked Time Increment Id."""
+  raexpEinAttributeTypeDetailsTimeIncrementId: StringInput
+  """Number of minutes needed to set up the facility"""
+  raexpEinAttributeTypeDetailsTimeSetup: FloatInput
+  """Number of minutes needed to wrap up the facility"""
+  raexpEinAttributeTypeDetailsTimeWrapup: FloatInput
+  """Flag to indicate if inventory should be tracked."""
+  raexpEinAttributeTypeDetailsTrackInventory: FloatInput
+  """Flag to indicate if this Attribute type used as Primary"""
+  raexpEinAttributeTypeDetailsPrimaryInventory: FloatInput
+  """Attribute Type Active (0) or Inactive (1)"""
+  raexpEinAttributeTypeDetailsInactive: FloatInput
+  """Flag to indicate if Overbooking protection is applicable for this Attribute Type"""
+  raexpEinAttributeTypeDetailsOverbookingProtection: FloatInput
+  """Default View Type to show Sellable or Property availability in UI"""
+  raexpEinAttributeTypeDetailsAvailabilityViewType: StringInput
+  """Jrn Flag"""
+  raexpEinAttributeTypeDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpEinAttributeTypeDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpEinAttributeTypeDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpEinAttributeTypeDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpEinAttributeTypeDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpEinAttributeTypeDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpEinAttributeTypeDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpEinAttributeTypeDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpEinAttributeTypeDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpEinAttributeTypeDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpEinAttributeTypeDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpEinAttributeTypeDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpEinAttributeTypeDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpEinAttributeTypeDetailsDeletedFlag: StringInput
+  """Chain Code"""
+  raexpEinAttributeTypeDetailsChainCode: StringInput                    @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Attribute Types"""
+  tableEinAttributeType(input: TableEinAttributeTypeQueryArgumentsType! async: Boolean): [TableEinAttributeTypeType]
+}
+type TableEinAttributeTypeType {
+  """Attribute Types"""
+  einAttributeTypeDetails: TableEinAttributeTypeEinAttributeTypeDetailsType
+  tableEinAttributeTypeRecordCount: Int
+  asyncJobId: String
+}
+type TableEinAttributeTypeEinAttributeTypeDetailsType {
+  """UUID"""
+  id: String
+  """Hotel Id"""
+  hotelId: String
+  """Enterprise Id"""
+  enterpriseId: String
+  """Code"""
+  code: String
+  """Description"""
+  description: String
+  """Global Attribute Type Id"""
+  globalAttributeTypeId: String
+  """Sell Type e.g. Overnight TimeIncrement OvernightTimeIncrement"""
+  sellType: String
+  """Selling start time"""
+  startTime: Date
+  """Selling end time."""
+  endTime: Date
+  """Linked Time Increment Id."""
+  timeIncrementId: String
+  """Number of minutes needed to set up the facility"""
+  timeSetup: Float
+  """Number of minutes needed to wrap up the facility"""
+  timeWrapup: Float
+  """Flag to indicate if inventory should be tracked."""
+  trackInventory: Float
+  """Flag to indicate if this Attribute type used as Primary"""
+  primaryInventory: Float
+  """Attribute Type Active (0) or Inactive (1)"""
+  inactive: Float
+  """Flag to indicate if Overbooking protection is applicable for this Attribute Type"""
+  overbookingProtection: Float
+  """Default View Type to show Sellable or Property availability in UI"""
+  availabilityViewType: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """Chain Code"""
+  chainCode: String
+}

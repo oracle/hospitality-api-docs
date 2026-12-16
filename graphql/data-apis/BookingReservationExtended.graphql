@@ -1,10 +1,10 @@
 
 # title : OPERA Cloud RnA BookingReservationExtended GraphQL API,
-# description : GraphQL API to cater for Provide booking reservation information with extended or additional details such as blocks, routing, etc.
-#               Compatible with OPERA Cloud RnA release 26.4.0.0.
+# description : GraphQL API to cater for Reservation information extends the standard reservation details with additional booking and block attributes. Available information includes guest, company, travel-agent and source profiles; room and rate attributes; membership and payment details; deposits, fixed charges, routing instructions, folio tax and financial information. Daily details are selected relative to a business date: if departure is later than that date, the selected day is the later of arrival and the business date; otherwise, it is departure. This rule applies to past or future reservations. Deleted reservations and reservations without matching daily records for the selected day are excluded, and daily details for other days are not included.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
 #               This document and all content within is available under the Universal Permissive License v 1.0 
 #               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
-# version : 26.4.0.0
+# version : 26.5.0.0
 # termsOfService : https://www.oracle.com/legal/terms.html
 # contact_email : hospitality_apis_ww_grp@oracle.com
 # license : https://opensource.org/licenses/upl
@@ -1342,10 +1342,11 @@ input BookingReservationExtendedQueryArgumentsType {
   fixedchargesDetailsTransactionCode: StringInput
   """Transcodeid"""
   fixedchargesDetailsTranscodeid: StringInput
+  asyncJobId: String
 }
 type Query {
-  """Provide booking reservation information with extended or additional details such as blocks routing etc."""
-  bookingReservationExtended(input: BookingReservationExtendedQueryArgumentsType!): [BookingReservationExtendedType]
+  """Reservation information extends the standard reservation details with additional booking and block attributes. Available information includes guest company travel-agent and source profiles; room and rate attributes; membership and payment details; deposits fixed charges routing instructions folio tax and financial information. Daily details are selected relative to a business date: if departure is later than that date the selected day is the later of arrival and the business date; otherwise it is departure. This rule applies to past or future reservations. Deleted reservations and reservations without matching daily records for the selected day are excluded and daily details for other days are not included."""
+  bookingReservationExtended(input: BookingReservationExtendedQueryArgumentsType! async: Boolean): [BookingReservationExtendedType]
 }
 type BookingReservationExtendedType {
   """Reservation Unified"""
@@ -1380,7 +1381,12 @@ type BookingReservationExtendedType {
   roomDetails: BookingReservationExtendedRoomDetailsType
   """Fixed Charges Details"""
   fixedChargesDetails: BookingReservationExtendedFixedChargesDetailsType
+  """Reservation Authorization History Details"""
+  reservationAuthorizationHistoryDetails: BookingReservationExtendedReservationAuthorizationHistoryDetailsType
+  """Window balances by reservation and folio window"""
+  windowBalancesDetails: BookingReservationExtendedWindowBalancesDetailsType
   bookingReservationExtendedRecordCount: Int
+  asyncJobId: String
 }
 type BookingReservationExtendedReservationUnifiedDetailsType {
   """Indicates whether a prorated amount should be used for an Apartment Style Billing rate."""
@@ -5849,6 +5855,8 @@ type BookingReservationExtendedRoutingInstructionDetailsType {
   primaryKeyID: Float
   """Flag to indicate if a receipt has to be printed on posting the transaction used in Opera 9."""
   printReceiptYn: String
+  """Payee profile type."""
+  profileType: String
   """Code to uniquely identify the Property"""
   property: String
   """Application user who requested the report."""
@@ -7687,6 +7695,8 @@ type BookingReservationExtendedFinancialUnifiedDetailsType {
   updateUser: Float
   """Tax Amount for Commission."""
   vatAmount: Float
+  """Waiver description derived from remarks when the transaction code matches the property's configured waiver transaction code"""
+  waiverDescription: String
 }
 type BookingReservationExtendedPropertyPropertyDetailsType {
   """The property that the record belongs to"""
@@ -8671,4 +8681,48 @@ type BookingReservationExtendedFixedChargesDetailsType {
   updatedate: Date
   """Yearlyfixedchargedate"""
   yearlyfixedchargedate: Date
+}
+type BookingReservationExtendedReservationAuthorizationHistoryDetailsType {
+  """Resort business date associated with the authorization attempt."""
+  authorizationBusinessDate: Date
+  """Attempt count recorded by the authorization process."""
+  authorizationAttemptCount: Float
+  """Amount requested for the authorization attempt."""
+  approvalAmount: Float
+  """Total previously approved amount recorded for the attempt."""
+  totalApprovalAmount: Float
+  """Source authorization status; S indicates success and F failure."""
+  authorizationStatus: String
+  """Payment authorization approval code when present."""
+  approvalCode: String
+  """Date and time the authorization attempt was created."""
+  authorizationCreatedDate: DateTime
+  """Folio window associated with the authorization attempt."""
+  folioView: Float
+  """Process that initiated the authorization attempt."""
+  transactionType: String
+  """Authorization sequence reference."""
+  authorizationSequenceNo: Float
+  """Currency in which the authorization amount was obtained."""
+  currencyCode: String
+  """Authorization amount in foreign currency when present."""
+  approvalAmountForeignCurrency: Float
+}
+type BookingReservationExtendedWindowBalancesDetailsType {
+  """Confirmation number associated with the reservation"""
+  confirmationNumber: String
+  """Currency associated with the reservation window balance"""
+  currency: String
+  """Data source identifier associated with the reservation window balance"""
+  dSI: Float
+  """Folio window number associated with the reservation balance"""
+  folioView: Float
+  """Organization identifier associated with the reservation window balance"""
+  organizationID: Float
+  """Property associated with the reservation window balance"""
+  property: String
+  """Reservation identifier associated with the window balance"""
+  reservationNameId: Float
+  """Balance for the reservation folio window"""
+  windowBalance: Float
 }

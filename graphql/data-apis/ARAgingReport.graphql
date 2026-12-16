@@ -1,10 +1,10 @@
 
 # title : OPERA Cloud RnA ARAgingReport GraphQL API,
-# description : GraphQL API to cater for Detailed information on accounts receivable transactions including aging bucket of invoices, open transaction amounts, folio information and the account details.
-#               Compatible with OPERA Cloud RnA release 26.4.0.0.
+# description : GraphQL API to cater for Accounts-receivable invoice information includes aging measures, open transaction amounts and associated account details. Available information covers invoices, folios, financial transactions and transaction codes, with reservation references and posting and business dates where recorded. Related account, receivables-ledger, property, calendar and financial-period information provides context for reviewing outstanding receivables and how invoices are aged. Deleted invoice headers are excluded. Invoices are not excluded solely because they are inactive; there is no general inactive-invoice exclusion.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
 #               This document and all content within is available under the Universal Permissive License v 1.0 
 #               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
-# version : 26.4.0.0
+# version : 26.5.0.0
 # termsOfService : https://www.oracle.com/legal/terms.html
 # contact_email : hospitality_apis_ww_grp@oracle.com
 # license : https://opensource.org/licenses/upl
@@ -1114,10 +1114,11 @@ input ARAgingReportQueryArgumentsType {
   resortDetailsWeekendDays: StringInput
   """Internal"""
   resortDetailsZeroInvPurDays: FloatInput
+  asyncJobId: String
 }
 type Query {
-  """Detailed information on accounts receivable transactions including aging bucket of invoices open transaction amounts folio information and the account details."""
-  aRAgingReport(input: ARAgingReportQueryArgumentsType!): [ARAgingReportType]
+  """Accounts-receivable invoice information includes aging measures open transaction amounts and associated account details. Available information covers invoices folios financial transactions and transaction codes with reservation references and posting and business dates where recorded. Related account receivables-ledger property calendar and financial-period information provides context for reviewing outstanding receivables and how invoices are aged. Deleted invoice headers are excluded. Invoices are not excluded solely because they are inactive; there is no general inactive-invoice exclusion."""
+  aRAgingReport(input: ARAgingReportQueryArgumentsType! async: Boolean): [ARAgingReportType]
 }
 type ARAgingReportType {
   """AR Aging Report"""
@@ -1141,6 +1142,7 @@ type ARAgingReportType {
   """Resort Details"""
   propertyPropertyDetails: ARAgingReportPropertyPropertyDetailsType
   aRAgingReportRecordCount: Int
+  asyncJobId: String
 }
 type ARAgingReportARAgingReportDetailsType {
   """CHAIN_CODE"""
@@ -1771,6 +1773,8 @@ type ARAgingReportFinancialTransactionDetailsType {
   advgentranscodeid: String
   """Distinguish "Same day" package from a next day package by storing N/S."""
   allowanceType: String
+  """Alternate transaction reference associated with the financial transaction"""
+  alternateTransRef: String
   """Indicates ASB transactions: Rental charge for an [A]partment Style Rental Cycle [O]ffsetting transaction for Rental charge for an Apartment Style Rental Cycle [N]ightly Rental Posting [W]aived Nights Rental Posting"""
   apartmentStyleBillingType: String
   """Approval Code"""
@@ -1957,6 +1961,8 @@ type ARAgingReportFinancialTransactionDetailsType {
   covers: String
   """Credit Card ID"""
   creditCardId: Float
+  """Last four digits of the credit card number associated with the financial transaction"""
+  creditCardNumber4Digits: String
   """Fee (surcharge) amount for a credit card transaction."""
   creditCardSurcharge: Float
   """Credit YN"""

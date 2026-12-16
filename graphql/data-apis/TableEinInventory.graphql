@@ -1,0 +1,258 @@
+
+# title : OPERA Cloud RnA TableEinInventory GraphQL API,
+# description : GraphQL API to cater for Inventory.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpEinInventoryDetailsChainCode 
+# Pair - [2] 
+# 		 - raexpEinInventoryDetailsAttributeCode 
+# 		 - raexpEinInventoryDetailsAttributeType 
+# 		 - raexpEinInventoryDetailsEnterpriseId 
+# 		 - raexpEinInventoryDetailsHotelId 
+# 		 - raexpEinInventoryDetailsHouseLevel 
+# 		 - raexpEinInventoryDetailsId 
+# 		 - raexpEinInventoryDetailsInventoryDate 
+# 		 - raexpEinInventoryDetailsInventorySource 
+# 		 - raexpEinInventoryDetailsInventoryTime 
+
+input TableEinInventoryQueryArgumentsType {
+  """UUID"""
+  raexpEinInventoryDetailsId: StringInput                               @conditionalInputPair(pair: 2)
+  """Inventory Date"""
+  raexpEinInventoryDetailsInventoryDate: DateInput                      @conditionalInputPair(pair: 2)
+  """Inventory Source"""
+  raexpEinInventoryDetailsInventorySource: StringInput                  @conditionalInputPair(pair: 2)
+  """Hotel Id"""
+  raexpEinInventoryDetailsHotelId: StringInput                          @conditionalInputPair(pair: 2)
+  """Enterprise Id"""
+  raexpEinInventoryDetailsEnterpriseId: StringInput                     @conditionalInputPair(pair: 2)
+  """Attribute Type"""
+  raexpEinInventoryDetailsAttributeType: StringInput                    @conditionalInputPair(pair: 2)
+  """Attribute Code"""
+  raexpEinInventoryDetailsAttributeCode: StringInput                    @conditionalInputPair(pair: 2)
+  """0= Real 1= Virtual Suite 2= Generic Room Type"""
+  raexpEinInventoryDetailsComponentType: FloatInput
+  """Physical Count"""
+  raexpEinInventoryDetailsPhysicalCount: FloatInput
+  """Overbook Count"""
+  raexpEinInventoryDetailsOverbookCount: FloatInput
+  """Out of Order Count"""
+  raexpEinInventoryDetailsOutOfOrder: FloatInput
+  """Definite Count"""
+  raexpEinInventoryDetailsDefiniteCount: FloatInput
+  """Tentative Count"""
+  raexpEinInventoryDetailsTentativeCount: FloatInput
+  """Definite Available"""
+  raexpEinInventoryDetailsAvailableDefinitive: FloatInput
+  """Tentative Available Count"""
+  raexpEinInventoryDetailsAvailableTentative: FloatInput
+  """Create timestamp"""
+  raexpEinInventoryDetailsCreated: DateTimeInput
+  """Update Timestamp"""
+  raexpEinInventoryDetailsUpdated: DateTimeInput
+  """Flag to Indicate House Level records"""
+  raexpEinInventoryDetailsHouseLevel: FloatInput                        @conditionalInputPair(pair: 2)
+  """Sellable Count"""
+  raexpEinInventoryDetailsSellableCount: FloatInput
+  """Inventory Time"""
+  raexpEinInventoryDetailsInventoryTime: DateInput                      @conditionalInputPair(pair: 2)
+  """Flag to Indicate Time Increment records"""
+  raexpEinInventoryDetailsTimeIncrement: FloatInput
+  """Jrn Flag"""
+  raexpEinInventoryDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpEinInventoryDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpEinInventoryDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpEinInventoryDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpEinInventoryDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpEinInventoryDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpEinInventoryDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpEinInventoryDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpEinInventoryDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpEinInventoryDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpEinInventoryDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpEinInventoryDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpEinInventoryDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpEinInventoryDetailsDeletedFlag: StringInput
+  """Chain Code"""
+  raexpEinInventoryDetailsChainCode: StringInput                        @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Inventory"""
+  tableEinInventory(input: TableEinInventoryQueryArgumentsType! async: Boolean): [TableEinInventoryType]
+}
+type TableEinInventoryType {
+  """Inventory"""
+  einInventoryDetails: TableEinInventoryEinInventoryDetailsType
+  tableEinInventoryRecordCount: Int
+  asyncJobId: String
+}
+type TableEinInventoryEinInventoryDetailsType {
+  """UUID"""
+  id: String
+  """Inventory Date"""
+  inventoryDate: Date
+  """Inventory Source"""
+  inventorySource: String
+  """Hotel Id"""
+  hotelId: String
+  """Enterprise Id"""
+  enterpriseId: String
+  """Attribute Type"""
+  attributeType: String
+  """Attribute Code"""
+  attributeCode: String
+  """0= Real 1= Virtual Suite 2= Generic Room Type"""
+  componentType: Float
+  """Physical Count"""
+  physicalCount: Float
+  """Overbook Count"""
+  overbookCount: Float
+  """Out of Order Count"""
+  outOfOrder: Float
+  """Definite Count"""
+  definiteCount: Float
+  """Tentative Count"""
+  tentativeCount: Float
+  """Definite Available"""
+  availableDefinitive: Float
+  """Tentative Available Count"""
+  availableTentative: Float
+  """Create timestamp"""
+  createdDateAndTime: DateTime
+  """Update Timestamp"""
+  updatedDateAndTime: DateTime
+  """Flag to Indicate House Level records"""
+  houseLevel: Float
+  """Sellable Count"""
+  sellableCount: Float
+  """Inventory Time"""
+  inventoryTime: Date
+  """Flag to Indicate Time Increment records"""
+  timeIncrement: Float
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """Chain Code"""
+  chainCode: String
+}

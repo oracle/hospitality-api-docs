@@ -1,0 +1,356 @@
+
+# title : OPERA Cloud RnA TableCreditCard GraphQL API,
+# description : GraphQL API to cater for Table-Credit  Card.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpCreditCardDetailsChainCode 
+# 		 - raexpCreditCardDetailsResort 
+# Pair - [2] 
+# 		 - raexpCreditCardDetailsCardType 
+# 		 - raexpCreditCardDetailsCcTypeIfc 
+
+input TableCreditCardQueryArgumentsType {
+  """Extra Percentage."""
+  raexpCreditCardDetailsExtraPerc: FloatInput
+  """Credit Limit"""
+  raexpCreditCardDetailsCreditLimit: FloatInput
+  """The unique identifier for this credit card type."""
+  raexpCreditCardDetailsCardType: StringInput                           @conditionalInputPair(pair: 2)
+  """Abbreviates the card_type and is used exclusively for the interface."""
+  raexpCreditCardDetailsCcTypeIfc: StringInput                          @conditionalInputPair(pair: 2)
+  """The date the record was created"""
+  raexpCreditCardDetailsInsertDate: DateTimeInput
+  """The user that created the record"""
+  raexpCreditCardDetailsInsertUser: FloatInput
+  """The date the record was modified"""
+  raexpCreditCardDetailsUpdateDate: DateTimeInput
+  """The user that modified the record"""
+  raexpCreditCardDetailsUpdateUser: FloatInput
+  """The date the record was marked as inactive"""
+  raexpCreditCardDetailsInactiveDate: DateTimeInput
+  """The merchant # to use when settling / transmitting credit card information."""
+  raexpCreditCardDetailsMerchantNumber: StringInput
+  """Expiration Rule"""
+  raexpCreditCardDetailsExpirationRule: StringInput
+  """The format mask for use by the system when entering a credit card #."""
+  raexpCreditCardDetailsFormatMask: StringInput
+  """The number of digits to allow for this type of credit card."""
+  raexpCreditCardDetailsNumberDigits: FloatInput
+  """A description of this credit card type."""
+  raexpCreditCardDetailsDescription: StringInput
+  """Transaction Code"""
+  raexpCreditCardDetailsTrxCode: StringInput
+  """Issue number for switch cards."""
+  raexpCreditCardDetailsIssueNumber: FloatInput
+  """Start date for switch cards."""
+  raexpCreditCardDetailsStartDate: FloatInput
+  """The property that the record belongs to"""
+  raexpCreditCardDetailsResort: StringInput                             @conditionalInputPair(pair: 1)
+  """Post Yn"""
+  raexpCreditCardDetailsPostYn: StringInput
+  """Comma separated credit card number lengths."""
+  raexpCreditCardDetailsCardNumberLength: StringInput
+  """Comma separated prefixes for credit card."""
+  raexpCreditCardDetailsCardPrefix: StringInput
+  """Validation rule to be used for card validation. MOD7 MOD10 USER and NONE"""
+  raexpCreditCardDetailsValidationRule: StringInput
+  """Formula to used for card validation. Only valid in case of user defined validation."""
+  raexpCreditCardDetailsFormula: StringInput
+  """Transaction Code for Card Usage 1 for ex. Credit Card"""
+  raexpCreditCardDetailsTrxUsage1: StringInput
+  """Transaction Code for Card Usage 2 for ex. Debit Card"""
+  raexpCreditCardDetailsTrxUsage2: StringInput
+  """Display Sequence"""
+  raexpCreditCardDetailsOrderBy: FloatInput
+  """Authorization has to be done during check in."""
+  raexpCreditCardDetailsAuthAtCheckinYn: StringInput
+  """Authorization reversal  has to be done."""
+  raexpCreditCardDetailsAuthReversalYn: StringInput
+  """Authorization is done during stay."""
+  raexpCreditCardDetailsAuthDuringStayYn: StringInput
+  """Determines if this payment type captures the Credit Card Security Code (CVV2) during payment."""
+  raexpCreditCardDetailsCvv2CheckYn: StringInput
+  """Determines if this payment type captures the credit card billing address information during payment."""
+  raexpCreditCardDetailsAddressVerificationYn: StringInput
+  """Prompt user to go to cashiering after Check-In if this value equals 'Y'."""
+  raexpCreditCardDetailsPromptAtCheckinYn: StringInput
+  """Indicates if the payment type can be used with the chip and pin card functionality."""
+  raexpCreditCardDetailsChipPinYn: StringInput
+  """Indicates if the card type can be used as a payment method for a reservation."""
+  raexpCreditCardDetailsResvPaymentYn: StringInput
+  """Indicates if points have to be calculated. [A]lways [P]rompt to check. NULL = No points will be calculated."""
+  raexpCreditCardDetailsCalcPoints: StringInput
+  """Determines if this payment type can be used in Auto Advance Bill and Payment process after Check-In if this value equals 'Y'."""
+  raexpCreditCardDetailsAutopayAtCheckinYn: StringInput
+  """Indicates if this payment method supports credit card interface functionality of sending a combined message for Auth &. Settlement."""
+  raexpCreditCardDetailsAuthStlmtAtCheckOutYn: StringInput
+  """Fee (surcharge) percentage amount for a credit card transaction."""
+  raexpCreditCardDetailsCcTrxFeePct: FloatInput
+  """Fee (surcharge) threshold that will indicate the minimum credit card transaction amount for which the fee applies."""
+  raexpCreditCardDetailsCcTrxFeeThreshold: FloatInput
+  """Bonus Check Type (Scandic - S1S2S3)"""
+  raexpCreditCardDetailsBonusCheckType: StringInput
+  """Currency code attached to the credit card payment type. Not applicable for non credit card payment types. A null value will be treated as the property?s currency code."""
+  raexpCreditCardDetailsCurrencyCode: StringInput
+  """Indicates if an Authorization Receipt needs to be printed."""
+  raexpCreditCardDetailsPrintAuthReceiptYn: StringInput
+  """Indicates that the payment method selected is subject to an additional surcharge. The surcharge amount / percentage is based on range of amount. The functionality is introduced for Algeria and is only applicable for Cash."""
+  raexpCreditCardDetailsCashSurchargeYn: StringInput
+  """Jrn Flag"""
+  raexpCreditCardDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpCreditCardDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpCreditCardDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpCreditCardDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpCreditCardDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpCreditCardDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpCreditCardDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpCreditCardDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpCreditCardDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpCreditCardDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpCreditCardDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpCreditCardDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpCreditCardDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpCreditCardDetailsDeletedFlag: StringInput
+  """Rep Item"""
+  raexpCreditCardDetailsRepItem: StringInput
+  """Rep Item Name"""
+  raexpCreditCardDetailsRepItemName: StringInput
+  """Rep Item Orderby"""
+  raexpCreditCardDetailsRepItemOrderby: FloatInput
+  """Rep Updatedate"""
+  raexpCreditCardDetailsRepUpdatedate: DateTimeInput
+  """Chain Code"""
+  raexpCreditCardDetailsChainCode: StringInput                          @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Credit  Card"""
+  tableCreditCard(input: TableCreditCardQueryArgumentsType! async: Boolean): [TableCreditCardType]
+}
+type TableCreditCardType {
+  """Table-Credit  Card"""
+  creditCardDetails: TableCreditCardCreditCardDetailsType
+  tableCreditCardRecordCount: Int
+  asyncJobId: String
+}
+type TableCreditCardCreditCardDetailsType {
+  """Extra Percentage."""
+  extraPerc: Float
+  """Credit Limit"""
+  creditLimit: Float
+  """The unique identifier for this credit card type."""
+  cardType: String
+  """Abbreviates the card_type and is used exclusively for the interface."""
+  ccTypeIfc: String
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """The date the record was marked as inactive"""
+  inactiveDateAndTime: DateTime
+  """The merchant # to use when settling / transmitting credit card information."""
+  merchantNumber: String
+  """Expiration Rule"""
+  expirationRule: String
+  """The format mask for use by the system when entering a credit card #."""
+  formatMask: String
+  """The number of digits to allow for this type of credit card."""
+  numberDigits: Float
+  """A description of this credit card type."""
+  description: String
+  """Transaction Code"""
+  trxCode: String
+  """Issue number for switch cards."""
+  issueNumber: Float
+  """Start date for switch cards."""
+  startDate: Float
+  """The property that the record belongs to"""
+  resort: String
+  """Post Yn"""
+  postYn: String
+  """Comma separated credit card number lengths."""
+  cardNumberLength: String
+  """Comma separated prefixes for credit card."""
+  cardPrefix: String
+  """Validation rule to be used for card validation. MOD7 MOD10 USER and NONE"""
+  validationRule: String
+  """Formula to used for card validation. Only valid in case of user defined validation."""
+  formula: String
+  """Transaction Code for Card Usage 1 for ex. Credit Card"""
+  trxUsage1: String
+  """Transaction Code for Card Usage 2 for ex. Debit Card"""
+  trxUsage2: String
+  """Display Sequence"""
+  orderBy: Float
+  """Authorization has to be done during check in."""
+  authAtCheckinYn: String
+  """Authorization reversal  has to be done."""
+  authReversalYn: String
+  """Authorization is done during stay."""
+  authDuringStayYn: String
+  """Determines if this payment type captures the Credit Card Security Code (CVV2) during payment."""
+  cvv2CheckYn: String
+  """Determines if this payment type captures the credit card billing address information during payment."""
+  addressVerificationYn: String
+  """Prompt user to go to cashiering after Check-In if this value equals 'Y'."""
+  promptAtCheckinYn: String
+  """Indicates if the payment type can be used with the chip and pin card functionality."""
+  chipPinYn: String
+  """Indicates if the card type can be used as a payment method for a reservation."""
+  resvPaymentYn: String
+  """Indicates if points have to be calculated. [A]lways [P]rompt to check. NULL = No points will be calculated."""
+  calcPoints: String
+  """Determines if this payment type can be used in Auto Advance Bill and Payment process after Check-In if this value equals 'Y'."""
+  autopayAtCheckinYn: String
+  """Indicates if this payment method supports credit card interface functionality of sending a combined message for Auth &. Settlement."""
+  authStlmtAtCheckOutYn: String
+  """Fee (surcharge) percentage amount for a credit card transaction."""
+  ccTrxFeePct: Float
+  """Fee (surcharge) threshold that will indicate the minimum credit card transaction amount for which the fee applies."""
+  ccTrxFeeThreshold: Float
+  """Bonus Check Type (Scandic - S1S2S3)"""
+  bonusCheckType: String
+  """Currency code attached to the credit card payment type. Not applicable for non credit card payment types. A null value will be treated as the property?s currency code."""
+  currencyCode: String
+  """Indicates if an Authorization Receipt needs to be printed."""
+  printAuthReceiptYn: String
+  """Indicates that the payment method selected is subject to an additional surcharge. The surcharge amount / percentage is based on range of amount. The functionality is introduced for Algeria and is only applicable for Cash."""
+  cashSurchargeYn: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """Rep Item"""
+  repItem: String
+  """Rep Item Name"""
+  repItemName: String
+  """Rep Item Orderby"""
+  repItemOrderby: Float
+  """Rep Updatedate"""
+  repUpdateDateAndTime: DateTime
+  """Chain Code"""
+  chainCode: String
+}

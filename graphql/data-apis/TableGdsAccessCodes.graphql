@@ -1,0 +1,214 @@
+
+# title : OPERA Cloud RnA TableGdsAccessCodes GraphQL API,
+# description : GraphQL API to cater for Table-Gds Access Codes.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpGdsAccessCodesDetailsChainCode 
+# Pair - [2] 
+# 		 - raexpGdsAccessCodesDetailsAccessCode 
+# 		 - raexpGdsAccessCodesDetailsChannel 
+# 		 - raexpGdsAccessCodesDetailsNameId 
+# 		 - raexpGdsAccessCodesDetailsRateCode 
+# 		 - raexpGdsAccessCodesDetailsRealAccessCode 
+
+input TableGdsAccessCodesQueryArgumentsType {
+  """Profile ID."""
+  raexpGdsAccessCodesDetailsNameId: FloatInput                          @conditionalInputPair(pair: 2)
+  """Channel Code."""
+  raexpGdsAccessCodesDetailsChannel: StringInput                        @conditionalInputPair(pair: 2)
+  """Rate Code from the table rate_header_negotiated."""
+  raexpGdsAccessCodesDetailsRateCode: StringInput                       @conditionalInputPair(pair: 2)
+  """Profile Channel Rate Code."""
+  raexpGdsAccessCodesDetailsAccessCode: StringInput                     @conditionalInputPair(pair: 2)
+  """Date when record was updated."""
+  raexpGdsAccessCodesDetailsUpdateDate: DateTimeInput
+  """User who updated the record."""
+  raexpGdsAccessCodesDetailsUpdateUser: FloatInput
+  """Date when record was inserted."""
+  raexpGdsAccessCodesDetailsInsertDate: DateTimeInput
+  """User who inserted the record."""
+  raexpGdsAccessCodesDetailsInsertUser: FloatInput
+  """Indicates whether Access Code/Channel Rate is inactive."""
+  raexpGdsAccessCodesDetailsInactiveDate: DateTimeInput
+  """Access Code."""
+  raexpGdsAccessCodesDetailsRealAccessCode: StringInput                 @conditionalInputPair(pair: 2)
+  """Deprecated. Child table GDS_ACCESS_CODE_RESORTS will instead hold all properties to which to auto publish."""
+  raexpGdsAccessCodesDetailsResorts: StringInput
+  """The Chain code of the chain for which this record belongs to."""
+  raexpGdsAccessCodesDetailsChainCode: StringInput                      @conditionalInputPair(pair: 1)
+  """Jrn Flag"""
+  raexpGdsAccessCodesDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpGdsAccessCodesDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpGdsAccessCodesDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpGdsAccessCodesDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpGdsAccessCodesDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpGdsAccessCodesDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpGdsAccessCodesDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpGdsAccessCodesDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpGdsAccessCodesDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpGdsAccessCodesDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpGdsAccessCodesDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpGdsAccessCodesDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpGdsAccessCodesDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpGdsAccessCodesDetailsDeletedFlag: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Gds Access Codes"""
+  tableGdsAccessCodes(input: TableGdsAccessCodesQueryArgumentsType! async: Boolean): [TableGdsAccessCodesType]
+}
+type TableGdsAccessCodesType {
+  """Table-Gds Access Codes"""
+  gdsAccessCodesDetails: TableGdsAccessCodesGdsAccessCodesDetailsType
+  tableGdsAccessCodesRecordCount: Int
+  asyncJobId: String
+}
+type TableGdsAccessCodesGdsAccessCodesDetailsType {
+  """Profile ID."""
+  nameId: Float
+  """Channel Code."""
+  channel: String
+  """Rate Code from the table rate_header_negotiated."""
+  rateCode: String
+  """Profile Channel Rate Code."""
+  accessCode: String
+  """Date when record was updated."""
+  updateDateAndTime: DateTime
+  """User who updated the record."""
+  updateUser: Float
+  """Date when record was inserted."""
+  insertDateAndTime: DateTime
+  """User who inserted the record."""
+  insertUser: Float
+  """Indicates whether Access Code/Channel Rate is inactive."""
+  inactiveDateAndTime: DateTime
+  """Access Code."""
+  realAccessCode: String
+  """Deprecated. Child table GDS_ACCESS_CODE_RESORTS will instead hold all properties to which to auto publish."""
+  resorts: String
+  """The Chain code of the chain for which this record belongs to."""
+  chainCode: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+}

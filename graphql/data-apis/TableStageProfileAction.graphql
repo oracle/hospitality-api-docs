@@ -1,0 +1,212 @@
+
+# title : OPERA Cloud RnA TableStageProfileAction GraphQL API,
+# description : GraphQL API to cater for Table-Stage Profile Action.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpStageProfileActionDetailsChainCode 
+# 		 - raexpStageProfileActionDetailsResort 
+# Pair - [2] 
+# 		 - raexpStageProfileActionDetailsActionId 
+# 		 - raexpStageProfileActionDetailsProfileId 
+
+input TableStageProfileActionQueryArgumentsType {
+  """System generated Action ID."""
+  raexpStageProfileActionDetailsActionId: FloatInput                    @conditionalInputPair(pair: 2)
+  """Type of action performed."""
+  raexpStageProfileActionDetailsActionType: StringInput
+  """Description of the change that occurred."""
+  raexpStageProfileActionDetailsActionDesc: StringInput
+  """Property Profile ID (RESORT_NAME_ID) that logs the changes."""
+  raexpStageProfileActionDetailsProfileId: FloatInput                   @conditionalInputPair(pair: 2)
+  """Property this record belongs to."""
+  raexpStageProfileActionDetailsResort: StringInput                     @conditionalInputPair(pair: 1)
+  """Interface this record belongs to."""
+  raexpStageProfileActionDetailsInterfaceId: StringInput
+  """Chain Code."""
+  raexpStageProfileActionDetailsChainCode: StringInput                  @conditionalInputPair(pair: 1)
+  """The form where the action took place. This will give information during analysis."""
+  raexpStageProfileActionDetailsModule: StringInput
+  """Machine from where the action was performed."""
+  raexpStageProfileActionDetailsMachine: StringInput
+  """Workstation from where the action was performed."""
+  raexpStageProfileActionDetailsTerminal: StringInput
+  """The date the record was created."""
+  raexpStageProfileActionDetailsInsertDate: DateTimeInput
+  """The user who created the record."""
+  raexpStageProfileActionDetailsInsertUser: FloatInput
+  """Jrn Flag"""
+  raexpStageProfileActionDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpStageProfileActionDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpStageProfileActionDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpStageProfileActionDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpStageProfileActionDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpStageProfileActionDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpStageProfileActionDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpStageProfileActionDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpStageProfileActionDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpStageProfileActionDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpStageProfileActionDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpStageProfileActionDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpStageProfileActionDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpStageProfileActionDetailsDeletedFlag: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Stage Profile Action"""
+  tableStageProfileAction(input: TableStageProfileActionQueryArgumentsType! async: Boolean): [TableStageProfileActionType]
+}
+type TableStageProfileActionType {
+  """Table-Stage Profile Action"""
+  stageProfileActionDetails: TableStageProfileActionStageProfileActionDetailsType
+  tableStageProfileActionRecordCount: Int
+  asyncJobId: String
+}
+type TableStageProfileActionStageProfileActionDetailsType {
+  """System generated Action ID."""
+  actionId: Float
+  """Type of action performed."""
+  actionType: String
+  """Description of the change that occurred."""
+  actionDesc: String
+  """Property Profile ID (RESORT_NAME_ID) that logs the changes."""
+  profileId: Float
+  """Property this record belongs to."""
+  resort: String
+  """Interface this record belongs to."""
+  interfaceId: String
+  """Chain Code."""
+  chainCode: String
+  """The form where the action took place. This will give information during analysis."""
+  module: String
+  """Machine from where the action was performed."""
+  machine: String
+  """Workstation from where the action was performed."""
+  terminal: String
+  """The date the record was created."""
+  insertDateAndTime: DateTime
+  """The user who created the record."""
+  insertUser: Float
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+}

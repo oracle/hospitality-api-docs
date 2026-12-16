@@ -1,0 +1,225 @@
+
+# title : OPERA Cloud RnA TableEventChangelog GraphQL API,
+# description : GraphQL API to cater for Table-Event Changelog.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpEventChangelogDetailsChainCode 
+# 		 - raexpEventChangelogDetailsResort 
+# Pair - [2] 
+# 		 - raexpEventChangelogDetailsBookId 
+# 		 - raexpEventChangelogDetailsChangeId 
+# 		 - raexpEventChangelogDetailsEventId 
+
+input TableEventChangelogQueryArgumentsType {
+  """EVENT_CHANGELOG_SEQNO"""
+  raexpEventChangelogDetailsChangeId: FloatInput                        @conditionalInputPair(pair: 2)
+  """The property that the record belongs to"""
+  raexpEventChangelogDetailsResort: StringInput                         @conditionalInputPair(pair: 1)
+  """Business Block ID"""
+  raexpEventChangelogDetailsBookId: FloatInput                          @conditionalInputPair(pair: 2)
+  """Event ID"""
+  raexpEventChangelogDetailsEventId: FloatInput                         @conditionalInputPair(pair: 2)
+  """Event Name"""
+  raexpEventChangelogDetailsEvName: StringInput
+  """Menu ID.  Will be entered when menu item is handled."""
+  raexpEventChangelogDetailsMenuId: FloatInput
+  """Resource Type which is logging. Possible Values are SPACE MENU MENUITEM ITEM ATTENDEE and EVENT."""
+  raexpEventChangelogDetailsResourceType: StringInput
+  """Menu Item Menu Item Resource ID"""
+  raexpEventChangelogDetailsResourceId: FloatInput
+  """Resource Name"""
+  raexpEventChangelogDetailsResourceName: StringInput
+  """DML activity on the Table.  Possible values are NEW DELETE and UPDATE."""
+  raexpEventChangelogDetailsAction: StringInput
+  """The user who performed the action."""
+  raexpEventChangelogDetailsByUser: FloatInput
+  """Date when ACTION performed."""
+  raexpEventChangelogDetailsByDate: DateInput
+  """IP Address of the client"""
+  raexpEventChangelogDetailsIpAddress: StringInput
+  """Jrn Flag"""
+  raexpEventChangelogDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpEventChangelogDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpEventChangelogDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpEventChangelogDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpEventChangelogDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpEventChangelogDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpEventChangelogDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpEventChangelogDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpEventChangelogDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpEventChangelogDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpEventChangelogDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpEventChangelogDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpEventChangelogDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpEventChangelogDetailsDeletedFlag: StringInput
+  """The Device code from where the action was performed."""
+  raexpEventChangelogDetailsDeviceCode: StringInput
+  """Chain Code"""
+  raexpEventChangelogDetailsChainCode: StringInput                      @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Event Changelog"""
+  tableEventChangelog(input: TableEventChangelogQueryArgumentsType! async: Boolean): [TableEventChangelogType]
+}
+type TableEventChangelogType {
+  """Table-Event Changelog"""
+  eventChangelogDetails: TableEventChangelogEventChangelogDetailsType
+  tableEventChangelogRecordCount: Int
+  asyncJobId: String
+}
+type TableEventChangelogEventChangelogDetailsType {
+  """EVENT_CHANGELOG_SEQNO"""
+  changeId: Float
+  """The property that the record belongs to"""
+  resort: String
+  """Business Block ID"""
+  bookId: Float
+  """Event ID"""
+  eventId: Float
+  """Event Name"""
+  evName: String
+  """Menu ID.  Will be entered when menu item is handled."""
+  menuId: Float
+  """Resource Type which is logging. Possible Values are SPACE MENU MENUITEM ITEM ATTENDEE and EVENT."""
+  resourceType: String
+  """Menu Item Menu Item Resource ID"""
+  resourceId: Float
+  """Resource Name"""
+  resourceName: String
+  """DML activity on the Table.  Possible values are NEW DELETE and UPDATE."""
+  action: String
+  """The user who performed the action."""
+  byUser: Float
+  """Date when ACTION performed."""
+  byDate: Date
+  """IP Address of the client"""
+  ipAddress: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """The Device code from where the action was performed."""
+  deviceCode: String
+  """Chain Code"""
+  chainCode: String
+}

@@ -1,0 +1,803 @@
+
+# title : OPERA Cloud RnA TableRateSet GraphQL API,
+# description : GraphQL API to cater for Table-Rate Set.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpRateSetDetailsChainCode 
+# 		 - raexpRateSetDetailsResort 
+# Pair - [2] 
+# 		 - raexpRateSetDetailsBeginDate 
+# 		 - raexpRateSetDetailsEndDate 
+# 		 - raexpRateSetDetailsLinkRateSetId 
+# 		 - raexpRateSetDetailsMarketCode 
+# 		 - raexpRateSetDetailsRateCode 
+# 		 - raexpRateSetDetailsRateSetId 
+# 		 - raexpRateSetDetailsSeasonCode 
+# 		 - raexpRateSetDetailsSourceCode 
+# 		 - raexpRateSetDetailsTierId 
+
+input TableRateSetQueryArgumentsType {
+  """Internal rate set ID."""
+  raexpRateSetDetailsRateSetId: FloatInput                              @conditionalInputPair(pair: 2)
+  """The property that the record belongs to"""
+  raexpRateSetDetailsResort: StringInput                                @conditionalInputPair(pair: 1)
+  """The rate code for which this record applies"""
+  raexpRateSetDetailsRateCode: StringInput                              @conditionalInputPair(pair: 2)
+  """Season code"""
+  raexpRateSetDetailsSeasonCode: StringInput                            @conditionalInputPair(pair: 2)
+  """The day this record becomes valid for use by the system."""
+  raexpRateSetDetailsBeginDate: DateInput                               @conditionalInputPair(pair: 2)
+  """The day this record ceases to be valid for use by the system."""
+  raexpRateSetDetailsEndDate: DateInput                                 @conditionalInputPair(pair: 2)
+  """Day the rate set applies (Sunday)"""
+  raexpRateSetDetailsDay1: StringInput
+  """Day the rate set applies (Monday)"""
+  raexpRateSetDetailsDay2: StringInput
+  """Day the rate set applies (Tuesday)"""
+  raexpRateSetDetailsDay3: StringInput
+  """Day the rate set applies (Wednesday)"""
+  raexpRateSetDetailsDay4: StringInput
+  """Day the rate set applies (Thursday)"""
+  raexpRateSetDetailsDay5: StringInput
+  """Day the rate set applies (Friday)"""
+  raexpRateSetDetailsDay6: StringInput
+  """Day the rate set applies (Saturday)"""
+  raexpRateSetDetailsDay7: StringInput
+  """Not used"""
+  raexpRateSetDetailsCurrencyCode: StringInput
+  """Amount for 1 adult"""
+  raexpRateSetDetailsAmount1: FloatInput
+  """Amount for 2 adults"""
+  raexpRateSetDetailsAmount2: FloatInput
+  """Amount for 3 adults"""
+  raexpRateSetDetailsAmount3: FloatInput
+  """Amount for 4 adults"""
+  raexpRateSetDetailsAmount4: FloatInput
+  """Amount for 5 adults"""
+  raexpRateSetDetailsAmount5: FloatInput
+  """Amount charge for extra adult"""
+  raexpRateSetDetailsAdultCharge: FloatInput
+  """Amount per extra child"""
+  raexpRateSetDetailsChildrenCharge: FloatInput
+  """Not used"""
+  raexpRateSetDetailsPackageRateStayOver: FloatInput
+  """Not used"""
+  raexpRateSetDetailsPackageChildrenStayOver: FloatInput
+  """Not used"""
+  raexpRateSetDetailsPackageAdultStayOver: FloatInput
+  """Not used"""
+  raexpRateSetDetailsRoomCost: FloatInput
+  """Deposit required Y/N"""
+  raexpRateSetDetailsDepositRequieredYn: StringInput
+  """Market code"""
+  raexpRateSetDetailsMarketCode: StringInput                            @conditionalInputPair(pair: 2)
+  """Default Source code"""
+  raexpRateSetDetailsSourceCode: StringInput                            @conditionalInputPair(pair: 2)
+  """Not used"""
+  raexpRateSetDetailsMinimumClosingProbability: FloatInput
+  """Indicates if the rate amounts are activated."""
+  raexpRateSetDetailsRatesActiveYn: StringInput
+  """Indicates if Rate set created by Global Rate Update"""
+  raexpRateSetDetailsGlobalRateUpdateYn: StringInput
+  """Indicates Global rate update was (P)ercent or (F)lat"""
+  raexpRateSetDetailsCalculationFlag: StringInput
+  """Flat Increase Amount"""
+  raexpRateSetDetailsFlatIncrease: FloatInput
+  """Not used"""
+  raexpRateSetDetailsPercentIncrease: FloatInput
+  """Type of rounding after rate_update"""
+  raexpRateSetDetailsRoundToNearest: FloatInput
+  """Amount to be added after rounding"""
+  raexpRateSetDetailsAddAfterRounding: FloatInput
+  """The user that created the record"""
+  raexpRateSetDetailsInsertUser: FloatInput
+  """The user that modified the record"""
+  raexpRateSetDetailsUpdateUser: FloatInput
+  """The date the record was created"""
+  raexpRateSetDetailsInsertDate: DateTimeInput
+  """The date the record was modified"""
+  raexpRateSetDetailsUpdateDate: DateTimeInput
+  """The date the record was marked as inactive"""
+  raexpRateSetDetailsInactiveDate: DateTimeInput
+  """Points Required"""
+  raexpRateSetDetailsPointsRequired: FloatInput
+  """Child Charge 1"""
+  raexpRateSetDetailsChildCharge1: FloatInput
+  """Child Charge 2"""
+  raexpRateSetDetailsChildCharge2: FloatInput
+  """Child Charge 3"""
+  raexpRateSetDetailsChildCharge3: FloatInput
+  """Child Own Charge 1"""
+  raexpRateSetDetailsChildOwnCharge1: FloatInput
+  """Child Own Charge 2"""
+  raexpRateSetDetailsChildOwnCharge2: FloatInput
+  """Child Own Charge 3"""
+  raexpRateSetDetailsChildOwnCharge3: FloatInput
+  """Child Own Charge 4"""
+  raexpRateSetDetailsChildOwnCharge4: FloatInput
+  """Rate set id of the base rates rate set."""
+  raexpRateSetDetailsLinkRateSetId: FloatInput                          @conditionalInputPair(pair: 2)
+  """Tier ID for the Rate Detail."""
+  raexpRateSetDetailsTierId: FloatInput                                 @conditionalInputPair(pair: 2)
+  """This field is required by OXI to store the external system rate_set_id to be used for locating the record in rate_set table during an update."""
+  raexpRateSetDetailsExternalRateSetId: FloatInput
+  """Rate Rule"""
+  raexpRateSetDetailsRateRule: StringInput
+  """LOS1 amount for prevailing rate code."""
+  raexpRateSetDetailsLos1Amt: FloatInput
+  """LOS2 amount for prevailing rate code."""
+  raexpRateSetDetailsLos2Amt: FloatInput
+  """LOS3 amount for prevailing rate code."""
+  raexpRateSetDetailsLos3Amt: FloatInput
+  """LOS4 amount for prevailing rate code."""
+  raexpRateSetDetailsLos4Amt: FloatInput
+  """LOS5 amount for prevailing rate code."""
+  raexpRateSetDetailsLos5Amt: FloatInput
+  """LOS6 amount for prevailing rate code."""
+  raexpRateSetDetailsLos6Amt: FloatInput
+  """LOS7 amount for prevailing rate code."""
+  raexpRateSetDetailsLos7Amt: FloatInput
+  """LOS8 amount for prevailing rate code."""
+  raexpRateSetDetailsLos8Amt: FloatInput
+  """LOS9 amount for prevailing rate code."""
+  raexpRateSetDetailsLos9Amt: FloatInput
+  """LOS10 amount for prevailing rate code."""
+  raexpRateSetDetailsLos10Amt: FloatInput
+  """LOS11 amount for prevailing rate code."""
+  raexpRateSetDetailsLos11Amt: FloatInput
+  """LOS12 amount for prevailing rate code."""
+  raexpRateSetDetailsLos12Amt: FloatInput
+  """LOS13 amount for prevailing rate code."""
+  raexpRateSetDetailsLos13Amt: FloatInput
+  """LOS14 amount for prevailing rate code."""
+  raexpRateSetDetailsLos14Amt: FloatInput
+  """Number of children that will stay free."""
+  raexpRateSetDetailsNumChildrenStayFree: FloatInput
+  """Represents every x number of children to get free "num_children_stay_free" """
+  raexpRateSetDetailsMinChildrenForFreeStay: FloatInput
+  """Threshold for number of adults on a reservation. Additional charge will be added when reservation exceeds this threshold."""
+  raexpRateSetDetailsAdultsThreshold: FloatInput
+  """Threshold for number of children on a reservation. Additional charge will be added when reservation exceeds this threshold."""
+  raexpRateSetDetailsChildrenThreshold: FloatInput
+  """Threshold for number of occupants on a reservation. Additional charge will be added when reservation exceeds this threshold."""
+  raexpRateSetDetailsOccupantsThreshold: FloatInput
+  """Amount used to calculate price for occupants when the number of occupants on the reservation exceed the occupant threshold."""
+  raexpRateSetDetailsOccupantsThresholdCharge: FloatInput
+  """Amount used to calculate price for children when the number of children on the reservation exceed the children threshold."""
+  raexpRateSetDetailsChildrenThresholdCharge: FloatInput
+  """Amount used to calculate price for adults when the number of adults on the reservation exceed the adult threshold."""
+  raexpRateSetDetailsAdultsThresholdCharge: FloatInput
+  """Calculate as Flat [FLT] or Percentage [PCT] amount of the advanced dynamic base rate code."""
+  raexpRateSetDetailsAdvBaseFltPct: StringInput
+  """Indicates either Flat amount or Percentage increase or decrease from the advanced dynamic base rate."""
+  raexpRateSetDetailsAdvBaseAmount: FloatInput
+  """Indicates whether the child 1 count will be excluded while calculating the total occupants threshold excess amount."""
+  raexpRateSetDetailsChildExcThreshold1: StringInput
+  """Indicates whether the child 2 count will be excluded while calculating the total occupants threshold excess amount."""
+  raexpRateSetDetailsChildExcThreshold2: StringInput
+  """Indicates whether the child 3 count will be excluded while calculating the total occupants threshold excess amount."""
+  raexpRateSetDetailsChildExcThreshold3: StringInput
+  """Indicates that the current rate set should be based on the BAR rate code."""
+  raexpRateSetDetailsBarYn: StringInput
+  """Indicate the amount type for the 1 Adult. A [FLAT] or [DIFFERENTIAL] amount."""
+  raexpRateSetDetailsAmount1Type: StringInput
+  """Indicate if percentage value for 1 Adult differential should be used."""
+  raexpRateSetDetailsDiffPercentage1Yn: StringInput
+  """Indicate if percentage value for 2 Adult differential should be used."""
+  raexpRateSetDetailsDiffPercentage2Yn: StringInput
+  """Indicate if percentage value for 3 Adult differential should be used."""
+  raexpRateSetDetailsDiffPercentage3Yn: StringInput
+  """Indicate if percentage value for 4 Adult differential should be used."""
+  raexpRateSetDetailsDiffPercentage4Yn: StringInput
+  """Indicate if percentage value for 5 Adult differential should be used."""
+  raexpRateSetDetailsDiffPercentage5Yn: StringInput
+  """Indicate if percentage value for Extra Adult differential should be used."""
+  raexpRateSetDetailsDiffPercentageExtraAdultYn: StringInput
+  """Contains a flat/percentage value for 1 Adult differential."""
+  raexpRateSetDetailsDiffAmount1: FloatInput
+  """Contains a flat/percentage value for 2 Adult differential."""
+  raexpRateSetDetailsDiffAmount2: FloatInput
+  """Contains a flat/percentage value for 3 Adult differential."""
+  raexpRateSetDetailsDiffAmount3: FloatInput
+  """Contains a flat/percentage value for 4 Adult differential."""
+  raexpRateSetDetailsDiffAmount4: FloatInput
+  """Contains a flat/percentage value for 5 Adult differential."""
+  raexpRateSetDetailsDiffAmount5: FloatInput
+  """Contains a flat/percentage value for Extra Adult differential."""
+  raexpRateSetDetailsDiffAmountExtraAdult: FloatInput
+  """Indicate the amount type for the 2 Adult. A [FLAT] or [DIFFERENTIAL] amount."""
+  raexpRateSetDetailsAmount2Type: StringInput
+  """Indicate the amount type for the 3 Adult. A [FLAT] or [DIFFERENTIAL] amount."""
+  raexpRateSetDetailsAmount3Type: StringInput
+  """Indicate the amount type for the 4 Adult. A [FLAT] or [DIFFERENTIAL] amount."""
+  raexpRateSetDetailsAmount4Type: StringInput
+  """Indicate the amount type for the 5 Adult. A [FLAT] or [DIFFERENTIAL] amount."""
+  raexpRateSetDetailsAmount5Type: StringInput
+  """Indicate the amount type for the Extra Adult. A [FLAT] or [DIFFERENTIAL] amount."""
+  raexpRateSetDetailsExtraAdultType: StringInput
+  """Stores the catering package price code for the package linked to the rate code in rate header."""
+  raexpRateSetDetailsCatPkgPriceCode: StringInput
+  """Stores the Percentage or Amount difference between BAR Rate code and this Rate Code."""
+  raexpRateSetDetailsBarAmount: FloatInput
+  """Identifies if the amount column represents a Flat [FLT] or Percentage [PCT] value."""
+  raexpRateSetDetailsBarFltPct: StringInput
+  """Identifies the rounding formula for the BBAR Rate calculation."""
+  raexpRateSetDetailsBarRounding: StringInput
+  """Minimum rate amount value for 1 adult."""
+  raexpRateSetDetailsMinimumAmount1: FloatInput
+  """Minimum rate amount value for 2 adults."""
+  raexpRateSetDetailsMinimumAmount2: FloatInput
+  """Maximum rate amount value for 1 adult."""
+  raexpRateSetDetailsMaximumAmount1: FloatInput
+  """Maximum rate amount value for 2 adults."""
+  raexpRateSetDetailsMaximumAmount2: FloatInput
+  """Identifies the Advanced Daily Base Rate Code from which this rate detail was copied."""
+  raexpRateSetDetailsAdvDailyBaseRateCode: StringInput
+  """Identifies if during an Availability check the calculated based amount should be compared to the rate detail of BAR rate code."""
+  raexpRateSetDetailsAdvBaseCompareYn: StringInput
+  """Jrn Flag"""
+  raexpRateSetDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpRateSetDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpRateSetDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpRateSetDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpRateSetDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpRateSetDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpRateSetDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpRateSetDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpRateSetDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpRateSetDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpRateSetDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpRateSetDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpRateSetDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpRateSetDetailsDeletedFlag: StringInput
+  """C Adults Threshold Charge"""
+  raexpRateSetDetailsCAdultsThresholdCharge: FloatInput
+  """C Adult Charge"""
+  raexpRateSetDetailsCAdultCharge: FloatInput
+  """C Adv Base Amount"""
+  raexpRateSetDetailsCAdvBaseAmount: FloatInput
+  """C Amount 1"""
+  raexpRateSetDetailsCAmount1: FloatInput
+  """C Amount 2"""
+  raexpRateSetDetailsCAmount2: FloatInput
+  """C Amount 3"""
+  raexpRateSetDetailsCAmount3: FloatInput
+  """C Amount 4"""
+  raexpRateSetDetailsCAmount4: FloatInput
+  """C Amount 5"""
+  raexpRateSetDetailsCAmount5: FloatInput
+  """C Bar Amount"""
+  raexpRateSetDetailsCBarAmount: FloatInput
+  """C Children Charge"""
+  raexpRateSetDetailsCChildrenCharge: FloatInput
+  """C Children Threshold Charge"""
+  raexpRateSetDetailsCChildrenThresholdCharge: FloatInput
+  """C Child Charge 1"""
+  raexpRateSetDetailsCChildCharge1: FloatInput
+  """C Child Charge 2"""
+  raexpRateSetDetailsCChildCharge2: FloatInput
+  """C Child Charge 3"""
+  raexpRateSetDetailsCChildCharge3: FloatInput
+  """C Child Own Charge 1"""
+  raexpRateSetDetailsCChildOwnCharge1: FloatInput
+  """C Child Own Charge 2"""
+  raexpRateSetDetailsCChildOwnCharge2: FloatInput
+  """C Child Own Charge 3"""
+  raexpRateSetDetailsCChildOwnCharge3: FloatInput
+  """C Child Own Charge 4"""
+  raexpRateSetDetailsCChildOwnCharge4: FloatInput
+  """C Diff Amount 1"""
+  raexpRateSetDetailsCDiffAmount1: FloatInput
+  """C Diff Amount 2"""
+  raexpRateSetDetailsCDiffAmount2: FloatInput
+  """C Diff Amount 3"""
+  raexpRateSetDetailsCDiffAmount3: FloatInput
+  """C Diff Amount 4"""
+  raexpRateSetDetailsCDiffAmount4: FloatInput
+  """C Diff Amount 5"""
+  raexpRateSetDetailsCDiffAmount5: FloatInput
+  """C Diff Amount Extra Adult"""
+  raexpRateSetDetailsCDiffAmountExtraAdult: FloatInput
+  """C Flat Increase"""
+  raexpRateSetDetailsCFlatIncrease: FloatInput
+  """C Los10 Amt"""
+  raexpRateSetDetailsCLos10Amt: FloatInput
+  """C Los11 Amt"""
+  raexpRateSetDetailsCLos11Amt: FloatInput
+  """C Los12 Amt"""
+  raexpRateSetDetailsCLos12Amt: FloatInput
+  """C Los13 Amt"""
+  raexpRateSetDetailsCLos13Amt: FloatInput
+  """C Los14 Amt"""
+  raexpRateSetDetailsCLos14Amt: FloatInput
+  """C Los1 Amt"""
+  raexpRateSetDetailsCLos1Amt: FloatInput
+  """C Los2 Amt"""
+  raexpRateSetDetailsCLos2Amt: FloatInput
+  """C Los3 Amt"""
+  raexpRateSetDetailsCLos3Amt: FloatInput
+  """C Los4 Amt"""
+  raexpRateSetDetailsCLos4Amt: FloatInput
+  """C Los5 Amt"""
+  raexpRateSetDetailsCLos5Amt: FloatInput
+  """C Los6 Amt"""
+  raexpRateSetDetailsCLos6Amt: FloatInput
+  """C Los7 Amt"""
+  raexpRateSetDetailsCLos7Amt: FloatInput
+  """C Los8 Amt"""
+  raexpRateSetDetailsCLos8Amt: FloatInput
+  """C Los9 Amt"""
+  raexpRateSetDetailsCLos9Amt: FloatInput
+  """C Maximum Amount 1"""
+  raexpRateSetDetailsCMaximumAmount1: FloatInput
+  """C Maximum Amount 2"""
+  raexpRateSetDetailsCMaximumAmount2: FloatInput
+  """C Minimum Amount 1"""
+  raexpRateSetDetailsCMinimumAmount1: FloatInput
+  """C Minimum Amount 2"""
+  raexpRateSetDetailsCMinimumAmount2: FloatInput
+  """C Occupants Threshold Charge"""
+  raexpRateSetDetailsCOccupantsThresholdCharge: FloatInput
+  """C Package Rate Stay Over"""
+  raexpRateSetDetailsCPackageRateStayOver: FloatInput
+  """C Room Cost"""
+  raexpRateSetDetailsCRoomCost: FloatInput
+  """C Xchange Date"""
+  raexpRateSetDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpRateSetDetailsCXchangeRate: FloatInput
+  """Chain Code"""
+  raexpRateSetDetailsChainCode: StringInput                             @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Rate Set"""
+  tableRateSet(input: TableRateSetQueryArgumentsType! async: Boolean): [TableRateSetType]
+}
+type TableRateSetType {
+  """Table-Rate Set"""
+  rateSetDetails: TableRateSetRateSetDetailsType
+  tableRateSetRecordCount: Int
+  asyncJobId: String
+}
+type TableRateSetRateSetDetailsType {
+  """Internal rate set ID."""
+  rateSetId: Float
+  """The property that the record belongs to"""
+  resort: String
+  """The rate code for which this record applies"""
+  rateCode: String
+  """Season code"""
+  seasonCode: String
+  """The day this record becomes valid for use by the system."""
+  beginDate: Date
+  """The day this record ceases to be valid for use by the system."""
+  endDate: Date
+  """Day the rate set applies (Sunday)"""
+  day1: String
+  """Day the rate set applies (Monday)"""
+  day2: String
+  """Day the rate set applies (Tuesday)"""
+  day3: String
+  """Day the rate set applies (Wednesday)"""
+  day4: String
+  """Day the rate set applies (Thursday)"""
+  day5: String
+  """Day the rate set applies (Friday)"""
+  day6: String
+  """Day the rate set applies (Saturday)"""
+  day7: String
+  """Not used"""
+  currencyCode: String
+  """Amount for 1 adult"""
+  amount1: Float
+  """Amount for 2 adults"""
+  amount2: Float
+  """Amount for 3 adults"""
+  amount3: Float
+  """Amount for 4 adults"""
+  amount4: Float
+  """Amount for 5 adults"""
+  amount5: Float
+  """Amount charge for extra adult"""
+  adultCharge: Float
+  """Amount per extra child"""
+  childrenCharge: Float
+  """Not used"""
+  packageRateStayOver: Float
+  """Not used"""
+  packageChildrenStayOver: Float
+  """Not used"""
+  packageAdultStayOver: Float
+  """Not used"""
+  roomCost: Float
+  """Deposit required Y/N"""
+  depositRequieredYn: String
+  """Market code"""
+  marketCode: String
+  """Default Source code"""
+  sourceCode: String
+  """Not used"""
+  minimumClosingProbability: Float
+  """Indicates if the rate amounts are activated."""
+  ratesActiveYn: String
+  """Indicates if Rate set created by Global Rate Update"""
+  globalRateUpdateYn: String
+  """Indicates Global rate update was (P)ercent or (F)lat"""
+  calculationFlag: String
+  """Flat Increase Amount"""
+  flatIncrease: Float
+  """Not used"""
+  percentIncrease: Float
+  """Type of rounding after rate_update"""
+  roundToNearest: Float
+  """Amount to be added after rounding"""
+  addAfterRounding: Float
+  """The user that created the record"""
+  insertUser: Float
+  """The user that modified the record"""
+  updateUser: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """The date the record was marked as inactive"""
+  inactiveDateAndTime: DateTime
+  """Points Required"""
+  pointsRequired: Float
+  """Child Charge 1"""
+  childCharge1: Float
+  """Child Charge 2"""
+  childCharge2: Float
+  """Child Charge 3"""
+  childCharge3: Float
+  """Child Own Charge 1"""
+  childOwnCharge1: Float
+  """Child Own Charge 2"""
+  childOwnCharge2: Float
+  """Child Own Charge 3"""
+  childOwnCharge3: Float
+  """Child Own Charge 4"""
+  childOwnCharge4: Float
+  """Rate set id of the base rates rate set."""
+  linkRateSetId: Float
+  """Tier ID for the Rate Detail."""
+  tierId: Float
+  """This field is required by OXI to store the external system rate_set_id to be used for locating the record in rate_set table during an update."""
+  externalRateSetId: Float
+  """Rate Rule"""
+  rateRule: String
+  """LOS1 amount for prevailing rate code."""
+  los1Amt: Float
+  """LOS2 amount for prevailing rate code."""
+  los2Amt: Float
+  """LOS3 amount for prevailing rate code."""
+  los3Amt: Float
+  """LOS4 amount for prevailing rate code."""
+  los4Amt: Float
+  """LOS5 amount for prevailing rate code."""
+  los5Amt: Float
+  """LOS6 amount for prevailing rate code."""
+  los6Amt: Float
+  """LOS7 amount for prevailing rate code."""
+  los7Amt: Float
+  """LOS8 amount for prevailing rate code."""
+  los8Amt: Float
+  """LOS9 amount for prevailing rate code."""
+  los9Amt: Float
+  """LOS10 amount for prevailing rate code."""
+  los10Amt: Float
+  """LOS11 amount for prevailing rate code."""
+  los11Amt: Float
+  """LOS12 amount for prevailing rate code."""
+  los12Amt: Float
+  """LOS13 amount for prevailing rate code."""
+  los13Amt: Float
+  """LOS14 amount for prevailing rate code."""
+  los14Amt: Float
+  """Number of children that will stay free."""
+  numChildrenStayFree: Float
+  """Represents every x number of children to get free "num_children_stay_free" """
+  minChildrenForFreeStay: Float
+  """Threshold for number of adults on a reservation. Additional charge will be added when reservation exceeds this threshold."""
+  adultsThreshold: Float
+  """Threshold for number of children on a reservation. Additional charge will be added when reservation exceeds this threshold."""
+  childrenThreshold: Float
+  """Threshold for number of occupants on a reservation. Additional charge will be added when reservation exceeds this threshold."""
+  occupantsThreshold: Float
+  """Amount used to calculate price for occupants when the number of occupants on the reservation exceed the occupant threshold."""
+  occupantsThresholdCharge: Float
+  """Amount used to calculate price for children when the number of children on the reservation exceed the children threshold."""
+  childrenThresholdCharge: Float
+  """Amount used to calculate price for adults when the number of adults on the reservation exceed the adult threshold."""
+  adultsThresholdCharge: Float
+  """Calculate as Flat [FLT] or Percentage [PCT] amount of the advanced dynamic base rate code."""
+  advBaseFltPct: String
+  """Indicates either Flat amount or Percentage increase or decrease from the advanced dynamic base rate."""
+  advBaseAmount: Float
+  """Indicates whether the child 1 count will be excluded while calculating the total occupants threshold excess amount."""
+  childExcThreshold1: String
+  """Indicates whether the child 2 count will be excluded while calculating the total occupants threshold excess amount."""
+  childExcThreshold2: String
+  """Indicates whether the child 3 count will be excluded while calculating the total occupants threshold excess amount."""
+  childExcThreshold3: String
+  """Indicates that the current rate set should be based on the BAR rate code."""
+  barYn: String
+  """Indicate the amount type for the 1 Adult. A [FLAT] or [DIFFERENTIAL] amount."""
+  amount1Type: String
+  """Indicate if percentage value for 1 Adult differential should be used."""
+  diffPercentage1Yn: String
+  """Indicate if percentage value for 2 Adult differential should be used."""
+  diffPercentage2Yn: String
+  """Indicate if percentage value for 3 Adult differential should be used."""
+  diffPercentage3Yn: String
+  """Indicate if percentage value for 4 Adult differential should be used."""
+  diffPercentage4Yn: String
+  """Indicate if percentage value for 5 Adult differential should be used."""
+  diffPercentage5Yn: String
+  """Indicate if percentage value for Extra Adult differential should be used."""
+  diffPercentageExtraAdultYn: String
+  """Contains a flat/percentage value for 1 Adult differential."""
+  diffAmount1: Float
+  """Contains a flat/percentage value for 2 Adult differential."""
+  diffAmount2: Float
+  """Contains a flat/percentage value for 3 Adult differential."""
+  diffAmount3: Float
+  """Contains a flat/percentage value for 4 Adult differential."""
+  diffAmount4: Float
+  """Contains a flat/percentage value for 5 Adult differential."""
+  diffAmount5: Float
+  """Contains a flat/percentage value for Extra Adult differential."""
+  diffAmountExtraAdult: Float
+  """Indicate the amount type for the 2 Adult. A [FLAT] or [DIFFERENTIAL] amount."""
+  amount2Type: String
+  """Indicate the amount type for the 3 Adult. A [FLAT] or [DIFFERENTIAL] amount."""
+  amount3Type: String
+  """Indicate the amount type for the 4 Adult. A [FLAT] or [DIFFERENTIAL] amount."""
+  amount4Type: String
+  """Indicate the amount type for the 5 Adult. A [FLAT] or [DIFFERENTIAL] amount."""
+  amount5Type: String
+  """Indicate the amount type for the Extra Adult. A [FLAT] or [DIFFERENTIAL] amount."""
+  extraAdultType: String
+  """Stores the catering package price code for the package linked to the rate code in rate header."""
+  catPkgPriceCode: String
+  """Stores the Percentage or Amount difference between BAR Rate code and this Rate Code."""
+  barAmount: Float
+  """Identifies if the amount column represents a Flat [FLT] or Percentage [PCT] value."""
+  barFltPct: String
+  """Identifies the rounding formula for the BBAR Rate calculation."""
+  barRounding: String
+  """Minimum rate amount value for 1 adult."""
+  minimumAmount1: Float
+  """Minimum rate amount value for 2 adults."""
+  minimumAmount2: Float
+  """Maximum rate amount value for 1 adult."""
+  maximumAmount1: Float
+  """Maximum rate amount value for 2 adults."""
+  maximumAmount2: Float
+  """Identifies the Advanced Daily Base Rate Code from which this rate detail was copied."""
+  advDailyBaseRateCode: String
+  """Identifies if during an Availability check the calculated based amount should be compared to the rate detail of BAR rate code."""
+  advBaseCompareYn: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Adults Threshold Charge"""
+  cAdultsThresholdCharge: Float
+  """C Adult Charge"""
+  cAdultCharge: Float
+  """C Adv Base Amount"""
+  cAdvBaseAmount: Float
+  """C Amount 1"""
+  cAmount1: Float
+  """C Amount 2"""
+  cAmount2: Float
+  """C Amount 3"""
+  cAmount3: Float
+  """C Amount 4"""
+  cAmount4: Float
+  """C Amount 5"""
+  cAmount5: Float
+  """C Bar Amount"""
+  cBarAmount: Float
+  """C Children Charge"""
+  cChildrenCharge: Float
+  """C Children Threshold Charge"""
+  cChildrenThresholdCharge: Float
+  """C Child Charge 1"""
+  cChildCharge1: Float
+  """C Child Charge 2"""
+  cChildCharge2: Float
+  """C Child Charge 3"""
+  cChildCharge3: Float
+  """C Child Own Charge 1"""
+  cChildOwnCharge1: Float
+  """C Child Own Charge 2"""
+  cChildOwnCharge2: Float
+  """C Child Own Charge 3"""
+  cChildOwnCharge3: Float
+  """C Child Own Charge 4"""
+  cChildOwnCharge4: Float
+  """C Diff Amount 1"""
+  cDiffAmount1: Float
+  """C Diff Amount 2"""
+  cDiffAmount2: Float
+  """C Diff Amount 3"""
+  cDiffAmount3: Float
+  """C Diff Amount 4"""
+  cDiffAmount4: Float
+  """C Diff Amount 5"""
+  cDiffAmount5: Float
+  """C Diff Amount Extra Adult"""
+  cDiffAmountExtraAdult: Float
+  """C Flat Increase"""
+  cFlatIncrease: Float
+  """C Los10 Amt"""
+  cLos10Amt: Float
+  """C Los11 Amt"""
+  cLos11Amt: Float
+  """C Los12 Amt"""
+  cLos12Amt: Float
+  """C Los13 Amt"""
+  cLos13Amt: Float
+  """C Los14 Amt"""
+  cLos14Amt: Float
+  """C Los1 Amt"""
+  cLos1Amt: Float
+  """C Los2 Amt"""
+  cLos2Amt: Float
+  """C Los3 Amt"""
+  cLos3Amt: Float
+  """C Los4 Amt"""
+  cLos4Amt: Float
+  """C Los5 Amt"""
+  cLos5Amt: Float
+  """C Los6 Amt"""
+  cLos6Amt: Float
+  """C Los7 Amt"""
+  cLos7Amt: Float
+  """C Los8 Amt"""
+  cLos8Amt: Float
+  """C Los9 Amt"""
+  cLos9Amt: Float
+  """C Maximum Amount 1"""
+  cMaximumAmount1: Float
+  """C Maximum Amount 2"""
+  cMaximumAmount2: Float
+  """C Minimum Amount 1"""
+  cMinimumAmount1: Float
+  """C Minimum Amount 2"""
+  cMinimumAmount2: Float
+  """C Occupants Threshold Charge"""
+  cOccupantsThresholdCharge: Float
+  """C Package Rate Stay Over"""
+  cPackageRateStayOver: Float
+  """C Room Cost"""
+  cRoomCost: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Chain Code"""
+  chainCode: String
+}

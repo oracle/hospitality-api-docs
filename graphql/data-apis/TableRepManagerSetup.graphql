@@ -1,0 +1,252 @@
+
+# title : OPERA Cloud RnA TableRepManagerSetup GraphQL API,
+# description : GraphQL API to cater for Table-Rep Manager Setup.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpRepManagerSetupDetailsChainCode 
+# 		 - raexpRepManagerSetupDetailsResort 
+# Pair - [2] 
+# 		 - raexpRepManagerSetupDetailsItemName 
+# 		 - raexpRepManagerSetupDetailsModuleId 
+
+input TableRepManagerSetupQueryArgumentsType {
+  """The property that the record belongs to"""
+  raexpRepManagerSetupDetailsResort: StringInput                        @conditionalInputPair(pair: 1)
+  """Item Name"""
+  raexpRepManagerSetupDetailsItemName: StringInput                      @conditionalInputPair(pair: 2)
+  """Module id from the app_modules table"""
+  raexpRepManagerSetupDetailsModuleId: FloatInput                       @conditionalInputPair(pair: 2)
+  """While printing the sequence of the items"""
+  raexpRepManagerSetupDetailsDefaultPrintSequence: FloatInput
+  """Print sequence defined by the user"""
+  raexpRepManagerSetupDetailsPrintSequence: FloatInput
+  """Print line after item"""
+  raexpRepManagerSetupDetailsPrintLineAfterYn: StringInput
+  """Number of blank rows after current item"""
+  raexpRepManagerSetupDetailsBlankRowsAfter: FloatInput
+  """Is the item active or not"""
+  raexpRepManagerSetupDetailsActiveYn: StringInput
+  """Format for the item"""
+  raexpRepManagerSetupDetailsAmountFormatType: StringInput
+  """The date the record was marked as inactive"""
+  raexpRepManagerSetupDetailsInactiveDate: DateTimeInput
+  """For those columns that are directly taken from REP_MANAGER table this will contain the column name from REP_MANAGER. Used for export."""
+  raexpRepManagerSetupDetailsRepMgrCorrespondingColumn: StringInput
+  """Indicates if this is a user defined item."""
+  raexpRepManagerSetupDetailsUdfItemYn: StringInput
+  """Type of user defined item."""
+  raexpRepManagerSetupDetailsUdfType: StringInput
+  """Description of user defined item."""
+  raexpRepManagerSetupDetailsUdfDescription: StringInput
+  """Include day-use reservations in calculation of Rooms Occupied."""
+  raexpRepManagerSetupDetailsUdfInclDayUseYn: StringInput
+  """Include no-show reservations in calculation of Rooms Occupied."""
+  raexpRepManagerSetupDetailsUdfInclNoShowYn: StringInput
+  """Exclude house-use reservations from calculation of Rooms Occupied."""
+  raexpRepManagerSetupDetailsUdfExclHouseYn: StringInput
+  """Exclude complimentory reservations from calculation of Rooms Occupied."""
+  raexpRepManagerSetupDetailsUdfExclCompYn: StringInput
+  """Exclude out-of-order rooms from calculation of Total Rooms in Hotel."""
+  raexpRepManagerSetupDetailsUdfExclOooYn: StringInput
+  """Exclude out-of-service rooms from calculation of Total Rooms in Hotel."""
+  raexpRepManagerSetupDetailsUdfExclOosYn: StringInput
+  """Include this item in the export mapping of statistics codes."""
+  raexpRepManagerSetupDetailsExpMappingYn: StringInput
+  """Jrn Flag"""
+  raexpRepManagerSetupDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpRepManagerSetupDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpRepManagerSetupDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpRepManagerSetupDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpRepManagerSetupDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpRepManagerSetupDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpRepManagerSetupDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpRepManagerSetupDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpRepManagerSetupDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpRepManagerSetupDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpRepManagerSetupDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpRepManagerSetupDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpRepManagerSetupDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpRepManagerSetupDetailsDeletedFlag: StringInput
+  """Chain Code"""
+  raexpRepManagerSetupDetailsChainCode: StringInput                     @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Rep Manager Setup"""
+  tableRepManagerSetup(input: TableRepManagerSetupQueryArgumentsType! async: Boolean): [TableRepManagerSetupType]
+}
+type TableRepManagerSetupType {
+  """Table-Rep Manager Setup"""
+  repManagerSetupDetails: TableRepManagerSetupRepManagerSetupDetailsType
+  tableRepManagerSetupRecordCount: Int
+  asyncJobId: String
+}
+type TableRepManagerSetupRepManagerSetupDetailsType {
+  """The property that the record belongs to"""
+  resort: String
+  """Item Name"""
+  itemName: String
+  """Module id from the app_modules table"""
+  moduleId: Float
+  """While printing the sequence of the items"""
+  defaultPrintSequence: Float
+  """Print sequence defined by the user"""
+  printSequence: Float
+  """Print line after item"""
+  printLineAfterYn: String
+  """Number of blank rows after current item"""
+  blankRowsAfter: Float
+  """Is the item active or not"""
+  activeYn: String
+  """Format for the item"""
+  amountFormatType: String
+  """The date the record was marked as inactive"""
+  inactiveDateAndTime: DateTime
+  """For those columns that are directly taken from REP_MANAGER table this will contain the column name from REP_MANAGER. Used for export."""
+  repMgrCorrespondingColumn: String
+  """Indicates if this is a user defined item."""
+  udfItemYn: String
+  """Type of user defined item."""
+  udfType: String
+  """Description of user defined item."""
+  udfDescription: String
+  """Include day-use reservations in calculation of Rooms Occupied."""
+  udfInclDayUseYn: String
+  """Include no-show reservations in calculation of Rooms Occupied."""
+  udfInclNoShowYn: String
+  """Exclude house-use reservations from calculation of Rooms Occupied."""
+  udfExclHouseYn: String
+  """Exclude complimentory reservations from calculation of Rooms Occupied."""
+  udfExclCompYn: String
+  """Exclude out-of-order rooms from calculation of Total Rooms in Hotel."""
+  udfExclOooYn: String
+  """Exclude out-of-service rooms from calculation of Total Rooms in Hotel."""
+  udfExclOosYn: String
+  """Include this item in the export mapping of statistics codes."""
+  expMappingYn: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """Chain Code"""
+  chainCode: String
+}

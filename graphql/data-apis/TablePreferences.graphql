@@ -1,0 +1,289 @@
+
+# title : OPERA Cloud RnA TablePreferences GraphQL API,
+# description : GraphQL API to cater for Table-Preferences .
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpPreferencesDetailsChainCode 
+# 		 - raexpPreferencesDetailsResort 
+# Pair - [2] 
+# 		 - raexpPreferencesDetailsPreference 
+# 		 - raexpPreferencesDetailsPreferenceSeqId 
+# 		 - raexpPreferencesDetailsPreferenceType 
+
+input TablePreferencesQueryArgumentsType {
+  """Preference Code. Part of the Primary Key."""
+  raexpPreferencesDetailsPreference: StringInput                        @conditionalInputPair(pair: 2)
+  """Type in which the Preference Belongs."""
+  raexpPreferencesDetailsPreferenceType: StringInput                    @conditionalInputPair(pair: 2)
+  """The property that the record belongs to"""
+  raexpPreferencesDetailsResort: StringInput                            @conditionalInputPair(pair: 1)
+  """The user that created the record"""
+  raexpPreferencesDetailsInsertUser: FloatInput
+  """The date the record was created"""
+  raexpPreferencesDetailsInsertDate: DateTimeInput
+  """The user that modified the record"""
+  raexpPreferencesDetailsUpdateUser: FloatInput
+  """The date the record was modified"""
+  raexpPreferencesDetailsUpdateDate: DateTimeInput
+  """Description of the Preference."""
+  raexpPreferencesDetailsDescription: StringInput
+  """Whether this Preference is used in CRS Module or not."""
+  raexpPreferencesDetailsCrsPreferenceYn: StringInput
+  """The display sequence  of the Preferences."""
+  raexpPreferencesDetailsOrderBy: FloatInput
+  """The date the record was marked as inactive"""
+  raexpPreferencesDetailsInactiveDate: DateTimeInput
+  """Preference Sequence Id."""
+  raexpPreferencesDetailsPreferenceSeqId: FloatInput                    @conditionalInputPair(pair: 2)
+  """Can Delete Yn"""
+  raexpPreferencesDetailsCanDeleteYn: StringInput
+  """Chain Code."""
+  raexpPreferencesDetailsChainCode: StringInput                         @conditionalInputPair(pair: 1)
+  """Indicates delete preference request should be to central system instead of deleting the preference from profile."""
+  raexpPreferencesDetailsSendDeleteRequestYn: StringInput
+  """Indicates if the preference is configured as Global in ORS."""
+  raexpPreferencesDetailsCorporateYn: StringInput
+  """Indicates if the preference is exposed in OWS Lookup queries."""
+  raexpPreferencesDetailsOwsAllowedYn: StringInput
+  """Indicates if a special request is an Amenity. Used in SPG Transformation functionality."""
+  raexpPreferencesDetailsAmenityYn: StringInput
+  """Room assignment value."""
+  raexpPreferencesDetailsRoomAssignmentValue: FloatInput
+  """Preference Attribute."""
+  raexpPreferencesDetailsPreferenceAttribute: StringInput
+  """Indicated if this floor preference is used for task assignments broken out by floor."""
+  raexpPreferencesDetailsHousekeepingYn: StringInput
+  """Preference Sub Type."""
+  raexpPreferencesDetailsPreferenceSubType: StringInput
+  """Marsha Source."""
+  raexpPreferencesDetailsSource: StringInput
+  """Jrn Flag"""
+  raexpPreferencesDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpPreferencesDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpPreferencesDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpPreferencesDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpPreferencesDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpPreferencesDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpPreferencesDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpPreferencesDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpPreferencesDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpPreferencesDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpPreferencesDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpPreferencesDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpPreferencesDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpPreferencesDetailsDeletedFlag: StringInput
+  """C Room Assignment Value"""
+  raexpPreferencesDetailsCRoomAssignmentValue: FloatInput
+  """C Xchange Date"""
+  raexpPreferencesDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpPreferencesDetailsCXchangeRate: FloatInput
+  """Rep Item"""
+  raexpPreferencesDetailsRepItem: StringInput
+  """Rep Item Name"""
+  raexpPreferencesDetailsRepItemName: StringInput
+  """Rep Item Orderby"""
+  raexpPreferencesDetailsRepItemOrderby: FloatInput
+  """Rep Updatedate"""
+  raexpPreferencesDetailsRepUpdatedate: DateTimeInput
+  """Identifies Configuration Origin."""
+  raexpPreferencesDetailsManagedBy: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Preferences"""
+  tablePreferences(input: TablePreferencesQueryArgumentsType! async: Boolean): [TablePreferencesType]
+}
+type TablePreferencesType {
+  """Table-Preferences"""
+  preferencesDetails: TablePreferencesPreferencesDetailsType
+  tablePreferencesRecordCount: Int
+  asyncJobId: String
+}
+type TablePreferencesPreferencesDetailsType {
+  """Preference Code. Part of the Primary Key."""
+  preference: String
+  """Type in which the Preference Belongs."""
+  preferenceType: String
+  """The property that the record belongs to"""
+  resort: String
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """Description of the Preference."""
+  description: String
+  """Whether this Preference is used in CRS Module or not."""
+  crsPreferenceYn: String
+  """The display sequence  of the Preferences."""
+  orderBy: Float
+  """The date the record was marked as inactive"""
+  inactiveDateAndTime: DateTime
+  """Preference Sequence Id."""
+  preferenceSeqId: Float
+  """Can Delete Yn"""
+  canDeleteYn: String
+  """Chain Code."""
+  chainCode: String
+  """Indicates delete preference request should be to central system instead of deleting the preference from profile."""
+  sendDeleteRequestYn: String
+  """Indicates if the preference is configured as Global in ORS."""
+  corporateYn: String
+  """Indicates if the preference is exposed in OWS Lookup queries."""
+  owsAllowedYn: String
+  """Indicates if a special request is an Amenity. Used in SPG Transformation functionality."""
+  amenityYn: String
+  """Room assignment value."""
+  roomAssignmentValue: Float
+  """Preference Attribute."""
+  preferenceAttribute: String
+  """Indicated if this floor preference is used for task assignments broken out by floor."""
+  housekeepingYn: String
+  """Preference Sub Type."""
+  preferenceSubType: String
+  """Marsha Source."""
+  source: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Room Assignment Value"""
+  cRoomAssignmentValue: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Rep Item"""
+  repItem: String
+  """Rep Item Name"""
+  repItemName: String
+  """Rep Item Orderby"""
+  repItemOrderby: Float
+  """Rep Updatedate"""
+  repUpdateDateAndTime: DateTime
+  """Identifies Configuration Origin."""
+  managedBy: String
+}

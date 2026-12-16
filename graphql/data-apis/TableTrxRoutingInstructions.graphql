@@ -1,0 +1,392 @@
+
+# title : OPERA Cloud RnA TableTrxRoutingInstructions GraphQL API,
+# description : GraphQL API to cater for Table-Trx Routing Instructions.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpTrxRoutingInstructionsDetailsChainCode 
+# 		 - raexpTrxRoutingInstructionsDetailsResort 
+# Pair - [2] 
+# 		 - raexpTrxRoutingInstructionsDetailsAuthorizerId 
+# 		 - raexpTrxRoutingInstructionsDetailsBeginDate 
+# 		 - raexpTrxRoutingInstructionsDetailsBillToNameId 
+# 		 - raexpTrxRoutingInstructionsDetailsBillingInstrnCode 
+# 		 - raexpTrxRoutingInstructionsDetailsDayString 
+# 		 - raexpTrxRoutingInstructionsDetailsEndDate 
+# 		 - raexpTrxRoutingInstructionsDetailsFolioView 
+# 		 - raexpTrxRoutingInstructionsDetailsRequestedBy 
+# 		 - raexpTrxRoutingInstructionsDetailsResvNameId 
+# 		 - raexpTrxRoutingInstructionsDetailsRoutingInstructionsId 
+# 		 - raexpTrxRoutingInstructionsDetailsTcGroup 
+# 		 - raexpTrxRoutingInstructionsDetailsTcSubgroup 
+# 		 - raexpTrxRoutingInstructionsDetailsToResvNameId 
+# 		 - raexpTrxRoutingInstructionsDetailsTrxCode 
+
+input TableTrxRoutingInstructionsQueryArgumentsType {
+  """To specify whether it is a package routing or not"""
+  raexpTrxRoutingInstructionsDetailsRoutingType: StringInput
+  """Number to identify the entry."""
+  raexpTrxRoutingInstructionsDetailsRoutingInstructionsId: FloatInput   @conditionalInputPair(pair: 2)
+  """The property that the record belongs to"""
+  raexpTrxRoutingInstructionsDetailsResort: StringInput                 @conditionalInputPair(pair: 1)
+  """Reservation Name Id."""
+  raexpTrxRoutingInstructionsDetailsResvNameId: FloatInput              @conditionalInputPair(pair: 2)
+  """Group."""
+  raexpTrxRoutingInstructionsDetailsTcGroup: StringInput                @conditionalInputPair(pair: 2)
+  """SubGroup."""
+  raexpTrxRoutingInstructionsDetailsTcSubgroup: StringInput             @conditionalInputPair(pair: 2)
+  """The date the record was modified"""
+  raexpTrxRoutingInstructionsDetailsUpdateDate: DateTimeInput
+  """Transaction Code."""
+  raexpTrxRoutingInstructionsDetailsTrxCode: StringInput                @conditionalInputPair(pair: 2)
+  """Name Id to which it should be routed."""
+  raexpTrxRoutingInstructionsDetailsBillToNameId: FloatInput            @conditionalInputPair(pair: 2)
+  """Folio Window. If this is specified it is folio instruction else it is a routing instruction."""
+  raexpTrxRoutingInstructionsDetailsFolioView: FloatInput               @conditionalInputPair(pair: 2)
+  """The day this instruction  becomes effecive for the guest."""
+  raexpTrxRoutingInstructionsDetailsBeginDate: DateInput                @conditionalInputPair(pair: 2)
+  """The reservation to which the charge is routed."""
+  raexpTrxRoutingInstructionsDetailsToResvNameId: FloatInput            @conditionalInputPair(pair: 2)
+  """Billing Instruction Code."""
+  raexpTrxRoutingInstructionsDetailsBillingInstrnCode: FloatInput       @conditionalInputPair(pair: 2)
+  """The day this record ceases to be valid for use by the system."""
+  raexpTrxRoutingInstructionsDetailsEndDate: DateInput                  @conditionalInputPair(pair: 2)
+  """Not used."""
+  raexpTrxRoutingInstructionsDetailsAddTrxYn: StringInput
+  """The user that created the record"""
+  raexpTrxRoutingInstructionsDetailsInsertUser: FloatInput
+  """The date the record was created"""
+  raexpTrxRoutingInstructionsDetailsInsertDate: DateTimeInput
+  """The user that modified the record"""
+  raexpTrxRoutingInstructionsDetailsUpdateUser: FloatInput
+  """Id used to print the address on the folio. If we have folio instructions this address would be taken to be printed in the folio."""
+  raexpTrxRoutingInstructionsDetailsAddressId: FloatInput
+  """Internal app_user_id from application$_user."""
+  raexpTrxRoutingInstructionsDetailsAuthorizerId: FloatInput            @conditionalInputPair(pair: 2)
+  """Person that made the request for comp."""
+  raexpTrxRoutingInstructionsDetailsRequestedBy: StringInput            @conditionalInputPair(pair: 2)
+  """Internal account code from AR$_ACCOUNT table. Used for auto check out of comp windows only."""
+  raexpTrxRoutingInstructionsDetailsAccountCode: StringInput
+  """Allowable credit amount for this routing instruction. Null value means no limit 0 equals zero."""
+  raexpTrxRoutingInstructionsDetailsCreditLimit: FloatInput
+  """Amount of credit used for this routing instruction"""
+  raexpTrxRoutingInstructionsDetailsLimitUsed: FloatInput
+  """Comments entered by person that has requested for comp"""
+  raexpTrxRoutingInstructionsDetailsComments: StringInput
+  """Used to decline comp routing requests"""
+  raexpTrxRoutingInstructionsDetailsDeclinedYn: StringInput
+  """User ID of user that declined comp routing request"""
+  raexpTrxRoutingInstructionsDetailsDeclinedBy: FloatInput
+  """Manually entered voucher number for comp routing"""
+  raexpTrxRoutingInstructionsDetailsCompVoucherNo: StringInput
+  """No. of covers for this routing instruction."""
+  raexpTrxRoutingInstructionsDetailsCompCovers: FloatInput
+  """Comp type code used to identify the status of the player."""
+  raexpTrxRoutingInstructionsDetailsCompTypeCode: StringInput
+  """The routing limit percentage allowed for this routing instruction."""
+  raexpTrxRoutingInstructionsDetailsRoutingPercent: FloatInput
+  """Identifies whether this routing instruction has a limit amount or limit percent."""
+  raexpTrxRoutingInstructionsDetailsRoutingLimitType: StringInput
+  """PTS membership number associated with this routing instruction."""
+  raexpTrxRoutingInstructionsDetailsMembershipId: FloatInput
+  """Day the routing applies (Sunday)"""
+  raexpTrxRoutingInstructionsDetailsDay1: StringInput
+  """Day the routing applies (Monday)"""
+  raexpTrxRoutingInstructionsDetailsDay2: StringInput
+  """Day the routing applies (Tuesday)"""
+  raexpTrxRoutingInstructionsDetailsDay3: StringInput
+  """Day the routing applies (Wednesday)"""
+  raexpTrxRoutingInstructionsDetailsDay4: StringInput
+  """Day the routing applies (Thursday)"""
+  raexpTrxRoutingInstructionsDetailsDay5: StringInput
+  """Day the routing applies (Friday)"""
+  raexpTrxRoutingInstructionsDetailsDay6: StringInput
+  """Day the routing applies (Saturday)"""
+  raexpTrxRoutingInstructionsDetailsDay7: StringInput
+  """Concatenated string of all the days. This is also used part of the unique key."""
+  raexpTrxRoutingInstructionsDetailsDayString: StringInput              @conditionalInputPair(pair: 2)
+  """Indicates if separate instructions will be created for each day."""
+  raexpTrxRoutingInstructionsDetailsDailyYn: StringInput
+  """Value used to group routing instructions. Taken from Sequence ROUTING_LINK_ID_SEQ."""
+  raexpTrxRoutingInstructionsDetailsRoutingLinkId: FloatInput
+  """Indicates whether the comp pre approval is required or not."""
+  raexpTrxRoutingInstructionsDetailsCompPreApprovalRequiredYn: StringInput
+  """Amount for which the comp pre approval is sought."""
+  raexpTrxRoutingInstructionsDetailsCompPreApprovalAmt: FloatInput
+  """Approval Date from PTS system."""
+  raexpTrxRoutingInstructionsDetailsCompPreApprovalDate: DateInput
+  """Approval Code from PTS system."""
+  raexpTrxRoutingInstructionsDetailsCompPreApprovalCode: StringInput
+  """Rate Code that is the source for this routing instruction."""
+  raexpTrxRoutingInstructionsDetailsBasedOnRate: StringInput
+  """Jrn Flag"""
+  raexpTrxRoutingInstructionsDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpTrxRoutingInstructionsDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpTrxRoutingInstructionsDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpTrxRoutingInstructionsDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpTrxRoutingInstructionsDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpTrxRoutingInstructionsDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpTrxRoutingInstructionsDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpTrxRoutingInstructionsDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpTrxRoutingInstructionsDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpTrxRoutingInstructionsDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpTrxRoutingInstructionsDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpTrxRoutingInstructionsDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpTrxRoutingInstructionsDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpTrxRoutingInstructionsDetailsDeletedFlag: StringInput
+  """C Comp Pre Approval Amt"""
+  raexpTrxRoutingInstructionsDetailsCCompPreApprovalAmt: FloatInput
+  """C Credit Limit"""
+  raexpTrxRoutingInstructionsDetailsCCreditLimit: FloatInput
+  """C Limit Used"""
+  raexpTrxRoutingInstructionsDetailsCLimitUsed: FloatInput
+  """C Xchange Date"""
+  raexpTrxRoutingInstructionsDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpTrxRoutingInstructionsDetailsCXchangeRate: FloatInput
+  """Chain Code"""
+  raexpTrxRoutingInstructionsDetailsChainCode: StringInput              @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Trx Routing Instructions"""
+  tableTrxRoutingInstructions(input: TableTrxRoutingInstructionsQueryArgumentsType! async: Boolean): [TableTrxRoutingInstructionsType]
+}
+type TableTrxRoutingInstructionsType {
+  """Table-Trx Routing Instructions"""
+  trxRoutingInstructionsDetails: TableTrxRoutingInstructionsTrxRoutingInstructionsDetailsType
+  tableTrxRoutingInstructionsRecordCount: Int
+  asyncJobId: String
+}
+type TableTrxRoutingInstructionsTrxRoutingInstructionsDetailsType {
+  """To specify whether it is a package routing or not"""
+  routingType: String
+  """Number to identify the entry."""
+  routingInstructionsId: Float
+  """The property that the record belongs to"""
+  resort: String
+  """Reservation Name Id."""
+  resvNameId: Float
+  """Group."""
+  tcGroup: String
+  """SubGroup."""
+  tcSubgroup: String
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """Transaction Code."""
+  trxCode: String
+  """Name Id to which it should be routed."""
+  billToNameId: Float
+  """Folio Window. If this is specified it is folio instruction else it is a routing instruction."""
+  folioView: Float
+  """The day this instruction  becomes effecive for the guest."""
+  beginDate: Date
+  """The reservation to which the charge is routed."""
+  toResvNameId: Float
+  """Billing Instruction Code."""
+  billingInstrnCode: Float
+  """The day this record ceases to be valid for use by the system."""
+  endDate: Date
+  """Not used."""
+  addTrxYn: String
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """Id used to print the address on the folio. If we have folio instructions this address would be taken to be printed in the folio."""
+  addressId: Float
+  """Internal app_user_id from application$_user."""
+  authorizerId: Float
+  """Person that made the request for comp."""
+  requestedBy: String
+  """Internal account code from AR$_ACCOUNT table. Used for auto check out of comp windows only."""
+  accountCode: String
+  """Allowable credit amount for this routing instruction. Null value means no limit 0 equals zero."""
+  creditLimit: Float
+  """Amount of credit used for this routing instruction"""
+  limitUsed: Float
+  """Comments entered by person that has requested for comp"""
+  comments: String
+  """Used to decline comp routing requests"""
+  declinedYn: String
+  """User ID of user that declined comp routing request"""
+  declinedBy: Float
+  """Manually entered voucher number for comp routing"""
+  compVoucherNo: String
+  """No. of covers for this routing instruction."""
+  compCovers: Float
+  """Comp type code used to identify the status of the player."""
+  compTypeCode: String
+  """The routing limit percentage allowed for this routing instruction."""
+  routingPercent: Float
+  """Identifies whether this routing instruction has a limit amount or limit percent."""
+  routingLimitType: String
+  """PTS membership number associated with this routing instruction."""
+  membershipId: Float
+  """Day the routing applies (Sunday)"""
+  day1: String
+  """Day the routing applies (Monday)"""
+  day2: String
+  """Day the routing applies (Tuesday)"""
+  day3: String
+  """Day the routing applies (Wednesday)"""
+  day4: String
+  """Day the routing applies (Thursday)"""
+  day5: String
+  """Day the routing applies (Friday)"""
+  day6: String
+  """Day the routing applies (Saturday)"""
+  day7: String
+  """Concatenated string of all the days. This is also used part of the unique key."""
+  dayString: String
+  """Indicates if separate instructions will be created for each day."""
+  dailyYn: String
+  """Value used to group routing instructions. Taken from Sequence ROUTING_LINK_ID_SEQ."""
+  routingLinkId: Float
+  """Indicates whether the comp pre approval is required or not."""
+  compPreApprovalRequiredYn: String
+  """Amount for which the comp pre approval is sought."""
+  compPreApprovalAmt: Float
+  """Approval Date from PTS system."""
+  compPreApprovalDate: Date
+  """Approval Code from PTS system."""
+  compPreApprovalCode: String
+  """Rate Code that is the source for this routing instruction."""
+  basedOnRate: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Comp Pre Approval Amt"""
+  cCompPreApprovalAmt: Float
+  """C Credit Limit"""
+  cCreditLimit: Float
+  """C Limit Used"""
+  cLimitUsed: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Chain Code"""
+  chainCode: String
+}

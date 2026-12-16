@@ -1,0 +1,374 @@
+
+# title : OPERA Cloud RnA TableReservationProductPrices GraphQL API,
+# description : GraphQL API to cater for Table-Reservation Product Prices.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpReservationProductPricesDetailsChainCode 
+# 		 - raexpReservationProductPricesDetailsResort 
+# Pair - [2] 
+# 		 - raexpReservationProductPricesDetailsConsumptionDate 
+# 		 - raexpReservationProductPricesDetailsProduct 
+# 		 - raexpReservationProductPricesDetailsReservationProductId 
+# 		 - raexpReservationProductPricesDetailsResvNameId 
+
+input TableReservationProductPricesQueryArgumentsType {
+  """The property that the record belongs to."""
+  raexpReservationProductPricesDetailsResort: StringInput               @conditionalInputPair(pair: 1)
+  """Internal reservation name id."""
+  raexpReservationProductPricesDetailsResvNameId: FloatInput            @conditionalInputPair(pair: 2)
+  """Internal ID links to reservation_products table."""
+  raexpReservationProductPricesDetailsReservationProductId: FloatInput  @conditionalInputPair(pair: 2)
+  """The consumption date of the package."""
+  raexpReservationProductPricesDetailsConsumptionDate: DateInput        @conditionalInputPair(pair: 2)
+  """The product which is valid for this rate code / Property."""
+  raexpReservationProductPricesDetailsProduct: StringInput              @conditionalInputPair(pair: 2)
+  """Product Price."""
+  raexpReservationProductPricesDetailsPrice: FloatInput
+  """Allowance for the product."""
+  raexpReservationProductPricesDetailsAllowanceAmount: FloatInput
+  """Product price for children in age bucket2."""
+  raexpReservationProductPricesDetailsBucket2Price: FloatInput
+  """Allowance for the product for children in age bucket2."""
+  raexpReservationProductPricesDetailsBucket2AllowanceAmount: FloatInput
+  """Product price for children in age bucket3."""
+  raexpReservationProductPricesDetailsBucket3Price: FloatInput
+  """Allowance for the product for children in age bucket3."""
+  raexpReservationProductPricesDetailsBucket3AllowanceAmount: FloatInput
+  """The date the record was created."""
+  raexpReservationProductPricesDetailsInsertDate: DateTimeInput
+  """The user that created the record."""
+  raexpReservationProductPricesDetailsInsertUser: FloatInput
+  """The date the record was modified."""
+  raexpReservationProductPricesDetailsUpdateDate: DateTimeInput
+  """The user that modified the record."""
+  raexpReservationProductPricesDetailsUpdateUser: FloatInput
+  """Delivery Time."""
+  raexpReservationProductPricesDetailsDeliveryTime: DateInput
+  """The reservation date of the package."""
+  raexpReservationProductPricesDetailsReservationDate: DateInput
+  """Fixing the package rates at the package level. This will not refresh the prices / allowances from configuration when manually refreshed."""
+  raexpReservationProductPricesDetailsFixedPackageYn: StringInput
+  """Quantity of the product to be excluded on the day."""
+  raexpReservationProductPricesDetailsQtyExcluded: FloatInput
+  """Quantity of the package."""
+  raexpReservationProductPricesDetailsQuantity: FloatInput
+  """Indicates whether this package is an allowance package."""
+  raexpReservationProductPricesDetailsPosAccountYn: StringInput
+  """When checked the package amount will be added to the rate amount."""
+  raexpReservationProductPricesDetailsAddToRateYn: StringInput
+  """This package price will be posted to the guest account as a separate charge during the End of Day."""
+  raexpReservationProductPricesDetailsPrintSeparateYn: StringInput
+  """When checked indicates that the allowance will be posted during end of day to allow the consumption the following day."""
+  raexpReservationProductPricesDetailsPosNextDayYn: StringInput
+  """This specifies the rule to calculate the price of the package e.g. flat rate per person etc. Allowable values are [F]lat per [P]erson per [C]hild per [R]oom per [A]dult"""
+  raexpReservationProductPricesDetailsCalculationRule: StringInput
+  """Indicates the posting rhythm: posted daily once during the stay etc."""
+  raexpReservationProductPricesDetailsPostingRhythm: StringInput
+  """Indication of where the product is coming from i.e. whether the product is coming from Rate header / Rate detail."""
+  raexpReservationProductPricesDetailsProductSource: StringInput
+  """The original package price."""
+  raexpReservationProductPricesDetailsOrigPrice: FloatInput
+  """The original allowance for the package."""
+  raexpReservationProductPricesDetailsOrigAllowance: FloatInput
+  """The original product price for children in age bucket2."""
+  raexpReservationProductPricesDetailsOrigBucket2Price: FloatInput
+  """The original allowance for this product for children in age bucket2."""
+  raexpReservationProductPricesDetailsOrigBucket2AllowanceAmount: FloatInput
+  """The original product price for children in age bucket3."""
+  raexpReservationProductPricesDetailsOrigBucket3Price: FloatInput
+  """The original allowance for this product for children in age bucket3."""
+  raexpReservationProductPricesDetailsOrigBucket3AllowanceAmount: FloatInput
+  """Indicates whether or not to override the fixed rate flag on the reservation and recalculate the share amount anyway."""
+  raexpReservationProductPricesDetailsOverrideFixedRateYn: StringInput
+  """Indicates that the package is configured to generate Profit Loss during EOD on the Day of checkout instead of generating profit loss at the time of Checkout."""
+  raexpReservationProductPricesDetailsGenPlAtEodOfCoDate: StringInput
+  """Jrn Flag"""
+  raexpReservationProductPricesDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpReservationProductPricesDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpReservationProductPricesDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpReservationProductPricesDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpReservationProductPricesDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpReservationProductPricesDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpReservationProductPricesDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpReservationProductPricesDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpReservationProductPricesDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpReservationProductPricesDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpReservationProductPricesDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpReservationProductPricesDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpReservationProductPricesDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpReservationProductPricesDetailsDeletedFlag: StringInput
+  """C Allowance Amount"""
+  raexpReservationProductPricesDetailsCAllowanceAmount: FloatInput
+  """C Bucket2 Allowance Amount"""
+  raexpReservationProductPricesDetailsCBucket2AllowanceAmount: FloatInput
+  """C Bucket2 Price"""
+  raexpReservationProductPricesDetailsCBucket2Price: FloatInput
+  """C Bucket3 Allowance Amount"""
+  raexpReservationProductPricesDetailsCBucket3AllowanceAmount: FloatInput
+  """C Bucket3 Price"""
+  raexpReservationProductPricesDetailsCBucket3Price: FloatInput
+  """C Orig Allowance"""
+  raexpReservationProductPricesDetailsCOrigAllowance: FloatInput
+  """C Orig Bucket2 Allowance Amount"""
+  raexpReservationProductPricesDetailsCOrigBucket2AllowanceAmount: FloatInput
+  """C Orig Bucket2 Price"""
+  raexpReservationProductPricesDetailsCOrigBucket2Price: FloatInput
+  """C Orig Bucket3 Allowance Amount"""
+  raexpReservationProductPricesDetailsCOrigBucket3AllowanceAmount: FloatInput
+  """C Orig Bucket3 Price"""
+  raexpReservationProductPricesDetailsCOrigBucket3Price: FloatInput
+  """C Orig Price"""
+  raexpReservationProductPricesDetailsCOrigPrice: FloatInput
+  """C Price"""
+  raexpReservationProductPricesDetailsCPrice: FloatInput
+  """C Xchange Date"""
+  raexpReservationProductPricesDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpReservationProductPricesDetailsCXchangeRate: FloatInput
+  """Calculated Qty"""
+  raexpReservationProductPricesDetailsCalculatedQty: FloatInput
+  """Consumed Qty"""
+  raexpReservationProductPricesDetailsConsumedQty: FloatInput
+  """Chain Code"""
+  raexpReservationProductPricesDetailsChainCode: StringInput            @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Reservation Product Prices"""
+  tableReservationProductPrices(input: TableReservationProductPricesQueryArgumentsType! async: Boolean): [TableReservationProductPricesType]
+}
+type TableReservationProductPricesType {
+  """Table-Reservation Product Prices"""
+  reservationProductPricesTableDetails: TableReservationProductPricesReservationProductPricesTableDetailsType
+  tableReservationProductPricesRecordCount: Int
+  asyncJobId: String
+}
+type TableReservationProductPricesReservationProductPricesTableDetailsType {
+  """The property that the record belongs to."""
+  resort: String
+  """Internal reservation name id."""
+  resvNameId: Float
+  """Internal ID links to reservation_products table."""
+  reservationProductId: Float
+  """The consumption date of the package."""
+  consumptionDate: Date
+  """The product which is valid for this rate code / Property."""
+  product: String
+  """Product Price."""
+  price: Float
+  """Allowance for the product."""
+  allowanceAmount: Float
+  """Product price for children in age bucket2."""
+  bucket2Price: Float
+  """Allowance for the product for children in age bucket2."""
+  bucket2AllowanceAmount: Float
+  """Product price for children in age bucket3."""
+  bucket3Price: Float
+  """Allowance for the product for children in age bucket3."""
+  bucket3AllowanceAmount: Float
+  """The date the record was created."""
+  insertDateAndTime: DateTime
+  """The user that created the record."""
+  insertUser: Float
+  """The date the record was modified."""
+  updateDateAndTime: DateTime
+  """The user that modified the record."""
+  updateUser: Float
+  """Delivery Time."""
+  deliveryTime: Date
+  """The reservation date of the package."""
+  reservationDate: Date
+  """Fixing the package rates at the package level. This will not refresh the prices / allowances from configuration when manually refreshed."""
+  fixedPackageYn: String
+  """Quantity of the product to be excluded on the day."""
+  qtyExcluded: Float
+  """Quantity of the package."""
+  quantity: Float
+  """Indicates whether this package is an allowance package."""
+  posAccountYn: String
+  """When checked the package amount will be added to the rate amount."""
+  addToRateYn: String
+  """This package price will be posted to the guest account as a separate charge during the End of Day."""
+  printSeparateYn: String
+  """When checked indicates that the allowance will be posted during end of day to allow the consumption the following day."""
+  posNextDayYn: String
+  """This specifies the rule to calculate the price of the package e.g. flat rate per person etc. Allowable values are [F]lat per [P]erson per [C]hild per [R]oom per [A]dult"""
+  calculationRule: String
+  """Indicates the posting rhythm: posted daily once during the stay etc."""
+  postingRhythm: String
+  """Indication of where the product is coming from i.e. whether the product is coming from Rate header / Rate detail."""
+  productSource: String
+  """The original package price."""
+  origPrice: Float
+  """The original allowance for the package."""
+  origAllowance: Float
+  """The original product price for children in age bucket2."""
+  origBucket2Price: Float
+  """The original allowance for this product for children in age bucket2."""
+  origBucket2AllowanceAmount: Float
+  """The original product price for children in age bucket3."""
+  origBucket3Price: Float
+  """The original allowance for this product for children in age bucket3."""
+  origBucket3AllowanceAmount: Float
+  """Indicates whether or not to override the fixed rate flag on the reservation and recalculate the share amount anyway."""
+  overrideFixedRateYn: String
+  """Indicates that the package is configured to generate Profit Loss during EOD on the Day of checkout instead of generating profit loss at the time of Checkout."""
+  genPlAtEodOfCoDate: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Allowance Amount"""
+  cAllowanceAmount: Float
+  """C Bucket2 Allowance Amount"""
+  cBucket2AllowanceAmount: Float
+  """C Bucket2 Price"""
+  cBucket2Price: Float
+  """C Bucket3 Allowance Amount"""
+  cBucket3AllowanceAmount: Float
+  """C Bucket3 Price"""
+  cBucket3Price: Float
+  """C Orig Allowance"""
+  cOrigAllowance: Float
+  """C Orig Bucket2 Allowance Amount"""
+  cOrigBucket2AllowanceAmount: Float
+  """C Orig Bucket2 Price"""
+  cOrigBucket2Price: Float
+  """C Orig Bucket3 Allowance Amount"""
+  cOrigBucket3AllowanceAmount: Float
+  """C Orig Bucket3 Price"""
+  cOrigBucket3Price: Float
+  """C Orig Price"""
+  cOrigPrice: Float
+  """C Price"""
+  cPrice: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Calculated Qty"""
+  calculatedQty: Float
+  """Consumed Qty"""
+  consumedQty: Float
+  """Chain Code"""
+  chainCode: String
+}

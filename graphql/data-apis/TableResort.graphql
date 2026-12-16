@@ -1,0 +1,1177 @@
+
+# title : OPERA Cloud RnA TableResort GraphQL API,
+# description : GraphQL API to cater for Table-Resort.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpResortDetailsChainCode 
+# 		 - raexpResortDetailsResort 
+# Pair - [2] 
+# 		 - raexpResortDetailsCountryCode 
+# 		 - raexpResortDetailsCrsResort 
+# 		 - raexpResortDetailsCurrencyCode 
+# 		 - raexpResortDetailsNameIdLink 
+# 		 - raexpResortDetailsOrgCode 
+# 		 - raexpResortDetailsResortType 
+# 		 - raexpResortDetailsUhid 
+
+input TableResortQueryArgumentsType {
+  """The property that the record belongs to"""
+  raexpResortDetailsResort: StringInput                                 @conditionalInputPair(pair: 1)
+  """The date this resort becomes valid for use by the system"""
+  raexpResortDetailsBeginDate: DateInput
+  """The name of this property."""
+  raexpResortDetailsName: StringInput
+  """The owner who owns this property"""
+  raexpResortDetailsLegalOwner: StringInput
+  """The name of the country in which this property resides."""
+  raexpResortDetailsCountryCode: StringInput                            @conditionalInputPair(pair: 2)
+  """Not used"""
+  raexpResortDetailsCrsResort: StringInput                              @conditionalInputPair(pair: 2)
+  """The street of the property."""
+  raexpResortDetailsStreet: StringInput
+  """The postal code of this property."""
+  raexpResortDetailsPostCode: StringInput
+  """The physical city in which this property resides."""
+  raexpResortDetailsCity: StringInput
+  """The state in which this property is located."""
+  raexpResortDetailsState: StringInput
+  """The direct dial phone number of this property"""
+  raexpResortDetailsTelephone: StringInput
+  """The fax phone number"""
+  raexpResortDetailsFax: StringInput
+  """Webaddress of the property"""
+  raexpResortDetailsWebaddress: StringInput
+  """Toll free telephone number."""
+  raexpResortDetailsTollfree: StringInput
+  """Email id for the property."""
+  raexpResortDetailsEmail: StringInput
+  """To calculate the entire availability of the Hotel for future reservations"""
+  raexpResortDetailsKeepAvailability: FloatInput
+  """Financial Year of the Property"""
+  raexpResortDetailsBudgetMonth: FloatInput
+  """To store number of days before deleting the gest profile"""
+  raexpResortDetailsSaveProfiles: FloatInput
+  """The Default reservation type for this property"""
+  raexpResortDetailsDefaultReservationType: StringInput
+  """It contains the reservation type to be used when making group block"""
+  raexpResortDetailsBlock: StringInput
+  """Symbol to designate default currency"""
+  raexpResortDetailsCurrencySymbol: StringInput
+  """For default commission percentage"""
+  raexpResortDetailsSourceCommission: StringInput
+  """For default commission percentage"""
+  raexpResortDetailsTaCommission: StringInput
+  """The Hotel official check intime"""
+  raexpResortDetailsCheckInTime: DateInput
+  """The Hotel official check out time"""
+  raexpResortDetailsCheckOutTime: DateInput
+  """The default length of stay"""
+  raexpResortDetailsLongStayControl: FloatInput
+  """The default credit limit for guests."""
+  raexpResortDetailsCreditLimit: FloatInput
+  """Total number of rooms in this property"""
+  raexpResortDetailsNumberRooms: FloatInput
+  """Total number of floors in this property"""
+  raexpResortDetailsNumberFloors: FloatInput
+  """Total number of beds in this property"""
+  raexpResortDetailsNumberBeds: FloatInput
+  """Total number of Sheets"""
+  raexpResortDetailsRhythmSheets: FloatInput
+  """Total number of Towels"""
+  raexpResortDetailsRhythmTowels: FloatInput
+  """The base language of the Hotel"""
+  raexpResortDetailsBaseLanguage: StringInput
+  """Other languages"""
+  raexpResortDetailsFolioLanguage1: StringInput
+  """Other languages"""
+  raexpResortDetailsFolioLanguage2: StringInput
+  """Other languages"""
+  raexpResortDetailsFolioLanguage3: StringInput
+  """Other languages"""
+  raexpResortDetailsFolioLanguage4: StringInput
+  """Amount at which warning is raised."""
+  raexpResortDetailsWarningAmount: FloatInput
+  """Separator for monetory values"""
+  raexpResortDetailsThousandSeparator: StringInput
+  """Package Profit code for a particular Package"""
+  raexpResortDetailsPackageProfit: StringInput
+  """Package Loss code for a particular package"""
+  raexpResortDetailsPackageLoss: StringInput
+  """Number of places for the default currency"""
+  raexpResortDetailsDecimalPlaces: FloatInput
+  """Type of decimal separator"""
+  raexpResortDetailsDecimalSeparator: StringInput
+  """Short date format for the property."""
+  raexpResortDetailsShortDateFormat: StringInput
+  """Long date format for the property."""
+  raexpResortDetailsLongDateFormat: StringInput
+  """Type of separator to distinguish between DD MM and YYYY"""
+  raexpResortDetailsDateSeparator: StringInput
+  """Not used"""
+  raexpResortDetailsFont: FloatInput
+  """Number of copies to be printed"""
+  raexpResortDetailsCopies: FloatInput
+  """Folio style to be used for all guests"""
+  raexpResortDetailsDefaultFolioStyle: FloatInput
+  """To define an upper limit to the number of rooms for group"""
+  raexpResortDetailsIndividualRoomWarning: FloatInput
+  """To define an upper limit to the number of rooms for Group"""
+  raexpResortDetailsGroupRoomWarning: FloatInput
+  """Video check out start time."""
+  raexpResortDetailsVideoCoStart: DateInput
+  """Video check out end time."""
+  raexpResortDetailsVideoCoStop: DateInput
+  """Source code for passerby"""
+  raexpResortDetailsPasserbySource: StringInput
+  """Market code for passerby"""
+  raexpResortDetailsPasserbyMarket: StringInput
+  """Default Account Type for a Company for the Property"""
+  raexpResortDetailsArCompany: StringInput
+  """Default Account Type for an Agent for the Property"""
+  raexpResortDetailsArAgent: StringInput
+  """Default Account Type for a Group for the Property"""
+  raexpResortDetailsArGroups: StringInput
+  """Default Account Type for Individual for the Property"""
+  raexpResortDetailsArIndividuals: StringInput
+  """Specifies if the AR acct No is mandatory(Y/N)"""
+  raexpResortDetailsArAcctNoMandYn: StringInput
+  """Aging bucket 1"""
+  raexpResortDetailsAgingLevel1: FloatInput
+  """Aging bucket 2"""
+  raexpResortDetailsAgingLevel2: FloatInput
+  """Aging bucket 3"""
+  raexpResortDetailsAgingLevel3: FloatInput
+  """Aging bucket 4"""
+  raexpResortDetailsAgingLevel4: FloatInput
+  """Aging bucket 5"""
+  raexpResortDetailsAgingLevel5: FloatInput
+  """Number format of AR account no."""
+  raexpResortDetailsArAcctNoFormat: StringInput
+  """Date the aging should begin"""
+  raexpResortDetailsDateForAging: StringInput
+  """Internal"""
+  raexpResortDetailsZeroInvPurDays: FloatInput
+  """Minimum days for reminder letter."""
+  raexpResortDetailsMinDaysBet2ReminderLetter: FloatInput
+  """Period for the allowance"""
+  raexpResortDetailsAllowancePeriodAdj: StringInput
+  """Hotel id"""
+  raexpResortDetailsHotelId: StringInput
+  """The date the record was created"""
+  raexpResortDetailsInsertDate: DateTimeInput
+  """The user that created the record"""
+  raexpResortDetailsInsertUser: FloatInput
+  """The date the record was modified"""
+  raexpResortDetailsUpdateDate: DateTimeInput
+  """The user that modified the record"""
+  raexpResortDetailsUpdateUser: FloatInput
+  """The base currency code for this property."""
+  raexpResortDetailsCurrencyCode: StringInput                           @conditionalInputPair(pair: 2)
+  """Number of decimals to designate currency"""
+  raexpResortDetailsCurrencyDecimals: FloatInput
+  """Default Exchange posting status for the property"""
+  raexpResortDetailsExchangePostingType: StringInput
+  """Turnaway code for the property."""
+  raexpResortDetailsTurnawayCode: StringInput
+  """Internal"""
+  raexpResortDetailsSummCurrencyCode: StringInput
+  """Fax number formats."""
+  raexpResortDetailsFaxNoFormat: StringInput
+  """Formats for telephone number"""
+  raexpResortDetailsTelephoneNoFormat: StringInput
+  """Format for the local currency."""
+  raexpResortDetailsLocalCurrencyFormat: StringInput
+  """Default property address format."""
+  raexpResortDetailsDefaultPropertyAddress: StringInput
+  """Default guest address format."""
+  raexpResortDetailsDefaultGuestAddress: StringInput
+  """Not used"""
+  raexpResortDetailsLicenseCode: StringInput
+  """Not used."""
+  raexpResortDetailsExpiryDate: DateInput
+  """Default time format for the property."""
+  raexpResortDetailsTimeFormat: StringInput
+  """Internal"""
+  raexpResortDetailsNameIdLink: FloatInput                              @conditionalInputPair(pair: 2)
+  """Pager number for the Manager on duty for the property."""
+  raexpResortDetailsDutyManagerPager: StringInput
+  """Chain Code for the chain to which the property belongs"""
+  raexpResortDetailsChainCode: StringInput                              @conditionalInputPair(pair: 1)
+  """Type of resort."""
+  raexpResortDetailsResortType: StringInput                             @conditionalInputPair(pair: 2)
+  """Future use."""
+  raexpResortDetailsEndDate: DateInput
+  """Future use"""
+  raexpResortDetailsGenmgr: StringInput
+  """Future use"""
+  raexpResortDetailsDirsales: StringInput
+  """Future use"""
+  raexpResortDetailsLeadsend: StringInput
+  """The Airport Code for the airport near the property"""
+  raexpResortDetailsAirport: StringInput
+  """Distance of the Airport specified in the AIRPORT_CODE column from the Property"""
+  raexpResortDetailsAirportDistance: StringInput
+  """Time it takes to travel the distance between the Property and the Airport specified in AIRPORT_CODE column"""
+  raexpResortDetailsAirportTime: StringInput
+  """Future use"""
+  raexpResortDetailsHotelType: StringInput
+  """Future use"""
+  raexpResortDetailsOwnership: StringInput
+  """Future use"""
+  raexpResortDetailsQuotedCurrency: StringInput
+  """Internal"""
+  raexpResortDetailsComMethod: StringInput
+  """Internal"""
+  raexpResortDetailsComAddress: StringInput
+  """Future use"""
+  raexpResortDetailsInventoryYn: StringInput
+  """Notes for the property"""
+  raexpResortDetailsNotes: StringInput
+  """Future use"""
+  raexpResortDetailsSglNum: StringInput
+  """Future use"""
+  raexpResortDetailsSglRate1: FloatInput
+  """Future use"""
+  raexpResortDetailsSglRate2: FloatInput
+  """Not used"""
+  raexpResortDetailsDblNum: StringInput
+  """Not used"""
+  raexpResortDetailsDblRate1: FloatInput
+  """Not used"""
+  raexpResortDetailsDblRate2: FloatInput
+  """Future use"""
+  raexpResortDetailsTplNum: StringInput
+  """Future use"""
+  raexpResortDetailsTplRate1: FloatInput
+  """Future use"""
+  raexpResortDetailsTplRate2: FloatInput
+  """Future use"""
+  raexpResortDetailsSuiNum: StringInput
+  """Future use"""
+  raexpResortDetailsSuiRate1: FloatInput
+  """Future use"""
+  raexpResortDetailsSuiRate2: FloatInput
+  """Future use"""
+  raexpResortDetailsTotRooms: FloatInput
+  """Future use"""
+  raexpResortDetailsSeason1: StringInput
+  """Future use"""
+  raexpResortDetailsSeason2: StringInput
+  """Future use"""
+  raexpResortDetailsSeason3: StringInput
+  """Future use"""
+  raexpResortDetailsSeason4: StringInput
+  """Future use"""
+  raexpResortDetailsSeason5: StringInput
+  """Future use"""
+  raexpResortDetailsHotelFc: StringInput
+  """Future use"""
+  raexpResortDetailsMeetingFc: StringInput
+  """Ball Room Area"""
+  raexpResortDetailsBrArea: StringInput
+  """No of Ballroom Seats"""
+  raexpResortDetailsBrSeats: FloatInput
+  """Future use"""
+  raexpResortDetailsMeetSpace: FloatInput
+  """Future use"""
+  raexpResortDetailsMeetRooms: FloatInput
+  """Future use"""
+  raexpResortDetailsMeetSeats: FloatInput
+  """Future use"""
+  raexpResortDetailsRestaurant: FloatInput
+  """Future use"""
+  raexpResortDetailsImgHotelId: FloatInput
+  """Future use"""
+  raexpResortDetailsImgDirectionId: FloatInput
+  """Future use"""
+  raexpResortDetailsImgMapId: FloatInput
+  """Allow loggin in to this resort(Y/N)"""
+  raexpResortDetailsAllowLoginYn: StringInput
+  """Internal"""
+  raexpResortDetailsArBalTrxCode: StringInput
+  """Internal"""
+  raexpResortDetailsArCreditTrxCode: StringInput
+  """Internal"""
+  raexpResortDetailsArTypewriter: StringInput
+  """Internal"""
+  raexpResortDetailsArSettleCode: StringInput
+  """Internal"""
+  raexpResortDetailsCashShiftDrop: StringInput
+  """Internal"""
+  raexpResortDetailsCheckExgPaidout: StringInput
+  """Internal"""
+  raexpResortDetailsCheckShiftDrop: StringInput
+  """Internal"""
+  raexpResortDetailsCheckTrxcode: StringInput
+  """Not used"""
+  raexpResortDetailsCurrencyExgPaidout: StringInput
+  """Future use"""
+  raexpResortDetailsDepositLedTrxCode: StringInput
+  """Future use"""
+  raexpResortDetailsFiscalStartDate: DateInput
+  """Future use"""
+  raexpResortDetailsFiscalEndDate: DateInput
+  """Future use"""
+  raexpResortDetailsFiscalPeriodType: StringInput
+  """Not used"""
+  raexpResortDetailsDefaultCommissionPercentage: StringInput
+  """Not used."""
+  raexpResortDetailsDefaultPrepaidComm: StringInput
+  """Not used."""
+  raexpResortDetailsDefaultTrxCommCode: StringInput
+  """Not used."""
+  raexpResortDetailsFileTransferFormat: StringInput
+  """Internal"""
+  raexpResortDetailsConfigurationMode: StringInput
+  """Internal"""
+  raexpResortDetailsConfirmRegcardPrinter: StringInput
+  """Not Used"""
+  raexpResortDetailsDefaultPrinter: StringInput
+  """Default registration card for the property."""
+  raexpResortDetailsDefaultRegistrationCard: StringInput
+  """Weekend days for the property."""
+  raexpResortDetailsWeekendDays: StringInput
+  """Not used"""
+  raexpResortDetailsDefaultGroupsRateCode: StringInput
+  """Not used"""
+  raexpResortDetailsMaxNoNights: FloatInput
+  """Internal"""
+  raexpResortDetailsAwardsTimeout: FloatInput
+  """Future use"""
+  raexpResortDetailsDefaultPostingRoom: StringInput
+  """Future use"""
+  raexpResortDetailsGuestLookupTimeout: FloatInput
+  """Future use"""
+  raexpResortDetailsVideocheckoutPrinter: StringInput
+  """Future use"""
+  raexpResortDetailsWakeUpDelay: FloatInput
+  """Future use"""
+  raexpResortDetailsNightAuditCashierId: StringInput
+  """Internal"""
+  raexpResortDetailsCompanyAddressType: StringInput
+  """Internal"""
+  raexpResortDetailsCompanyPhoneType: StringInput
+  """Not used"""
+  raexpResortDetailsDefaultFaxType: StringInput
+  """Future use"""
+  raexpResortDetailsDefaultMembershipType: StringInput
+  """Future use"""
+  raexpResortDetailsIndividualAddressType: StringInput
+  """Future use"""
+  raexpResortDetailsIndividualPhoneType: StringInput
+  """Future use"""
+  raexpResortDetailsDfltPkgTranCode: StringInput
+  """Future use"""
+  raexpResortDetailsDfltTranCodeRateCode: StringInput
+  """Future use"""
+  raexpResortDetailsMaxOccupancy: FloatInput
+  """Future use"""
+  raexpResortDetailsInactiveDaysForGuestProfil: FloatInput
+  """Future use"""
+  raexpResortDetailsDefaultRateCode: StringInput
+  """Future use"""
+  raexpResortDetailsPerReservationRoomLimit: FloatInput
+  """Future use"""
+  raexpResortDetailsScriptId: FloatInput
+  """Code for the CRO"""
+  raexpResortDetailsCroCode: StringInput
+  """Future use"""
+  raexpResortDetailsFlowCode: StringInput
+  """Future use"""
+  raexpResortDetailsExtPropertyCode: StringInput
+  """Future use"""
+  raexpResortDetailsExtExpFileLocation: StringInput
+  """Future use"""
+  raexpResortDetailsRegionCode: StringInput
+  """Future use"""
+  raexpResortDetailsOpusCurrencyCode: StringInput
+  """Internal"""
+  raexpResortDetailsComNameXrefId: FloatInput
+  """Future use"""
+  raexpResortDetailsHotelCode: StringInput
+  """Color that of the background"""
+  raexpResortDetailsCurtainColor: StringInput
+  """Minimim last Reconciliation Date for the Property used in Cross Property Postings. This will get updated while running the user defined procedure during the night audit process."""
+  raexpResortDetailsReconcileDate: DateInput
+  """Minimim Payment Date for the Property used in Cross Property Postings. This will get updated while running the user defined procedure during the night audit process."""
+  raexpResortDetailsPaymentDate: DateInput
+  """Used to link the path id in Interfaces with the resort. This is required to enable the Cross Postings possible. This value we give here should match with the path id used in interfaces otherwise the Cross Postings may yield wrong results."""
+  raexpResortDetailsPathId: FloatInput
+  """Numbers (1 thru 10) given to the resorts in the schema to print the tax collected by that resort in the gstfolio when proper merge codes are selected."""
+  raexpResortDetailsXresortNumber: FloatInput
+  """Directions"""
+  raexpResortDetailsDirections: StringInput
+  """Destination Id"""
+  raexpResortDetailsDestinationId: StringInput
+  """Maximum number of days that are allowed to credit a bill. (Country requirements.) Used in CASHIERING MODULE."""
+  raexpResortDetailsMaxCreditDays: FloatInput
+  """Path"""
+  raexpResortDetailsPath: StringInput
+  """Access Code"""
+  raexpResortDetailsAccessCode: StringInput
+  """Flags"""
+  raexpResortDetailsFlags: StringInput
+  """Tourist Number"""
+  raexpResortDetailsTouristNumber: StringInput
+  """LOGIN into the application is disabled."""
+  raexpResortDetailsDisableLoginYn: StringInput
+  """Int Tax Included Yn"""
+  raexpResortDetailsIntTaxIncludedYn: StringInput
+  """Download Rest Yn"""
+  raexpResortDetailsDownloadRestYn: StringInput
+  """Timezone Region"""
+  raexpResortDetailsTimezoneRegion: StringInput
+  """URL where property information is located."""
+  raexpResortDetailsPropinfoUrl: StringInput
+  """Latitude of the property in decimal"""
+  raexpResortDetailsLatitude: FloatInput
+  """Longitude of the property in decimal"""
+  raexpResortDetailsLongitude: FloatInput
+  """Indicates whether the property handles multi byte characters and whether they are translateable or not"""
+  raexpResortDetailsTranslateMulticharYn: StringInput
+  """Property picture URL."""
+  raexpResortDetailsPropPicUrl: StringInput
+  """Property MAP URL."""
+  raexpResortDetailsPropMapUrl: StringInput
+  """Catering Currency Code used when Catering Currency differs from base currency."""
+  raexpResortDetailsCateringCurrencyCode: StringInput
+  """Catering currency format."""
+  raexpResortDetailsCateringCurrencyFormat: StringInput
+  """Number of single rooms."""
+  raexpResortDetailsQtySingleRooms: FloatInput
+  """Number of double rooms."""
+  raexpResortDetailsQtyDoubleRooms: FloatInput
+  """Number of twin rooms."""
+  raexpResortDetailsQtyTwinRooms: FloatInput
+  """Number of suites."""
+  raexpResortDetailsQtySuites: FloatInput
+  """Total of guest rooms floors."""
+  raexpResortDetailsQtyGuestRoomFloors: FloatInput
+  """Number of guest elevators."""
+  raexpResortDetailsQtyGuestElevators: FloatInput
+  """Number of non smoking rooms."""
+  raexpResortDetailsQtyNonSmokingRooms: FloatInput
+  """Number of connecting rooms."""
+  raexpResortDetailsQtyConnectingRooms: FloatInput
+  """Number of handicapped rooms."""
+  raexpResortDetailsQtyHandicappedRooms: FloatInput
+  """Number of family rooms."""
+  raexpResortDetailsQtyFamilyRooms: FloatInput
+  """Maximum adults in family rooms."""
+  raexpResortDetailsMaxAdultsFamilyRoom: FloatInput
+  """Maximum children in family rooms."""
+  raexpResortDetailsMaxChildrenFamilyRoom: FloatInput
+  """Floor number of executive floor."""
+  raexpResortDetailsFloorNumExecutiveFloor: StringInput
+  """Room amenity."""
+  raexpResortDetailsRoomAmenity: StringInput
+  """Shop description."""
+  raexpResortDetailsShopDescription: StringInput
+  """Rate code used to default a RACK rate code used for FIT Contracts."""
+  raexpResortDetailsDefaultRatecodeRack: StringInput
+  """Rate code used to default a PCR rate code used in FIT Contracts."""
+  raexpResortDetailsDefaultRatecodePcr: StringInput
+  """Blackout period notes defaulted onto the FIT Contract at time of creation."""
+  raexpResortDetailsBlackoutPeriodNotes: StringInput
+  """Indicates that the property uses an external SC system."""
+  raexpResortDetailsExternalScYn: StringInput
+  """Indicates that the property accepts leads as bookings."""
+  raexpResortDetailsSendLeadAsBookingYn: StringInput
+  """Hotel code used for third party exports"""
+  raexpResortDetailsExpHotelCode: StringInput
+  """Property Free Nights Stay Tier."""
+  raexpResortDetailsFnsTier: StringInput
+  """Brand Code of the property."""
+  raexpResortDetailsBrandCode: StringInput
+  """Indicates whether the property supports MBS. Used in some file exports."""
+  raexpResortDetailsMbsSupportedYn: StringInput
+  """VAT ID of this property."""
+  raexpResortDetailsVatId: StringInput
+  """Jrn Flag"""
+  raexpResortDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpResortDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpResortDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpResortDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpResortDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpResortDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpResortDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpResortDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpResortDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpResortDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpResortDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpResortDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpResortDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpResortDetailsDeletedFlag: StringInput
+  """C Credit Limit"""
+  raexpResortDetailsCCreditLimit: FloatInput
+  """C Dbl Rate1"""
+  raexpResortDetailsCDblRate1: FloatInput
+  """C Dbl Rate2"""
+  raexpResortDetailsCDblRate2: FloatInput
+  """C Sgl Rate1"""
+  raexpResortDetailsCSglRate1: FloatInput
+  """C Sgl Rate2"""
+  raexpResortDetailsCSglRate2: FloatInput
+  """C Sui Rate1"""
+  raexpResortDetailsCSuiRate1: FloatInput
+  """C Sui Rate2"""
+  raexpResortDetailsCSuiRate2: FloatInput
+  """C Tpl Rate1"""
+  raexpResortDetailsCTplRate1: FloatInput
+  """C Tpl Rate2"""
+  raexpResortDetailsCTplRate2: FloatInput
+  """C Warning Amount"""
+  raexpResortDetailsCWarningAmount: FloatInput
+  """C Xchange Date"""
+  raexpResortDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpResortDetailsCXchangeRate: FloatInput
+  """Organization code configured in OID."""
+  raexpResortDetailsOrgCode: StringInput                                @conditionalInputPair(pair: 2)
+  """Universal Hotel ID"""
+  raexpResortDetailsUhid: StringInput                                   @conditionalInputPair(pair: 2)
+  """Indicates if the property is currently being migrated in a CNE-CNE migration."""
+  raexpResortDetailsMigratingYn: StringInput
+  """Indicates if this property is a global hub."""
+  raexpResortDetailsGlobalHubYn: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Resort"""
+  tableResort(input: TableResortQueryArgumentsType! async: Boolean): [TableResortType]
+}
+type TableResortType {
+  """Table-Resort"""
+  resortDetails: TableResortResortDetailsType
+  tableResortRecordCount: Int
+  asyncJobId: String
+}
+type TableResortResortDetailsType {
+  """The property that the record belongs to"""
+  resort: String
+  """The date this resort becomes valid for use by the system"""
+  beginDate: Date
+  """The name of this property."""
+  name: String
+  """The owner who owns this property"""
+  legalOwner: String
+  """The name of the country in which this property resides."""
+  countryCode: String
+  """Not used"""
+  crsResort: String
+  """The street of the property."""
+  street: String
+  """The postal code of this property."""
+  postCode: String
+  """The physical city in which this property resides."""
+  city: String
+  """The state in which this property is located."""
+  state: String
+  """The direct dial phone number of this property"""
+  telephone: String
+  """The fax phone number"""
+  fax: String
+  """Webaddress of the property"""
+  webaddress: String
+  """Toll free telephone number."""
+  tollfree: String
+  """Email id for the property."""
+  email: String
+  """To calculate the entire availability of the Hotel for future reservations"""
+  keepAvailability: Float
+  """Financial Year of the Property"""
+  budgetMonth: Float
+  """To store number of days before deleting the gest profile"""
+  saveProfiles: Float
+  """The Default reservation type for this property"""
+  defaultReservationType: String
+  """It contains the reservation type to be used when making group block"""
+  block: String
+  """Symbol to designate default currency"""
+  currencySymbol: String
+  """For default commission percentage"""
+  sourceCommission: String
+  """For default commission percentage"""
+  taCommission: String
+  """The Hotel official check intime"""
+  checkInTime: Date
+  """The Hotel official check out time"""
+  checkOutTime: Date
+  """The default length of stay"""
+  longStayControl: Float
+  """The default credit limit for guests."""
+  creditLimit: Float
+  """Total number of rooms in this property"""
+  numberRooms: Float
+  """Total number of floors in this property"""
+  numberFloors: Float
+  """Total number of beds in this property"""
+  numberBeds: Float
+  """Total number of Sheets"""
+  rhythmSheets: Float
+  """Total number of Towels"""
+  rhythmTowels: Float
+  """The base language of the Hotel"""
+  baseLanguage: String
+  """Other languages"""
+  folioLanguage1: String
+  """Other languages"""
+  folioLanguage2: String
+  """Other languages"""
+  folioLanguage3: String
+  """Other languages"""
+  folioLanguage4: String
+  """Amount at which warning is raised."""
+  warningAmount: Float
+  """Separator for monetory values"""
+  thousandSeparator: String
+  """Package Profit code for a particular Package"""
+  packageProfit: String
+  """Package Loss code for a particular package"""
+  packageLoss: String
+  """Number of places for the default currency"""
+  decimalPlaces: Float
+  """Type of decimal separator"""
+  decimalSeparator: String
+  """Short date format for the property."""
+  shortDateFormat: String
+  """Long date format for the property."""
+  longDateFormat: String
+  """Type of separator to distinguish between DD MM and YYYY"""
+  dateSeparator: String
+  """Not used"""
+  font: Float
+  """Number of copies to be printed"""
+  copies: Float
+  """Folio style to be used for all guests"""
+  defaultFolioStyle: Float
+  """To define an upper limit to the number of rooms for group"""
+  individualRoomWarning: Float
+  """To define an upper limit to the number of rooms for Group"""
+  groupRoomWarning: Float
+  """Video check out start time."""
+  videoCoStart: Date
+  """Video check out end time."""
+  videoCoStop: Date
+  """Source code for passerby"""
+  passerbySource: String
+  """Market code for passerby"""
+  passerbyMarket: String
+  """Default Account Type for a Company for the Property"""
+  arCompany: String
+  """Default Account Type for an Agent for the Property"""
+  arAgent: String
+  """Default Account Type for a Group for the Property"""
+  arGroups: String
+  """Default Account Type for Individual for the Property"""
+  arIndividuals: String
+  """Specifies if the AR acct No is mandatory(Y/N)"""
+  arAcctNoMandYn: String
+  """Aging bucket 1"""
+  agingLevel1: Float
+  """Aging bucket 2"""
+  agingLevel2: Float
+  """Aging bucket 3"""
+  agingLevel3: Float
+  """Aging bucket 4"""
+  agingLevel4: Float
+  """Aging bucket 5"""
+  agingLevel5: Float
+  """Number format of AR account no."""
+  arAcctNoFormat: String
+  """Date the aging should begin"""
+  dateForAging: String
+  """Internal"""
+  zeroInvPurDays: Float
+  """Minimum days for reminder letter."""
+  minDaysBet2ReminderLetter: Float
+  """Period for the allowance"""
+  allowancePeriodAdj: String
+  """Hotel id"""
+  hotelId: String
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """The base currency code for this property."""
+  currencyCode: String
+  """Number of decimals to designate currency"""
+  currencyDecimals: Float
+  """Default Exchange posting status for the property"""
+  exchangePostingType: String
+  """Turnaway code for the property."""
+  turnawayCode: String
+  """Internal"""
+  summCurrencyCode: String
+  """Fax number formats."""
+  faxNoFormat: String
+  """Formats for telephone number"""
+  telephoneNoFormat: String
+  """Format for the local currency."""
+  localCurrencyFormat: String
+  """Default property address format."""
+  defaultPropertyAddress: String
+  """Default guest address format."""
+  defaultGuestAddress: String
+  """Not used"""
+  licenseCode: String
+  """Not used."""
+  expiryDate: Date
+  """Default time format for the property."""
+  timeFormat: String
+  """Internal"""
+  nameIdLink: Float
+  """Pager number for the Manager on duty for the property."""
+  dutyManagerPager: String
+  """Chain Code for the chain to which the property belongs"""
+  chainCode: String
+  """Type of resort."""
+  resortType: String
+  """Future use."""
+  endDate: Date
+  """Future use"""
+  genmgr: String
+  """Future use"""
+  dirsales: String
+  """Future use"""
+  leadsend: String
+  """The Airport Code for the airport near the property"""
+  airport: String
+  """Distance of the Airport specified in the AIRPORT_CODE column from the Property"""
+  airportDistance: String
+  """Time it takes to travel the distance between the Property and the Airport specified in AIRPORT_CODE column"""
+  airportTime: String
+  """Future use"""
+  hotelType: String
+  """Future use"""
+  ownership: String
+  """Future use"""
+  quotedCurrency: String
+  """Internal"""
+  comMethod: String
+  """Internal"""
+  comAddress: String
+  """Future use"""
+  inventoryYn: String
+  """Notes for the property"""
+  notes: String
+  """Future use"""
+  sglNum: String
+  """Future use"""
+  sglRate1: Float
+  """Future use"""
+  sglRate2: Float
+  """Not used"""
+  dblNum: String
+  """Not used"""
+  dblRate1: Float
+  """Not used"""
+  dblRate2: Float
+  """Future use"""
+  tplNum: String
+  """Future use"""
+  tplRate1: Float
+  """Future use"""
+  tplRate2: Float
+  """Future use"""
+  suiNum: String
+  """Future use"""
+  suiRate1: Float
+  """Future use"""
+  suiRate2: Float
+  """Future use"""
+  totRooms: Float
+  """Future use"""
+  season1: String
+  """Future use"""
+  season2: String
+  """Future use"""
+  season3: String
+  """Future use"""
+  season4: String
+  """Future use"""
+  season5: String
+  """Future use"""
+  hotelFc: String
+  """Future use"""
+  meetingFc: String
+  """Ball Room Area"""
+  brArea: String
+  """No of Ballroom Seats"""
+  brSeats: Float
+  """Future use"""
+  meetSpace: Float
+  """Future use"""
+  meetRooms: Float
+  """Future use"""
+  meetSeats: Float
+  """Future use"""
+  restaurant: Float
+  """Future use"""
+  imgHotelId: Float
+  """Future use"""
+  imgDirectionId: Float
+  """Future use"""
+  imgMapId: Float
+  """Allow loggin in to this resort(Y/N)"""
+  allowLoginYn: String
+  """Internal"""
+  arBalTrxCode: String
+  """Internal"""
+  arCreditTrxCode: String
+  """Internal"""
+  arTypewriter: String
+  """Internal"""
+  arSettleCode: String
+  """Internal"""
+  cashShiftDrop: String
+  """Internal"""
+  checkExgPaidout: String
+  """Internal"""
+  checkShiftDrop: String
+  """Internal"""
+  checkTrxcode: String
+  """Not used"""
+  currencyExgPaidout: String
+  """Future use"""
+  depositLedTrxCode: String
+  """Future use"""
+  fiscalStartDate: Date
+  """Future use"""
+  fiscalEndDate: Date
+  """Future use"""
+  fiscalPeriodType: String
+  """Not used"""
+  defaultCommissionPercentage: String
+  """Not used."""
+  defaultPrepaidComm: String
+  """Not used."""
+  defaultTrxCommCode: String
+  """Not used."""
+  fileTransferFormat: String
+  """Internal"""
+  configurationMode: String
+  """Internal"""
+  confirmRegcardPrinter: String
+  """Not Used"""
+  defaultPrinter: String
+  """Default registration card for the property."""
+  defaultRegistrationCard: String
+  """Weekend days for the property."""
+  weekendDays: String
+  """Not used"""
+  defaultGroupsRateCode: String
+  """Not used"""
+  maxNoNights: Float
+  """Internal"""
+  awardsTimeout: Float
+  """Future use"""
+  defaultPostingRoom: String
+  """Future use"""
+  guestLookupTimeout: Float
+  """Future use"""
+  videocheckoutPrinter: String
+  """Future use"""
+  wakeUpDelay: Float
+  """Future use"""
+  nightAuditCashierId: String
+  """Internal"""
+  companyAddressType: String
+  """Internal"""
+  companyPhoneType: String
+  """Not used"""
+  defaultFaxType: String
+  """Future use"""
+  defaultMembershipType: String
+  """Future use"""
+  individualAddressType: String
+  """Future use"""
+  individualPhoneType: String
+  """Future use"""
+  dfltPkgTranCode: String
+  """Future use"""
+  dfltTranCodeRateCode: String
+  """Future use"""
+  maxOccupancy: Float
+  """Future use"""
+  inactiveDaysForGuestProfil: Float
+  """Future use"""
+  defaultRateCode: String
+  """Future use"""
+  perReservationRoomLimit: Float
+  """Future use"""
+  scriptId: Float
+  """Code for the CRO"""
+  croCode: String
+  """Future use"""
+  flowCode: String
+  """Future use"""
+  extPropertyCode: String
+  """Future use"""
+  extExpFileLocation: String
+  """Future use"""
+  regionCode: String
+  """Future use"""
+  opusCurrencyCode: String
+  """Internal"""
+  comNameXrefId: Float
+  """Future use"""
+  hotelCode: String
+  """Color that of the background"""
+  curtainColor: String
+  """Minimim last Reconciliation Date for the Property used in Cross Property Postings. This will get updated while running the user defined procedure during the night audit process."""
+  reconcileDate: Date
+  """Minimim Payment Date for the Property used in Cross Property Postings. This will get updated while running the user defined procedure during the night audit process."""
+  paymentDate: Date
+  """Used to link the path id in Interfaces with the resort. This is required to enable the Cross Postings possible. This value we give here should match with the path id used in interfaces otherwise the Cross Postings may yield wrong results."""
+  pathId: Float
+  """Numbers (1 thru 10) given to the resorts in the schema to print the tax collected by that resort in the gstfolio when proper merge codes are selected."""
+  xresortNumber: Float
+  """Directions"""
+  directions: String
+  """Destination Id"""
+  destinationId: String
+  """Maximum number of days that are allowed to credit a bill. (Country requirements.) Used in CASHIERING MODULE."""
+  maxCreditDays: Float
+  """Path"""
+  path: String
+  """Access Code"""
+  accessCode: String
+  """Flags"""
+  flags: String
+  """Tourist Number"""
+  touristNumber: String
+  """LOGIN into the application is disabled."""
+  disableLoginYn: String
+  """Int Tax Included Yn"""
+  intTaxIncludedYn: String
+  """Download Rest Yn"""
+  downloadRestYn: String
+  """Timezone Region"""
+  timezoneRegion: String
+  """URL where property information is located."""
+  propinfoUrl: String
+  """Latitude of the property in decimal"""
+  latitude: Float
+  """Longitude of the property in decimal"""
+  longitude: Float
+  """Indicates whether the property handles multi byte characters and whether they are translateable or not"""
+  translateMulticharYn: String
+  """Property picture URL."""
+  propPicUrl: String
+  """Property MAP URL."""
+  propMapUrl: String
+  """Catering Currency Code used when Catering Currency differs from base currency."""
+  cateringCurrencyCode: String
+  """Catering currency format."""
+  cateringCurrencyFormat: String
+  """Number of single rooms."""
+  qtySingleRooms: Float
+  """Number of double rooms."""
+  qtyDoubleRooms: Float
+  """Number of twin rooms."""
+  qtyTwinRooms: Float
+  """Number of suites."""
+  qtySuites: Float
+  """Total of guest rooms floors."""
+  qtyGuestRoomFloors: Float
+  """Number of guest elevators."""
+  qtyGuestElevators: Float
+  """Number of non smoking rooms."""
+  qtyNonSmokingRooms: Float
+  """Number of connecting rooms."""
+  qtyConnectingRooms: Float
+  """Number of handicapped rooms."""
+  qtyHandicappedRooms: Float
+  """Number of family rooms."""
+  qtyFamilyRooms: Float
+  """Maximum adults in family rooms."""
+  maxAdultsFamilyRoom: Float
+  """Maximum children in family rooms."""
+  maxChildrenFamilyRoom: Float
+  """Floor number of executive floor."""
+  floorNumExecutiveFloor: String
+  """Room amenity."""
+  roomAmenity: String
+  """Shop description."""
+  shopDescription: String
+  """Rate code used to default a RACK rate code used for FIT Contracts."""
+  defaultRatecodeRack: String
+  """Rate code used to default a PCR rate code used in FIT Contracts."""
+  defaultRatecodePcr: String
+  """Blackout period notes defaulted onto the FIT Contract at time of creation."""
+  blackoutPeriodNotes: String
+  """Indicates that the property uses an external SC system."""
+  externalScYn: String
+  """Indicates that the property accepts leads as bookings."""
+  sendLeadAsBookingYn: String
+  """Hotel code used for third party exports"""
+  expHotelCode: String
+  """Property Free Nights Stay Tier."""
+  fnsTier: String
+  """Brand Code of the property."""
+  brandCode: String
+  """Indicates whether the property supports MBS. Used in some file exports."""
+  mbsSupportedYn: String
+  """VAT ID of this property."""
+  vatId: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Credit Limit"""
+  cCreditLimit: Float
+  """C Dbl Rate1"""
+  cDblRate1: Float
+  """C Dbl Rate2"""
+  cDblRate2: Float
+  """C Sgl Rate1"""
+  cSglRate1: Float
+  """C Sgl Rate2"""
+  cSglRate2: Float
+  """C Sui Rate1"""
+  cSuiRate1: Float
+  """C Sui Rate2"""
+  cSuiRate2: Float
+  """C Tpl Rate1"""
+  cTplRate1: Float
+  """C Tpl Rate2"""
+  cTplRate2: Float
+  """C Warning Amount"""
+  cWarningAmount: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Organization code configured in OID."""
+  orgCode: String
+  """Universal Hotel ID"""
+  uhid: String
+  """Indicates if the property is currently being migrated in a CNE-CNE migration."""
+  migratingYn: String
+  """Indicates if this property is a global hub."""
+  globalHubYn: String
+}

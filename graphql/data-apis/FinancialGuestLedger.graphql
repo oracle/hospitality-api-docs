@@ -1,10 +1,10 @@
 
 # title : OPERA Cloud RnA FinancialGuestLedger GraphQL API,
-# description : GraphQL API to cater for Guest ledger details including individual reservations, posted transaction details with debit and credit amounts.
-#               Compatible with OPERA Cloud RnA release 26.4.0.0.
+# description : GraphQL API to cater for Reservation-related financial postings describe guest-ledger activity selected using guest-account, hold-ledger, package and display rules. Available information includes amounts, transaction codes, dates and numbers, references, invoice and folio details, and related reservation, property, calendar and fiscal-period information. Deleted transactions and transactions without a reservation identifier are excluded; a qualifying transaction must have a recorded guest-account credit, including zero, a non-zero guest-account debit or a non-zero hold-ledger credit. Package transactions qualify when they have no package reference, a package reference without an added-by transaction, or both references with a non-zero guest-account debit. Display-suppressed transactions are excluded unless they have a non-zero hold-ledger debit, and a missing display flag is treated as visible.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
 #               This document and all content within is available under the Universal Permissive License v 1.0 
 #               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
-# version : 26.4.0.0
+# version : 26.5.0.0
 # termsOfService : https://www.oracle.com/legal/terms.html
 # contact_email : hospitality_apis_ww_grp@oracle.com
 # license : https://opensource.org/licenses/upl
@@ -869,10 +869,11 @@ input FinancialGuestLedgerQueryArgumentsType {
   gregeriancalendarDetailsYearcode: FloatInput
   """Yearpkid"""
   gregeriancalendarDetailsYearpkid: FloatInput
+  asyncJobId: String
 }
 type Query {
-  """Guest ledger details including individual reservations posted transaction details with debit and credit amounts."""
-  financialGuestLedger(input: FinancialGuestLedgerQueryArgumentsType!): [FinancialGuestLedgerType]
+  """Reservation-related financial postings describe guest-ledger activity selected using guest-account hold-ledger package and display rules. Available information includes amounts transaction codes dates and numbers references invoice and folio details and related reservation property calendar and fiscal-period information. Deleted transactions and transactions without a reservation identifier are excluded; a qualifying transaction must have a recorded guest-account credit including zero a non-zero guest-account debit or a non-zero hold-ledger credit. Package transactions qualify when they have no package reference a package reference without an added-by transaction or both references with a non-zero guest-account debit. Display-suppressed transactions are excluded unless they have a non-zero hold-ledger debit and a missing display flag is treated as visible."""
+  financialGuestLedger(input: FinancialGuestLedgerQueryArgumentsType! async: Boolean): [FinancialGuestLedgerType]
 }
 type FinancialGuestLedgerType {
   """Financial Guest Ledger"""
@@ -888,6 +889,7 @@ type FinancialGuestLedgerType {
   """Gregerian Calendar"""
   gregerianCalendarDetails: FinancialGuestLedgerGregerianCalendarDetailsType
   financialGuestLedgerRecordCount: Int
+  asyncJobId: String
 }
 type FinancialGuestLedgerFinancialGuestLedgerDetailsType {
   """CHAIN_CODE"""
@@ -2288,6 +2290,14 @@ type FinancialGuestLedgerReservationDetailsType {
   resInsertSource: String
   """Reservation Insert Source Type"""
   resInsertSourceType: String
+  """Commission amount for the reservation."""
+  reservationCommissionAmount: Float
+  """Commission code for the reservation."""
+  reservationCommissionCode: String
+  """Currency code for the reservation commission amount."""
+  reservationCommissionCurrencyCode: String
+  """Commission percentage for the reservation."""
+  reservationCommissionPercentage: Float
   """Resv Contact ID"""
   reservationContactId: Float
   """Reservation Date"""

@@ -1,0 +1,607 @@
+
+# title : OPERA Cloud RnA TableWorkOrders GraphQL API,
+# description : GraphQL API to cater for Table-Work Orders.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpWorkOrdersDetailsChainCode 
+# 		 - raexpWorkOrdersDetailsResort 
+# Pair - [2] 
+# 		 - raexpWorkOrdersDetailsAssignedTo 
+# 		 - raexpWorkOrdersDetailsCategoryCode 
+# 		 - raexpWorkOrdersDetailsCompletedDate 
+# 		 - raexpWorkOrdersDetailsCompletedYn 
+# 		 - raexpWorkOrdersDetailsCreatedDate 
+# 		 - raexpWorkOrdersDetailsEndDate 
+# 		 - raexpWorkOrdersDetailsEstUotCode 
+# 		 - raexpWorkOrdersDetailsLocationCode 
+# 		 - raexpWorkOrdersDetailsParentWoNumber 
+# 		 - raexpWorkOrdersDetailsPlantItemCode 
+# 		 - raexpWorkOrdersDetailsPriorityCode 
+# 		 - raexpWorkOrdersDetailsReasonCode 
+# 		 - raexpWorkOrdersDetailsRequestTypeId 
+# 		 - raexpWorkOrdersDetailsRequestTypeTemplatesId 
+# 		 - raexpWorkOrdersDetailsStartDate 
+# 		 - raexpWorkOrdersDetailsStatusCode 
+# 		 - raexpWorkOrdersDetailsSurveyId 
+# 		 - raexpWorkOrdersDetailsTaskCode 
+# 		 - raexpWorkOrdersDetailsTaskitemNumber 
+# 		 - raexpWorkOrdersDetailsTypeCode 
+# 		 - raexpWorkOrdersDetailsWoNumber 
+
+input TableWorkOrdersQueryArgumentsType {
+  """This is a unique number generated from sequence workorder_seqno.generated work_order number"""
+  raexpWorkOrdersDetailsWoNumber: FloatInput                            @conditionalInputPair(pair: 2)
+  """Activity Type"""
+  raexpWorkOrdersDetailsActType: StringInput
+  """Decides whether a particular workorder is a master or sub or none."""
+  raexpWorkOrdersDetailsMasterSub: StringInput
+  """Date on which this workorder is created"""
+  raexpWorkOrdersDetailsCreatedDate: DateInput                          @conditionalInputPair(pair: 2)
+  """Empnumber of the person who created this workorder"""
+  raexpWorkOrdersDetailsCreatedBy: FloatInput
+  """Description of the Problem reported"""
+  raexpWorkOrdersDetailsProblemDesc: StringInput
+  """Notes about the problem.which can be used by different employees working on this problem"""
+  raexpWorkOrdersDetailsNotes: StringInput
+  """Emp number of the person to who has assigned this workorder to some one else"""
+  raexpWorkOrdersDetailsAssignedBy: FloatInput
+  """Date on which this work order was assigned to someone else"""
+  raexpWorkOrdersDetailsAssignedOnDate: DateInput
+  """Emp number of the person to whom this work order is assigned to"""
+  raexpWorkOrdersDetailsAssignedTo: FloatInput                          @conditionalInputPair(pair: 2)
+  """Empnumber of the person who has accepted this workorder"""
+  raexpWorkOrdersDetailsTakenBy: FloatInput
+  """Date on which an employee has accepted this workorder"""
+  raexpWorkOrdersDetailsTakenDate: DateInput
+  """Emp number of the person who has released this workorder"""
+  raexpWorkOrdersDetailsReleasedBy: FloatInput
+  """Date on which a work orderwas released"""
+  raexpWorkOrdersDetailsReleasedDate: DateInput
+  """Emp number of the person who has completed the workorder"""
+  raexpWorkOrdersDetailsCompletedBy: FloatInput
+  """Date on which the work order was completed"""
+  raexpWorkOrdersDetailsCompletedDate: DateInput                        @conditionalInputPair(pair: 2)
+  """Date by which the work order is supposed to be completed"""
+  raexpWorkOrdersDetailsDueDate: DateInput
+  """Scheduled workorder .reminder to display on date"""
+  raexpWorkOrdersDetailsShowOn: DateInput
+  """Calculated Labor cost spent for this workorder"""
+  raexpWorkOrdersDetailsTotalLaborCost: FloatInput
+  """Calculate total parts cost spent for this workorder"""
+  raexpWorkOrdersDetailsTotalPartsCost: FloatInput
+  """Extension of the user"""
+  raexpWorkOrdersDetailsUserExt: StringInput
+  """Dept to which the employee who created the work order belongs"""
+  raexpWorkOrdersDetailsDeptOfAction: StringInput
+  """Whether the work order is from a guest room"""
+  raexpWorkOrdersDetailsGuestRoomYn: StringInput
+  """Whether the priority was manually changed or not"""
+  raexpWorkOrdersDetailsPriorityChangedYn: StringInput
+  """Time estimated to complete the work order"""
+  raexpWorkOrdersDetailsEstTimeToComplete: FloatInput
+  """The property that the record belongs to"""
+  raexpWorkOrdersDetailsResort: StringInput                             @conditionalInputPair(pair: 1)
+  """Work category to which the work order/task belongs to"""
+  raexpWorkOrdersDetailsCategoryCode: StringInput                       @conditionalInputPair(pair: 2)
+  """The reason for various actions; (REL-release CAN-cancelled)"""
+  raexpWorkOrdersDetailsReasonCode: StringInput                         @conditionalInputPair(pair: 2)
+  """Location where work needs to be done"""
+  raexpWorkOrdersDetailsLocationCode: StringInput                       @conditionalInputPair(pair: 2)
+  """Priority of the current work order"""
+  raexpWorkOrdersDetailsPriorityCode: StringInput                       @conditionalInputPair(pair: 2)
+  """Wo_number to which current work order is a sub work ordergenerated work_order number"""
+  raexpWorkOrdersDetailsParentWoNumber: FloatInput                      @conditionalInputPair(pair: 2)
+  """Status of a work order also used for Meeting Requests."""
+  raexpWorkOrdersDetailsStatusCode: StringInput                         @conditionalInputPair(pair: 2)
+  """The actual task code(work to be performed)"""
+  raexpWorkOrdersDetailsTaskCode: FloatInput                            @conditionalInputPair(pair: 2)
+  """Preventive Maintenance Task No. which was generated as this workorder automatically"""
+  raexpWorkOrdersDetailsTaskitemNumber: FloatInput                      @conditionalInputPair(pair: 2)
+  """Type of work order"""
+  raexpWorkOrdersDetailsTypeCode: StringInput                           @conditionalInputPair(pair: 2)
+  """Plant asset name on which work order was created"""
+  raexpWorkOrdersDetailsPlantItemCode: StringInput                      @conditionalInputPair(pair: 2)
+  """Unit of time for estimated time"""
+  raexpWorkOrdersDetailsEstUotCode: StringInput                         @conditionalInputPair(pair: 2)
+  """This defines the oprder of execution between two sub work orders as one of them may be dependent on the other."""
+  raexpWorkOrdersDetailsDependingOnWoNumber: FloatInput
+  """Room(sort of location)  where the work order needs to be worked on"""
+  raexpWorkOrdersDetailsRoom: StringInput
+  """Whether the work order is guest originated or not"""
+  raexpWorkOrdersDetailsGuestOriginatedYn: StringInput
+  """Activity Start Date/Time"""
+  raexpWorkOrdersDetailsStartDate: DateInput                            @conditionalInputPair(pair: 2)
+  """Activity End Date/Time"""
+  raexpWorkOrdersDetailsEndDate: DateInput                              @conditionalInputPair(pair: 2)
+  """The user that modified the record"""
+  raexpWorkOrdersDetailsUpdateUser: FloatInput
+  """The date the record was modified"""
+  raexpWorkOrdersDetailsUpdateDate: DateTimeInput
+  """Private workorder/activity?"""
+  raexpWorkOrdersDetailsPrivateYn: StringInput
+  """Room status at the tome of creation of work order if it happens to be in a room"""
+  raexpWorkOrdersDetailsFoRoomStatus: StringInput
+  """The user that created the record"""
+  raexpWorkOrdersDetailsInsertUser: FloatInput
+  """The date the record was created"""
+  raexpWorkOrdersDetailsInsertDate: DateTimeInput
+  """Resort which has downloaded the record"""
+  raexpWorkOrdersDetailsDownloadResort: StringInput
+  """Date on which the record was downloaded"""
+  raexpWorkOrdersDetailsDownloadDate: DateInput
+  """Owner of the record who downloaded."""
+  raexpWorkOrdersDetailsDownloadSrep: FloatInput
+  """Date the record was uploaded"""
+  raexpWorkOrdersDetailsUploadDate: DateInput
+  """Laptop change indicator"""
+  raexpWorkOrdersDetailsLaptopChange: FloatInput
+  """Activity Trace Code"""
+  raexpWorkOrdersDetailsTracecode: StringInput
+  """Linked Survey ID"""
+  raexpWorkOrdersDetailsSurveyId: FloatInput                            @conditionalInputPair(pair: 2)
+  """Date this record was inactivated"""
+  raexpWorkOrdersDetailsInactiveDate: DateTimeInput
+  """Number of attendees for the spa activity"""
+  raexpWorkOrdersDetailsAttendees: FloatInput
+  """External System ID."""
+  raexpWorkOrdersDetailsExternalSystemId: StringInput
+  """External System Code."""
+  raexpWorkOrdersDetailsExternalSystem: StringInput
+  """Send Method"""
+  raexpWorkOrdersDetailsSendMethod: StringInput
+  """Completed Yn"""
+  raexpWorkOrdersDetailsCompletedYn: StringInput                        @conditionalInputPair(pair: 2)
+  """Activity Class like TODO APPOINTMENT"""
+  raexpWorkOrdersDetailsActClass: StringInput
+  """Author of the activity."""
+  raexpWorkOrdersDetailsAuthor: FloatInput
+  """The frequency ID which generated this activity."""
+  raexpWorkOrdersDetailsGeneratedByFreqId: FloatInput
+  """Store the estimated room nights for Campaign Management."""
+  raexpWorkOrdersDetailsEstRmNights: FloatInput
+  """Stores the estimated room revenue for Campaign Management."""
+  raexpWorkOrdersDetailsEstRmRevenue: FloatInput
+  """Stores the estimated catering revenue for Campaign Management."""
+  raexpWorkOrdersDetailsEstCatRevenue: FloatInput
+  """Stores the estimated other revenue for Campaign Management."""
+  raexpWorkOrdersDetailsEstOtherRevenue: FloatInput
+  """Stores the request template ID for Campaign Management."""
+  raexpWorkOrdersDetailsRequestTemplateId: FloatInput
+  """Stores the request type ID for Campaign Management"""
+  raexpWorkOrdersDetailsRequestTypeId: StringInput                      @conditionalInputPair(pair: 2)
+  """Stores the status codes for Campaign Management"""
+  raexpWorkOrdersDetailsCampaignStatusCode: StringInput
+  """Indicates if a Campain generated this activity."""
+  raexpWorkOrdersDetailsGeneratedByCampaign: StringInput
+  """Activity result. This field is available when activity is completed."""
+  raexpWorkOrdersDetailsResult: StringInput
+  """Stores the Campaign Type Template ID used for a campaign."""
+  raexpWorkOrdersDetailsRequestTypeTemplatesId: FloatInput              @conditionalInputPair(pair: 2)
+  """Has the user been notified about this activity ?"""
+  raexpWorkOrdersDetailsNotifiedYn: StringInput
+  """Deposit Amount taken for the Work Order."""
+  raexpWorkOrdersDetailsDepositAmount: FloatInput
+  """Owner of the Deposit. It can be Opera (O) or Cencept (C)."""
+  raexpWorkOrdersDetailsDepositOwner: StringInput
+  """Total amount for the specific Activity."""
+  raexpWorkOrdersDetailsActivityAmount: FloatInput
+  """Identify Guest Type For Activity Bookings."""
+  raexpWorkOrdersDetailsGuestType: StringInput
+  """Indicates the attachment storage location: BFILE or BLOB."""
+  raexpWorkOrdersDetailsAttachmentLocation: StringInput
+  """Identifies an activity as local to not get transported via OXI."""
+  raexpWorkOrdersDetailsInternalYn: StringInput
+  """Central system database ID."""
+  raexpWorkOrdersDetailsDatabaseId: StringInput
+  """Owner who created this attachment. [ACCOUNT CONTACT ACTIVITY or BOOKING]"""
+  raexpWorkOrdersDetailsAttachmentOwner: StringInput
+  """Number of minutes before the activity start time when the alert will be raised."""
+  raexpWorkOrdersDetailsMinutesBeforeAlert: FloatInput
+  """Indicates a Global Attachment visible to all properties."""
+  raexpWorkOrdersDetailsGlobalYn: StringInput
+  """Indicated if the activity times are converted to database time zone."""
+  raexpWorkOrdersDetailsTimezoneConvertedYn: StringInput
+  """Stores the original WORK_NUMBER prior to a migration."""
+  raexpWorkOrdersDetailsOrigWoNumber: FloatInput
+  """The date/time when the proposal was last send out in webProposal for this activity."""
+  raexpWorkOrdersDetailsProposalSentDate: DateInput
+  """The webProposal token to view the proposal."""
+  raexpWorkOrdersDetailsProposalViewToken: StringInput
+  """Chain code."""
+  raexpWorkOrdersDetailsChainCode: StringInput                          @conditionalInputPair(pair: 1)
+  """Whether the work order is having high priority or not."""
+  raexpWorkOrdersDetailsHighPriorityYn: StringInput
+  """Email Attachment Id"""
+  raexpWorkOrdersDetailsEmailAttachmentId: FloatInput
+  """Has Attachments Yn"""
+  raexpWorkOrdersDetailsHasAttachmentsYn: StringInput
+  """Recipients"""
+  raexpWorkOrdersDetailsRecipients: StringInput
+  """Sender Email"""
+  raexpWorkOrdersDetailsSenderEmail: StringInput
+  """Sender Firstname"""
+  raexpWorkOrdersDetailsSenderFirstname: StringInput
+  """Sender Lastname"""
+  raexpWorkOrdersDetailsSenderLastname: StringInput
+  """Jrn Flag"""
+  raexpWorkOrdersDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpWorkOrdersDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpWorkOrdersDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpWorkOrdersDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpWorkOrdersDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpWorkOrdersDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpWorkOrdersDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpWorkOrdersDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpWorkOrdersDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpWorkOrdersDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpWorkOrdersDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpWorkOrdersDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpWorkOrdersDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpWorkOrdersDetailsDeletedFlag: StringInput
+  """C Total Parts Cost"""
+  raexpWorkOrdersDetailsCTotalPartsCost: FloatInput
+  """C Total Labor Cost"""
+  raexpWorkOrdersDetailsCTotalLaborCost: FloatInput
+  """C Activity Amount"""
+  raexpWorkOrdersDetailsCActivityAmount: FloatInput
+  """C Deposit Amount"""
+  raexpWorkOrdersDetailsCDepositAmount: FloatInput
+  """C Est Other Revenue"""
+  raexpWorkOrdersDetailsCEstOtherRevenue: FloatInput
+  """C Est Rm Revenue"""
+  raexpWorkOrdersDetailsCEstRmRevenue: FloatInput
+  """C Est Cat Revenue"""
+  raexpWorkOrdersDetailsCEstCatRevenue: FloatInput
+  """C Xchange Date"""
+  raexpWorkOrdersDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpWorkOrdersDetailsCXchangeRate: FloatInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Work Orders"""
+  tableWorkOrders(input: TableWorkOrdersQueryArgumentsType! async: Boolean): [TableWorkOrdersType]
+}
+type TableWorkOrdersType {
+  """Table-Work Orders"""
+  workOrdersTableDetails: TableWorkOrdersWorkOrdersTableDetailsType
+  tableWorkOrdersRecordCount: Int
+  asyncJobId: String
+}
+type TableWorkOrdersWorkOrdersTableDetailsType {
+  """This is a unique number generated from sequence workorder_seqno.generated work_order number"""
+  woNumber: Float
+  """Activity Type"""
+  actType: String
+  """Decides whether a particular workorder is a master or sub or none."""
+  masterSub: String
+  """Date on which this workorder is created"""
+  createdDate: Date
+  """Empnumber of the person who created this workorder"""
+  createdBy: Float
+  """Description of the Problem reported"""
+  problemDesc: String
+  """Notes about the problem.which can be used by different employees working on this problem"""
+  notes: String
+  """Emp number of the person to who has assigned this workorder to some one else"""
+  assignedBy: Float
+  """Date on which this work order was assigned to someone else"""
+  assignedOnDate: Date
+  """Emp number of the person to whom this work order is assigned to"""
+  assignedTo: Float
+  """Empnumber of the person who has accepted this workorder"""
+  takenBy: Float
+  """Date on which an employee has accepted this workorder"""
+  takenDate: Date
+  """Emp number of the person who has released this workorder"""
+  releasedBy: Float
+  """Date on which a work orderwas released"""
+  releasedDate: Date
+  """Emp number of the person who has completed the workorder"""
+  completedBy: Float
+  """Date on which the work order was completed"""
+  completedDate: Date
+  """Date by which the work order is supposed to be completed"""
+  dueDate: Date
+  """Scheduled workorder .reminder to display on date"""
+  showOn: Date
+  """Calculated Labor cost spent for this workorder"""
+  totalLaborCost: Float
+  """Calculate total parts cost spent for this workorder"""
+  totalPartsCost: Float
+  """Extension of the user"""
+  userExt: String
+  """Dept to which the employee who created the work order belongs"""
+  deptOfAction: String
+  """Whether the work order is from a guest room"""
+  guestRoomYn: String
+  """Whether the priority was manually changed or not"""
+  priorityChangedYn: String
+  """Time estimated to complete the work order"""
+  estTimeToComplete: Float
+  """The property that the record belongs to"""
+  resort: String
+  """Work category to which the work order/task belongs to"""
+  categoryCode: String
+  """The reason for various actions; (REL-release CAN-cancelled)"""
+  reasonCode: String
+  """Location where work needs to be done"""
+  locationCode: String
+  """Priority of the current work order"""
+  priorityCode: String
+  """Wo_number to which current work order is a sub work ordergenerated work_order number"""
+  parentWoNumber: Float
+  """Status of a work order also used for Meeting Requests."""
+  statusCode: String
+  """The actual task code(work to be performed)"""
+  taskCode: Float
+  """Preventive Maintenance Task No. which was generated as this workorder automatically"""
+  taskitemNumber: Float
+  """Type of work order"""
+  typeCode: String
+  """Plant asset name on which work order was created"""
+  plantItemCode: String
+  """Unit of time for estimated time"""
+  estUotCode: String
+  """This defines the oprder of execution between two sub work orders as one of them may be dependent on the other."""
+  dependingOnWoNumber: Float
+  """Room(sort of location)  where the work order needs to be worked on"""
+  room: String
+  """Whether the work order is guest originated or not"""
+  guestOriginatedYn: String
+  """Activity Start Date/Time"""
+  startDate: Date
+  """Activity End Date/Time"""
+  endDate: Date
+  """The user that modified the record"""
+  updateUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """Private workorder/activity?"""
+  privateYn: String
+  """Room status at the tome of creation of work order if it happens to be in a room"""
+  foRoomStatus: String
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """Resort which has downloaded the record"""
+  downloadResort: String
+  """Date on which the record was downloaded"""
+  downloadDate: Date
+  """Owner of the record who downloaded."""
+  downloadSrep: Float
+  """Date the record was uploaded"""
+  uploadDate: Date
+  """Laptop change indicator"""
+  laptopChange: Float
+  """Activity Trace Code"""
+  tracecode: String
+  """Linked Survey ID"""
+  surveyId: Float
+  """Date this record was inactivated"""
+  inactiveDateAndTime: DateTime
+  """Number of attendees for the spa activity"""
+  attendees: Float
+  """External System ID."""
+  externalSystemId: String
+  """External System Code."""
+  externalSystem: String
+  """Send Method"""
+  sendMethod: String
+  """Completed Yn"""
+  completedYn: String
+  """Activity Class like TODO APPOINTMENT"""
+  actClass: String
+  """Author of the activity."""
+  author: Float
+  """The frequency ID which generated this activity."""
+  generatedByFreqId: Float
+  """Store the estimated room nights for Campaign Management."""
+  estRmNights: Float
+  """Stores the estimated room revenue for Campaign Management."""
+  estRmRevenue: Float
+  """Stores the estimated catering revenue for Campaign Management."""
+  estCatRevenue: Float
+  """Stores the estimated other revenue for Campaign Management."""
+  estOtherRevenue: Float
+  """Stores the request template ID for Campaign Management."""
+  requestTemplateId: Float
+  """Stores the request type ID for Campaign Management"""
+  requestTypeId: String
+  """Stores the status codes for Campaign Management"""
+  campaignStatusCode: String
+  """Indicates if a Campain generated this activity."""
+  generatedByCampaign: String
+  """Activity result. This field is available when activity is completed."""
+  result: String
+  """Stores the Campaign Type Template ID used for a campaign."""
+  requestTypeTemplatesId: Float
+  """Has the user been notified about this activity ?"""
+  notifiedYn: String
+  """Deposit Amount taken for the Work Order."""
+  depositAmount: Float
+  """Owner of the Deposit. It can be Opera (O) or Cencept (C)."""
+  depositOwner: String
+  """Total amount for the specific Activity."""
+  activityAmount: Float
+  """Identify Guest Type For Activity Bookings."""
+  guestType: String
+  """Indicates the attachment storage location: BFILE or BLOB."""
+  attachmentLocation: String
+  """Identifies an activity as local to not get transported via OXI."""
+  internalYn: String
+  """Central system database ID."""
+  databaseId: String
+  """Owner who created this attachment. [ACCOUNT CONTACT ACTIVITY or BOOKING]"""
+  attachmentOwner: String
+  """Number of minutes before the activity start time when the alert will be raised."""
+  minutesBeforeAlert: Float
+  """Indicates a Global Attachment visible to all properties."""
+  globalYn: String
+  """Indicated if the activity times are converted to database time zone."""
+  timezoneConvertedYn: String
+  """Stores the original WORK_NUMBER prior to a migration."""
+  origWoNumber: Float
+  """The date/time when the proposal was last send out in webProposal for this activity."""
+  proposalSentDate: Date
+  """The webProposal token to view the proposal."""
+  proposalViewToken: String
+  """Chain code."""
+  chainCode: String
+  """Whether the work order is having high priority or not."""
+  highPriorityYn: String
+  """Email Attachment Id"""
+  emailAttachmentId: Float
+  """Has Attachments Yn"""
+  hasAttachmentsYn: String
+  """Recipients"""
+  recipients: String
+  """Sender Email"""
+  senderEmail: String
+  """Sender Firstname"""
+  senderFirstname: String
+  """Sender Lastname"""
+  senderLastname: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Total Parts Cost"""
+  cTotalPartsCost: Float
+  """C Total Labor Cost"""
+  cTotalLaborCost: Float
+  """C Activity Amount"""
+  cActivityAmount: Float
+  """C Deposit Amount"""
+  cDepositAmount: Float
+  """C Est Other Revenue"""
+  cEstOtherRevenue: Float
+  """C Est Rm Revenue"""
+  cEstRmRevenue: Float
+  """C Est Cat Revenue"""
+  cEstCatRevenue: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+}

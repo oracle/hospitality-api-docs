@@ -1,0 +1,877 @@
+
+# title : OPERA Cloud RnA TableRateHeader GraphQL API,
+# description : GraphQL API to cater for Table-Rate Header.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpRateHeaderDetailsChainCode 
+# 		 - raexpRateHeaderDetailsResort 
+# Pair - [2] 
+# 		 - raexpRateHeaderDetailsAdvanceBooking 
+# 		 - raexpRateHeaderDetailsBaseRateCode 
+# 		 - raexpRateHeaderDetailsBeginBookingDate 
+# 		 - raexpRateHeaderDetailsCommissionCode 
+# 		 - raexpRateHeaderDetailsDailyRatesYn 
+# 		 - raexpRateHeaderDetailsDbaseRateCode 
+# 		 - raexpRateHeaderDetailsEndBookingDate 
+# 		 - raexpRateHeaderDetailsGdsAllowedYn 
+# 		 - raexpRateHeaderDetailsGroupCode 
+# 		 - raexpRateHeaderDetailsLosUnit 
+# 		 - raexpRateHeaderDetailsMarketCode 
+# 		 - raexpRateHeaderDetailsMaxAdvanceBooking 
+# 		 - raexpRateHeaderDetailsMaxLos 
+# 		 - raexpRateHeaderDetailsMaxOccupancy 
+# 		 - raexpRateHeaderDetailsMinOccupancy 
+# 		 - raexpRateHeaderDetailsOrsSellSequence 
+# 		 - raexpRateHeaderDetailsPendingApprovalYn 
+# 		 - raexpRateHeaderDetailsRateBucket 
+# 		 - raexpRateHeaderDetailsRateCode 
+# 		 - raexpRateHeaderDetailsRateLevel 
+# 		 - raexpRateHeaderDetailsSellSequence 
+# 		 - raexpRateHeaderDetailsSourceCode 
+# 		 - raexpRateHeaderDetailsTrxCode 
+
+input TableRateHeaderQueryArgumentsType {
+  """The property that the record belongs to"""
+  raexpRateHeaderDetailsResort: StringInput                             @conditionalInputPair(pair: 1)
+  """The rate code that defines this combination."""
+  raexpRateHeaderDetailsRateCode: StringInput                           @conditionalInputPair(pair: 2)
+  """Rate class the rate code belongs to"""
+  raexpRateHeaderDetailsRateClass: StringInput
+  """Rate Category rate code belongs"""
+  raexpRateHeaderDetailsRateCategory: StringInput
+  """Indicates the lengh of Stay Unit in days. If value is > 1 then it is a pkg rate code."""
+  raexpRateHeaderDetailsLosUnit: FloatInput                             @conditionalInputPair(pair: 2)
+  """Display sequence"""
+  raexpRateHeaderDetailsSellSequence: FloatInput                        @conditionalInputPair(pair: 2)
+  """Indicates a packaged rate code"""
+  raexpRateHeaderDetailsPackageYn: StringInput
+  """The description of this rate."""
+  raexpRateHeaderDetailsDescription: StringInput
+  """In the case this rate is based on another is it a percentage of or a flat rate +/- of the base rate"""
+  raexpRateHeaderDetailsFlatOrPercentage: StringInput
+  """The operator type to use during the calculation of base rates. (ADD_TO SUBTRACT)"""
+  raexpRateHeaderDetailsOperatorType: StringInput
+  """The rate code on which this rate shedule is based on"""
+  raexpRateHeaderDetailsBaseRateCode: StringInput                       @conditionalInputPair(pair: 2)
+  """The order this rate should be displayed during the booking process."""
+  raexpRateHeaderDetailsOrderBy: FloatInput
+  """Alternative rate code if current rate is not available"""
+  raexpRateHeaderDetailsAlternateRateCode: StringInput
+  """Commisison code"""
+  raexpRateHeaderDetailsCommissionCode: StringInput                     @conditionalInputPair(pair: 2)
+  """Are commissions allowed for this rate code? Y/N"""
+  raexpRateHeaderDetailsCommissionYn: StringInput
+  """The label that should appear on the screen during the booking process for this rate."""
+  raexpRateHeaderDetailsLabel: StringInput
+  """Text displayed on the Folio"""
+  raexpRateHeaderDetailsFolioText: StringInput
+  """Does this rate include tax? Y/N"""
+  raexpRateHeaderDetailsRateIncludesTaxYn: StringInput
+  """The market code for this rate."""
+  raexpRateHeaderDetailsMarketCode: StringInput                         @conditionalInputPair(pair: 2)
+  """Default source code"""
+  raexpRateHeaderDetailsSourceCode: StringInput                         @conditionalInputPair(pair: 2)
+  """Are back to back packages allowed to be sold? Y/N"""
+  raexpRateHeaderDetailsBackToBackYn: StringInput
+  """Begin sell date of rate code"""
+  raexpRateHeaderDetailsBeginBookingDate: DateInput                     @conditionalInputPair(pair: 2)
+  """End sell date of the rate code"""
+  raexpRateHeaderDetailsEndBookingDate: DateInput                       @conditionalInputPair(pair: 2)
+  """Yieldable rate Y/N"""
+  raexpRateHeaderDetailsYieldableYn: StringInput
+  """To highlight on the rate query"""
+  raexpRateHeaderDetailsHighlightRateAmountYn: StringInput
+  """Supress rate on the rate query &. reservation"""
+  raexpRateHeaderDetailsShowRateAmountYn: StringInput
+  """Rate code is used for day use."""
+  raexpRateHeaderDetailsDayuseYn: StringInput
+  """Indicates if rate should be printed on reg. card and folio."""
+  raexpRateHeaderDetailsPrintRateYn: StringInput
+  """The transaction code associated with this rate."""
+  raexpRateHeaderDetailsTrxCode: StringInput                            @conditionalInputPair(pair: 2)
+  """The transaction code associated with this rate for weekend days"""
+  raexpRateHeaderDetailsTrxCodeWk: StringInput
+  """Wrapper transaction code"""
+  raexpRateHeaderDetailsPkgTrxCode: StringInput
+  """Transaction code is inclusive of tax Y/N"""
+  raexpRateHeaderDetailsTrxTaxInclYn: StringInput
+  """Wrapper transaction code for weekend days"""
+  raexpRateHeaderDetailsPkgTrxCodeWk: StringInput
+  """Transaction code for profit"""
+  raexpRateHeaderDetailsProfitTrxCode: StringInput
+  """Transaction code is inclusive of tax for weekend days Y/N"""
+  raexpRateHeaderDetailsTrxWkTaxInclYn: StringInput
+  """Wrapper transaction code tax inclusive Y/N"""
+  raexpRateHeaderDetailsPkgTrxTaxInclYn: StringInput
+  """Wrapper transaction code tax inclusive for weekend days Y/N"""
+  raexpRateHeaderDetailsPkgTrxWkTaxInclYn: StringInput
+  """Currency of the rate"""
+  raexpRateHeaderDetailsCurrencyCode: StringInput
+  """Exchange rate posting type"""
+  raexpRateHeaderDetailsExchangePostingType: StringInput
+  """Negotiated rate Y/N"""
+  raexpRateHeaderDetailsNegotiated: StringInput
+  """If the room has this rate code where complimentary_yn='Y' then that night the room is free"""
+  raexpRateHeaderDetailsComplimentaryYn: StringInput
+  """Rate code is house use Y/N"""
+  raexpRateHeaderDetailsHouseUseYn: StringInput
+  """The date the record was marked as inactive"""
+  raexpRateHeaderDetailsInactiveDate: DateTimeInput
+  """Indicates the posting rhythm for the rate code for posting room charge."""
+  raexpRateHeaderDetailsPostingRhythm: StringInput
+  """Indicates weekend days seperated by '' Eg 17 ie Sun and Sat"""
+  raexpRateHeaderDetailsWeekendDays: StringInput
+  """Indicates if rate Calendar factors such as adder/multiplier should be used for price calculation."""
+  raexpRateHeaderDetailsRateCalendarYn: StringInput
+  """Min number of days to book rate in advance."""
+  raexpRateHeaderDetailsAdvanceBooking: FloatInput                      @conditionalInputPair(pair: 2)
+  """Days the rate restriction is not available for arrival"""
+  raexpRateHeaderDetailsClosedToArrival: StringInput
+  """Internal"""
+  raexpRateHeaderDetailsFrequentFlyerYn: StringInput
+  """Maximum length of stay restriction"""
+  raexpRateHeaderDetailsMaxLos: FloatInput                              @conditionalInputPair(pair: 2)
+  """Amount to be added to the base rate when shown on rate query"""
+  raexpRateHeaderDetailsAddition: StringInput
+  """Amount to be multiplied to the base rate when shown on rate query"""
+  raexpRateHeaderDetailsMultiplication: StringInput
+  """Information to be used in the rate query"""
+  raexpRateHeaderDetailsShortInfo: StringInput
+  """Information displayed in rate query for the rate code"""
+  raexpRateHeaderDetailsLongInfo: StringInput
+  """Not used"""
+  raexpRateHeaderDetailsRateCodeLocked: StringInput
+  """The user that created the record"""
+  raexpRateHeaderDetailsInsertUser: FloatInput
+  """The date the record was created"""
+  raexpRateHeaderDetailsInsertDate: DateTimeInput
+  """The user that modified the record"""
+  raexpRateHeaderDetailsUpdateUser: FloatInput
+  """The date the record was modified"""
+  raexpRateHeaderDetailsUpdateDate: DateTimeInput
+  """Yield rate bucket"""
+  raexpRateHeaderDetailsRateBucket: StringInput                         @conditionalInputPair(pair: 2)
+  """Locked by CRS"""
+  raexpRateHeaderDetailsExternalLocked: StringInput
+  """Yield As"""
+  raexpRateHeaderDetailsYieldAs: StringInput
+  """Is this rate code available for GDS"""
+  raexpRateHeaderDetailsGdsAllowedYn: StringInput                       @conditionalInputPair(pair: 2)
+  """Loyalty Program Yn"""
+  raexpRateHeaderDetailsLoyaltyProgramYn: StringInput
+  """Redemption Rate Yn"""
+  raexpRateHeaderDetailsRedemptionRateYn: StringInput
+  """Display Set"""
+  raexpRateHeaderDetailsDisplaySet: StringInput
+  """Flat or Percentage of the Base Rate"""
+  raexpRateHeaderDetailsBaseFltPct: StringInput
+  """Indicates if rounding of rate is required"""
+  raexpRateHeaderDetailsBaseRounding: StringInput
+  """Indicates either Flat amount or Percentage increase or decrease from the Base Rate"""
+  raexpRateHeaderDetailsBaseAmount: FloatInput
+  """Distribute Yn"""
+  raexpRateHeaderDetailsDistributeYn: StringInput
+  """Indicates if the rate is a tiered rate."""
+  raexpRateHeaderDetailsTieredYn: StringInput
+  """Dept Code"""
+  raexpRateHeaderDetailsDeptCode: StringInput
+  """Wk Dept Code"""
+  raexpRateHeaderDetailsWkDeptCode: StringInput
+  """This field is used to populate rate code commission percentage for informational purposes for GDS and ORS reservation agents"""
+  raexpRateHeaderDetailsCommissionPct: FloatInput
+  """Discount Yn"""
+  raexpRateHeaderDetailsDiscountYn: StringInput
+  """Group Code"""
+  raexpRateHeaderDetailsGroupCode: StringInput                          @conditionalInputPair(pair: 2)
+  """Rate Level"""
+  raexpRateHeaderDetailsRateLevel: FloatInput                           @conditionalInputPair(pair: 2)
+  """Rod Yn"""
+  raexpRateHeaderDetailsRodYn: StringInput
+  """Rod Based Yn"""
+  raexpRateHeaderDetailsRodBasedYn: StringInput
+  """Rod Base Flt Pct"""
+  raexpRateHeaderDetailsRodBaseFltPct: StringInput
+  """Rod Base Rounding"""
+  raexpRateHeaderDetailsRodBaseRounding: StringInput
+  """Rod Base Amount"""
+  raexpRateHeaderDetailsRodBaseAmount: FloatInput
+  """Rateinfo Url"""
+  raexpRateHeaderDetailsRateinfoUrl: StringInput
+  """PCR: is this rate code commissionable ?"""
+  raexpRateHeaderDetailsCommissionableYn: StringInput
+  """Published Corporate Rate: Discount Percentage."""
+  raexpRateHeaderDetailsFitDiscountPerc: FloatInput
+  """PCR: Is breakfast is included in this rate code?"""
+  raexpRateHeaderDetailsBfstInclYn: StringInput
+  """PCR: The estimated breakfast price for this ratecode."""
+  raexpRateHeaderDetailsBfstPrice: FloatInput
+  """PCR: Are Service Charges included in this rate code?"""
+  raexpRateHeaderDetailsServiceInclYn: StringInput
+  """Fit Discount Level."""
+  raexpRateHeaderDetailsFitDiscountLevel: FloatInput
+  """Service Percentage included."""
+  raexpRateHeaderDetailsServicePerc: FloatInput
+  """PCR: Commissionable Percentage."""
+  raexpRateHeaderDetailsCommissionablePerc: FloatInput
+  """Stores the double room supplement."""
+  raexpRateHeaderDetailsDblRmSupplementYn: StringInput
+  """Stores the double room supplement price."""
+  raexpRateHeaderDetailsDblRmSupplementPrice: FloatInput
+  """Tax is included in this rate."""
+  raexpRateHeaderDetailsTaxIncludedYn: StringInput
+  """Percentage of included Tax."""
+  raexpRateHeaderDetailsTaxIncludedPerc: FloatInput
+  """Daily Rates Yn"""
+  raexpRateHeaderDetailsDailyRatesYn: StringInput                       @conditionalInputPair(pair: 2)
+  """Max number of days to book rate in advance."""
+  raexpRateHeaderDetailsMaxAdvanceBooking: FloatInput                   @conditionalInputPair(pair: 2)
+  """When value of this column is Y this rate code is consider as Best BAR Rate Code."""
+  raexpRateHeaderDetailsBbarYn: StringInput
+  """This column will identify that Rate Code is Best BAR based rate code or not. Possible values are Y/N."""
+  raexpRateHeaderDetailsBbarBasedYn: StringInput
+  """This flag column identify that amount column represent Flat or Percentage value."""
+  raexpRateHeaderDetailsBbarBaseFltPct: StringInput
+  """This column identify the rounding formula for the BBAR Rate calculation."""
+  raexpRateHeaderDetailsBbarBaseRounding: StringInput
+  """This column use to store Percentage or Amount difference between BAR Rate code and this Rate Code."""
+  raexpRateHeaderDetailsBbarBaseAmount: FloatInput
+  """Yield Market Code."""
+  raexpRateHeaderDetailsYmCode: StringInput
+  """Minimum number of person rate code can be booked."""
+  raexpRateHeaderDetailsMinOccupancy: FloatInput                        @conditionalInputPair(pair: 2)
+  """Maximum number of person rate code can be booked."""
+  raexpRateHeaderDetailsMaxOccupancy: FloatInput                        @conditionalInputPair(pair: 2)
+  """Flag to indicate whether to send Rate code to AVH or not."""
+  raexpRateHeaderDetailsAvailabilityUpdateYn: StringInput
+  """Needs to send this rate to GDS or not."""
+  raexpRateHeaderDetailsRatesToGdsYn: StringInput
+  """Flag indicates rate needs to display in area availability or not."""
+  raexpRateHeaderDetailsDisplayRegionalYn: StringInput
+  """The rate code on which this rate shedule is dynamically based on."""
+  raexpRateHeaderDetailsDbaseRateCode: StringInput                      @conditionalInputPair(pair: 2)
+  """Flat or Percentage of the dynamic base rate code."""
+  raexpRateHeaderDetailsDbaseFltPct: StringInput
+  """Indicates if rounding of dynamic rate calculation is required."""
+  raexpRateHeaderDetailsDbaseRounding: StringInput
+  """Indicates either Flat amount or Percentage increase or decrease from the dynamic base rate."""
+  raexpRateHeaderDetailsDbaseAmount: FloatInput
+  """This flag identify that while checking availability calculated based amount should be compared to rate detail of rate code or not."""
+  raexpRateHeaderDetailsDbaseCompareYn: StringInput
+  """Contains the minimum value of the rate amount which can be defined in the rate details."""
+  raexpRateHeaderDetailsRateFloor: FloatInput
+  """Flag used to determine if the rate code is to be sent to MyFidelio.net."""
+  raexpRateHeaderDetailsMfnUploadYn: StringInput
+  """Not null value in this column indicates that this is ASB Rate. This column also specifies the cycle of ASB rate. MC=Fixed Calendar Month Cycle WC=Fixed Calendar Week Cycle MF= Floating Monthly Cycle WF=Floating Weekly Cycle."""
+  raexpRateHeaderDetailsAsbRateCycle: StringInput
+  """Indicates Owners Rate Code. This is used to perform rolling noshow."""
+  raexpRateHeaderDetailsOwnerRateYn: StringInput
+  """Indicates mandatory reservation profiles. This is used to force entry of profiles on the reservation header if this rate is picked."""
+  raexpRateHeaderDetailsMandateResvProfiles: StringInput
+  """Indicates the state of chaange of the rate code with values null=enabled D=disabled P=changes pending of approval"""
+  raexpRateHeaderDetailsChangeState: StringInput
+  """Holds a copy of the column begin_booking_date while the rate code is disabled or with changes pending of approval"""
+  raexpRateHeaderDetailsSdowBeginBookingDate: DateInput
+  """Holds a copy of the column end_booking_date while the rate code is disabled or with changes pending of approval"""
+  raexpRateHeaderDetailsSdowEndBookingDate: DateInput
+  """With Advanced Base Rate Parameter ON this field stores the rate code on which this rate schedule is dynamically based on."""
+  raexpRateHeaderDetailsAdvBaseRateCode: StringInput
+  """Indicates how rounding of advanced dynamic rate calculation is performed.[U]p  [D]own [N]one [C] -Up - keep decimal [F] -Down - keep decimal."""
+  raexpRateHeaderDetailsAdvBaseRounding: StringInput
+  """Indicates whether the rate code is pending for approval or not"""
+  raexpRateHeaderDetailsPendingApprovalYn: StringInput                  @conditionalInputPair(pair: 2)
+  """Indicates if the rate code can be upsold"""
+  raexpRateHeaderDetailsUpsellYn: StringInput
+  """Identifies if during the availability check the calculated based amount should be compared to rate detail of BBAR rate code."""
+  raexpRateHeaderDetailsBbarCompareYn: StringInput
+  """In case of ORMS when this flag is Y system ignore this rate code from Hurdle Check."""
+  raexpRateHeaderDetailsBypassHurdleYn: StringInput
+  """Indicates the order in which this rate should be displayed during the booking process when the ors_rate_sell_sequence functionality is active."""
+  raexpRateHeaderDetailsOrsSellSequence: FloatInput                     @conditionalInputPair(pair: 2)
+  """Identifies if during the availability check the calculated based amount should be compared to rate detail of BAR rate code."""
+  raexpRateHeaderDetailsAdvBaseCompareYn: StringInput
+  """Indicates that this rate code will not go through rank validations if value is 'Y'."""
+  raexpRateHeaderDetailsBypassRankCheckYn: StringInput
+  """Stores the Rank value Integer between 0 and 10. 0 means that this rate code is Rank Exempt."""
+  raexpRateHeaderDetailsRankValue: FloatInput
+  """Any number between -10 and +10. This adjustment factor will be applied to the daily ranking value of table RESORT_DAY_TYPE_DATES for the stay date to determine the Rate code rank value."""
+  raexpRateHeaderDetailsRankAdjustmentFactor: FloatInput
+  """For BAR dependent Rate Code this flag indicates that when all BAR Rates are closed the Rate Amount should be calculated based on the highest BAR Rate Amount instead of based on its own Rate Detail."""
+  raexpRateHeaderDetailsDefaultToHighestBarYn: StringInput
+  """This flag indicates if the Rate Floor Rate is overridden for a particular Rate Code."""
+  raexpRateHeaderDetailsRateFloorOverrideYn: StringInput
+  """Introduced for Holidex inbound delta rate processing this column stores the value indicating at person level the extra charge begins."""
+  raexpRateHeaderDetailsExtraPersonChargeBegins: FloatInput
+  """Introduced for Holidex inbound delta rate processing this column stores the value indicating the decimal position specific to the received the currency code."""
+  raexpRateHeaderDetailsCurrCodeDecimalPos: FloatInput
+  """Indicates the occupancy level for hurdle evaluation."""
+  raexpRateHeaderDetailsOccupancyLevel: FloatInput
+  """Indicates if we need to override package for hurdle evaluation."""
+  raexpRateHeaderDetailsOverridePackageYn: StringInput
+  """Specifies if a catering package is linked to this rate code."""
+  raexpRateHeaderDetailsCatPkgYn: StringInput
+  """Stores the catering package code linked to this rate code."""
+  raexpRateHeaderDetailsCatPkgCode: StringInput
+  """Indicates if the posting rhythm on the rate code is repeated until the end of the stay otherwise the posting rhythm is applied only once."""
+  raexpRateHeaderDetailsRepeatPostingRhythmYn: StringInput
+  """Discount rate amount value."""
+  raexpRateHeaderDetailsDiscountRateAmount: FloatInput
+  """Indicates if discount rate amount is a percentage value."""
+  raexpRateHeaderDetailsDiscountRatePercentageYn: StringInput
+  """Number of nights for posting rhythm."""
+  raexpRateHeaderDetailsPostingRhythmNights: FloatInput
+  """Indicates if this rate code is an Advanced Daily Rate."""
+  raexpRateHeaderDetailsAdvDailyRateYn: StringInput
+  """Indicates if this rate code is an Advanced Daily Base Rate."""
+  raexpRateHeaderDetailsAdvDailyBaseYn: StringInput
+  """Flag to indicate if this is a voucher benefit rate code."""
+  raexpRateHeaderDetailsVoucherBenefitRateYn: StringInput
+  """Indicating a rate type such as flat rate or percentage rate. Possible values are: FLAT DIFFERENTIAL and NULL."""
+  raexpRateHeaderDetailsBaseType: StringInput
+  """Indicates if rate is privileged or not."""
+  raexpRateHeaderDetailsPrivilegedYn: StringInput
+  """Indicates if restriction for rate is privileged or not."""
+  raexpRateHeaderDetailsPrivilegedRestrictionYn: StringInput
+  """Stores the Deposit maturity preference."""
+  raexpRateHeaderDetailsDepositMaturityPreference: StringInput
+  """Indicates if reservations with this rate are eligible to checkout via mobile messaging."""
+  raexpRateHeaderDetailsMobileChkoutAllowed: StringInput
+  """Room assignment value."""
+  raexpRateHeaderDetailsRoomAssignmentValue: FloatInput
+  """Contains the rate program information from the MARSHA interface."""
+  raexpRateHeaderDetailsMarshaRateProgram: StringInput
+  """Indicates if mobile checkin is allowed with this rate code."""
+  raexpRateHeaderDetailsMobileCheckinAllowedYn: StringInput
+  """Indicates if the rate code is occupancy based."""
+  raexpRateHeaderDetailsOccupancyBasedYn: StringInput
+  """Jrn Flag"""
+  raexpRateHeaderDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpRateHeaderDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpRateHeaderDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpRateHeaderDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpRateHeaderDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpRateHeaderDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpRateHeaderDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpRateHeaderDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpRateHeaderDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpRateHeaderDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpRateHeaderDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpRateHeaderDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpRateHeaderDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpRateHeaderDetailsDeletedFlag: StringInput
+  """C Base Amount"""
+  raexpRateHeaderDetailsCBaseAmount: FloatInput
+  """C Bbar Base Amount"""
+  raexpRateHeaderDetailsCBbarBaseAmount: FloatInput
+  """C Bfst Price"""
+  raexpRateHeaderDetailsCBfstPrice: FloatInput
+  """C Dbase Amount"""
+  raexpRateHeaderDetailsCDbaseAmount: FloatInput
+  """C Dbl Rm Supplement Price"""
+  raexpRateHeaderDetailsCDblRmSupplementPrice: FloatInput
+  """C Discount Rate Amount"""
+  raexpRateHeaderDetailsCDiscountRateAmount: FloatInput
+  """C Rate Floor"""
+  raexpRateHeaderDetailsCRateFloor: FloatInput
+  """C Rate Level"""
+  raexpRateHeaderDetailsCRateLevel: FloatInput
+  """C Rod Base Amount"""
+  raexpRateHeaderDetailsCRodBaseAmount: FloatInput
+  """C Room Assignment Value"""
+  raexpRateHeaderDetailsCRoomAssignmentValue: FloatInput
+  """C Xchange Date"""
+  raexpRateHeaderDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpRateHeaderDetailsCXchangeRate: FloatInput
+  """This field will allow users to use points to get discount on rate codes."""
+  raexpRateHeaderDetailsPointsDiscountYn: StringInput
+  """Indicates if rate code is an Offshore Rate."""
+  raexpRateHeaderDetailsOffshoreRateYn: StringInput
+  """Local rate code associated with offshore rate code."""
+  raexpRateHeaderDetailsLocalRateCode: StringInput
+  """The Posting Interval for the rate code."""
+  raexpRateHeaderDetailsPostingInterval: StringInput
+  """Chain Code"""
+  raexpRateHeaderDetailsChainCode: StringInput                          @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Rate Header"""
+  tableRateHeader(input: TableRateHeaderQueryArgumentsType! async: Boolean): [TableRateHeaderType]
+}
+type TableRateHeaderType {
+  """Table-Rate Header"""
+  rateHeaderDetails: TableRateHeaderRateHeaderDetailsType
+  tableRateHeaderRecordCount: Int
+  asyncJobId: String
+}
+type TableRateHeaderRateHeaderDetailsType {
+  """The property that the record belongs to"""
+  resort: String
+  """The rate code that defines this combination."""
+  rateCode: String
+  """Rate class the rate code belongs to"""
+  rateClass: String
+  """Rate Category rate code belongs"""
+  rateCategory: String
+  """Indicates the lengh of Stay Unit in days. If value is > 1 then it is a pkg rate code."""
+  losUnit: Float
+  """Display sequence"""
+  sellSequence: Float
+  """Indicates a packaged rate code"""
+  packageYn: String
+  """The description of this rate."""
+  description: String
+  """In the case this rate is based on another is it a percentage of or a flat rate +/- of the base rate"""
+  flatOrPercentage: String
+  """The operator type to use during the calculation of base rates. (ADD_TO SUBTRACT)"""
+  operatorType: String
+  """The rate code on which this rate shedule is based on"""
+  baseRateCode: String
+  """The order this rate should be displayed during the booking process."""
+  orderBy: Float
+  """Alternative rate code if current rate is not available"""
+  alternateRateCode: String
+  """Commisison code"""
+  commissionCode: String
+  """Are commissions allowed for this rate code? Y/N"""
+  commissionYn: String
+  """The label that should appear on the screen during the booking process for this rate."""
+  label: String
+  """Text displayed on the Folio"""
+  folioText: String
+  """Does this rate include tax? Y/N"""
+  rateIncludesTaxYn: String
+  """The market code for this rate."""
+  marketCode: String
+  """Default source code"""
+  sourceCode: String
+  """Are back to back packages allowed to be sold? Y/N"""
+  backToBackYn: String
+  """Begin sell date of rate code"""
+  beginBookingDate: Date
+  """End sell date of the rate code"""
+  endBookingDate: Date
+  """Yieldable rate Y/N"""
+  yieldableYn: String
+  """To highlight on the rate query"""
+  highlightRateAmountYn: String
+  """Supress rate on the rate query &. reservation"""
+  showRateAmountYn: String
+  """Rate code is used for day use."""
+  dayuseYn: String
+  """Indicates if rate should be printed on reg. card and folio."""
+  printRateYn: String
+  """The transaction code associated with this rate."""
+  trxCode: String
+  """The transaction code associated with this rate for weekend days"""
+  trxCodeWk: String
+  """Wrapper transaction code"""
+  pkgTrxCode: String
+  """Transaction code is inclusive of tax Y/N"""
+  trxTaxInclYn: String
+  """Wrapper transaction code for weekend days"""
+  pkgTrxCodeWk: String
+  """Transaction code for profit"""
+  profitTrxCode: String
+  """Transaction code is inclusive of tax for weekend days Y/N"""
+  trxWkTaxInclYn: String
+  """Wrapper transaction code tax inclusive Y/N"""
+  pkgTrxTaxInclYn: String
+  """Wrapper transaction code tax inclusive for weekend days Y/N"""
+  pkgTrxWkTaxInclYn: String
+  """Currency of the rate"""
+  currencyCode: String
+  """Exchange rate posting type"""
+  exchangePostingType: String
+  """Negotiated rate Y/N"""
+  negotiated: String
+  """If the room has this rate code where complimentary_yn='Y' then that night the room is free"""
+  complimentaryYn: String
+  """Rate code is house use Y/N"""
+  houseUseYn: String
+  """The date the record was marked as inactive"""
+  inactiveDateAndTime: DateTime
+  """Indicates the posting rhythm for the rate code for posting room charge."""
+  postingRhythm: String
+  """Indicates weekend days seperated by '' Eg 17 ie Sun and Sat"""
+  weekendDays: String
+  """Indicates if rate Calendar factors such as adder/multiplier should be used for price calculation."""
+  rateCalendarYn: String
+  """Min number of days to book rate in advance."""
+  advanceBooking: Float
+  """Days the rate restriction is not available for arrival"""
+  closedToArrival: String
+  """Internal"""
+  frequentFlyerYn: String
+  """Maximum length of stay restriction"""
+  maxLos: Float
+  """Amount to be added to the base rate when shown on rate query"""
+  addition: String
+  """Amount to be multiplied to the base rate when shown on rate query"""
+  multiplication: String
+  """Information to be used in the rate query"""
+  shortInfo: String
+  """Information displayed in rate query for the rate code"""
+  longInfo: String
+  """Not used"""
+  rateCodeLocked: String
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """Yield rate bucket"""
+  rateBucket: String
+  """Locked by CRS"""
+  externalLocked: String
+  """Yield As"""
+  yieldAs: String
+  """Is this rate code available for GDS"""
+  gdsAllowedYn: String
+  """Loyalty Program Yn"""
+  loyaltyProgramYn: String
+  """Redemption Rate Yn"""
+  redemptionRateYn: String
+  """Display Set"""
+  displaySet: String
+  """Flat or Percentage of the Base Rate"""
+  baseFltPct: String
+  """Indicates if rounding of rate is required"""
+  baseRounding: String
+  """Indicates either Flat amount or Percentage increase or decrease from the Base Rate"""
+  baseAmount: Float
+  """Distribute Yn"""
+  distributeYn: String
+  """Indicates if the rate is a tiered rate."""
+  tieredYn: String
+  """Dept Code"""
+  deptCode: String
+  """Wk Dept Code"""
+  wkDeptCode: String
+  """This field is used to populate rate code commission percentage for informational purposes for GDS and ORS reservation agents"""
+  commissionPct: Float
+  """Discount Yn"""
+  discountYn: String
+  """Group Code"""
+  groupCode: String
+  """Rate Level"""
+  rateLevel: Float
+  """Rod Yn"""
+  rodYn: String
+  """Rod Based Yn"""
+  rodBasedYn: String
+  """Rod Base Flt Pct"""
+  rodBaseFltPct: String
+  """Rod Base Rounding"""
+  rodBaseRounding: String
+  """Rod Base Amount"""
+  rodBaseAmount: Float
+  """Rateinfo Url"""
+  rateinfoUrl: String
+  """PCR: is this rate code commissionable ?"""
+  commissionableYn: String
+  """Published Corporate Rate: Discount Percentage."""
+  fitDiscountPerc: Float
+  """PCR: Is breakfast is included in this rate code?"""
+  bfstInclYn: String
+  """PCR: The estimated breakfast price for this ratecode."""
+  bfstPrice: Float
+  """PCR: Are Service Charges included in this rate code?"""
+  serviceInclYn: String
+  """Fit Discount Level."""
+  fitDiscountLevel: Float
+  """Service Percentage included."""
+  servicePerc: Float
+  """PCR: Commissionable Percentage."""
+  commissionablePerc: Float
+  """Stores the double room supplement."""
+  dblRmSupplementYn: String
+  """Stores the double room supplement price."""
+  dblRmSupplementPrice: Float
+  """Tax is included in this rate."""
+  taxIncludedYn: String
+  """Percentage of included Tax."""
+  taxIncludedPerc: Float
+  """Daily Rates Yn"""
+  dailyRatesYn: String
+  """Max number of days to book rate in advance."""
+  maxAdvanceBooking: Float
+  """When value of this column is Y this rate code is consider as Best BAR Rate Code."""
+  bbarYn: String
+  """This column will identify that Rate Code is Best BAR based rate code or not. Possible values are Y/N."""
+  bbarBasedYn: String
+  """This flag column identify that amount column represent Flat or Percentage value."""
+  bbarBaseFltPct: String
+  """This column identify the rounding formula for the BBAR Rate calculation."""
+  bbarBaseRounding: String
+  """This column use to store Percentage or Amount difference between BAR Rate code and this Rate Code."""
+  bbarBaseAmount: Float
+  """Yield Market Code."""
+  ymCode: String
+  """Minimum number of person rate code can be booked."""
+  minOccupancy: Float
+  """Maximum number of person rate code can be booked."""
+  maxOccupancy: Float
+  """Flag to indicate whether to send Rate code to AVH or not."""
+  availabilityUpdateYn: String
+  """Needs to send this rate to GDS or not."""
+  ratesToGdsYn: String
+  """Flag indicates rate needs to display in area availability or not."""
+  displayRegionalYn: String
+  """The rate code on which this rate shedule is dynamically based on."""
+  dbaseRateCode: String
+  """Flat or Percentage of the dynamic base rate code."""
+  dbaseFltPct: String
+  """Indicates if rounding of dynamic rate calculation is required."""
+  dbaseRounding: String
+  """Indicates either Flat amount or Percentage increase or decrease from the dynamic base rate."""
+  dbaseAmount: Float
+  """This flag identify that while checking availability calculated based amount should be compared to rate detail of rate code or not."""
+  dbaseCompareYn: String
+  """Contains the minimum value of the rate amount which can be defined in the rate details."""
+  rateFloor: Float
+  """Flag used to determine if the rate code is to be sent to MyFidelio.net."""
+  mfnUploadYn: String
+  """Not null value in this column indicates that this is ASB Rate. This column also specifies the cycle of ASB rate. MC=Fixed Calendar Month Cycle WC=Fixed Calendar Week Cycle MF= Floating Monthly Cycle WF=Floating Weekly Cycle."""
+  asbRateCycle: String
+  """Indicates Owners Rate Code. This is used to perform rolling noshow."""
+  ownerRateYn: String
+  """Indicates mandatory reservation profiles. This is used to force entry of profiles on the reservation header if this rate is picked."""
+  mandateResvProfiles: String
+  """Indicates the state of chaange of the rate code with values null=enabled D=disabled P=changes pending of approval"""
+  changeState: String
+  """Holds a copy of the column begin_booking_date while the rate code is disabled or with changes pending of approval"""
+  sdowBeginBookingDate: Date
+  """Holds a copy of the column end_booking_date while the rate code is disabled or with changes pending of approval"""
+  sdowEndBookingDate: Date
+  """With Advanced Base Rate Parameter ON this field stores the rate code on which this rate schedule is dynamically based on."""
+  advBaseRateCode: String
+  """Indicates how rounding of advanced dynamic rate calculation is performed.[U]p  [D]own [N]one [C] -Up - keep decimal [F] -Down - keep decimal."""
+  advBaseRounding: String
+  """Indicates whether the rate code is pending for approval or not"""
+  pendingApprovalYn: String
+  """Indicates if the rate code can be upsold"""
+  upsellYn: String
+  """Identifies if during the availability check the calculated based amount should be compared to rate detail of BBAR rate code."""
+  bbarCompareYn: String
+  """In case of ORMS when this flag is Y system ignore this rate code from Hurdle Check."""
+  bypassHurdleYn: String
+  """Indicates the order in which this rate should be displayed during the booking process when the ors_rate_sell_sequence functionality is active."""
+  orsSellSequence: Float
+  """Identifies if during the availability check the calculated based amount should be compared to rate detail of BAR rate code."""
+  advBaseCompareYn: String
+  """Indicates that this rate code will not go through rank validations if value is 'Y'."""
+  bypassRankCheckYn: String
+  """Stores the Rank value Integer between 0 and 10. 0 means that this rate code is Rank Exempt."""
+  rankValue: Float
+  """Any number between -10 and +10. This adjustment factor will be applied to the daily ranking value of table RESORT_DAY_TYPE_DATES for the stay date to determine the Rate code rank value."""
+  rankAdjustmentFactor: Float
+  """For BAR dependent Rate Code this flag indicates that when all BAR Rates are closed the Rate Amount should be calculated based on the highest BAR Rate Amount instead of based on its own Rate Detail."""
+  defaultToHighestBarYn: String
+  """This flag indicates if the Rate Floor Rate is overridden for a particular Rate Code."""
+  rateFloorOverrideYn: String
+  """Introduced for Holidex inbound delta rate processing this column stores the value indicating at person level the extra charge begins."""
+  extraPersonChargeBegins: Float
+  """Introduced for Holidex inbound delta rate processing this column stores the value indicating the decimal position specific to the received the currency code."""
+  currCodeDecimalPos: Float
+  """Indicates the occupancy level for hurdle evaluation."""
+  occupancyLevel: Float
+  """Indicates if we need to override package for hurdle evaluation."""
+  overridePackageYn: String
+  """Specifies if a catering package is linked to this rate code."""
+  catPkgYn: String
+  """Stores the catering package code linked to this rate code."""
+  catPkgCode: String
+  """Indicates if the posting rhythm on the rate code is repeated until the end of the stay otherwise the posting rhythm is applied only once."""
+  repeatPostingRhythmYn: String
+  """Discount rate amount value."""
+  discountRateAmount: Float
+  """Indicates if discount rate amount is a percentage value."""
+  discountRatePercentageYn: String
+  """Number of nights for posting rhythm."""
+  postingRhythmNights: Float
+  """Indicates if this rate code is an Advanced Daily Rate."""
+  advDailyRateYn: String
+  """Indicates if this rate code is an Advanced Daily Base Rate."""
+  advDailyBaseYn: String
+  """Flag to indicate if this is a voucher benefit rate code."""
+  voucherBenefitRateYn: String
+  """Indicating a rate type such as flat rate or percentage rate. Possible values are: FLAT DIFFERENTIAL and NULL."""
+  baseType: String
+  """Indicates if rate is privileged or not."""
+  privilegedYn: String
+  """Indicates if restriction for rate is privileged or not."""
+  privilegedRestrictionYn: String
+  """Stores the Deposit maturity preference."""
+  depositMaturityPreference: String
+  """Indicates if reservations with this rate are eligible to checkout via mobile messaging."""
+  mobileChkoutAllowed: String
+  """Room assignment value."""
+  roomAssignmentValue: Float
+  """Contains the rate program information from the MARSHA interface."""
+  marshaRateProgram: String
+  """Indicates if mobile checkin is allowed with this rate code."""
+  mobileCheckinAllowedYn: String
+  """Indicates if the rate code is occupancy based."""
+  occupancyBasedYn: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Base Amount"""
+  cBaseAmount: Float
+  """C Bbar Base Amount"""
+  cBbarBaseAmount: Float
+  """C Bfst Price"""
+  cBfstPrice: Float
+  """C Dbase Amount"""
+  cDbaseAmount: Float
+  """C Dbl Rm Supplement Price"""
+  cDblRmSupplementPrice: Float
+  """C Discount Rate Amount"""
+  cDiscountRateAmount: Float
+  """C Rate Floor"""
+  cRateFloor: Float
+  """C Rate Level"""
+  cRateLevel: Float
+  """C Rod Base Amount"""
+  cRodBaseAmount: Float
+  """C Room Assignment Value"""
+  cRoomAssignmentValue: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """This field will allow users to use points to get discount on rate codes."""
+  pointsDiscountYn: String
+  """Indicates if rate code is an Offshore Rate."""
+  offshoreRateYn: String
+  """Local rate code associated with offshore rate code."""
+  localRateCode: String
+  """The Posting Interval for the rate code."""
+  postingInterval: String
+  """Chain Code"""
+  chainCode: String
+}

@@ -1,0 +1,204 @@
+
+# title : OPERA Cloud RnA TableOperaAuditPropRuleParams GraphQL API,
+# description : GraphQL API to cater for Property-specific rule parameter values.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpOperaAuditPropRuleParamsDetailsChainCode 
+# 		 - raexpOperaAuditPropRuleParamsDetailsResort 
+# Pair - [2] 
+# 		 - raexpOperaAuditPropRuleParamsDetailsPropRuleId 
+# 		 - raexpOperaAuditPropRuleParamsDetailsPropRuleParamId 
+
+input TableOperaAuditPropRuleParamsQueryArgumentsType {
+  """Unique identifier for the property rule parameter."""
+  raexpOperaAuditPropRuleParamsDetailsPropRuleParamId: FloatInput       @conditionalInputPair(pair: 2)
+  """Foreign key to the property rule config (logical)."""
+  raexpOperaAuditPropRuleParamsDetailsPropRuleId: FloatInput            @conditionalInputPair(pair: 2)
+  """Foreign key to the rule parameter definition (logical)."""
+  raexpOperaAuditPropRuleParamsDetailsRuleParamId: FloatInput
+  """Property-specific value for the parameter."""
+  raexpOperaAuditPropRuleParamsDetailsParamValue: StringInput
+  """Chain code for this parameter value."""
+  raexpOperaAuditPropRuleParamsDetailsChainCode: StringInput            @conditionalInputPair(pair: 1)
+  """Property code for this parameter value."""
+  raexpOperaAuditPropRuleParamsDetailsResort: StringInput               @conditionalInputPair(pair: 1)
+  """User ID who created the property rule parameter."""
+  raexpOperaAuditPropRuleParamsDetailsInsertUser: FloatInput
+  """User ID who last updated the property rule parameter."""
+  raexpOperaAuditPropRuleParamsDetailsUpdateUser: FloatInput
+  """Date and time when the property rule parameter was created."""
+  raexpOperaAuditPropRuleParamsDetailsInsertDate: DateTimeInput
+  """Date and time when the property rule parameter was last updated."""
+  raexpOperaAuditPropRuleParamsDetailsUpdateDate: DateTimeInput
+  """Jrn Flag"""
+  raexpOperaAuditPropRuleParamsDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpOperaAuditPropRuleParamsDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpOperaAuditPropRuleParamsDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpOperaAuditPropRuleParamsDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpOperaAuditPropRuleParamsDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpOperaAuditPropRuleParamsDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpOperaAuditPropRuleParamsDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpOperaAuditPropRuleParamsDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpOperaAuditPropRuleParamsDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpOperaAuditPropRuleParamsDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpOperaAuditPropRuleParamsDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpOperaAuditPropRuleParamsDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpOperaAuditPropRuleParamsDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpOperaAuditPropRuleParamsDetailsDeletedFlag: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Property-specific rule parameter values."""
+  tableOperaAuditPropRuleParams(input: TableOperaAuditPropRuleParamsQueryArgumentsType! async: Boolean): [TableOperaAuditPropRuleParamsType]
+}
+type TableOperaAuditPropRuleParamsType {
+  """Property-specific rule parameter values."""
+  operaAuditPropRuleParamsDetails: TableOperaAuditPropRuleParamsOperaAuditPropRuleParamsDetailsType
+  tableOperaAuditPropRuleParamsRecordCount: Int
+  asyncJobId: String
+}
+type TableOperaAuditPropRuleParamsOperaAuditPropRuleParamsDetailsType {
+  """Unique identifier for the property rule parameter."""
+  propRuleParamId: Float
+  """Foreign key to the property rule config (logical)."""
+  propRuleId: Float
+  """Foreign key to the rule parameter definition (logical)."""
+  ruleParamId: Float
+  """Property-specific value for the parameter."""
+  paramValue: String
+  """Chain code for this parameter value."""
+  chainCode: String
+  """Property code for this parameter value."""
+  resort: String
+  """User ID who created the property rule parameter."""
+  insertUser: Float
+  """User ID who last updated the property rule parameter."""
+  updateUser: Float
+  """Date and time when the property rule parameter was created."""
+  insertDateAndTime: DateTime
+  """Date and time when the property rule parameter was last updated."""
+  updateDateAndTime: DateTime
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+}

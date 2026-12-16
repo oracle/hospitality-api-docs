@@ -1,0 +1,303 @@
+
+# title : OPERA Cloud RnA TableStayRecordHistory GraphQL API,
+# description : GraphQL API to cater for Table-Stay Record History.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpStayRecordHistoryDetailsChainCode 
+# Pair - [2] 
+# 		 - raexpStayRecordHistoryDetailsGuestNameId 
+# 		 - raexpStayRecordHistoryDetailsStayRecordId 
+
+input TableStayRecordHistoryQueryArgumentsType {
+  """Unique identifier populated using sequence STAY_RECORD_HISTORY_SEQNO."""
+  raexpStayRecordHistoryDetailsStayRecordId: FloatInput                 @conditionalInputPair(pair: 2)
+  """Optional Identifier for this Stay Record if provided by the external system."""
+  raexpStayRecordHistoryDetailsStayRecordExternalId: FloatInput
+  """Property Code for the stay.  This may not be a valid code within OPERA."""
+  raexpStayRecordHistoryDetailsExternalPropertyCode: StringInput
+  """Property Name for the stay. This may not be a valid property within OPERA."""
+  raexpStayRecordHistoryDetailsExternalPropertyName: StringInput
+  """Reservation Number for the stay as provided by the external system."""
+  raexpStayRecordHistoryDetailsPmsResvNo: StringInput
+  """Record Type as provided by the external system."""
+  raexpStayRecordHistoryDetailsRecordType: StringInput
+  """Arrival Date of stay."""
+  raexpStayRecordHistoryDetailsArrivalDate: DateInput
+  """Departure Date of stay."""
+  raexpStayRecordHistoryDetailsDepartureDate: DateInput
+  """Booking Date of stay."""
+  raexpStayRecordHistoryDetailsBookDate: DateInput
+  """Share Number as provided by the external system."""
+  raexpStayRecordHistoryDetailsShareNo: StringInput
+  """Cancellation Date."""
+  raexpStayRecordHistoryDetailsCancellationDate: DateInput
+  """Room Nights in the case of Cancelled Reservation."""
+  raexpStayRecordHistoryDetailsCancelledRoomNights: FloatInput
+  """Room Nights in the case of a No Show Reservation."""
+  raexpStayRecordHistoryDetailsNoshowRoomNights: FloatInput
+  """Number of Adults ."""
+  raexpStayRecordHistoryDetailsAdults: FloatInput
+  """Number of Children."""
+  raexpStayRecordHistoryDetailsChildren: FloatInput
+  """CRS Booking Number as provided by the external system."""
+  raexpStayRecordHistoryDetailsCrsBookNo: StringInput
+  """Room Type Label as provided by the external system. This may not be a valid code within OPERA."""
+  raexpStayRecordHistoryDetailsRoomLabel: StringInput
+  """Room Number."""
+  raexpStayRecordHistoryDetailsRoomNumber: StringInput
+  """Profile ID as identified by OPERA."""
+  raexpStayRecordHistoryDetailsGuestNameId: FloatInput                  @conditionalInputPair(pair: 2)
+  """Company Profile ID attached to the stay."""
+  raexpStayRecordHistoryDetailsCompanyNameId: FloatInput
+  """Travel Agent Profile ID attached to the stay."""
+  raexpStayRecordHistoryDetailsTravelNameId: FloatInput
+  """Wholesaler Profile ID."""
+  raexpStayRecordHistoryDetailsWholesalerNameId: FloatInput
+  """Group Profile ID attached to the stay."""
+  raexpStayRecordHistoryDetailsGroupNameId: FloatInput
+  """Miscellaneous Profile ID as provided by the external system."""
+  raexpStayRecordHistoryDetailsMiscNameId: FloatInput
+  """Allotment Code as provided by the external system."""
+  raexpStayRecordHistoryDetailsAllotmentCode: StringInput
+  """PMS Reservation ID  as provided by the external system."""
+  raexpStayRecordHistoryDetailsPmsResvNameId: StringInput
+  """Point Of Sale code as provided by the external system."""
+  raexpStayRecordHistoryDetailsPosCode: StringInput
+  """Indicates if this stay is for a Pseudo Room Type."""
+  raexpStayRecordHistoryDetailsPseudoYn: StringInput
+  """Rate Code as provided by the external system."""
+  raexpStayRecordHistoryDetailsRateCode: StringInput
+  """Identifies the external system that provided this information."""
+  raexpStayRecordHistoryDetailsExternalSystemCode: StringInput
+  """Date this record was created."""
+  raexpStayRecordHistoryDetailsInsertDate: DateTimeInput
+  """User who created this record."""
+  raexpStayRecordHistoryDetailsInsertUser: FloatInput
+  """Date this record was updated."""
+  raexpStayRecordHistoryDetailsUpdateDate: DateTimeInput
+  """User who updated this record."""
+  raexpStayRecordHistoryDetailsUpdateUser: FloatInput
+  """The Chain code of the chain for which this record belongs to."""
+  raexpStayRecordHistoryDetailsChainCode: StringInput                   @conditionalInputPair(pair: 1)
+  """Jrn Flag"""
+  raexpStayRecordHistoryDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpStayRecordHistoryDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpStayRecordHistoryDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpStayRecordHistoryDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpStayRecordHistoryDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpStayRecordHistoryDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpStayRecordHistoryDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpStayRecordHistoryDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpStayRecordHistoryDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpStayRecordHistoryDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpStayRecordHistoryDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpStayRecordHistoryDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpStayRecordHistoryDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpStayRecordHistoryDetailsDeletedFlag: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Stay Record History"""
+  tableStayRecordHistory(input: TableStayRecordHistoryQueryArgumentsType! async: Boolean): [TableStayRecordHistoryType]
+}
+type TableStayRecordHistoryType {
+  """Table-Stay Record History"""
+  stayRecordHistoryDetails: TableStayRecordHistoryStayRecordHistoryDetailsType
+  tableStayRecordHistoryRecordCount: Int
+  asyncJobId: String
+}
+type TableStayRecordHistoryStayRecordHistoryDetailsType {
+  """Unique identifier populated using sequence STAY_RECORD_HISTORY_SEQNO."""
+  stayRecordId: Float
+  """Optional Identifier for this Stay Record if provided by the external system."""
+  stayRecordExternalId: Float
+  """Property Code for the stay.  This may not be a valid code within OPERA."""
+  externalPropertyCode: String
+  """Property Name for the stay. This may not be a valid property within OPERA."""
+  externalPropertyName: String
+  """Reservation Number for the stay as provided by the external system."""
+  pmsResvNo: String
+  """Record Type as provided by the external system."""
+  recordType: String
+  """Arrival Date of stay."""
+  arrivalDate: Date
+  """Departure Date of stay."""
+  departureDate: Date
+  """Booking Date of stay."""
+  bookDate: Date
+  """Share Number as provided by the external system."""
+  shareNo: String
+  """Cancellation Date."""
+  cancellationDate: Date
+  """Room Nights in the case of Cancelled Reservation."""
+  cancelledRoomNights: Float
+  """Room Nights in the case of a No Show Reservation."""
+  noshowRoomNights: Float
+  """Number of Adults ."""
+  adults: Float
+  """Number of Children."""
+  children: Float
+  """CRS Booking Number as provided by the external system."""
+  crsBookNo: String
+  """Room Type Label as provided by the external system. This may not be a valid code within OPERA."""
+  roomLabel: String
+  """Room Number."""
+  roomNumber: String
+  """Profile ID as identified by OPERA."""
+  guestNameId: Float
+  """Company Profile ID attached to the stay."""
+  companyNameId: Float
+  """Travel Agent Profile ID attached to the stay."""
+  travelNameId: Float
+  """Wholesaler Profile ID."""
+  wholesalerNameId: Float
+  """Group Profile ID attached to the stay."""
+  groupNameId: Float
+  """Miscellaneous Profile ID as provided by the external system."""
+  miscNameId: Float
+  """Allotment Code as provided by the external system."""
+  allotmentCode: String
+  """PMS Reservation ID  as provided by the external system."""
+  pmsResvNameId: String
+  """Point Of Sale code as provided by the external system."""
+  posCode: String
+  """Indicates if this stay is for a Pseudo Room Type."""
+  pseudoYn: String
+  """Rate Code as provided by the external system."""
+  rateCode: String
+  """Identifies the external system that provided this information."""
+  externalSystemCode: String
+  """Date this record was created."""
+  insertDateAndTime: DateTime
+  """User who created this record."""
+  insertUser: Float
+  """Date this record was updated."""
+  updateDateAndTime: DateTime
+  """User who updated this record."""
+  updateUser: Float
+  """The Chain code of the chain for which this record belongs to."""
+  chainCode: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+}

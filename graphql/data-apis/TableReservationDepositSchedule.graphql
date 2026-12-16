@@ -1,0 +1,319 @@
+
+# title : OPERA Cloud RnA TableReservationDepositSchedule GraphQL API,
+# description : GraphQL API to cater for Table-Reservation Deposit Schedule.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpReservationDepositScheduleDetailsChainCode 
+# 		 - raexpReservationDepositScheduleDetailsResort 
+# Pair - [2] 
+# 		 - raexpReservationDepositScheduleDetailsDepositDueDate 
+# 		 - raexpReservationDepositScheduleDetailsExternalId 
+# 		 - raexpReservationDepositScheduleDetailsProductId 
+# 		 - raexpReservationDepositScheduleDetailsResvDepositScheduleId 
+# 		 - raexpReservationDepositScheduleDetailsResvNameId 
+
+input TableReservationDepositScheduleQueryArgumentsType {
+  """Internal"""
+  raexpReservationDepositScheduleDetailsResvDepositScheduleId: FloatInput@conditionalInputPair(pair: 2)
+  """The property that the record belongs to"""
+  raexpReservationDepositScheduleDetailsResort: StringInput             @conditionalInputPair(pair: 1)
+  """Who is this payment schedule to be billed?"""
+  raexpReservationDepositScheduleDetailsResvNameId: FloatInput          @conditionalInputPair(pair: 2)
+  """Package code for a package deposit"""
+  raexpReservationDepositScheduleDetailsProductId: StringInput          @conditionalInputPair(pair: 2)
+  """The amount of the deposit for this payment schedule"""
+  raexpReservationDepositScheduleDetailsDepositAmount: FloatInput
+  """The date this payment schedule is due."""
+  raexpReservationDepositScheduleDetailsDepositDueDate: DateInput       @conditionalInputPair(pair: 2)
+  """Amount to be charged for a cancellation"""
+  raexpReservationDepositScheduleDetailsCancelPnltyAmount: FloatInput
+  """Date the reservation can be cancelled"""
+  raexpReservationDepositScheduleDetailsCancelDeadline: DateInput
+  """The user that created the record"""
+  raexpReservationDepositScheduleDetailsInsertUser: FloatInput
+  """The date the record was created"""
+  raexpReservationDepositScheduleDetailsInsertDate: DateTimeInput
+  """The user that modified the record"""
+  raexpReservationDepositScheduleDetailsUpdateUser: FloatInput
+  """The date the record was modified"""
+  raexpReservationDepositScheduleDetailsUpdateDate: DateTimeInput
+  """Internal"""
+  raexpReservationDepositScheduleDetailsInsertActionInstanceId: FloatInput
+  """Internal"""
+  raexpReservationDepositScheduleDetailsDmlSeqNo: FloatInput
+  """Type of reservation"""
+  raexpReservationDepositScheduleDetailsType: StringInput
+  """Percentage of the deposit requested"""
+  raexpReservationDepositScheduleDetailsPercentage: FloatInput
+  """Not used"""
+  raexpReservationDepositScheduleDetailsPaymentFlag: StringInput
+  """Depost schedule description"""
+  raexpReservationDepositScheduleDetailsDescription: StringInput
+  """Indicates that a Deposit or Cancellation Rule has been processed"""
+  raexpReservationDepositScheduleDetailsProcessedYn: StringInput
+  """Deposit Amount in Foreign currency if Rate code is in a different currency."""
+  raexpReservationDepositScheduleDetailsForeignDepositAmount: FloatInput
+  """Exchange Rate info used when the deposit was requested only if Rate code is in a difference currency."""
+  raexpReservationDepositScheduleDetailsExchangeRateInfo: StringInput
+  """Rule Code used for Deposit or Cancellation Schedule."""
+  raexpReservationDepositScheduleDetailsRuleCode: StringInput
+  """Key of the scheduled deposit/cancellation rule for automatic deposit requests."""
+  raexpReservationDepositScheduleDetailsRateDcSeq: FloatInput
+  """Deposit Amount due to pure room charges."""
+  raexpReservationDepositScheduleDetailsRoomDeposit: FloatInput
+  """Deposit Amount for the Activity. Populated by Concept system currently."""
+  raexpReservationDepositScheduleDetailsActivityDeposit: FloatInput
+  """External Id"""
+  raexpReservationDepositScheduleDetailsExternalId: StringInput         @conditionalInputPair(pair: 2)
+  """Indicates if this record was manually created."""
+  raexpReservationDepositScheduleDetailsManualYn: StringInput
+  """Stores the unique identifier for each deposit request."""
+  raexpReservationDepositScheduleDetailsDepositReqReceiptNo: FloatInput
+  """Identifies if this record is a deposit request reversal."""
+  raexpReservationDepositScheduleDetailsDepositReqReversalYn: StringInput
+  """ID will be populated for reversal records to link the main deposit request."""
+  raexpReservationDepositScheduleDetailsDepositReqLinkId: FloatInput
+  """The date when a deposit request receipt was generated."""
+  raexpReservationDepositScheduleDetailsTrxDate: DateInput
+  """Jrn Flag"""
+  raexpReservationDepositScheduleDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpReservationDepositScheduleDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpReservationDepositScheduleDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpReservationDepositScheduleDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpReservationDepositScheduleDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpReservationDepositScheduleDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpReservationDepositScheduleDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpReservationDepositScheduleDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpReservationDepositScheduleDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpReservationDepositScheduleDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpReservationDepositScheduleDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpReservationDepositScheduleDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpReservationDepositScheduleDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpReservationDepositScheduleDetailsDeletedFlag: StringInput
+  """C Activity Deposit"""
+  raexpReservationDepositScheduleDetailsCActivityDeposit: FloatInput
+  """C Cancel Pnlty Amount"""
+  raexpReservationDepositScheduleDetailsCCancelPnltyAmount: FloatInput
+  """C Deposit Amount"""
+  raexpReservationDepositScheduleDetailsCDepositAmount: FloatInput
+  """C Foreign Deposit Amount"""
+  raexpReservationDepositScheduleDetailsCForeignDepositAmount: FloatInput
+  """C Xchange Date"""
+  raexpReservationDepositScheduleDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpReservationDepositScheduleDetailsCXchangeRate: FloatInput
+  """Chain Code"""
+  raexpReservationDepositScheduleDetailsChainCode: StringInput          @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Reservation Deposit Schedule"""
+  tableReservationDepositSchedule(input: TableReservationDepositScheduleQueryArgumentsType! async: Boolean): [TableReservationDepositScheduleType]
+}
+type TableReservationDepositScheduleType {
+  """Table-Reservation Deposit Schedule"""
+  reservationDepositScheduleTableDetails: TableReservationDepositScheduleReservationDepositScheduleTableDetailsType
+  tableReservationDepositScheduleRecordCount: Int
+  asyncJobId: String
+}
+type TableReservationDepositScheduleReservationDepositScheduleTableDetailsType {
+  """Internal"""
+  resvDepositScheduleId: Float
+  """The property that the record belongs to"""
+  resort: String
+  """Who is this payment schedule to be billed?"""
+  resvNameId: Float
+  """Package code for a package deposit"""
+  productId: String
+  """The amount of the deposit for this payment schedule"""
+  depositAmount: Float
+  """The date this payment schedule is due."""
+  depositDueDate: Date
+  """Amount to be charged for a cancellation"""
+  cancelPnltyAmount: Float
+  """Date the reservation can be cancelled"""
+  cancelDeadline: Date
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """Internal"""
+  insertActionInstanceId: Float
+  """Internal"""
+  dmlSeqNo: Float
+  """Type of reservation"""
+  type: String
+  """Percentage of the deposit requested"""
+  percentage: Float
+  """Not used"""
+  paymentFlag: String
+  """Depost schedule description"""
+  description: String
+  """Indicates that a Deposit or Cancellation Rule has been processed"""
+  processedYn: String
+  """Deposit Amount in Foreign currency if Rate code is in a different currency."""
+  foreignDepositAmount: Float
+  """Exchange Rate info used when the deposit was requested only if Rate code is in a difference currency."""
+  exchangeRateInfo: String
+  """Rule Code used for Deposit or Cancellation Schedule."""
+  ruleCode: String
+  """Key of the scheduled deposit/cancellation rule for automatic deposit requests."""
+  rateDcSeq: Float
+  """Deposit Amount due to pure room charges."""
+  roomDeposit: Float
+  """Deposit Amount for the Activity. Populated by Concept system currently."""
+  activityDeposit: Float
+  """External Id"""
+  externalId: String
+  """Indicates if this record was manually created."""
+  manualYn: String
+  """Stores the unique identifier for each deposit request."""
+  depositReqReceiptNo: Float
+  """Identifies if this record is a deposit request reversal."""
+  depositReqReversalYn: String
+  """ID will be populated for reversal records to link the main deposit request."""
+  depositReqLinkId: Float
+  """The date when a deposit request receipt was generated."""
+  trxDate: Date
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Activity Deposit"""
+  cActivityDeposit: Float
+  """C Cancel Pnlty Amount"""
+  cCancelPnltyAmount: Float
+  """C Deposit Amount"""
+  cDepositAmount: Float
+  """C Foreign Deposit Amount"""
+  cForeignDepositAmount: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Chain Code"""
+  chainCode: String
+}

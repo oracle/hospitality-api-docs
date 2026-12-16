@@ -1,10 +1,10 @@
 
 # title : OPERA Cloud RnA RatesCodes GraphQL API,
-# description : GraphQL API to cater for Rate detail information including all rate header details,  room type, rate tiers and rate amounts per occupant.
-#               Compatible with OPERA Cloud RnA release 26.4.0.0.
+# description : GraphQL API to cater for Rate-code configuration provides rate headers and their linked class, category, market, source and bucket information. Available attributes include transaction-code settings, weekend rules, tax-inclusion flags, tiering and yielding settings, with related rate-code detail, business blocks, financial transactions and property information. The rate header supplies configuration context for the associated pricing and business information. Deleted rate headers and headers with an inactive date are excluded.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
 #               This document and all content within is available under the Universal Permissive License v 1.0 
 #               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
-# version : 26.4.0.0
+# version : 26.5.0.0
 # termsOfService : https://www.oracle.com/legal/terms.html
 # contact_email : hospitality_apis_ww_grp@oracle.com
 # license : https://opensource.org/licenses/upl
@@ -952,10 +952,11 @@ input RatesCodesQueryArgumentsType {
   financialtransDetailsTrxNoHeader: FloatInput
   """User ID"""
   financialtransDetailsAuthorizerId: FloatInput
+  asyncJobId: String
 }
 type Query {
-  """Rate detail information including all rate header details  room type rate tiers and rate amounts per occupant."""
-  ratesCodes(input: RatesCodesQueryArgumentsType!): [RatesCodesType]
+  """Rate-code configuration provides rate headers and their linked class category market source and bucket information. Available attributes include transaction-code settings weekend rules tax-inclusion flags tiering and yielding settings with related rate-code detail business blocks financial transactions and property information. The rate header supplies configuration context for the associated pricing and business information. Deleted rate headers and headers with an inactive date are excluded."""
+  ratesCodes(input: RatesCodesQueryArgumentsType! async: Boolean): [RatesCodesType]
 }
 type RatesCodesType {
   """Rate Code Details"""
@@ -969,6 +970,7 @@ type RatesCodesType {
   """Financial Transaction"""
   financialTransactionDetails: RatesCodesFinancialTransactionDetailsType
   ratesCodesRecordCount: Int
+  asyncJobId: String
 }
 type RatesCodesRateCodeDetailsType {
   """Not null value in this column indicates that this is ASB Rate. This column also specifies the cycle of ASB rate. MC=Fixed Calendar Month Cycle WC=Fixed Calendar Week Cycle MF= Floating Monthly Cycle WF=Floating Weekly Cycle."""
@@ -3517,6 +3519,8 @@ type RatesCodesFinancialTransactionDetailsType {
   advgentranscodeid: String
   """Distinguish "Same day" package from a next day package by storing N/S."""
   allowanceType: String
+  """Alternate transaction reference associated with the financial transaction"""
+  alternateTransRef: String
   """Indicates ASB transactions: Rental charge for an [A]partment Style Rental Cycle [O]ffsetting transaction for Rental charge for an Apartment Style Rental Cycle [N]ightly Rental Posting [W]aived Nights Rental Posting"""
   apartmentStyleBillingType: String
   """Approval Code"""
@@ -3703,6 +3707,8 @@ type RatesCodesFinancialTransactionDetailsType {
   covers: String
   """Credit Card ID"""
   creditCardId: Float
+  """Last four digits of the credit card number associated with the financial transaction"""
+  creditCardNumber4Digits: String
   """Fee (surcharge) amount for a credit card transaction."""
   creditCardSurcharge: Float
   """Credit YN"""

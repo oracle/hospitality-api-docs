@@ -1,0 +1,492 @@
+
+# title : OPERA Cloud RnA TableMembershipPoints GraphQL API,
+# description : GraphQL API to cater for Table-Membership Points.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpMembershipPointsDetailsChainCode 
+# 		 - raexpMembershipPointsDetailsResort 
+# Pair - [2] 
+# 		 - raexpMembershipPointsDetailsMembershipPointsSeqno 
+# 		 - raexpMembershipPointsDetailsMembershipType 
+
+input TableMembershipPointsQueryArgumentsType {
+  """Foreign key to memberships"""
+  raexpMembershipPointsDetailsMembershipType: StringInput               @conditionalInputPair(pair: 2)
+  """Primary key"""
+  raexpMembershipPointsDetailsMembershipPointsSeqno: FloatInput         @conditionalInputPair(pair: 2)
+  """Determines whether this Membership generates points based on guest Revenue Stays Nights Enrollment Tier Upgrade or Renewal."""
+  raexpMembershipPointsDetailsCalculationRule: StringInput
+  """Specifies if points are BASE or BONUS"""
+  raexpMembershipPointsDetailsTypeOfPoints: StringInput
+  """Specifies the ratio of the points accumulated per Stay or Night or Revenue. This ratio multiplied by the actual Stays or Nights or Revenue will give the Total points accumulated."""
+  raexpMembershipPointsDetailsPointsRatio: FloatInput
+  """Specifies the minimum units needed"""
+  raexpMembershipPointsDetailsPointsBase: FloatInput
+  """The property that the record belongs to"""
+  raexpMembershipPointsDetailsResort: StringInput                       @conditionalInputPair(pair: 1)
+  """Filter for membership level"""
+  raexpMembershipPointsDetailsMemberLevel: StringInput
+  """Indicates the field on which  calculation of points is valid for. Eg if value is 'RATE_GROUP' then this rule is valid for the value in RATE_GROUP field. Thus we can specify different points rule for BUSINESS rates and NON-BUSINESS rates."""
+  raexpMembershipPointsDetailsRuleBasedOn: StringInput
+  """Filter for rate group"""
+  raexpMembershipPointsDetailsMemRateGroup: StringInput
+  """Rate code"""
+  raexpMembershipPointsDetailsRateCode: StringInput
+  """Filter for market group"""
+  raexpMembershipPointsDetailsMemMarketGroup: StringInput
+  """Filter for market code"""
+  raexpMembershipPointsDetailsMarketCode: StringInput
+  """Revenue group to base points calculation (Revenue Program)"""
+  raexpMembershipPointsDetailsRevenueGroup: StringInput
+  """Promotion code"""
+  raexpMembershipPointsDetailsPromotionCode: StringInput
+  """Property group"""
+  raexpMembershipPointsDetailsResortGroup: StringInput
+  """This field indicates the begin date for this points calculation rule."""
+  raexpMembershipPointsDetailsBeginDate: DateInput
+  """This field indicates the End date for this points calculation rule."""
+  raexpMembershipPointsDetailsEndDate: DateInput
+  """This field indicates the minimum length of stay required to receive points If membership type is based on STAY."""
+  raexpMembershipPointsDetailsMinimumNights: FloatInput
+  """This field indicates the maximum nights eligible  to receive points If membership type is based on NIGHTS."""
+  raexpMembershipPointsDetailsMaximumNights: FloatInput
+  """This field indicates the minimum rate amount required for the guest to earn points."""
+  raexpMembershipPointsDetailsMinimumRateAmount: FloatInput
+  """Indicates the cost per point for this membership program."""
+  raexpMembershipPointsDetailsCostPerPoint: FloatInput
+  """Description of the rule"""
+  raexpMembershipPointsDetailsDescription: StringInput
+  """The user that created the record"""
+  raexpMembershipPointsDetailsInsertUser: FloatInput
+  """The date the record was created"""
+  raexpMembershipPointsDetailsInsertDate: DateTimeInput
+  """The user that modified the record"""
+  raexpMembershipPointsDetailsUpdateUser: FloatInput
+  """The date the record was modified"""
+  raexpMembershipPointsDetailsUpdateDate: DateTimeInput
+  """The date the record was marked as inactive"""
+  raexpMembershipPointsDetailsInactiveDate: DateTimeInput
+  """Transaction Type"""
+  raexpMembershipPointsDetailsTransactionType: StringInput
+  """Program Type"""
+  raexpMembershipPointsDetailsProgramType: StringInput
+  """Multiple Transactions Yn"""
+  raexpMembershipPointsDetailsMultipleTransactionsYn: StringInput
+  """Qualifying Rates Yn"""
+  raexpMembershipPointsDetailsQualifyingRatesYn: StringInput
+  """Mem Revenue Group"""
+  raexpMembershipPointsDetailsMemRevenueGroup: StringInput
+  """Enroll Code"""
+  raexpMembershipPointsDetailsEnrollCode: StringInput
+  """Mem Enroll Group"""
+  raexpMembershipPointsDetailsMemEnrollGroup: StringInput
+  """Expiration Date"""
+  raexpMembershipPointsDetailsExpirationDate: DateInput
+  """Minimum Stays"""
+  raexpMembershipPointsDetailsMinimumStays: FloatInput
+  """Minimum Revenue"""
+  raexpMembershipPointsDetailsMinimumRevenue: FloatInput
+  """Maximum Revenue"""
+  raexpMembershipPointsDetailsMaximumRevenue: FloatInput
+  """Credit Multiple Membership Yn"""
+  raexpMembershipPointsDetailsCreditMultipleMembershipYn: StringInput
+  """Day1"""
+  raexpMembershipPointsDetailsDay1: StringInput
+  """Day2"""
+  raexpMembershipPointsDetailsDay2: StringInput
+  """Day3"""
+  raexpMembershipPointsDetailsDay3: StringInput
+  """Day4"""
+  raexpMembershipPointsDetailsDay4: StringInput
+  """Day5"""
+  raexpMembershipPointsDetailsDay5: StringInput
+  """Day6"""
+  raexpMembershipPointsDetailsDay6: StringInput
+  """Day7"""
+  raexpMembershipPointsDetailsDay7: StringInput
+  """No Times Eligible"""
+  raexpMembershipPointsDetailsNoTimesEligible: FloatInput
+  """Elegible Date"""
+  raexpMembershipPointsDetailsElegibleDate: StringInput
+  """Mem Rate Group Exclude Yn"""
+  raexpMembershipPointsDetailsMemRateGroupExcludeYn: StringInput
+  """Userposting Only Yn"""
+  raexpMembershipPointsDetailsUserpostingOnlyYn: StringInput
+  """Avg Rate Amount"""
+  raexpMembershipPointsDetailsAvgRateAmount: FloatInput
+  """Pseudo rule is used for OCIS memberships to show computed points in PMS for a reservation."""
+  raexpMembershipPointsDetailsPseudoRuleYn: StringInput
+  """Room label for rule."""
+  raexpMembershipPointsDetailsRoomLabel: StringInput
+  """Room class for the room."""
+  raexpMembershipPointsDetailsRoomClass: StringInput
+  """Code assigned by the user for the rule."""
+  raexpMembershipPointsDetailsRuleCode: StringInput
+  """Chain code."""
+  raexpMembershipPointsDetailsChainCode: StringInput                    @conditionalInputPair(pair: 1)
+  """This field will be used to store export label and will be used only for exporting purposes."""
+  raexpMembershipPointsDetailsExportLabel: StringInput
+  """Billing group attached to points rules setup."""
+  raexpMembershipPointsDetailsBillingGroup: StringInput
+  """Maximum quantity bucket can contain."""
+  raexpMembershipPointsDetailsMaxBucketSize: FloatInput
+  """Determines if transactions should belong to minimum different properties. If empty then they can belong to same property."""
+  raexpMembershipPointsDetailsMinPropertiesReq: FloatInput
+  """Determines if the revenue group should be excluded or included ). Default is included(N)."""
+  raexpMembershipPointsDetailsExcludeRevGroup: StringInput
+  """Determines if the market group should be excluded or included ). Default is included(N)."""
+  raexpMembershipPointsDetailsExcludeMktGroup: StringInput
+  """Booking Start Date"""
+  raexpMembershipPointsDetailsBookBeginDate: DateInput
+  """Booking End Date"""
+  raexpMembershipPointsDetailsBookEndDate: DateInput
+  """Reservation Channel"""
+  raexpMembershipPointsDetailsChannel: StringInput
+  """Determines while calculating points projection should the rule be excluded or included. Default is included(N)."""
+  raexpMembershipPointsDetailsExcludePointProj: StringInput
+  """Flag to indicate this rule is excluded if back to back is detected."""
+  raexpMembershipPointsDetailsExcludeBbFlg: StringInput
+  """Membership Points Eligibility Code."""
+  raexpMembershipPointsDetailsPointsEligibilityCode: StringInput
+  """Indicates if this rule applies to all transactions checked for membership."""
+  raexpMembershipPointsDetailsAllMembershipTrxYn: StringInput
+  """Indicates if this rule applies to all Rates checked for membership."""
+  raexpMembershipPointsDetailsAllMembershipRatesYn: StringInput
+  """Number of days from enrollment."""
+  raexpMembershipPointsDetailsDaysFromEnroll: FloatInput
+  """Points ratio is expressed in terms of %."""
+  raexpMembershipPointsDetailsPointsRatioPercentYn: StringInput
+  """This flag tells if the total amount computed will be rounded rounded up or rounded down."""
+  raexpMembershipPointsDetailsPointsRatioRoundingFlg: StringInput
+  """Inicated whether to use Room Label or Booked Room Label for the rule. If Y then Booked Room Label will be used for points calculation otherwise Room Label to be used."""
+  raexpMembershipPointsDetailsRtcYn: StringInput
+  """Room group."""
+  raexpMembershipPointsDetailsMemRoomGroup: StringInput
+  """Flag indicating type of earning rhythm applied."""
+  raexpMembershipPointsDetailsEarningRhythmFlg: StringInput
+  """Indicate that points will be earned every X nights."""
+  raexpMembershipPointsDetailsEarningRhythmNights: FloatInput
+  """Used in membership tier upgrade rule to determine to which level the upgrade will eligible."""
+  raexpMembershipPointsDetailsToMemberLevel: StringInput
+  """This flag indicate if grace renewals need to be included or not."""
+  raexpMembershipPointsDetailsIncludeGraceRenewalFlg: StringInput
+  """Exclude the rule if a preferred card exception exists on the transaction."""
+  raexpMembershipPointsDetailsPreferredCardExcludeYn: StringInput
+  """Indicates if the room group should be excluded if Y."""
+  raexpMembershipPointsDetailsExcludeRoomGroupYn: StringInput
+  """Jrn Flag"""
+  raexpMembershipPointsDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpMembershipPointsDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpMembershipPointsDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpMembershipPointsDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpMembershipPointsDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpMembershipPointsDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpMembershipPointsDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpMembershipPointsDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpMembershipPointsDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpMembershipPointsDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpMembershipPointsDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpMembershipPointsDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpMembershipPointsDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpMembershipPointsDetailsDeletedFlag: StringInput
+  asyncJobId: String
+}
+type Query {
+  """Table-Membership Points"""
+  tableMembershipPoints(input: TableMembershipPointsQueryArgumentsType! async: Boolean): [TableMembershipPointsType]
+}
+type TableMembershipPointsType {
+  """Table-Membership Points"""
+  membershipPointsTableDetails: TableMembershipPointsMembershipPointsTableDetailsType
+  tableMembershipPointsRecordCount: Int
+  asyncJobId: String
+}
+type TableMembershipPointsMembershipPointsTableDetailsType {
+  """Foreign key to memberships"""
+  membershipType: String
+  """Primary key"""
+  membershipPointsSeqno: Float
+  """Determines whether this Membership generates points based on guest Revenue Stays Nights Enrollment Tier Upgrade or Renewal."""
+  calculationRule: String
+  """Specifies if points are BASE or BONUS"""
+  typeOfPoints: String
+  """Specifies the ratio of the points accumulated per Stay or Night or Revenue. This ratio multiplied by the actual Stays or Nights or Revenue will give the Total points accumulated."""
+  pointsRatio: Float
+  """Specifies the minimum units needed"""
+  pointsBase: Float
+  """The property that the record belongs to"""
+  resort: String
+  """Filter for membership level"""
+  memberLevel: String
+  """Indicates the field on which  calculation of points is valid for. Eg if value is 'RATE_GROUP' then this rule is valid for the value in RATE_GROUP field. Thus we can specify different points rule for BUSINESS rates and NON-BUSINESS rates."""
+  ruleBasedOn: String
+  """Filter for rate group"""
+  memRateGroup: String
+  """Rate code"""
+  rateCode: String
+  """Filter for market group"""
+  memMarketGroup: String
+  """Filter for market code"""
+  marketCode: String
+  """Revenue group to base points calculation (Revenue Program)"""
+  revenueGroup: String
+  """Promotion code"""
+  promotionCode: String
+  """Property group"""
+  resortGroup: String
+  """This field indicates the begin date for this points calculation rule."""
+  beginDate: Date
+  """This field indicates the End date for this points calculation rule."""
+  endDate: Date
+  """This field indicates the minimum length of stay required to receive points If membership type is based on STAY."""
+  minimumNights: Float
+  """This field indicates the maximum nights eligible  to receive points If membership type is based on NIGHTS."""
+  maximumNights: Float
+  """This field indicates the minimum rate amount required for the guest to earn points."""
+  minimumRateAmount: Float
+  """Indicates the cost per point for this membership program."""
+  costPerPoint: Float
+  """Description of the rule"""
+  description: String
+  """The user that created the record"""
+  insertUser: Float
+  """The date the record was created"""
+  insertDateAndTime: DateTime
+  """The user that modified the record"""
+  updateUser: Float
+  """The date the record was modified"""
+  updateDateAndTime: DateTime
+  """The date the record was marked as inactive"""
+  inactiveDateAndTime: DateTime
+  """Transaction Type"""
+  transactionType: String
+  """Program Type"""
+  programType: String
+  """Multiple Transactions Yn"""
+  multipleTransactionsYn: String
+  """Qualifying Rates Yn"""
+  qualifyingRatesYn: String
+  """Mem Revenue Group"""
+  memRevenueGroup: String
+  """Enroll Code"""
+  enrollCode: String
+  """Mem Enroll Group"""
+  memEnrollGroup: String
+  """Expiration Date"""
+  expirationDate: Date
+  """Minimum Stays"""
+  minimumStays: Float
+  """Minimum Revenue"""
+  minimumRevenue: Float
+  """Maximum Revenue"""
+  maximumRevenue: Float
+  """Credit Multiple Membership Yn"""
+  creditMultipleMembershipYn: String
+  """Day1"""
+  day1: String
+  """Day2"""
+  day2: String
+  """Day3"""
+  day3: String
+  """Day4"""
+  day4: String
+  """Day5"""
+  day5: String
+  """Day6"""
+  day6: String
+  """Day7"""
+  day7: String
+  """No Times Eligible"""
+  noTimesEligible: Float
+  """Elegible Date"""
+  elegibleDate: String
+  """Mem Rate Group Exclude Yn"""
+  memRateGroupExcludeYn: String
+  """Userposting Only Yn"""
+  userpostingOnlyYn: String
+  """Avg Rate Amount"""
+  avgRateAmount: Float
+  """Pseudo rule is used for OCIS memberships to show computed points in PMS for a reservation."""
+  pseudoRuleYn: String
+  """Room label for rule."""
+  roomLabel: String
+  """Room class for the room."""
+  roomClass: String
+  """Code assigned by the user for the rule."""
+  ruleCode: String
+  """Chain code."""
+  chainCode: String
+  """This field will be used to store export label and will be used only for exporting purposes."""
+  exportLabel: String
+  """Billing group attached to points rules setup."""
+  billingGroup: String
+  """Maximum quantity bucket can contain."""
+  maxBucketSize: Float
+  """Determines if transactions should belong to minimum different properties. If empty then they can belong to same property."""
+  minPropertiesReq: Float
+  """Determines if the revenue group should be excluded or included ). Default is included(N)."""
+  excludeRevGroup: String
+  """Determines if the market group should be excluded or included ). Default is included(N)."""
+  excludeMktGroup: String
+  """Booking Start Date"""
+  bookBeginDate: Date
+  """Booking End Date"""
+  bookEndDate: Date
+  """Reservation Channel"""
+  channel: String
+  """Determines while calculating points projection should the rule be excluded or included. Default is included(N)."""
+  excludePointProj: String
+  """Flag to indicate this rule is excluded if back to back is detected."""
+  excludeBbFlg: String
+  """Membership Points Eligibility Code."""
+  pointsEligibilityCode: String
+  """Indicates if this rule applies to all transactions checked for membership."""
+  allMembershipTrxYn: String
+  """Indicates if this rule applies to all Rates checked for membership."""
+  allMembershipRatesYn: String
+  """Number of days from enrollment."""
+  daysFromEnroll: Float
+  """Points ratio is expressed in terms of %."""
+  pointsRatioPercentYn: String
+  """This flag tells if the total amount computed will be rounded rounded up or rounded down."""
+  pointsRatioRoundingFlg: String
+  """Inicated whether to use Room Label or Booked Room Label for the rule. If Y then Booked Room Label will be used for points calculation otherwise Room Label to be used."""
+  rtcYn: String
+  """Room group."""
+  memRoomGroup: String
+  """Flag indicating type of earning rhythm applied."""
+  earningRhythmFlg: String
+  """Indicate that points will be earned every X nights."""
+  earningRhythmNights: Float
+  """Used in membership tier upgrade rule to determine to which level the upgrade will eligible."""
+  toMemberLevel: String
+  """This flag indicate if grace renewals need to be included or not."""
+  includeGraceRenewalFlg: String
+  """Exclude the rule if a preferred card exception exists on the transaction."""
+  preferredCardExcludeYn: String
+  """Indicates if the room group should be excluded if Y."""
+  excludeRoomGroupYn: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+}

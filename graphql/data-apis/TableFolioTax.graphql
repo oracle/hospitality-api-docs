@@ -1,0 +1,2043 @@
+
+# title : OPERA Cloud RnA TableFolioTax GraphQL API,
+# description : GraphQL API to cater for Table-Folio  Tax.
+#               Compatible with OPERA Cloud RnA release 26.5.0.0.
+#               This document and all content within is available under the Universal Permissive License v 1.0 
+#               (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates
+# version : 26.5.0.0
+# termsOfService : https://www.oracle.com/legal/terms.html
+# contact_email : hospitality_apis_ww_grp@oracle.com
+# license : https://opensource.org/licenses/upl
+
+directive @stream(if: Boolean, label: String, initialCount: Int = 0) on FIELD
+directive @conditionalInputPair(pair: Int) on INPUT_FIELD_DEFINITION
+directive @mandatoryInput on INPUT_FIELD_DEFINITION
+scalar Date
+scalar DateTime
+
+# Date format: "YYYY-MM-DD"
+input DateInput{
+  _eq: Date
+  _ne: Date
+  _in: [Date]
+  _nin: [Date]
+  _gt: Date
+  _lt: Date
+  _gte: Date
+  _lte: Date
+  _btn: DateRangeInput
+  _isNull: Boolean
+}
+input DateRangeInput {
+  start: Date!
+  end: Date!
+}
+
+# Datetime format: "YYYY-MM-DD HH24:MI:SS"
+input DateTimeInput {
+  _eq: DateTime
+  _ne: DateTime
+  _in: [DateTime]
+  _nin: [DateTime]
+  _gt: DateTime
+  _lt: DateTime
+  _gte: DateTime
+  _lte: DateTime
+  _btn: DateTimeRangeInput
+  _isNull: Boolean
+}
+input DateTimeRangeInput {
+  start: DateTime!
+  end: DateTime!
+}
+
+input StringInput {
+  _eq: String
+  _ne: String
+  _in: [String]
+  _nin: [String]
+  _gt: String
+  _lt: String
+  _gte: String
+  _lte: String
+  _isNull: Boolean
+}
+
+input FloatInput {
+  _eq: Float
+  _ne: Float
+  _in: [Float]
+  _nin: [Float]
+  _gt: Float
+  _lt: Float
+  _gte: Float
+  _lte: Float
+  _btn: FloatRangeInput
+  _isNull: Boolean
+}
+input FloatRangeInput {
+  start: Float!
+  end: Float!
+}
+
+
+# Conditional Mandatory filters:
+# At least one filter from each required filter pair must be provided. 
+# Please ensure the request includes at least one filter from each required pair. 
+# Pair - [1] 
+# 		 - raexpFolioTaxDetailsChainCode 
+# 		 - raexpFolioTaxDetailsResort 
+# Pair - [2] 
+# 		 - raexpFolioTaxDetailsAccountCode 
+# 		 - raexpFolioTaxDetailsAddresseeNameId 
+# 		 - raexpFolioTaxDetailsAssociatedBillNo 
+# 		 - raexpFolioTaxDetailsAssociatedSeqNo 
+# 		 - raexpFolioTaxDetailsBillGenerationDate 
+# 		 - raexpFolioTaxDetailsBillNo 
+# 		 - raexpFolioTaxDetailsBillPaymentTrxNo 
+# 		 - raexpFolioTaxDetailsBillPrefix 
+# 		 - raexpFolioTaxDetailsBillSeqNo 
+# 		 - raexpFolioTaxDetailsClTrxNo 
+# 		 - raexpFolioTaxDetailsFolioAttachmentLinkId 
+# 		 - raexpFolioTaxDetailsFolioNo 
+# 		 - raexpFolioTaxDetailsFolioType 
+# 		 - raexpFolioTaxDetailsInsTimestamp 
+# 		 - raexpFolioTaxDetailsInsertDate 
+# 		 - raexpFolioTaxDetailsInvoiceNo 
+# 		 - raexpFolioTaxDetailsNameId 
+# 		 - raexpFolioTaxDetailsPayeeNameId 
+# 		 - raexpFolioTaxDetailsPostitNo 
+# 		 - raexpFolioTaxDetailsResvNameId 
+# 		 - raexpFolioTaxDetailsSeqNo 
+
+input TableFolioTaxQueryArgumentsType {
+  """Business Date."""
+  raexpFolioTaxDetailsBusinessDate: DateInput
+  """The value of the field BILL_NO taken from the table Financial_Transactions for the Transaction Identification number to which this record applies."""
+  raexpFolioTaxDetailsBillNo: FloatInput                                @conditionalInputPair(pair: 2)
+  """Date on which the bill number is generated."""
+  raexpFolioTaxDetailsBillGenerationDate: DateInput                     @conditionalInputPair(pair: 2)
+  """The internal identification number for the guest  to which this record applies."""
+  raexpFolioTaxDetailsNameId: FloatInput                                @conditionalInputPair(pair: 2)
+  """The internal identification number for the reservation to which this record applies."""
+  raexpFolioTaxDetailsResvNameId: FloatInput                            @conditionalInputPair(pair: 2)
+  """Room Number to which this record applies."""
+  raexpFolioTaxDetailsRoom: StringInput
+  """The value of the field REVISION_NO taken from the table Financial_Transactions for the Transaction Identification number to which this record applies"""
+  raexpFolioTaxDetailsRevisionNo: FloatInput
+  """The Window number of the folio to which this record applies."""
+  raexpFolioTaxDetailsFolioView: FloatInput
+  """Total revenue amount that is taxable."""
+  raexpFolioTaxDetailsTotRevTaxable: FloatInput
+  """Total non revenue amount that is not taxable."""
+  raexpFolioTaxDetailsTotNonrevTaxable: FloatInput
+  """Total revenue amount that is non taxable."""
+  raexpFolioTaxDetailsTotRevNontaxable: FloatInput
+  """Total non revenue amount that is non taxable."""
+  raexpFolioTaxDetailsTotNonrevNontaxable: FloatInput
+  """Total deposits."""
+  raexpFolioTaxDetailsDeposit: FloatInput
+  """Total paid in cash"""
+  raexpFolioTaxDetailsCashpay: FloatInput
+  """Total paid in the form of credit cards."""
+  raexpFolioTaxDetailsCcpay: FloatInput
+  """The amount that has been paid using direct bill."""
+  raexpFolioTaxDetailsClpay: FloatInput
+  """Total paid outs."""
+  raexpFolioTaxDetailsPaidout: FloatInput
+  """Total net amount."""
+  raexpFolioTaxDetailsTotalNet: FloatInput
+  """Total gross amount."""
+  raexpFolioTaxDetailsTotalGross: FloatInput
+  """Total non taxable amount."""
+  raexpFolioTaxDetailsTotalNontaxable: FloatInput
+  """Total tax1 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsTax1Amt: FloatInput
+  """Total tax2 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsTax2Amt: FloatInput
+  """Total tax3 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsTax3Amt: FloatInput
+  """Total tax4 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsTax4Amt: FloatInput
+  """Total tax5 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsTax5Amt: FloatInput
+  """Total tax6 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsTax6Amt: FloatInput
+  """Total tax7 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsTax7Amt: FloatInput
+  """Total tax8 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsTax8Amt: FloatInput
+  """Total tax0 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsTax9Amt: FloatInput
+  """Total tax10 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsTax10Amt: FloatInput
+  """Net1 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet1Amt: FloatInput
+  """Net2 amount of the transaction for which the tax2 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet2Amt: FloatInput
+  """Net3 amount of the transaction for which the tax3 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet3Amt: FloatInput
+  """Net4 amount of the transaction for which the tax4 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet4Amt: FloatInput
+  """Net5 amount of the transaction for which the tax5 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet5Amt: FloatInput
+  """Net6 amount of the transaction for which the tax6 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet6Amt: FloatInput
+  """Net7 amount of the transaction for which the tax7 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet7Amt: FloatInput
+  """Net8 amount of the transaction for which the tax8 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet8Amt: FloatInput
+  """Net9 amount of the transaction for which the tax9 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet9Amt: FloatInput
+  """Net10 amount of the transaction for which the tax10 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet10Amt: FloatInput
+  """Property this record belongs to."""
+  raexpFolioTaxDetailsResort: StringInput                               @conditionalInputPair(pair: 1)
+  """This is to store amount posted from AR for a bill. In this case CLPAY will not have value if the bill is generated in AR"""
+  raexpFolioTaxDetailsClarpay: FloatInput
+  """Status of the Bill O=\tOKC=\tCancelledV=\tVoidCOMP=\tCompressedD= \tDepositRFinRFF=\tTurn ricevuta fiscala to Fattura."""
+  raexpFolioTaxDetailsStatus: StringInput
+  """Name of the printer queue"""
+  raexpFolioTaxDetailsQueueName: StringInput
+  """Associated Bill numbers"""
+  raexpFolioTaxDetailsAssociatedBillNo: StringInput                     @conditionalInputPair(pair: 2)
+  """Name tax type of the payee profile."""
+  raexpFolioTaxDetailsNameTaxType: StringInput
+  """Tax Id of the payee profile. This has been added to this table as this can be entered by the user at the time of payment and can change the value each time they enter. The same change would be reflected in the name table for that profile."""
+  raexpFolioTaxDetailsTaxId: StringInput
+  """Name ID of the payee"""
+  raexpFolioTaxDetailsPayeeNameId: FloatInput                           @conditionalInputPair(pair: 2)
+  """Folio Type This would be valid only for some countries who uses folio_tax setup"""
+  raexpFolioTaxDetailsFolioType: StringInput                            @conditionalInputPair(pair: 2)
+  """Date of the first charge in the bill."""
+  raexpFolioTaxDetailsBillStartDate: DateInput
+  """To store the Compressed Bill No. and Converted Bill number information"""
+  raexpFolioTaxDetailsCompressBillNo: StringInput
+  """Folio No"""
+  raexpFolioTaxDetailsFolioNo: FloatInput                               @conditionalInputPair(pair: 2)
+  """Account Code"""
+  raexpFolioTaxDetailsAccountCode: FloatInput                           @conditionalInputPair(pair: 2)
+  """Cl Trx No"""
+  raexpFolioTaxDetailsClTrxNo: FloatInput                               @conditionalInputPair(pair: 2)
+  """Cashier Id"""
+  raexpFolioTaxDetailsCashierId: FloatInput
+  """Invoice number"""
+  raexpFolioTaxDetailsInvoiceNo: FloatInput                             @conditionalInputPair(pair: 2)
+  """This is to represent the Latest trx_no of payment. This is significant only for the front office operations (Advance bill Checkout Passerby Interim bill)."""
+  raexpFolioTaxDetailsBillPaymentTrxNo: FloatInput                      @conditionalInputPair(pair: 2)
+  """Insert User"""
+  raexpFolioTaxDetailsInsertUser: FloatInput
+  """Insert Date"""
+  raexpFolioTaxDetailsInsertDate: DateTimeInput                         @conditionalInputPair(pair: 2)
+  """Update User"""
+  raexpFolioTaxDetailsUpdateUser: FloatInput
+  """Update Date"""
+  raexpFolioTaxDetailsUpdateDate: DateTimeInput
+  """Date on which the Original Bill was generated. This is used in case of Credit Bill."""
+  raexpFolioTaxDetailsAssociatedBillDate: DateInput
+  """Bill Number returned by Fiscal Printer"""
+  raexpFolioTaxDetailsFiscalBillNo: StringInput
+  """Total Tax 1 value of the collection agent"""
+  raexpFolioTaxDetailsCollTax1: FloatInput
+  """Total Tax 2 value of the collection agent"""
+  raexpFolioTaxDetailsCollTax2: FloatInput
+  """Total Tax 3 value of the collection agent"""
+  raexpFolioTaxDetailsCollTax3: FloatInput
+  """Total Tax 4 value of the collection agent"""
+  raexpFolioTaxDetailsCollTax4: FloatInput
+  """Total Tax 5 value of the collection agent"""
+  raexpFolioTaxDetailsCollTax5: FloatInput
+  """Check Digit for the Fiscal Bill No."""
+  raexpFolioTaxDetailsFiscalBillCheckDigit: FloatInput
+  """Palm Video Flag"""
+  raexpFolioTaxDetailsPalmVideoFlag: StringInput
+  """Total tax1 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsXtax1Amt: FloatInput
+  """Total tax2 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsXtax2Amt: FloatInput
+  """Total tax3 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsXtax3Amt: FloatInput
+  """Total tax4 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsXtax4Amt: FloatInput
+  """Total tax5 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsXtax5Amt: FloatInput
+  """Total tax6 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsXtax6Amt: FloatInput
+  """Total tax7 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsXtax7Amt: FloatInput
+  """Total tax8 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsXtax8Amt: FloatInput
+  """Total tax9 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsXtax9Amt: FloatInput
+  """Total tax10 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsXtax10Amt: FloatInput
+  """Net1 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsXnet1Amt: FloatInput
+  """Net2 amount of the transaction for which the tax2 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsXnet2Amt: FloatInput
+  """Net3 amount of the transaction for which the tax3 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsXnet3Amt: FloatInput
+  """Net4 amount of the transaction for which the tax4 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsXnet4Amt: FloatInput
+  """Net5 amount of the transaction for which the tax5 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsXnet5Amt: FloatInput
+  """Net6 amount of the transaction for which the tax6 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsXnet6Amt: FloatInput
+  """Net7 amount of the transaction for which the tax7 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsXnet7Amt: FloatInput
+  """Net8 amount of the transaction for which the tax8 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsXnet8Amt: FloatInput
+  """Net9 amount of the transaction for which the tax9 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsXnet9Amt: FloatInput
+  """Net10 amount of the transaction for which the tax10 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsXnet10Amt: FloatInput
+  """Bill Prefix"""
+  raexpFolioTaxDetailsBillPrefix: StringInput                           @conditionalInputPair(pair: 2)
+  """Number of pages for a given bill."""
+  raexpFolioTaxDetailsNoOfPages: FloatInput
+  """Bill Seq No"""
+  raexpFolioTaxDetailsBillSeqNo: FloatInput                             @conditionalInputPair(pair: 2)
+  """Stores the page number within the bill generation."""
+  raexpFolioTaxDetailsPageNumber: FloatInput
+  """Parallel Total tax1 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsPtax1Amt: FloatInput
+  """Parallel Total tax2 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsPtax2Amt: FloatInput
+  """Parallel Total tax3 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsPtax3Amt: FloatInput
+  """Parallel Total tax4 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsPtax4Amt: FloatInput
+  """Parallel Total tax5 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsPtax5Amt: FloatInput
+  """Parallel Total tax6 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsPtax6Amt: FloatInput
+  """Parallel Total tax7 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsPtax7Amt: FloatInput
+  """Parallel Total tax8 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsPtax8Amt: FloatInput
+  """Parallel Total tax9 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsPtax9Amt: FloatInput
+  """Parallel Total tax10 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  raexpFolioTaxDetailsPtax10Amt: FloatInput
+  """Parallel Net1 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsPnet1Amt: FloatInput
+  """Parallel Net2 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsPnet2Amt: FloatInput
+  """Parallel Net3 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsPnet3Amt: FloatInput
+  """Parallel Net4 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsPnet4Amt: FloatInput
+  """Parallel Net5 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsPnet5Amt: FloatInput
+  """Parallel Net6 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsPnet6Amt: FloatInput
+  """Parallel Net7 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsPnet7Amt: FloatInput
+  """Parallel Net8 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsPnet8Amt: FloatInput
+  """Parallel Net9 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsPnet9Amt: FloatInput
+  """Parallel Net10 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsPnet10Amt: FloatInput
+  """Time which the bill number is generated."""
+  raexpFolioTaxDetailsBillGenerationTime: StringInput
+  """Indicates whether this is a transaction generated from PostIt."""
+  raexpFolioTaxDetailsPostitYn: StringInput
+  """Internal sequence number for the PostIt transaction."""
+  raexpFolioTaxDetailsPostitNo: FloatInput                              @conditionalInputPair(pair: 2)
+  """Workstation ID which generated this bill."""
+  raexpFolioTaxDetailsTerminal: StringInput
+  """Control Code returned by the Fiscal Printer Unit."""
+  raexpFolioTaxDetailsFiscalUnitControlCode: StringInput
+  """Links to LINKED_ATTACHMENTS view."""
+  raexpFolioTaxDetailsFolioAttachmentLinkId: FloatInput                 @conditionalInputPair(pair: 2)
+  """Status of folio attachment."""
+  raexpFolioTaxDetailsFolioAttachmentStatus: FloatInput
+  """Indicates if a credit bill has been generated for this folio."""
+  raexpFolioTaxDetailsCreditBillGeneratedYn: StringInput
+  """Internal Name ID for the Addressee used for the Addressee Functionality. (refers to NAME table)"""
+  raexpFolioTaxDetailsAddresseeNameId: FloatInput                       @conditionalInputPair(pair: 2)
+  """Digital Signature of the folio."""
+  raexpFolioTaxDetailsSignatureHash: StringInput
+  """The last digital signature used to generate the signature_hash of the folio."""
+  raexpFolioTaxDetailsLastSignatureHash: StringInput
+  """The version number of the private/public key used to generate the signature."""
+  raexpFolioTaxDetailsSignatureKeyVersion: StringInput
+  """Folio Full Address."""
+  raexpFolioTaxDetailsFolioAddress: StringInput
+  """Indicates if the folio header was corrected."""
+  raexpFolioTaxDetailsFolioAddressCorrectedYn: StringInput
+  """Total tax11 amount extension to the existing tax amounts."""
+  raexpFolioTaxDetailsTax11Amt: FloatInput
+  """Total tax12 amount extension to the existing tax amounts."""
+  raexpFolioTaxDetailsTax12Amt: FloatInput
+  """Total tax13 amount extension to the existing tax amounts."""
+  raexpFolioTaxDetailsTax13Amt: FloatInput
+  """Total tax14 amount extension to the existing tax amounts."""
+  raexpFolioTaxDetailsTax14Amt: FloatInput
+  """Total tax15 amount extension to the existing tax amounts."""
+  raexpFolioTaxDetailsTax15Amt: FloatInput
+  """Total tax16 amount extension to the existing tax amounts."""
+  raexpFolioTaxDetailsTax16Amt: FloatInput
+  """Total tax17 amount extension to the existing tax amounts."""
+  raexpFolioTaxDetailsTax17Amt: FloatInput
+  """Total tax18 amount extension to the existing tax amounts."""
+  raexpFolioTaxDetailsTax18Amt: FloatInput
+  """Total tax19 amount extension to the existing tax amounts."""
+  raexpFolioTaxDetailsTax19Amt: FloatInput
+  """Total tax20 amount extension to the existing tax amounts."""
+  raexpFolioTaxDetailsTax20Amt: FloatInput
+  """Net11 amount of the transaction for which the tax11 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet11Amt: FloatInput
+  """Net12 amount of the transaction for which the tax12 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet12Amt: FloatInput
+  """Net13 amount of the transaction for which the tax13 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet13Amt: FloatInput
+  """Net14 amount of the transaction for which the tax14 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet14Amt: FloatInput
+  """Net15 amount of the transaction for which the tax15 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet15Amt: FloatInput
+  """Net16 amount of the transaction for which the tax16 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet16Amt: FloatInput
+  """Net17 amount of the transaction for which the tax17 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet17Amt: FloatInput
+  """Net18 amount of the transaction for which the tax18 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet18Amt: FloatInput
+  """Net19 amount of the transaction for which the tax19 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet19Amt: FloatInput
+  """Net20 amount of the transaction for which the tax20 code is attached as one of the taxes."""
+  raexpFolioTaxDetailsNet20Amt: FloatInput
+  """Parallel Total tax11 amount extension to the existing ptax amounts."""
+  raexpFolioTaxDetailsPtax11Amt: FloatInput
+  """Parallel Total tax12 amount extension to the existing ptax amounts."""
+  raexpFolioTaxDetailsPtax12Amt: FloatInput
+  """Parallel Total tax13 amount extension to the existing ptax amounts."""
+  raexpFolioTaxDetailsPtax13Amt: FloatInput
+  """Parallel Total tax14 amount extension to the existing ptax amounts."""
+  raexpFolioTaxDetailsPtax14Amt: FloatInput
+  """Parallel Total tax15 amount extension to the existing ptax amounts."""
+  raexpFolioTaxDetailsPtax15Amt: FloatInput
+  """Parallel Total tax16 amount extension to the existing ptax amounts."""
+  raexpFolioTaxDetailsPtax16Amt: FloatInput
+  """Parallel Total tax17 amount extension to the existing ptax amounts."""
+  raexpFolioTaxDetailsPtax17Amt: FloatInput
+  """Parallel Total tax18 amount extension to the existing ptax amounts."""
+  raexpFolioTaxDetailsPtax18Amt: FloatInput
+  """Parallel Total tax19 amount extension to the existing ptax amounts."""
+  raexpFolioTaxDetailsPtax19Amt: FloatInput
+  """Parallel Total tax20 amount extension to the existing ptax amounts."""
+  raexpFolioTaxDetailsPtax20Amt: FloatInput
+  """Parallel Net11 extension to the existing pnet amount."""
+  raexpFolioTaxDetailsPnet11Amt: FloatInput
+  """Parallel Net12 extension to the existing pnet amount."""
+  raexpFolioTaxDetailsPnet12Amt: FloatInput
+  """Parallel Net13 extension to the existing pnet amount."""
+  raexpFolioTaxDetailsPnet13Amt: FloatInput
+  """Parallel Net14 extension to the existing pnet amount."""
+  raexpFolioTaxDetailsPnet14Amt: FloatInput
+  """Parallel Net15 extension to the existing pnet amount."""
+  raexpFolioTaxDetailsPnet15Amt: FloatInput
+  """Parallel Net16 extension to the existing pnet amount."""
+  raexpFolioTaxDetailsPnet16Amt: FloatInput
+  """Parallel Net17 extension to the existing pnet amount."""
+  raexpFolioTaxDetailsPnet17Amt: FloatInput
+  """Parallel Net18 extension to the existing pnet amount."""
+  raexpFolioTaxDetailsPnet18Amt: FloatInput
+  """Parallel Net19 extension to the existing pnet amount."""
+  raexpFolioTaxDetailsPnet19Amt: FloatInput
+  """Parallel Net20 extension to the existing pnet amount."""
+  raexpFolioTaxDetailsPnet20Amt: FloatInput
+  """Total tax11 amount extension to the existing xtax amounts."""
+  raexpFolioTaxDetailsXtax11Amt: FloatInput
+  """Total tax12 amount extension to the existing xtax amounts."""
+  raexpFolioTaxDetailsXtax12Amt: FloatInput
+  """Total tax13 amount extension to the existing xtax amounts."""
+  raexpFolioTaxDetailsXtax13Amt: FloatInput
+  """Total tax14 amount extension to the existing xtax amounts."""
+  raexpFolioTaxDetailsXtax14Amt: FloatInput
+  """Total tax15 amount extension to the existing xtax amounts."""
+  raexpFolioTaxDetailsXtax15Amt: FloatInput
+  """Total tax16 amount extension to the existing xtax amounts."""
+  raexpFolioTaxDetailsXtax16Amt: FloatInput
+  """Total tax17 amount extension to the existing xtax amounts."""
+  raexpFolioTaxDetailsXtax17Amt: FloatInput
+  """Total tax18 amount extension to the existing xtax amounts."""
+  raexpFolioTaxDetailsXtax18Amt: FloatInput
+  """Total tax19 amount extension to the existing xtax amounts."""
+  raexpFolioTaxDetailsXtax19Amt: FloatInput
+  """Total tax20 amount extension to the existing xtax amounts."""
+  raexpFolioTaxDetailsXtax20Amt: FloatInput
+  """Net11 amount extension to the existing xnet amounts."""
+  raexpFolioTaxDetailsXnet11Amt: FloatInput
+  """Net12 amount extension to the existing xnet amounts."""
+  raexpFolioTaxDetailsXnet12Amt: FloatInput
+  """Net13 amount extension to the existing xnet amounts."""
+  raexpFolioTaxDetailsXnet13Amt: FloatInput
+  """Net14 amount extension to the existing xnet amounts."""
+  raexpFolioTaxDetailsXnet14Amt: FloatInput
+  """Net15 amount extension to the existing xnet amounts."""
+  raexpFolioTaxDetailsXnet15Amt: FloatInput
+  """Net16 amount extension to the existing xnet amounts."""
+  raexpFolioTaxDetailsXnet16Amt: FloatInput
+  """Net17 amount extension to the existing xnet amounts."""
+  raexpFolioTaxDetailsXnet17Amt: FloatInput
+  """Net18 amount extension to the existing xnet amounts."""
+  raexpFolioTaxDetailsXnet18Amt: FloatInput
+  """Net19 amount extension to the existing xnet amounts."""
+  raexpFolioTaxDetailsXnet19Amt: FloatInput
+  """Net20 amount extension to the existing xnet amounts."""
+  raexpFolioTaxDetailsXnet20Amt: FloatInput
+  """Deposit request number associated with the folio."""
+  raexpFolioTaxDetailsDepositReqReceiptNo: FloatInput
+  """Parallel total revenue amount that is taxable."""
+  raexpFolioTaxDetailsPtotRevTaxable: FloatInput
+  """Parallel total non revenue amount that is taxable."""
+  raexpFolioTaxDetailsPtotNonrevTaxable: FloatInput
+  """Parallel total revenue amount that is not taxable."""
+  raexpFolioTaxDetailsPtotRevNontaxable: FloatInput
+  """Parallel total non revenue amount that is not taxable."""
+  raexpFolioTaxDetailsPtotNonrevNontaxable: FloatInput
+  """E-Invoice number received from Portal+. This number be updated via Web Service call from Portal+."""
+  raexpFolioTaxDetailsEInvoiceStatus: StringInput
+  """E Invoice Number"""
+  raexpFolioTaxDetailsEInvoiceNumber: StringInput
+  """Stores the log sequence number from E_INV_WS_LOG. Used for E-Invoice WS logging."""
+  raexpFolioTaxDetailsFolioTaxSeqNo: FloatInput
+  """Oracle Sequence to identify the folio for Information and Pro-forma folios."""
+  raexpFolioTaxDetailsWorkingDocId: FloatInput
+  """If PERMANENT FOLIO STORAGE is active this flag indicates whether the PDF file has the "Copy" watermark."""
+  raexpFolioTaxDetailsHasWatermarkYn: StringInput
+  """Associated Fiscal Bill number."""
+  raexpFolioTaxDetailsAssociatedFiscalBillNo: StringInput
+  """Associated Fiscal Bill number generation date."""
+  raexpFolioTaxDetailsAssociatedFiscalBillDate: DateInput
+  """Associated Fiscal Bill number generation time."""
+  raexpFolioTaxDetailsAssociatedFiscalBillTime: StringInput
+  """Stores the unique prefix value for a bill number specific to the property."""
+  raexpFolioTaxDetailsPropertyBillPrefix: StringInput
+  """E Archive number."""
+  raexpFolioTaxDetailsEArchiveNumber: StringInput
+  """E Archive status."""
+  raexpFolioTaxDetailsEArchiveStatus: StringInput
+  """Unique ETTN number for an E Archive invoice."""
+  raexpFolioTaxDetailsEArchiveEttnNumber: StringInput
+  """E Archive report number provided by external system e.g. PROTEL."""
+  raexpFolioTaxDetailsEArchiveReportNo: StringInput
+  """Internal sequence number for the cash Register Id."""
+  raexpFolioTaxDetailsCashRegisterInvNo: FloatInput
+  """The Cash Register ID assigned to OPERA workstations."""
+  raexpFolioTaxDetailsCashRegisterId: StringInput
+  """Currency Code used by and sent to the Fiscal Service."""
+  raexpFolioTaxDetailsFiscalInvoiceCurrency: StringInput
+  """Exchange Rate of the Fiscal Invoice currency for settlement on the bill generation date."""
+  raexpFolioTaxDetailsFiscalInvoiceCurrencyRate: FloatInput
+  """Unique sequence number. Used to identify the current folio tax record."""
+  raexpFolioTaxDetailsSeqNo: FloatInput                                 @conditionalInputPair(pair: 2)
+  """This column will store the reason for voiding the folio."""
+  raexpFolioTaxDetailsVoidReason: StringInput
+  """Tax Rate 1 amount of the bill for which Tax Code 1 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax1Rate: FloatInput
+  """Tax Rate 2 amount of the bill for which Tax Code 2 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax2Rate: FloatInput
+  """Tax Rate 3 amount of the bill for which Tax Code 3 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax3Rate: FloatInput
+  """Tax Rate 4 amount of the bill for which Tax Code 4 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax4Rate: FloatInput
+  """Tax Rate 5 amount of the bill for which Tax Code 5 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax5Rate: FloatInput
+  """Tax Rate 6 amount of the bill for which Tax Code 6 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax6Rate: FloatInput
+  """Tax Rate 7 amount of the bill for which Tax Code 7 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax7Rate: FloatInput
+  """Tax Rate 8 amount of the bill for which Tax Code 8 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax8Rate: FloatInput
+  """Tax Rate 9 amount of the bill for which Tax Code 9 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax9Rate: FloatInput
+  """Tax Rate 10 amount of the bill for which Tax Code 10  is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax10Rate: FloatInput
+  """Tax Rate 11 amount of the bill for which Tax Code 11  is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax11Rate: FloatInput
+  """Tax Rate 12 amount of the bill for which Tax Code 12 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax12Rate: FloatInput
+  """Tax Rate 13 amount of the bill for which Tax Code 13 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax13Rate: FloatInput
+  """Tax Rate 14 amount of the bill for which Tax Code 14 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax14Rate: FloatInput
+  """Tax Rate 15 amount of the bill for which Tax Code 15 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax15Rate: FloatInput
+  """Tax Rate 16 amount of the bill for which Tax Code 16 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax16Rate: FloatInput
+  """Tax Rate 17 amount of the bill for which Tax Code 17 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax17Rate: FloatInput
+  """Tax Rate 18 amount of the bill for which Tax Code 18 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax18Rate: FloatInput
+  """Tax Rate 19 amount of the bill for which Tax Code 19 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax19Rate: FloatInput
+  """Tax Rate 20 amount of the bill for which Tax Code 20 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax20Rate: FloatInput
+  """Tax Rate Type 1 of the bill for which Tax Code 1 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax1RateType: StringInput
+  """Tax Rate Type 2 of the bill for which Tax Code 2 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax2RateType: StringInput
+  """Tax Rate Type 3 of the bill for which Tax Code 3 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax3RateType: StringInput
+  """Tax Rate Type 4 of the bill for which Tax Code 4 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax4RateType: StringInput
+  """Tax Rate Type 5 of the bill for which Tax Code 5 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax5RateType: StringInput
+  """Tax Rate Type 6 of the bill for which Tax Code 6 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax6RateType: StringInput
+  """Tax Rate Type 7 of the bill for which Tax Code 7 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax7RateType: StringInput
+  """Tax Rate Type 8 of the bill for which Tax Code 8 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax8RateType: StringInput
+  """Tax Rate Type 9 of the bill for which Tax Code 9 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax9RateType: StringInput
+  """Tax Rate Type 10 of the bill for which Tax Code 10 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax10RateType: StringInput
+  """Tax Rate Type 11 of the bill for which Tax Code 11 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax11RateType: StringInput
+  """Tax Rate Type 12 of the bill for which Tax Code 12 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax12RateType: StringInput
+  """Tax Rate Type 13 of the bill for which Tax Code 13 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax13RateType: StringInput
+  """Tax Rate Type 14 of the bill for which Tax Code 14 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax14RateType: StringInput
+  """Tax Rate Type 15 of the bill for which Tax Code 15 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax15RateType: StringInput
+  """Tax Rate Type 16 of the bill for which Tax Code 16 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax16RateType: StringInput
+  """Tax Rate Type 17 of the bill for which Tax Code 17 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax17RateType: StringInput
+  """Tax Rate Type 18 of the bill for which Tax Code 18 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax18RateType: StringInput
+  """Tax Rate Type 19 of the bill for which Tax Code 19 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax19RateType: StringInput
+  """Tax Rate Type 20 of the bill for which Tax Code 20 is attached as one of the taxes."""
+  raexpFolioTaxDetailsTax20RateType: StringInput
+  """Transaction Signature Value."""
+  raexpFolioTaxDetailsTransactionSignature: StringInput
+  """Payee Name used for signature generation."""
+  raexpFolioTaxDetailsPayeeName: StringInput
+  """Payee Zip Code used for signature generation."""
+  raexpFolioTaxDetailsPayeeZipCode: StringInput
+  """Timestamp to capture the exact order of inserts."""
+  raexpFolioTaxDetailsInsTimestamp: DateTimeInput                       @conditionalInputPair(pair: 2)
+  """Timestamp to capture the exact order of updates."""
+  raexpFolioTaxDetailsUpdTimestamp: DateTimeInput
+  """Populate as Y for any folio/bill that contains at least one forex tax transaction in Financial Transactions table."""
+  raexpFolioTaxDetailsForexTaxYn: StringInput
+  """Signature hash for Transaction Totals."""
+  raexpFolioTaxDetailsTransactSignatureHash: StringInput
+  """Last Signature for Transaction Totals."""
+  raexpFolioTaxDetailsTransactLastSignatureHash: StringInput
+  """Signature key version for Transaction Totals."""
+  raexpFolioTaxDetailsTransactSignatureKeyVersion: StringInput
+  """Daily running total."""
+  raexpFolioTaxDetailsDailyRunningTotal: FloatInput
+  """Perpetual Amount."""
+  raexpFolioTaxDetailsPerpetualAmount: FloatInput
+  """Real perpetual amount at the time of generating the bill."""
+  raexpFolioTaxDetailsRealPerpetualAmount: FloatInput
+  """Session number generated by the fiscal printer. This numbers gets reset during EOD."""
+  raexpFolioTaxDetailsFiscalSessionNo: StringInput
+  """Self referencing sequence number to gather information for other operations."""
+  raexpFolioTaxDetailsAssociatedSeqNo: FloatInput                       @conditionalInputPair(pair: 2)
+  """Fiscal Bill Generation Date received from Fiscal device."""
+  raexpFolioTaxDetailsFiscalBillGenerationDate: DateInput
+  """Fiscal Bill Generation Time received from Fiscal device."""
+  raexpFolioTaxDetailsFiscalBillGenerationTime: StringInput
+  """Hotel name of the property at the time of bill generation."""
+  raexpFolioTaxDetailsHotelName: StringInput
+  """Full address of the hotel at the time of bill generation."""
+  raexpFolioTaxDetailsResortFullAddress: StringInput
+  """NAF/APE code of the hotel at the time of bill generation."""
+  raexpFolioTaxDetailsNafApeHotelCode: StringInput
+  """City of the hotel at the time of bill generation."""
+  raexpFolioTaxDetailsResortCity: StringInput
+  """Zipcode of the hotel at the time of bill generation."""
+  raexpFolioTaxDetailsResortZipCode: StringInput
+  """Country of the hotel at the time of bill generation."""
+  raexpFolioTaxDetailsResortCountry: StringInput
+  """VAT number of the hotel at the time of bill generation."""
+  raexpFolioTaxDetailsPropertyTaxNo: StringInput
+  """Business ID of the hotel at the time of bill generation."""
+  raexpFolioTaxDetailsBusinessId: StringInput
+  """OPERA software version at the time of bill generation."""
+  raexpFolioTaxDetailsSoftwareVersion: StringInput
+  """Stores the fiscal folio status for the partner system. Possible values: OFFLINE IN PROGRESS COMPLETED REJECTED or WARNING."""
+  raexpFolioTaxDetailsPartnerFiscalFolioStatus: StringInput
+  """This coulumn is used to store the status of Fiscal Folio /Payload Generation. The values will be SUCCESS - Payload has been sent successfully OFFLINE - User confirmed to generate Offline Folio i.e. Folio will be generated but Fiscal Folio/Payload not generated FAILURE - User do not want to create OFFLINE FOLIO but as FISCAL service is not available so the status is FAILURE i.e. in this case VOID Folio generated with FAILURE Fiscal Folio Status BLANK/NULL - Fiscal Printing is turned off or Past data after the upgrade."""
+  raexpFolioTaxDetailsOperaFiscalFolioStatus: StringInput
+  """Jrn Flag"""
+  raexpFolioTaxDetailsJrnFlag: StringInput
+  """Jrn Slicing Ts"""
+  raexpFolioTaxDetailsJrnSlicingTs: DateTimeInput
+  """Jrn Scn"""
+  raexpFolioTaxDetailsJrnScn: FloatInput
+  """Jrn Update Dttm"""
+  raexpFolioTaxDetailsJrnUpdateDttm: DateTimeInput
+  """Jrn Update Date"""
+  raexpFolioTaxDetailsJrnUpdateDate: DateInput
+  """Dsi"""
+  raexpFolioTaxDetailsDsi: FloatInput
+  """Context Cd"""
+  raexpFolioTaxDetailsContextCd: StringInput
+  """Jrn Fileseqno"""
+  raexpFolioTaxDetailsJrnFileseqno: FloatInput
+  """Jrn Filerba"""
+  raexpFolioTaxDetailsJrnFilerba: FloatInput
+  """Pkid"""
+  raexpFolioTaxDetailsPkid: FloatInput
+  """Organizationid"""
+  raexpFolioTaxDetailsOrganizationid: FloatInput
+  """Rna Insertdate"""
+  raexpFolioTaxDetailsRnaInsertdate: DateTimeInput
+  """Rna Updatedate"""
+  raexpFolioTaxDetailsRnaUpdatedate: DateTimeInput
+  """Deleted Flag"""
+  raexpFolioTaxDetailsDeletedFlag: StringInput
+  """C Cashpay"""
+  raexpFolioTaxDetailsCCashpay: FloatInput
+  """C Ccpay"""
+  raexpFolioTaxDetailsCCcpay: FloatInput
+  """C Clarpay"""
+  raexpFolioTaxDetailsCClarpay: FloatInput
+  """C Clpay"""
+  raexpFolioTaxDetailsCClpay: FloatInput
+  """C Coll Tax1"""
+  raexpFolioTaxDetailsCCollTax1: FloatInput
+  """C Coll Tax2"""
+  raexpFolioTaxDetailsCCollTax2: FloatInput
+  """C Coll Tax3"""
+  raexpFolioTaxDetailsCCollTax3: FloatInput
+  """C Coll Tax4"""
+  raexpFolioTaxDetailsCCollTax4: FloatInput
+  """C Coll Tax5"""
+  raexpFolioTaxDetailsCCollTax5: FloatInput
+  """C Daily Running Total"""
+  raexpFolioTaxDetailsCDailyRunningTotal: FloatInput
+  """C Deposit"""
+  raexpFolioTaxDetailsCDeposit: FloatInput
+  """C Fiscal Invoice Currency Rate"""
+  raexpFolioTaxDetailsCFiscalInvoiceCurrencyRate: FloatInput
+  """C Net10 Amt"""
+  raexpFolioTaxDetailsCNet10Amt: FloatInput
+  """C Net11 Amt"""
+  raexpFolioTaxDetailsCNet11Amt: FloatInput
+  """C Net12 Amt"""
+  raexpFolioTaxDetailsCNet12Amt: FloatInput
+  """C Net13 Amt"""
+  raexpFolioTaxDetailsCNet13Amt: FloatInput
+  """C Net14 Amt"""
+  raexpFolioTaxDetailsCNet14Amt: FloatInput
+  """C Net15 Amt"""
+  raexpFolioTaxDetailsCNet15Amt: FloatInput
+  """C Net16 Amt"""
+  raexpFolioTaxDetailsCNet16Amt: FloatInput
+  """C Net17 Amt"""
+  raexpFolioTaxDetailsCNet17Amt: FloatInput
+  """C Net18 Amt"""
+  raexpFolioTaxDetailsCNet18Amt: FloatInput
+  """C Net19 Amt"""
+  raexpFolioTaxDetailsCNet19Amt: FloatInput
+  """C Net1 Amt"""
+  raexpFolioTaxDetailsCNet1Amt: FloatInput
+  """C Net20 Amt"""
+  raexpFolioTaxDetailsCNet20Amt: FloatInput
+  """C Net2 Amt"""
+  raexpFolioTaxDetailsCNet2Amt: FloatInput
+  """C Net3 Amt"""
+  raexpFolioTaxDetailsCNet3Amt: FloatInput
+  """C Net4 Amt"""
+  raexpFolioTaxDetailsCNet4Amt: FloatInput
+  """C Net5 Amt"""
+  raexpFolioTaxDetailsCNet5Amt: FloatInput
+  """C Net6 Amt"""
+  raexpFolioTaxDetailsCNet6Amt: FloatInput
+  """C Net7 Amt"""
+  raexpFolioTaxDetailsCNet7Amt: FloatInput
+  """C Net8 Amt"""
+  raexpFolioTaxDetailsCNet8Amt: FloatInput
+  """C Net9 Amt"""
+  raexpFolioTaxDetailsCNet9Amt: FloatInput
+  """C Paidout"""
+  raexpFolioTaxDetailsCPaidout: FloatInput
+  """C Perpetual Amount"""
+  raexpFolioTaxDetailsCPerpetualAmount: FloatInput
+  """C Pnet10 Amt"""
+  raexpFolioTaxDetailsCPnet10Amt: FloatInput
+  """C Pnet11 Amt"""
+  raexpFolioTaxDetailsCPnet11Amt: FloatInput
+  """C Pnet12 Amt"""
+  raexpFolioTaxDetailsCPnet12Amt: FloatInput
+  """C Pnet13 Amt"""
+  raexpFolioTaxDetailsCPnet13Amt: FloatInput
+  """C Pnet14 Amt"""
+  raexpFolioTaxDetailsCPnet14Amt: FloatInput
+  """C Pnet15 Amt"""
+  raexpFolioTaxDetailsCPnet15Amt: FloatInput
+  """C Pnet16 Amt"""
+  raexpFolioTaxDetailsCPnet16Amt: FloatInput
+  """C Pnet17 Amt"""
+  raexpFolioTaxDetailsCPnet17Amt: FloatInput
+  """C Pnet18 Amt"""
+  raexpFolioTaxDetailsCPnet18Amt: FloatInput
+  """C Pnet19 Amt"""
+  raexpFolioTaxDetailsCPnet19Amt: FloatInput
+  """C Pnet1 Amt"""
+  raexpFolioTaxDetailsCPnet1Amt: FloatInput
+  """C Pnet20 Amt"""
+  raexpFolioTaxDetailsCPnet20Amt: FloatInput
+  """C Pnet2 Amt"""
+  raexpFolioTaxDetailsCPnet2Amt: FloatInput
+  """C Pnet3 Amt"""
+  raexpFolioTaxDetailsCPnet3Amt: FloatInput
+  """C Pnet4 Amt"""
+  raexpFolioTaxDetailsCPnet4Amt: FloatInput
+  """C Pnet5 Amt"""
+  raexpFolioTaxDetailsCPnet5Amt: FloatInput
+  """C Pnet6 Amt"""
+  raexpFolioTaxDetailsCPnet6Amt: FloatInput
+  """C Pnet7 Amt"""
+  raexpFolioTaxDetailsCPnet7Amt: FloatInput
+  """C Pnet8 Amt"""
+  raexpFolioTaxDetailsCPnet8Amt: FloatInput
+  """C Pnet9 Amt"""
+  raexpFolioTaxDetailsCPnet9Amt: FloatInput
+  """C Ptax10 Amt"""
+  raexpFolioTaxDetailsCPtax10Amt: FloatInput
+  """C Ptax11 Amt"""
+  raexpFolioTaxDetailsCPtax11Amt: FloatInput
+  """C Ptax12 Amt"""
+  raexpFolioTaxDetailsCPtax12Amt: FloatInput
+  """C Ptax13 Amt"""
+  raexpFolioTaxDetailsCPtax13Amt: FloatInput
+  """C Ptax14 Amt"""
+  raexpFolioTaxDetailsCPtax14Amt: FloatInput
+  """C Ptax15 Amt"""
+  raexpFolioTaxDetailsCPtax15Amt: FloatInput
+  """C Ptax16 Amt"""
+  raexpFolioTaxDetailsCPtax16Amt: FloatInput
+  """C Ptax17 Amt"""
+  raexpFolioTaxDetailsCPtax17Amt: FloatInput
+  """C Ptax18 Amt"""
+  raexpFolioTaxDetailsCPtax18Amt: FloatInput
+  """C Ptax19 Amt"""
+  raexpFolioTaxDetailsCPtax19Amt: FloatInput
+  """C Ptax1 Amt"""
+  raexpFolioTaxDetailsCPtax1Amt: FloatInput
+  """C Ptax20 Amt"""
+  raexpFolioTaxDetailsCPtax20Amt: FloatInput
+  """C Ptax2 Amt"""
+  raexpFolioTaxDetailsCPtax2Amt: FloatInput
+  """C Ptax3 Amt"""
+  raexpFolioTaxDetailsCPtax3Amt: FloatInput
+  """C Ptax4 Amt"""
+  raexpFolioTaxDetailsCPtax4Amt: FloatInput
+  """C Ptax5 Amt"""
+  raexpFolioTaxDetailsCPtax5Amt: FloatInput
+  """C Ptax6 Amt"""
+  raexpFolioTaxDetailsCPtax6Amt: FloatInput
+  """C Ptax7 Amt"""
+  raexpFolioTaxDetailsCPtax7Amt: FloatInput
+  """C Ptax8 Amt"""
+  raexpFolioTaxDetailsCPtax8Amt: FloatInput
+  """C Ptax9 Amt"""
+  raexpFolioTaxDetailsCPtax9Amt: FloatInput
+  """C Ptot Nonrev Nontaxable"""
+  raexpFolioTaxDetailsCPtotNonrevNontaxable: FloatInput
+  """C Ptot Nonrev Taxable"""
+  raexpFolioTaxDetailsCPtotNonrevTaxable: FloatInput
+  """C Ptot Rev Nontaxable"""
+  raexpFolioTaxDetailsCPtotRevNontaxable: FloatInput
+  """C Ptot Rev Taxable"""
+  raexpFolioTaxDetailsCPtotRevTaxable: FloatInput
+  """C Real Perpetual Amount"""
+  raexpFolioTaxDetailsCRealPerpetualAmount: FloatInput
+  """C Tax10 Amt"""
+  raexpFolioTaxDetailsCTax10Amt: FloatInput
+  """C Tax10 Rate"""
+  raexpFolioTaxDetailsCTax10Rate: FloatInput
+  """C Tax11 Amt"""
+  raexpFolioTaxDetailsCTax11Amt: FloatInput
+  """C Tax11 Rate"""
+  raexpFolioTaxDetailsCTax11Rate: FloatInput
+  """C Tax12 Amt"""
+  raexpFolioTaxDetailsCTax12Amt: FloatInput
+  """C Tax12 Rate"""
+  raexpFolioTaxDetailsCTax12Rate: FloatInput
+  """C Tax13 Amt"""
+  raexpFolioTaxDetailsCTax13Amt: FloatInput
+  """C Tax13 Rate"""
+  raexpFolioTaxDetailsCTax13Rate: FloatInput
+  """C Tax14 Amt"""
+  raexpFolioTaxDetailsCTax14Amt: FloatInput
+  """C Tax14 Rate"""
+  raexpFolioTaxDetailsCTax14Rate: FloatInput
+  """C Tax15 Amt"""
+  raexpFolioTaxDetailsCTax15Amt: FloatInput
+  """C Tax15 Rate"""
+  raexpFolioTaxDetailsCTax15Rate: FloatInput
+  """C Tax16 Amt"""
+  raexpFolioTaxDetailsCTax16Amt: FloatInput
+  """C Tax16 Rate"""
+  raexpFolioTaxDetailsCTax16Rate: FloatInput
+  """C Tax17 Amt"""
+  raexpFolioTaxDetailsCTax17Amt: FloatInput
+  """C Tax17 Rate"""
+  raexpFolioTaxDetailsCTax17Rate: FloatInput
+  """C Tax18 Amt"""
+  raexpFolioTaxDetailsCTax18Amt: FloatInput
+  """C Tax18 Rate"""
+  raexpFolioTaxDetailsCTax18Rate: FloatInput
+  """C Tax19 Amt"""
+  raexpFolioTaxDetailsCTax19Amt: FloatInput
+  """C Tax19 Rate"""
+  raexpFolioTaxDetailsCTax19Rate: FloatInput
+  """C Tax1 Amt"""
+  raexpFolioTaxDetailsCTax1Amt: FloatInput
+  """C Tax1 Rate"""
+  raexpFolioTaxDetailsCTax1Rate: FloatInput
+  """C Tax20 Amt"""
+  raexpFolioTaxDetailsCTax20Amt: FloatInput
+  """C Tax20 Rate"""
+  raexpFolioTaxDetailsCTax20Rate: FloatInput
+  """C Tax2 Amt"""
+  raexpFolioTaxDetailsCTax2Amt: FloatInput
+  """C Tax2 Rate"""
+  raexpFolioTaxDetailsCTax2Rate: FloatInput
+  """C Tax3 Amt"""
+  raexpFolioTaxDetailsCTax3Amt: FloatInput
+  """C Tax3 Rate"""
+  raexpFolioTaxDetailsCTax3Rate: FloatInput
+  """C Tax4 Amt"""
+  raexpFolioTaxDetailsCTax4Amt: FloatInput
+  """C Tax4 Rate"""
+  raexpFolioTaxDetailsCTax4Rate: FloatInput
+  """C Tax5 Amt"""
+  raexpFolioTaxDetailsCTax5Amt: FloatInput
+  """C Tax5 Rate"""
+  raexpFolioTaxDetailsCTax5Rate: FloatInput
+  """C Tax6 Amt"""
+  raexpFolioTaxDetailsCTax6Amt: FloatInput
+  """C Tax6 Rate"""
+  raexpFolioTaxDetailsCTax6Rate: FloatInput
+  """C Tax7 Amt"""
+  raexpFolioTaxDetailsCTax7Amt: FloatInput
+  """C Tax7 Rate"""
+  raexpFolioTaxDetailsCTax7Rate: FloatInput
+  """C Tax8 Amt"""
+  raexpFolioTaxDetailsCTax8Amt: FloatInput
+  """C Tax8 Rate"""
+  raexpFolioTaxDetailsCTax8Rate: FloatInput
+  """C Tax9 Amt"""
+  raexpFolioTaxDetailsCTax9Amt: FloatInput
+  """C Tax9 Rate"""
+  raexpFolioTaxDetailsCTax9Rate: FloatInput
+  """C Total Gross"""
+  raexpFolioTaxDetailsCTotalGross: FloatInput
+  """C Total Net"""
+  raexpFolioTaxDetailsCTotalNet: FloatInput
+  """C Total Nontaxable"""
+  raexpFolioTaxDetailsCTotalNontaxable: FloatInput
+  """C Tot Nonrev Nontaxable"""
+  raexpFolioTaxDetailsCTotNonrevNontaxable: FloatInput
+  """C Tot Nonrev Taxable"""
+  raexpFolioTaxDetailsCTotNonrevTaxable: FloatInput
+  """C Tot Rev Nontaxable"""
+  raexpFolioTaxDetailsCTotRevNontaxable: FloatInput
+  """C Tot Rev Taxable"""
+  raexpFolioTaxDetailsCTotRevTaxable: FloatInput
+  """C Xnet10 Amt"""
+  raexpFolioTaxDetailsCXnet10Amt: FloatInput
+  """C Xnet11 Amt"""
+  raexpFolioTaxDetailsCXnet11Amt: FloatInput
+  """C Xnet12 Amt"""
+  raexpFolioTaxDetailsCXnet12Amt: FloatInput
+  """C Xnet13 Amt"""
+  raexpFolioTaxDetailsCXnet13Amt: FloatInput
+  """C Xnet14 Amt"""
+  raexpFolioTaxDetailsCXnet14Amt: FloatInput
+  """C Xnet15 Amt"""
+  raexpFolioTaxDetailsCXnet15Amt: FloatInput
+  """C Xnet16 Amt"""
+  raexpFolioTaxDetailsCXnet16Amt: FloatInput
+  """C Xnet17 Amt"""
+  raexpFolioTaxDetailsCXnet17Amt: FloatInput
+  """C Xnet18 Amt"""
+  raexpFolioTaxDetailsCXnet18Amt: FloatInput
+  """C Xnet19 Amt"""
+  raexpFolioTaxDetailsCXnet19Amt: FloatInput
+  """C Xnet1 Amt"""
+  raexpFolioTaxDetailsCXnet1Amt: FloatInput
+  """C Xnet20 Amt"""
+  raexpFolioTaxDetailsCXnet20Amt: FloatInput
+  """C Xnet2 Amt"""
+  raexpFolioTaxDetailsCXnet2Amt: FloatInput
+  """C Xnet3 Amt"""
+  raexpFolioTaxDetailsCXnet3Amt: FloatInput
+  """C Xnet4 Amt"""
+  raexpFolioTaxDetailsCXnet4Amt: FloatInput
+  """C Xnet5 Amt"""
+  raexpFolioTaxDetailsCXnet5Amt: FloatInput
+  """C Xnet6 Amt"""
+  raexpFolioTaxDetailsCXnet6Amt: FloatInput
+  """C Xnet7 Amt"""
+  raexpFolioTaxDetailsCXnet7Amt: FloatInput
+  """C Xnet8 Amt"""
+  raexpFolioTaxDetailsCXnet8Amt: FloatInput
+  """C Xnet9 Amt"""
+  raexpFolioTaxDetailsCXnet9Amt: FloatInput
+  """C Xtax10 Amt"""
+  raexpFolioTaxDetailsCXtax10Amt: FloatInput
+  """C Xtax11 Amt"""
+  raexpFolioTaxDetailsCXtax11Amt: FloatInput
+  """C Xtax12 Amt"""
+  raexpFolioTaxDetailsCXtax12Amt: FloatInput
+  """C Xtax13 Amt"""
+  raexpFolioTaxDetailsCXtax13Amt: FloatInput
+  """C Xtax14 Amt"""
+  raexpFolioTaxDetailsCXtax14Amt: FloatInput
+  """C Xtax15 Amt"""
+  raexpFolioTaxDetailsCXtax15Amt: FloatInput
+  """C Xtax16 Amt"""
+  raexpFolioTaxDetailsCXtax16Amt: FloatInput
+  """C Xtax17 Amt"""
+  raexpFolioTaxDetailsCXtax17Amt: FloatInput
+  """C Xtax18 Amt"""
+  raexpFolioTaxDetailsCXtax18Amt: FloatInput
+  """C Xtax19 Amt"""
+  raexpFolioTaxDetailsCXtax19Amt: FloatInput
+  """C Xtax1 Amt"""
+  raexpFolioTaxDetailsCXtax1Amt: FloatInput
+  """C Xtax20 Amt"""
+  raexpFolioTaxDetailsCXtax20Amt: FloatInput
+  """C Xtax2 Amt"""
+  raexpFolioTaxDetailsCXtax2Amt: FloatInput
+  """C Xtax3 Amt"""
+  raexpFolioTaxDetailsCXtax3Amt: FloatInput
+  """C Xtax4 Amt"""
+  raexpFolioTaxDetailsCXtax4Amt: FloatInput
+  """C Xtax5 Amt"""
+  raexpFolioTaxDetailsCXtax5Amt: FloatInput
+  """C Xtax6 Amt"""
+  raexpFolioTaxDetailsCXtax6Amt: FloatInput
+  """C Xtax7 Amt"""
+  raexpFolioTaxDetailsCXtax7Amt: FloatInput
+  """C Xtax8 Amt"""
+  raexpFolioTaxDetailsCXtax8Amt: FloatInput
+  """C Xtax9 Amt"""
+  raexpFolioTaxDetailsCXtax9Amt: FloatInput
+  """C Xchange Date"""
+  raexpFolioTaxDetailsCXchangeDate: DateInput
+  """C Xchange Rate"""
+  raexpFolioTaxDetailsCXchangeRate: FloatInput
+  """Identify the service type of a folio e.g. G=Goods S=Services. If populated then all transactions included in the folio will be of the same service type."""
+  raexpFolioTaxDetailsTrxServiceType: StringInput
+  """Company Financial Value"""
+  raexpFolioTaxDetailsCompanyFinancialValue: StringInput
+  """Company Type"""
+  raexpFolioTaxDetailsCompanyType: StringInput
+  """Document Type"""
+  raexpFolioTaxDetailsDocumentType: StringInput
+  """Unique Document Code"""
+  raexpFolioTaxDetailsDocumentCode: StringInput
+  """Company Name."""
+  raexpFolioTaxDetailsCompanyName: StringInput
+  """Guest Name."""
+  raexpFolioTaxDetailsGuestName: StringInput
+  """Indicates if the bill is automatically generated."""
+  raexpFolioTaxDetailsAutoGeneratedYn: StringInput
+  """Stores the Reason Code associated with this Folio like a Credit Bill Reason code."""
+  raexpFolioTaxDetailsReasonCode: StringInput
+  """Stores the Reason Code description with this Folio like a Credit Bill Reason code description."""
+  raexpFolioTaxDetailsReasonText: StringInput
+  """The Fiscal Document No. 1 received from OFIS. e.g JIR Number"""
+  raexpFolioTaxDetailsFiscalDocumentNo1: StringInput
+  """The Fiscal Document No. 2 received from OFIS. e.g ZKI Number"""
+  raexpFolioTaxDetailsFiscalDocumentNo2: StringInput
+  """The unique Document ID for the Supporting Document.  Links back to SUPPORTING_DOCUMENTS_E.document_id"""
+  raexpFolioTaxDetailsSupportingDocumentId: FloatInput
+  """Prefix used for a folio type."""
+  raexpFolioTaxDetailsFolioTypePrefix: StringInput
+  """Suffix used for a folio type."""
+  raexpFolioTaxDetailsFolioTypeSuffix: StringInput
+  """Internal identifier for folios that are handled internally by the system. e.g. INTERNAL_POS_ACCOUNT"""
+  raexpFolioTaxDetailsInternalType: StringInput
+  """Identifier for France folios to be in compliance with Article 88."""
+  raexpFolioTaxDetailsRcsId: StringInput
+  """Chain Code"""
+  raexpFolioTaxDetailsChainCode: StringInput                            @conditionalInputPair(pair: 1)
+  asyncJobId: String
+}
+type Query {
+  """Table-Folio  Tax"""
+  tableFolioTax(input: TableFolioTaxQueryArgumentsType! async: Boolean): [TableFolioTaxType]
+}
+type TableFolioTaxType {
+  """Table-Folio  Tax"""
+  folioTaxTableDetails: TableFolioTaxFolioTaxTableDetailsType
+  tableFolioTaxRecordCount: Int
+  asyncJobId: String
+}
+type TableFolioTaxFolioTaxTableDetailsType {
+  """Business Date."""
+  businessDate: Date
+  """The value of the field BILL_NO taken from the table Financial_Transactions for the Transaction Identification number to which this record applies."""
+  billNo: Float
+  """Date on which the bill number is generated."""
+  billGenerationDate: Date
+  """The internal identification number for the guest  to which this record applies."""
+  nameId: Float
+  """The internal identification number for the reservation to which this record applies."""
+  resvNameId: Float
+  """Room Number to which this record applies."""
+  room: String
+  """The value of the field REVISION_NO taken from the table Financial_Transactions for the Transaction Identification number to which this record applies"""
+  revisionNo: Float
+  """The Window number of the folio to which this record applies."""
+  folioView: Float
+  """Total revenue amount that is taxable."""
+  totRevTaxable: Float
+  """Total non revenue amount that is not taxable."""
+  totNonrevTaxable: Float
+  """Total revenue amount that is non taxable."""
+  totRevNontaxable: Float
+  """Total non revenue amount that is non taxable."""
+  totNonrevNontaxable: Float
+  """Total deposits."""
+  deposit: Float
+  """Total paid in cash"""
+  cashpay: Float
+  """Total paid in the form of credit cards."""
+  ccpay: Float
+  """The amount that has been paid using direct bill."""
+  clpay: Float
+  """Total paid outs."""
+  paidout: Float
+  """Total net amount."""
+  totalNet: Float
+  """Total gross amount."""
+  totalGross: Float
+  """Total non taxable amount."""
+  totalNontaxable: Float
+  """Total tax1 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  tax1Amt: Float
+  """Total tax2 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  tax2Amt: Float
+  """Total tax3 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  tax3Amt: Float
+  """Total tax4 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  tax4Amt: Float
+  """Total tax5 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  tax5Amt: Float
+  """Total tax6 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  tax6Amt: Float
+  """Total tax7 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  tax7Amt: Float
+  """Total tax8 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  tax8Amt: Float
+  """Total tax0 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  tax9Amt: Float
+  """Total tax10 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  tax10Amt: Float
+  """Net1 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  net1Amt: Float
+  """Net2 amount of the transaction for which the tax2 code is attached as one of the taxes."""
+  net2Amt: Float
+  """Net3 amount of the transaction for which the tax3 code is attached as one of the taxes."""
+  net3Amt: Float
+  """Net4 amount of the transaction for which the tax4 code is attached as one of the taxes."""
+  net4Amt: Float
+  """Net5 amount of the transaction for which the tax5 code is attached as one of the taxes."""
+  net5Amt: Float
+  """Net6 amount of the transaction for which the tax6 code is attached as one of the taxes."""
+  net6Amt: Float
+  """Net7 amount of the transaction for which the tax7 code is attached as one of the taxes."""
+  net7Amt: Float
+  """Net8 amount of the transaction for which the tax8 code is attached as one of the taxes."""
+  net8Amt: Float
+  """Net9 amount of the transaction for which the tax9 code is attached as one of the taxes."""
+  net9Amt: Float
+  """Net10 amount of the transaction for which the tax10 code is attached as one of the taxes."""
+  net10Amt: Float
+  """Property this record belongs to."""
+  resort: String
+  """This is to store amount posted from AR for a bill. In this case CLPAY will not have value if the bill is generated in AR"""
+  clarpay: Float
+  """Status of the Bill O=\tOKC=\tCancelledV=\tVoidCOMP=\tCompressedD= \tDepositRFinRFF=\tTurn ricevuta fiscala to Fattura."""
+  status: String
+  """Name of the printer queue"""
+  queueName: String
+  """Associated Bill numbers"""
+  associatedBillNo: String
+  """Name tax type of the payee profile."""
+  nameTaxType: String
+  """Tax Id of the payee profile. This has been added to this table as this can be entered by the user at the time of payment and can change the value each time they enter. The same change would be reflected in the name table for that profile."""
+  taxId: String
+  """Name ID of the payee"""
+  payeeNameId: Float
+  """Folio Type This would be valid only for some countries who uses folio_tax setup"""
+  folioType: String
+  """Date of the first charge in the bill."""
+  billStartDate: Date
+  """To store the Compressed Bill No. and Converted Bill number information"""
+  compressBillNo: String
+  """Folio No"""
+  folioNo: Float
+  """Account Code"""
+  accountCode: Float
+  """Cl Trx No"""
+  clTrxNo: Float
+  """Cashier Id"""
+  cashierId: Float
+  """Invoice number"""
+  invoiceNo: Float
+  """This is to represent the Latest trx_no of payment. This is significant only for the front office operations (Advance bill Checkout Passerby Interim bill)."""
+  billPaymentTrxNo: Float
+  """Insert User"""
+  insertUser: Float
+  """Insert Date"""
+  insertDateAndTime: DateTime
+  """Update User"""
+  updateUser: Float
+  """Update Date"""
+  updateDateAndTime: DateTime
+  """Date on which the Original Bill was generated. This is used in case of Credit Bill."""
+  associatedBillDate: Date
+  """Bill Number returned by Fiscal Printer"""
+  fiscalBillNo: String
+  """Total Tax 1 value of the collection agent"""
+  collTax1: Float
+  """Total Tax 2 value of the collection agent"""
+  collTax2: Float
+  """Total Tax 3 value of the collection agent"""
+  collTax3: Float
+  """Total Tax 4 value of the collection agent"""
+  collTax4: Float
+  """Total Tax 5 value of the collection agent"""
+  collTax5: Float
+  """Check Digit for the Fiscal Bill No."""
+  fiscalBillCheckDigit: Float
+  """Palm Video Flag"""
+  palmVideoFlag: String
+  """Total tax1 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  xtax1Amt: Float
+  """Total tax2 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  xtax2Amt: Float
+  """Total tax3 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  xtax3Amt: Float
+  """Total tax4 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  xtax4Amt: Float
+  """Total tax5 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  xtax5Amt: Float
+  """Total tax6 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  xtax6Amt: Float
+  """Total tax7 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  xtax7Amt: Float
+  """Total tax8 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  xtax8Amt: Float
+  """Total tax9 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  xtax9Amt: Float
+  """Total tax10 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  xtax10Amt: Float
+  """Net1 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  xnet1Amt: Float
+  """Net2 amount of the transaction for which the tax2 code is attached as one of the taxes."""
+  xnet2Amt: Float
+  """Net3 amount of the transaction for which the tax3 code is attached as one of the taxes."""
+  xnet3Amt: Float
+  """Net4 amount of the transaction for which the tax4 code is attached as one of the taxes."""
+  xnet4Amt: Float
+  """Net5 amount of the transaction for which the tax5 code is attached as one of the taxes."""
+  xnet5Amt: Float
+  """Net6 amount of the transaction for which the tax6 code is attached as one of the taxes."""
+  xnet6Amt: Float
+  """Net7 amount of the transaction for which the tax7 code is attached as one of the taxes."""
+  xnet7Amt: Float
+  """Net8 amount of the transaction for which the tax8 code is attached as one of the taxes."""
+  xnet8Amt: Float
+  """Net9 amount of the transaction for which the tax9 code is attached as one of the taxes."""
+  xnet9Amt: Float
+  """Net10 amount of the transaction for which the tax10 code is attached as one of the taxes."""
+  xnet10Amt: Float
+  """Bill Prefix"""
+  billPrefix: String
+  """Number of pages for a given bill."""
+  noOfPages: Float
+  """Bill Seq No"""
+  billSeqNo: Float
+  """Stores the page number within the bill generation."""
+  pageNumber: Float
+  """Parallel Total tax1 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  ptax1Amt: Float
+  """Parallel Total tax2 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  ptax2Amt: Float
+  """Parallel Total tax3 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  ptax3Amt: Float
+  """Parallel Total tax4 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  ptax4Amt: Float
+  """Parallel Total tax5 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  ptax5Amt: Float
+  """Parallel Total tax6 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  ptax6Amt: Float
+  """Parallel Total tax7 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  ptax7Amt: Float
+  """Parallel Total tax8 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  ptax8Amt: Float
+  """Parallel Total tax9 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  ptax9Amt: Float
+  """Parallel Total tax10 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup."""
+  ptax10Amt: Float
+  """Parallel Net1 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  pnet1Amt: Float
+  """Parallel Net2 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  pnet2Amt: Float
+  """Parallel Net3 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  pnet3Amt: Float
+  """Parallel Net4 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  pnet4Amt: Float
+  """Parallel Net5 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  pnet5Amt: Float
+  """Parallel Net6 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  pnet6Amt: Float
+  """Parallel Net7 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  pnet7Amt: Float
+  """Parallel Net8 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  pnet8Amt: Float
+  """Parallel Net9 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  pnet9Amt: Float
+  """Parallel Net10 amount of the transaction for which the tax1 code is attached as one of the taxes."""
+  pnet10Amt: Float
+  """Time which the bill number is generated."""
+  billGenerationTime: String
+  """Indicates whether this is a transaction generated from PostIt."""
+  postitYn: String
+  """Internal sequence number for the PostIt transaction."""
+  postitNo: Float
+  """Workstation ID which generated this bill."""
+  terminal: String
+  """Control Code returned by the Fiscal Printer Unit."""
+  fiscalUnitControlCode: String
+  """Links to LINKED_ATTACHMENTS view."""
+  folioAttachmentLinkId: Float
+  """Status of folio attachment."""
+  folioAttachmentStatus: Float
+  """Indicates if a credit bill has been generated for this folio."""
+  creditBillGeneratedYn: String
+  """Internal Name ID for the Addressee used for the Addressee Functionality. (refers to NAME table)"""
+  addresseeNameId: Float
+  """Digital Signature of the folio."""
+  signatureHash: String
+  """The last digital signature used to generate the signature_hash of the folio."""
+  lastSignatureHash: String
+  """The version number of the private/public key used to generate the signature."""
+  signatureKeyVersion: String
+  """Folio Full Address."""
+  folioAddress: String
+  """Indicates if the folio header was corrected."""
+  folioAddressCorrectedYn: String
+  """Total tax11 amount extension to the existing tax amounts."""
+  tax11Amt: Float
+  """Total tax12 amount extension to the existing tax amounts."""
+  tax12Amt: Float
+  """Total tax13 amount extension to the existing tax amounts."""
+  tax13Amt: Float
+  """Total tax14 amount extension to the existing tax amounts."""
+  tax14Amt: Float
+  """Total tax15 amount extension to the existing tax amounts."""
+  tax15Amt: Float
+  """Total tax16 amount extension to the existing tax amounts."""
+  tax16Amt: Float
+  """Total tax17 amount extension to the existing tax amounts."""
+  tax17Amt: Float
+  """Total tax18 amount extension to the existing tax amounts."""
+  tax18Amt: Float
+  """Total tax19 amount extension to the existing tax amounts."""
+  tax19Amt: Float
+  """Total tax20 amount extension to the existing tax amounts."""
+  tax20Amt: Float
+  """Net11 amount of the transaction for which the tax11 code is attached as one of the taxes."""
+  net11Amt: Float
+  """Net12 amount of the transaction for which the tax12 code is attached as one of the taxes."""
+  net12Amt: Float
+  """Net13 amount of the transaction for which the tax13 code is attached as one of the taxes."""
+  net13Amt: Float
+  """Net14 amount of the transaction for which the tax14 code is attached as one of the taxes."""
+  net14Amt: Float
+  """Net15 amount of the transaction for which the tax15 code is attached as one of the taxes."""
+  net15Amt: Float
+  """Net16 amount of the transaction for which the tax16 code is attached as one of the taxes."""
+  net16Amt: Float
+  """Net17 amount of the transaction for which the tax17 code is attached as one of the taxes."""
+  net17Amt: Float
+  """Net18 amount of the transaction for which the tax18 code is attached as one of the taxes."""
+  net18Amt: Float
+  """Net19 amount of the transaction for which the tax19 code is attached as one of the taxes."""
+  net19Amt: Float
+  """Net20 amount of the transaction for which the tax20 code is attached as one of the taxes."""
+  net20Amt: Float
+  """Parallel Total tax11 amount extension to the existing ptax amounts."""
+  ptax11Amt: Float
+  """Parallel Total tax12 amount extension to the existing ptax amounts."""
+  ptax12Amt: Float
+  """Parallel Total tax13 amount extension to the existing ptax amounts."""
+  ptax13Amt: Float
+  """Parallel Total tax14 amount extension to the existing ptax amounts."""
+  ptax14Amt: Float
+  """Parallel Total tax15 amount extension to the existing ptax amounts."""
+  ptax15Amt: Float
+  """Parallel Total tax16 amount extension to the existing ptax amounts."""
+  ptax16Amt: Float
+  """Parallel Total tax17 amount extension to the existing ptax amounts."""
+  ptax17Amt: Float
+  """Parallel Total tax18 amount extension to the existing ptax amounts."""
+  ptax18Amt: Float
+  """Parallel Total tax19 amount extension to the existing ptax amounts."""
+  ptax19Amt: Float
+  """Parallel Total tax20 amount extension to the existing ptax amounts."""
+  ptax20Amt: Float
+  """Parallel Net11 extension to the existing pnet amount."""
+  pnet11Amt: Float
+  """Parallel Net12 extension to the existing pnet amount."""
+  pnet12Amt: Float
+  """Parallel Net13 extension to the existing pnet amount."""
+  pnet13Amt: Float
+  """Parallel Net14 extension to the existing pnet amount."""
+  pnet14Amt: Float
+  """Parallel Net15 extension to the existing pnet amount."""
+  pnet15Amt: Float
+  """Parallel Net16 extension to the existing pnet amount."""
+  pnet16Amt: Float
+  """Parallel Net17 extension to the existing pnet amount."""
+  pnet17Amt: Float
+  """Parallel Net18 extension to the existing pnet amount."""
+  pnet18Amt: Float
+  """Parallel Net19 extension to the existing pnet amount."""
+  pnet19Amt: Float
+  """Parallel Net20 extension to the existing pnet amount."""
+  pnet20Amt: Float
+  """Total tax11 amount extension to the existing xtax amounts."""
+  xtax11Amt: Float
+  """Total tax12 amount extension to the existing xtax amounts."""
+  xtax12Amt: Float
+  """Total tax13 amount extension to the existing xtax amounts."""
+  xtax13Amt: Float
+  """Total tax14 amount extension to the existing xtax amounts."""
+  xtax14Amt: Float
+  """Total tax15 amount extension to the existing xtax amounts."""
+  xtax15Amt: Float
+  """Total tax16 amount extension to the existing xtax amounts."""
+  xtax16Amt: Float
+  """Total tax17 amount extension to the existing xtax amounts."""
+  xtax17Amt: Float
+  """Total tax18 amount extension to the existing xtax amounts."""
+  xtax18Amt: Float
+  """Total tax19 amount extension to the existing xtax amounts."""
+  xtax19Amt: Float
+  """Total tax20 amount extension to the existing xtax amounts."""
+  xtax20Amt: Float
+  """Net11 amount extension to the existing xnet amounts."""
+  xnet11Amt: Float
+  """Net12 amount extension to the existing xnet amounts."""
+  xnet12Amt: Float
+  """Net13 amount extension to the existing xnet amounts."""
+  xnet13Amt: Float
+  """Net14 amount extension to the existing xnet amounts."""
+  xnet14Amt: Float
+  """Net15 amount extension to the existing xnet amounts."""
+  xnet15Amt: Float
+  """Net16 amount extension to the existing xnet amounts."""
+  xnet16Amt: Float
+  """Net17 amount extension to the existing xnet amounts."""
+  xnet17Amt: Float
+  """Net18 amount extension to the existing xnet amounts."""
+  xnet18Amt: Float
+  """Net19 amount extension to the existing xnet amounts."""
+  xnet19Amt: Float
+  """Net20 amount extension to the existing xnet amounts."""
+  xnet20Amt: Float
+  """Deposit request number associated with the folio."""
+  depositReqReceiptNo: Float
+  """Parallel total revenue amount that is taxable."""
+  ptotRevTaxable: Float
+  """Parallel total non revenue amount that is taxable."""
+  ptotNonrevTaxable: Float
+  """Parallel total revenue amount that is not taxable."""
+  ptotRevNontaxable: Float
+  """Parallel total non revenue amount that is not taxable."""
+  ptotNonrevNontaxable: Float
+  """E-Invoice number received from Portal+. This number be updated via Web Service call from Portal+."""
+  eInvoiceStatus: String
+  """E Invoice Number"""
+  eInvoiceNumber: String
+  """Stores the log sequence number from E_INV_WS_LOG. Used for E-Invoice WS logging."""
+  folioTaxSeqNo: Float
+  """Oracle Sequence to identify the folio for Information and Pro-forma folios."""
+  workingDocId: Float
+  """If PERMANENT FOLIO STORAGE is active this flag indicates whether the PDF file has the "Copy" watermark."""
+  hasWatermarkYn: String
+  """Associated Fiscal Bill number."""
+  associatedFiscalBillNo: String
+  """Associated Fiscal Bill number generation date."""
+  associatedFiscalBillDate: Date
+  """Associated Fiscal Bill number generation time."""
+  associatedFiscalBillTime: String
+  """Stores the unique prefix value for a bill number specific to the property."""
+  propertyBillPrefix: String
+  """E Archive number."""
+  eArchiveNumber: String
+  """E Archive status."""
+  eArchiveStatus: String
+  """Unique ETTN number for an E Archive invoice."""
+  eArchiveEttnNumber: String
+  """E Archive report number provided by external system e.g. PROTEL."""
+  eArchiveReportNo: String
+  """Internal sequence number for the cash Register Id."""
+  cashRegisterInvNo: Float
+  """The Cash Register ID assigned to OPERA workstations."""
+  cashRegisterId: String
+  """Currency Code used by and sent to the Fiscal Service."""
+  fiscalInvoiceCurrency: String
+  """Exchange Rate of the Fiscal Invoice currency for settlement on the bill generation date."""
+  fiscalInvoiceCurrencyRate: Float
+  """Unique sequence number. Used to identify the current folio tax record."""
+  seqNo: Float
+  """This column will store the reason for voiding the folio."""
+  voidReason: String
+  """Tax Rate 1 amount of the bill for which Tax Code 1 is attached as one of the taxes."""
+  tax1Rate: Float
+  """Tax Rate 2 amount of the bill for which Tax Code 2 is attached as one of the taxes."""
+  tax2Rate: Float
+  """Tax Rate 3 amount of the bill for which Tax Code 3 is attached as one of the taxes."""
+  tax3Rate: Float
+  """Tax Rate 4 amount of the bill for which Tax Code 4 is attached as one of the taxes."""
+  tax4Rate: Float
+  """Tax Rate 5 amount of the bill for which Tax Code 5 is attached as one of the taxes."""
+  tax5Rate: Float
+  """Tax Rate 6 amount of the bill for which Tax Code 6 is attached as one of the taxes."""
+  tax6Rate: Float
+  """Tax Rate 7 amount of the bill for which Tax Code 7 is attached as one of the taxes."""
+  tax7Rate: Float
+  """Tax Rate 8 amount of the bill for which Tax Code 8 is attached as one of the taxes."""
+  tax8Rate: Float
+  """Tax Rate 9 amount of the bill for which Tax Code 9 is attached as one of the taxes."""
+  tax9Rate: Float
+  """Tax Rate 10 amount of the bill for which Tax Code 10  is attached as one of the taxes."""
+  tax10Rate: Float
+  """Tax Rate 11 amount of the bill for which Tax Code 11  is attached as one of the taxes."""
+  tax11Rate: Float
+  """Tax Rate 12 amount of the bill for which Tax Code 12 is attached as one of the taxes."""
+  tax12Rate: Float
+  """Tax Rate 13 amount of the bill for which Tax Code 13 is attached as one of the taxes."""
+  tax13Rate: Float
+  """Tax Rate 14 amount of the bill for which Tax Code 14 is attached as one of the taxes."""
+  tax14Rate: Float
+  """Tax Rate 15 amount of the bill for which Tax Code 15 is attached as one of the taxes."""
+  tax15Rate: Float
+  """Tax Rate 16 amount of the bill for which Tax Code 16 is attached as one of the taxes."""
+  tax16Rate: Float
+  """Tax Rate 17 amount of the bill for which Tax Code 17 is attached as one of the taxes."""
+  tax17Rate: Float
+  """Tax Rate 18 amount of the bill for which Tax Code 18 is attached as one of the taxes."""
+  tax18Rate: Float
+  """Tax Rate 19 amount of the bill for which Tax Code 19 is attached as one of the taxes."""
+  tax19Rate: Float
+  """Tax Rate 20 amount of the bill for which Tax Code 20 is attached as one of the taxes."""
+  tax20Rate: Float
+  """Tax Rate Type 1 of the bill for which Tax Code 1 is attached as one of the taxes."""
+  tax1RateType: String
+  """Tax Rate Type 2 of the bill for which Tax Code 2 is attached as one of the taxes."""
+  tax2RateType: String
+  """Tax Rate Type 3 of the bill for which Tax Code 3 is attached as one of the taxes."""
+  tax3RateType: String
+  """Tax Rate Type 4 of the bill for which Tax Code 4 is attached as one of the taxes."""
+  tax4RateType: String
+  """Tax Rate Type 5 of the bill for which Tax Code 5 is attached as one of the taxes."""
+  tax5RateType: String
+  """Tax Rate Type 6 of the bill for which Tax Code 6 is attached as one of the taxes."""
+  tax6RateType: String
+  """Tax Rate Type 7 of the bill for which Tax Code 7 is attached as one of the taxes."""
+  tax7RateType: String
+  """Tax Rate Type 8 of the bill for which Tax Code 8 is attached as one of the taxes."""
+  tax8RateType: String
+  """Tax Rate Type 9 of the bill for which Tax Code 9 is attached as one of the taxes."""
+  tax9RateType: String
+  """Tax Rate Type 10 of the bill for which Tax Code 10 is attached as one of the taxes."""
+  tax10RateType: String
+  """Tax Rate Type 11 of the bill for which Tax Code 11 is attached as one of the taxes."""
+  tax11RateType: String
+  """Tax Rate Type 12 of the bill for which Tax Code 12 is attached as one of the taxes."""
+  tax12RateType: String
+  """Tax Rate Type 13 of the bill for which Tax Code 13 is attached as one of the taxes."""
+  tax13RateType: String
+  """Tax Rate Type 14 of the bill for which Tax Code 14 is attached as one of the taxes."""
+  tax14RateType: String
+  """Tax Rate Type 15 of the bill for which Tax Code 15 is attached as one of the taxes."""
+  tax15RateType: String
+  """Tax Rate Type 16 of the bill for which Tax Code 16 is attached as one of the taxes."""
+  tax16RateType: String
+  """Tax Rate Type 17 of the bill for which Tax Code 17 is attached as one of the taxes."""
+  tax17RateType: String
+  """Tax Rate Type 18 of the bill for which Tax Code 18 is attached as one of the taxes."""
+  tax18RateType: String
+  """Tax Rate Type 19 of the bill for which Tax Code 19 is attached as one of the taxes."""
+  tax19RateType: String
+  """Tax Rate Type 20 of the bill for which Tax Code 20 is attached as one of the taxes."""
+  tax20RateType: String
+  """Transaction Signature Value."""
+  transactionSignature: String
+  """Payee Name used for signature generation."""
+  payeeName: String
+  """Payee Zip Code used for signature generation."""
+  payeeZipCode: String
+  """Timestamp to capture the exact order of inserts."""
+  insDateAndTime: DateTime
+  """Timestamp to capture the exact order of updates."""
+  updDateAndTime: DateTime
+  """Populate as Y for any folio/bill that contains at least one forex tax transaction in Financial Transactions table."""
+  forexTaxYn: String
+  """Signature hash for Transaction Totals."""
+  transactSignatureHash: String
+  """Last Signature for Transaction Totals."""
+  transactLastSignatureHash: String
+  """Signature key version for Transaction Totals."""
+  transactSignatureKeyVersion: String
+  """Daily running total."""
+  dailyRunningTotal: Float
+  """Perpetual Amount."""
+  perpetualAmount: Float
+  """Real perpetual amount at the time of generating the bill."""
+  realPerpetualAmount: Float
+  """Session number generated by the fiscal printer. This numbers gets reset during EOD."""
+  fiscalSessionNo: String
+  """Self referencing sequence number to gather information for other operations."""
+  associatedSeqNo: Float
+  """Fiscal Bill Generation Date received from Fiscal device."""
+  fiscalBillGenerationDate: Date
+  """Fiscal Bill Generation Time received from Fiscal device."""
+  fiscalBillGenerationTime: String
+  """Hotel name of the property at the time of bill generation."""
+  hotelName: String
+  """Full address of the hotel at the time of bill generation."""
+  resortFullAddress: String
+  """NAF/APE code of the hotel at the time of bill generation."""
+  nafApeHotelCode: String
+  """City of the hotel at the time of bill generation."""
+  resortCity: String
+  """Zipcode of the hotel at the time of bill generation."""
+  resortZipCode: String
+  """Country of the hotel at the time of bill generation."""
+  resortCountry: String
+  """VAT number of the hotel at the time of bill generation."""
+  propertyTaxNo: String
+  """Business ID of the hotel at the time of bill generation."""
+  businessId: String
+  """OPERA software version at the time of bill generation."""
+  softwareVersion: String
+  """Stores the fiscal folio status for the partner system. Possible values: OFFLINE IN PROGRESS COMPLETED REJECTED or WARNING."""
+  partnerFiscalFolioStatus: String
+  """This coulumn is used to store the status of Fiscal Folio /Payload Generation. The values will be SUCCESS - Payload has been sent successfully OFFLINE - User confirmed to generate Offline Folio i.e. Folio will be generated but Fiscal Folio/Payload not generated FAILURE - User do not want to create OFFLINE FOLIO but as FISCAL service is not available so the status is FAILURE i.e. in this case VOID Folio generated with FAILURE Fiscal Folio Status BLANK/NULL - Fiscal Printing is turned off or Past data after the upgrade."""
+  operaFiscalFolioStatus: String
+  """Jrn Flag"""
+  jrnFlag: String
+  """Jrn Slicing Ts"""
+  jrnSlicingDateAndTime: DateTime
+  """Jrn Scn"""
+  jrnScn: Float
+  """Jrn Update Dttm"""
+  jrnUpdateDateAndTime: DateTime
+  """Jrn Update Date"""
+  jrnUpdateDate: Date
+  """Dsi"""
+  dsi: Float
+  """Context Cd"""
+  contextCd: String
+  """Jrn Fileseqno"""
+  jrnFileseqno: Float
+  """Jrn Filerba"""
+  jrnFilerba: Float
+  """Pkid"""
+  pkid: Float
+  """Organizationid"""
+  organizationid: Float
+  """Rna Insertdate"""
+  rnaInsertDateAndTime: DateTime
+  """Rna Updatedate"""
+  rnaUpdateDateAndTime: DateTime
+  """Deleted Flag"""
+  deletedFlag: String
+  """C Cashpay"""
+  cCashpay: Float
+  """C Ccpay"""
+  cCcpay: Float
+  """C Clarpay"""
+  cClarpay: Float
+  """C Clpay"""
+  cClpay: Float
+  """C Coll Tax1"""
+  cCollTax1: Float
+  """C Coll Tax2"""
+  cCollTax2: Float
+  """C Coll Tax3"""
+  cCollTax3: Float
+  """C Coll Tax4"""
+  cCollTax4: Float
+  """C Coll Tax5"""
+  cCollTax5: Float
+  """C Daily Running Total"""
+  cDailyRunningTotal: Float
+  """C Deposit"""
+  cDeposit: Float
+  """C Fiscal Invoice Currency Rate"""
+  cFiscalInvoiceCurrencyRate: Float
+  """C Net10 Amt"""
+  cNet10Amt: Float
+  """C Net11 Amt"""
+  cNet11Amt: Float
+  """C Net12 Amt"""
+  cNet12Amt: Float
+  """C Net13 Amt"""
+  cNet13Amt: Float
+  """C Net14 Amt"""
+  cNet14Amt: Float
+  """C Net15 Amt"""
+  cNet15Amt: Float
+  """C Net16 Amt"""
+  cNet16Amt: Float
+  """C Net17 Amt"""
+  cNet17Amt: Float
+  """C Net18 Amt"""
+  cNet18Amt: Float
+  """C Net19 Amt"""
+  cNet19Amt: Float
+  """C Net1 Amt"""
+  cNet1Amt: Float
+  """C Net20 Amt"""
+  cNet20Amt: Float
+  """C Net2 Amt"""
+  cNet2Amt: Float
+  """C Net3 Amt"""
+  cNet3Amt: Float
+  """C Net4 Amt"""
+  cNet4Amt: Float
+  """C Net5 Amt"""
+  cNet5Amt: Float
+  """C Net6 Amt"""
+  cNet6Amt: Float
+  """C Net7 Amt"""
+  cNet7Amt: Float
+  """C Net8 Amt"""
+  cNet8Amt: Float
+  """C Net9 Amt"""
+  cNet9Amt: Float
+  """C Paidout"""
+  cPaidout: Float
+  """C Perpetual Amount"""
+  cPerpetualAmount: Float
+  """C Pnet10 Amt"""
+  cPnet10Amt: Float
+  """C Pnet11 Amt"""
+  cPnet11Amt: Float
+  """C Pnet12 Amt"""
+  cPnet12Amt: Float
+  """C Pnet13 Amt"""
+  cPnet13Amt: Float
+  """C Pnet14 Amt"""
+  cPnet14Amt: Float
+  """C Pnet15 Amt"""
+  cPnet15Amt: Float
+  """C Pnet16 Amt"""
+  cPnet16Amt: Float
+  """C Pnet17 Amt"""
+  cPnet17Amt: Float
+  """C Pnet18 Amt"""
+  cPnet18Amt: Float
+  """C Pnet19 Amt"""
+  cPnet19Amt: Float
+  """C Pnet1 Amt"""
+  cPnet1Amt: Float
+  """C Pnet20 Amt"""
+  cPnet20Amt: Float
+  """C Pnet2 Amt"""
+  cPnet2Amt: Float
+  """C Pnet3 Amt"""
+  cPnet3Amt: Float
+  """C Pnet4 Amt"""
+  cPnet4Amt: Float
+  """C Pnet5 Amt"""
+  cPnet5Amt: Float
+  """C Pnet6 Amt"""
+  cPnet6Amt: Float
+  """C Pnet7 Amt"""
+  cPnet7Amt: Float
+  """C Pnet8 Amt"""
+  cPnet8Amt: Float
+  """C Pnet9 Amt"""
+  cPnet9Amt: Float
+  """C Ptax10 Amt"""
+  cPtax10Amt: Float
+  """C Ptax11 Amt"""
+  cPtax11Amt: Float
+  """C Ptax12 Amt"""
+  cPtax12Amt: Float
+  """C Ptax13 Amt"""
+  cPtax13Amt: Float
+  """C Ptax14 Amt"""
+  cPtax14Amt: Float
+  """C Ptax15 Amt"""
+  cPtax15Amt: Float
+  """C Ptax16 Amt"""
+  cPtax16Amt: Float
+  """C Ptax17 Amt"""
+  cPtax17Amt: Float
+  """C Ptax18 Amt"""
+  cPtax18Amt: Float
+  """C Ptax19 Amt"""
+  cPtax19Amt: Float
+  """C Ptax1 Amt"""
+  cPtax1Amt: Float
+  """C Ptax20 Amt"""
+  cPtax20Amt: Float
+  """C Ptax2 Amt"""
+  cPtax2Amt: Float
+  """C Ptax3 Amt"""
+  cPtax3Amt: Float
+  """C Ptax4 Amt"""
+  cPtax4Amt: Float
+  """C Ptax5 Amt"""
+  cPtax5Amt: Float
+  """C Ptax6 Amt"""
+  cPtax6Amt: Float
+  """C Ptax7 Amt"""
+  cPtax7Amt: Float
+  """C Ptax8 Amt"""
+  cPtax8Amt: Float
+  """C Ptax9 Amt"""
+  cPtax9Amt: Float
+  """C Ptot Nonrev Nontaxable"""
+  cPtotNonrevNontaxable: Float
+  """C Ptot Nonrev Taxable"""
+  cPtotNonrevTaxable: Float
+  """C Ptot Rev Nontaxable"""
+  cPtotRevNontaxable: Float
+  """C Ptot Rev Taxable"""
+  cPtotRevTaxable: Float
+  """C Real Perpetual Amount"""
+  cRealPerpetualAmount: Float
+  """C Tax10 Amt"""
+  cTax10Amt: Float
+  """C Tax10 Rate"""
+  cTax10Rate: Float
+  """C Tax11 Amt"""
+  cTax11Amt: Float
+  """C Tax11 Rate"""
+  cTax11Rate: Float
+  """C Tax12 Amt"""
+  cTax12Amt: Float
+  """C Tax12 Rate"""
+  cTax12Rate: Float
+  """C Tax13 Amt"""
+  cTax13Amt: Float
+  """C Tax13 Rate"""
+  cTax13Rate: Float
+  """C Tax14 Amt"""
+  cTax14Amt: Float
+  """C Tax14 Rate"""
+  cTax14Rate: Float
+  """C Tax15 Amt"""
+  cTax15Amt: Float
+  """C Tax15 Rate"""
+  cTax15Rate: Float
+  """C Tax16 Amt"""
+  cTax16Amt: Float
+  """C Tax16 Rate"""
+  cTax16Rate: Float
+  """C Tax17 Amt"""
+  cTax17Amt: Float
+  """C Tax17 Rate"""
+  cTax17Rate: Float
+  """C Tax18 Amt"""
+  cTax18Amt: Float
+  """C Tax18 Rate"""
+  cTax18Rate: Float
+  """C Tax19 Amt"""
+  cTax19Amt: Float
+  """C Tax19 Rate"""
+  cTax19Rate: Float
+  """C Tax1 Amt"""
+  cTax1Amt: Float
+  """C Tax1 Rate"""
+  cTax1Rate: Float
+  """C Tax20 Amt"""
+  cTax20Amt: Float
+  """C Tax20 Rate"""
+  cTax20Rate: Float
+  """C Tax2 Amt"""
+  cTax2Amt: Float
+  """C Tax2 Rate"""
+  cTax2Rate: Float
+  """C Tax3 Amt"""
+  cTax3Amt: Float
+  """C Tax3 Rate"""
+  cTax3Rate: Float
+  """C Tax4 Amt"""
+  cTax4Amt: Float
+  """C Tax4 Rate"""
+  cTax4Rate: Float
+  """C Tax5 Amt"""
+  cTax5Amt: Float
+  """C Tax5 Rate"""
+  cTax5Rate: Float
+  """C Tax6 Amt"""
+  cTax6Amt: Float
+  """C Tax6 Rate"""
+  cTax6Rate: Float
+  """C Tax7 Amt"""
+  cTax7Amt: Float
+  """C Tax7 Rate"""
+  cTax7Rate: Float
+  """C Tax8 Amt"""
+  cTax8Amt: Float
+  """C Tax8 Rate"""
+  cTax8Rate: Float
+  """C Tax9 Amt"""
+  cTax9Amt: Float
+  """C Tax9 Rate"""
+  cTax9Rate: Float
+  """C Total Gross"""
+  cTotalGross: Float
+  """C Total Net"""
+  cTotalNet: Float
+  """C Total Nontaxable"""
+  cTotalNontaxable: Float
+  """C Tot Nonrev Nontaxable"""
+  cTotNonrevNontaxable: Float
+  """C Tot Nonrev Taxable"""
+  cTotNonrevTaxable: Float
+  """C Tot Rev Nontaxable"""
+  cTotRevNontaxable: Float
+  """C Tot Rev Taxable"""
+  cTotRevTaxable: Float
+  """C Xnet10 Amt"""
+  cXnet10Amt: Float
+  """C Xnet11 Amt"""
+  cXnet11Amt: Float
+  """C Xnet12 Amt"""
+  cXnet12Amt: Float
+  """C Xnet13 Amt"""
+  cXnet13Amt: Float
+  """C Xnet14 Amt"""
+  cXnet14Amt: Float
+  """C Xnet15 Amt"""
+  cXnet15Amt: Float
+  """C Xnet16 Amt"""
+  cXnet16Amt: Float
+  """C Xnet17 Amt"""
+  cXnet17Amt: Float
+  """C Xnet18 Amt"""
+  cXnet18Amt: Float
+  """C Xnet19 Amt"""
+  cXnet19Amt: Float
+  """C Xnet1 Amt"""
+  cXnet1Amt: Float
+  """C Xnet20 Amt"""
+  cXnet20Amt: Float
+  """C Xnet2 Amt"""
+  cXnet2Amt: Float
+  """C Xnet3 Amt"""
+  cXnet3Amt: Float
+  """C Xnet4 Amt"""
+  cXnet4Amt: Float
+  """C Xnet5 Amt"""
+  cXnet5Amt: Float
+  """C Xnet6 Amt"""
+  cXnet6Amt: Float
+  """C Xnet7 Amt"""
+  cXnet7Amt: Float
+  """C Xnet8 Amt"""
+  cXnet8Amt: Float
+  """C Xnet9 Amt"""
+  cXnet9Amt: Float
+  """C Xtax10 Amt"""
+  cXtax10Amt: Float
+  """C Xtax11 Amt"""
+  cXtax11Amt: Float
+  """C Xtax12 Amt"""
+  cXtax12Amt: Float
+  """C Xtax13 Amt"""
+  cXtax13Amt: Float
+  """C Xtax14 Amt"""
+  cXtax14Amt: Float
+  """C Xtax15 Amt"""
+  cXtax15Amt: Float
+  """C Xtax16 Amt"""
+  cXtax16Amt: Float
+  """C Xtax17 Amt"""
+  cXtax17Amt: Float
+  """C Xtax18 Amt"""
+  cXtax18Amt: Float
+  """C Xtax19 Amt"""
+  cXtax19Amt: Float
+  """C Xtax1 Amt"""
+  cXtax1Amt: Float
+  """C Xtax20 Amt"""
+  cXtax20Amt: Float
+  """C Xtax2 Amt"""
+  cXtax2Amt: Float
+  """C Xtax3 Amt"""
+  cXtax3Amt: Float
+  """C Xtax4 Amt"""
+  cXtax4Amt: Float
+  """C Xtax5 Amt"""
+  cXtax5Amt: Float
+  """C Xtax6 Amt"""
+  cXtax6Amt: Float
+  """C Xtax7 Amt"""
+  cXtax7Amt: Float
+  """C Xtax8 Amt"""
+  cXtax8Amt: Float
+  """C Xtax9 Amt"""
+  cXtax9Amt: Float
+  """C Xchange Date"""
+  cXchangeDate: Date
+  """C Xchange Rate"""
+  cXchangeRate: Float
+  """Identify the service type of a folio e.g. G=Goods S=Services. If populated then all transactions included in the folio will be of the same service type."""
+  trxServiceType: String
+  """Company Financial Value"""
+  companyFinancialValue: String
+  """Company Type"""
+  companyType: String
+  """Document Type"""
+  documentType: String
+  """Unique Document Code"""
+  documentCode: String
+  """Company Name."""
+  companyName: String
+  """Guest Name."""
+  guestName: String
+  """Indicates if the bill is automatically generated."""
+  autoGeneratedYn: String
+  """Stores the Reason Code associated with this Folio like a Credit Bill Reason code."""
+  reasonCode: String
+  """Stores the Reason Code description with this Folio like a Credit Bill Reason code description."""
+  reasonText: String
+  """The Fiscal Document No. 1 received from OFIS. e.g JIR Number"""
+  fiscalDocumentNo1: String
+  """The Fiscal Document No. 2 received from OFIS. e.g ZKI Number"""
+  fiscalDocumentNo2: String
+  """The unique Document ID for the Supporting Document.  Links back to SUPPORTING_DOCUMENTS_E.document_id"""
+  supportingDocumentId: Float
+  """Prefix used for a folio type."""
+  folioTypePrefix: String
+  """Suffix used for a folio type."""
+  folioTypeSuffix: String
+  """Internal identifier for folios that are handled internally by the system. e.g. INTERNAL_POS_ACCOUNT"""
+  internalType: String
+  """Identifier for France folios to be in compliance with Article 88."""
+  rcsId: String
+  """Chain Code"""
+  chainCode: String
+}
