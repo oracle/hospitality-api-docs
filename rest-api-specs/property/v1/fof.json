@@ -2,11 +2,11 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Front Desk Operations Service",
-    "description": "APIs to cater for Front Desk Operations and Front Desk Statistic functionality in OPERA Cloud. <br /><br /> Front Desk features some of the most commonly used operations in OPERA Cloud, such as managing guest arrivals, managing in-house guests, and managing guest departures. Some additional tasks you can complete from the Front Desk menu are room searches, room assignments, and quick check outs as well as opening folios, creating registration cards, setting wake up calls, and sending messages to guests.<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.4.0.0",
+    "description": "APIs to cater for Front Desk Operations and Front Desk Statistic functionality in OPERA Cloud. <br /><br /> Front Desk features some of the most commonly used operations in OPERA Cloud, such as managing guest arrivals, managing in-house guests, and managing guest departures. Some additional tasks you can complete from the Front Desk menu are room searches, room assignments, and quick check outs as well as opening folios, creating registration cards, setting wake up calls, and sending messages to guests.<br /><br /> Compatible with OPERA Cloud release 26.5.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates.</p>",
+    "version": "26.5.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
-      "email": "hospitality-integrations_ww@oracle.com"
+      "email": "hospitality_apis_ww_grp@oracle.com"
     },
     "license": {
       "name": "UPL",
@@ -8398,6 +8398,14 @@
             "description": ""
           },
           {
+            "name": "inventorySegmentCode",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 4000,
+            "description": "Comma-separated Inventory Segment codes used to filter reservation queue statistics."
+          },
+          {
             "$ref": "#/parameters/authKey"
           },
           {
@@ -10698,7 +10706,8 @@
             "items": {
               "type": "string",
               "enum": [
-                "ShortReservationSummaries"
+                "ShortReservationSummaries",
+                "OffshoreRates"
               ]
             },
             "required": false
@@ -17518,6 +17527,353 @@
         ]
       }
     },
+    "/hotels/{hotelId}/serviceOrderTickets": {
+      "post": {
+        "summary": "Create Service Order Ticket/Task for a Hotel",
+        "description": "This API is used to create a new service order ticket for the specified hotel.<p><strong>OperationId:</strong>postServiceOrderTicket</p>",
+        "operationId": "postServiceOrderTicket",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Unique ID of hotel."
+          },
+          {
+            "name": "serviceOrderTicketCriteria",
+            "in": "body",
+            "required": true,
+            "description": "Request object for creating a new Service Order Ticket.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/serviceOrderTicketCriteria"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "201": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Links to the resource and status",
+            "schema": {
+              "$ref": "#/definitions/serviceOrderStatus"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "FrontDeskOperations"
+        ]
+      }
+    },
+    "/hotels/{hotelId}/serviceOrderTickets/{ticketId}": {
+      "put": {
+        "summary": "Update Service Order Ticket for a Hotel",
+        "description": "This API is used to update a Service Order ticket for the specified hotel. Only updatable ticket fields are permitted; location cannot be changed. An optional checklistMutation saves, resets, or completes checklist work atomically with the ticket/tasks update. <p><strong>OperationId:</strong>putServiceOrderTicket</p>",
+        "operationId": "putServiceOrderTicket",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Unique ID of hotel."
+          },
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "type": "number",
+            "description": "Unique ID of the service order ticket."
+          },
+          {
+            "name": "serviceOrderTicketToBeChanged",
+            "in": "body",
+            "required": true,
+            "description": "Request object for updating the Service Order Ticket. Only updatable ticket fields are permitted; location cannot be changed. checklistMutation is optional.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/serviceOrderTicketUpdateCriteria"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "HATEOAS links which help the consumer to navigate to resources",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "FrontDeskOperations"
+        ]
+      },
+      "delete": {
+        "summary": "Delete Service Order Ticket for a Hotel",
+        "description": "This API is used to delete one or more service order tickets for the specified hotel. <p><strong>OperationId:</strong>deleteServiceOrderTicket</p>",
+        "operationId": "deleteServiceOrderTicket",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Unique ID of hotel."
+          },
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "type": "number",
+            "description": "Unique ID of the service order ticket."
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "HATEOAS links which help the consumer to navigate to resources",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "FrontDeskOperations"
+        ]
+      }
+    },
     "/hotels/{hotelId}/serviceOrderTickets/{ticketId}/attachments": {
       "get": {
         "summary": "Get Service Order Ticket attachments",
@@ -17623,6 +17979,113 @@
         "consumes": [
           "application/json;charset=UTF-8"
         ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "FrontDeskOperations"
+        ]
+      }
+    },
+    "/hotels/{hotelId}/serviceOrderTickets/{ticketId}/checklist": {
+      "get": {
+        "summary": "Get Service Order Ticket Checklist",
+        "description": "Returns the checklist applicable to the specified Service Order ticket. The response returns current configuration as PREVIEW before the first successful checklist persistence, or the retained ticket checklist snapshot after persistence. <p><strong>OperationId:</strong>getServiceOrderTicketChecklist</p>",
+        "operationId": "getServiceOrderTicketChecklist",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Unique ID of hotel."
+          },
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "type": "number",
+            "description": "Unique ID of the service order ticket."
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Checklist state for the specified service order ticket.",
+            "schema": {
+              "$ref": "#/definitions/serviceOrderTicketChecklist"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
         "produces": [
           "application/json;charset=UTF-8"
         ],
@@ -18952,6 +19415,819 @@
           },
           "204": {
             "description": "WakeUpCalls not found."
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "FrontDeskOperations"
+        ]
+      }
+    },
+    "/serviceOrderTickets": {
+      "get": {
+        "summary": "Get Service Order Tickets for a Hotel(s)",
+        "description": "This API is used to retrieve service order tickets for one or more hotels. Results can be filtered by order number, date range, task, status, type, priority, resources, department, reservation status, service type, room range, reservation confirmation number or reservation name id, guestrequested flag, and due date. If both confirmationNo and resvNameId are supplied, confirmationNo takes precedence. <p><strong>OperationId:</strong>getServiceOrderTickets</p>",
+        "operationId": "getServiceOrderTickets",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "query",
+            "type": "array",
+            "collectionFormat": "multi",
+            "description": "Hotel(s) where the service order tickets is configured.",
+            "items": {
+              "type": "string"
+            },
+            "minLength": 0,
+            "maxLength": 20,
+            "required": false
+          },
+          {
+            "name": "serviceOrderNumber",
+            "in": "query",
+            "type": "number",
+            "description": "Service order number/ticket associated to the service order task",
+            "required": false
+          },
+          {
+            "name": "fromOrderNumber",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "The starting service order number for filtering the results. Used to define the lower bound of the order number range (inclusive); used together with 'toOrderNumber' to specify a range."
+          },
+          {
+            "name": "toOrderNumber",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "The ending service order number for filtering the results. Used to define the upper bound of the order number range (inclusive); used together with 'fromOrderNumber' to specify a range."
+          },
+          {
+            "name": "serviceOrderFromDate",
+            "in": "query",
+            "required": false,
+            "description": "The start date of the range. Service order tickets with a start date on or after this date will be included.",
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "serviceOrderToDate",
+            "in": "query",
+            "required": false,
+            "description": "The end date of the range. Service order tickets with a start date on or before this date will be included.",
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "serviceOrderTask",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string"
+            },
+            "description": "Service order task associated to the service order ticket."
+          },
+          {
+            "name": "serviceOrderStatus",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string",
+              "enum": [
+                "Open",
+                "Closed",
+                "InProgress"
+              ]
+            },
+            "description": "Service order statuses associated to the service order ticket."
+          },
+          {
+            "name": "serviceOrderType",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string"
+            },
+            "description": "Service order types associated to the service order ticket."
+          },
+          {
+            "name": "serviceOrderPriority",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string"
+            },
+            "description": "Service order priorities associated to the service order ticket."
+          },
+          {
+            "name": "serviceOrderResources",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string"
+            },
+            "description": "Service order resources associated to the service order ticket."
+          },
+          {
+            "name": "serviceOrderResourceGroups",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string"
+            },
+            "description": "Service order resource groups associated to the service order ticket."
+          },
+          {
+            "name": "department",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string"
+            },
+            "description": "Departments associated to the service order ticket."
+          },
+          {
+            "name": "reservationStatus",
+            "in": "query",
+            "description": "Reservation status associated to the service order ticket.",
+            "type": "string",
+            "uniqueItems": true,
+            "enum": [
+              "Cancelled",
+              "CheckedOut",
+              "CheckedIn",
+              "DueIn",
+              "DueOut",
+              "InHouse",
+              "NoShow",
+              "WaitList"
+            ],
+            "required": false
+          },
+          {
+            "name": "serviceType",
+            "in": "query",
+            "type": "string",
+            "description": "The type of service associated with the order (for example, ROOM, RESERVATION, BLOCK, PROFILE or PUBLIC_SPACE). Use roomNumber for ROOM locations and publicSpaceCode for PUBLIC_SPACE locations. Omit serviceType when roomNumber and publicSpaceCode are supplied together; those parameters identify the ticket types in a mixed-location search.",
+            "uniqueItems": true,
+            "enum": [
+              "ROOM",
+              "RESERVATION",
+              "PROFILE",
+              "BLOCK",
+              "PUBLIC_SPACE"
+            ],
+            "required": false
+          },
+          {
+            "name": "blockId",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique OPERA Block ID associated with Service Order tickets. Valid only when serviceType is BLOCK."
+          },
+          {
+            "name": "roomNumber",
+            "in": "query",
+            "required": false,
+            "description": "Room number filter. Comma-separated values are supported. When publicSpaceCode is also supplied, roomNumber identifies ROOM tickets and serviceType must be omitted. When serviceType and publicSpaceCode are omitted, returns room-target tickets and reservation-target tickets associated with the room.",
+            "type": "string"
+          },
+          {
+            "name": "publicSpaceCode",
+            "in": "query",
+            "required": false,
+            "description": "Public Space code filter. Comma-separated values are supported. Use with serviceType PUBLIC_SPACE for a Public Space-only search. May be combined with roomNumber to return both ROOM and PUBLIC_SPACE tickets in one request; omit serviceType for this mixed-location search.",
+            "type": "string"
+          },
+          {
+            "name": "fromRoomNumber",
+            "in": "query",
+            "required": false,
+            "description": "The start of the room number range. Returns rooms with numbers greater than or equal to this value.",
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20
+          },
+          {
+            "name": "toRoomNumber",
+            "in": "query",
+            "required": false,
+            "description": "The end of the room number range. Returns rooms with numbers less than or equal to this value.",
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20
+          },
+          {
+            "name": "resvNameId",
+            "in": "query",
+            "required": false,
+            "description": "Reservation Name ID associated with the service order ticket created for a reservation",
+            "type": "number"
+          },
+          {
+            "name": "confirmationNo",
+            "in": "query",
+            "required": false,
+            "description": "Reservation confirmation number stored as the location for a reservation service order ticket. Takes precedence over resvNameId when both parameters are supplied.",
+            "type": "string"
+          },
+          {
+            "name": "profileId",
+            "in": "query",
+            "required": false,
+            "description": "Guest profile Name ID associated with service order tickets created for a profile.",
+            "type": "number"
+          },
+          {
+            "name": "includeGuestTickets",
+            "in": "query",
+            "required": false,
+            "description": "Include reservation-target tickets associated with the supplied profile and guest-request room-target tickets associated with that profile.",
+            "type": "boolean"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Indicates maximum number of records a this API should return.",
+            "type": "integer"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "default": 0,
+            "required": false,
+            "description": "Index or initial index of the set(page) being requested. If the index goes out of the bounds of the total set count then no data will be returned.",
+            "type": "integer"
+          },
+          {
+            "name": "requestedByGuest",
+            "in": "query",
+            "required": false,
+            "description": "Set to true to filter for service order tickets that were created by a guest.",
+            "type": "boolean"
+          },
+          {
+            "name": "dueDate",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date",
+            "description": "Due Date of the SOM Ticket."
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "description": "The OPERA Cloud user ID assigned to the Service Order Resource. It is used to filter results by a specific task assigned to a user.",
+            "type": "number",
+            "required": false
+          },
+          {
+            "name": "createdBy",
+            "in": "query",
+            "description": "The actual user who created the Service Order Ticket.It is used to filter results by a ticket creator.",
+            "type": "number",
+            "required": false
+          },
+          {
+            "name": "unassignedOnly",
+            "in": "query",
+            "description": "When set to true, returns only service order tickets that are not assigned to a resource. When false or omitted, tickets are not filtered by resource assignment.",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "lateOnly",
+            "in": "query",
+            "description": "When set to true, returns only non-closed service order tickets whose due date and time has passed. When false or omitted, tickets are not filtered by late status.",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "priorityLevel",
+            "in": "query",
+            "description": "Filters service order tickets by the specified priority level.",
+            "type": "string",
+            "uniqueItems": true,
+            "enum": [
+              "Low",
+              "Medium",
+              "High",
+              "Critical"
+            ],
+            "required": false
+          },
+          {
+            "name": "serviceOrderStatusCode",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string"
+            },
+            "description": "Filters service order tickets by one or more configured status codes of the associated service order task."
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Response object for Fetching existing Service Order Tickets.",
+            "schema": {
+              "$ref": "#/definitions/serviceOrderTaskTicketDetails"
+            }
+          },
+          "204": {
+            "description": "ServiceOrderTaskTicketDetails not found."
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "FrontDeskOperations"
+        ]
+      }
+    },
+    "/serviceOrderTickets/summary": {
+      "get": {
+        "summary": "Get Service Order Tickets Summary counts for a given Hotel and other criterias",
+        "description": "This API is used to retrieve summary counts for service order tickets for the specified hotel, based on the given filter criteria. If both confirmationNo and resvNameId are supplied, confirmationNo takes precedence. <p><strong>OperationId:</strong>getServiceOrderTicketsSummary</p>",
+        "operationId": "getServiceOrderTicketsSummary",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "query",
+            "type": "array",
+            "collectionFormat": "multi",
+            "description": "Hotel(s) where the service order tickets is configured.",
+            "items": {
+              "type": "string"
+            },
+            "minLength": 0,
+            "maxLength": 20,
+            "required": false
+          },
+          {
+            "name": "serviceOrderStatus",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string",
+              "enum": [
+                "Open",
+                "Closed",
+                "InProgress"
+              ]
+            },
+            "description": "Service order statuses associated to the service order ticket."
+          },
+          {
+            "name": "serviceOrderResources",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string"
+            },
+            "description": "Service order resources associated to the service order ticket."
+          },
+          {
+            "name": "serviceOrderPriority",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string"
+            },
+            "description": "Service order priorities associated to the service order ticket."
+          },
+          {
+            "name": "department",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string"
+            },
+            "description": "Departments associated to the service order ticket."
+          },
+          {
+            "name": "dueDate",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date",
+            "description": "Due Date of the SOM Ticket."
+          },
+          {
+            "name": "requestedByGuest",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "description": "Set to true to filter the service order tickets that were created by a guest."
+          },
+          {
+            "name": "resvNameId",
+            "in": "query",
+            "required": false,
+            "description": "Reservation Name ID associated with the service order ticket created for a reservation",
+            "type": "number"
+          },
+          {
+            "name": "confirmationNo",
+            "in": "query",
+            "required": false,
+            "description": "Reservation confirmation number stored as the location for a reservation service order ticket. Takes precedence over resvNameId when both parameters are supplied.",
+            "type": "string"
+          },
+          {
+            "name": "profileId",
+            "in": "query",
+            "required": false,
+            "description": "Guest profile Name ID associated with service order tickets created for a profile.",
+            "type": "number"
+          },
+          {
+            "name": "includeGuestTickets",
+            "in": "query",
+            "required": false,
+            "description": "Include reservation-target tickets associated with the supplied profile and guest-request room-target tickets associated with that profile.",
+            "type": "boolean"
+          },
+          {
+            "name": "serviceOrderNumber",
+            "in": "query",
+            "type": "number",
+            "description": "Service order number/ticket associated to the service order task",
+            "required": false
+          },
+          {
+            "name": "fromOrderNumber",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "The starting service order number for filtering the results. Used to define the lower bound of the order number range (inclusive); used together with 'toOrderNumber' to specify a range."
+          },
+          {
+            "name": "toOrderNumber",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "description": "The ending service order number for filtering the results. Used to define the upper bound of the order number range (inclusive); used together with 'fromOrderNumber' to specify a range."
+          },
+          {
+            "name": "serviceOrderFromDate",
+            "in": "query",
+            "required": false,
+            "description": "The start date of the range. Service order tickets with a start date on or after this date will be included.",
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "serviceOrderToDate",
+            "in": "query",
+            "required": false,
+            "description": "The end date of the range. Service order tickets with a start date on or before this date will be included.",
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "serviceOrderTask",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string"
+            },
+            "description": "Service order task associated to the service order ticket."
+          },
+          {
+            "name": "serviceOrderType",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string"
+            },
+            "description": "Service order types associated to the service order ticket."
+          },
+          {
+            "name": "serviceOrderResourceGroups",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string"
+            },
+            "description": "Service order resource groups associated to the service order ticket."
+          },
+          {
+            "name": "reservationStatus",
+            "in": "query",
+            "description": "Reservation status associated to the service order ticket.",
+            "type": "string",
+            "uniqueItems": true,
+            "enum": [
+              "Cancelled",
+              "CheckedOut",
+              "CheckedIn",
+              "DueIn",
+              "DueOut",
+              "InHouse",
+              "NoShow",
+              "WaitList"
+            ],
+            "required": false
+          },
+          {
+            "name": "serviceType",
+            "in": "query",
+            "type": "string",
+            "description": "The type of service associated with the order (for example, ROOM, RESERVATION, BLOCK, PROFILE or PUBLIC_SPACE). Use roomNumber for ROOM locations and publicSpaceCode for PUBLIC_SPACE locations. Omit serviceType when roomNumber and publicSpaceCode are supplied together; those parameters identify the ticket types in a mixed-location search.",
+            "uniqueItems": true,
+            "enum": [
+              "ROOM",
+              "RESERVATION",
+              "PROFILE",
+              "BLOCK",
+              "PUBLIC_SPACE"
+            ],
+            "required": false
+          },
+          {
+            "name": "blockId",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique OPERA Block ID associated with Service Order tickets. Valid only when serviceType is BLOCK."
+          },
+          {
+            "name": "roomNumber",
+            "in": "query",
+            "required": false,
+            "description": "Room number filter. Comma-separated values are supported. When publicSpaceCode is also supplied, roomNumber identifies ROOM tickets and serviceType must be omitted. When serviceType and publicSpaceCode are omitted, returns room-target tickets and reservation-target tickets associated with the room.",
+            "type": "string"
+          },
+          {
+            "name": "publicSpaceCode",
+            "in": "query",
+            "required": false,
+            "description": "Public Space code filter. Comma-separated values are supported. Use with serviceType PUBLIC_SPACE for a Public Space-only search. May be combined with roomNumber to return both ROOM and PUBLIC_SPACE tickets in one request; omit serviceType for this mixed-location search.",
+            "type": "string"
+          },
+          {
+            "name": "fromRoomNumber",
+            "in": "query",
+            "required": false,
+            "description": "The start of the room number range. Returns rooms with numbers greater than or equal to this value.",
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20
+          },
+          {
+            "name": "toRoomNumber",
+            "in": "query",
+            "required": false,
+            "description": "The end of the room number range. Returns rooms with numbers less than or equal to this value.",
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "description": "The OPERA Cloud User ID assigned to the Service Order Resource. It is used to filter results by a specific task assigned to a user.",
+            "type": "number",
+            "required": false
+          },
+          {
+            "name": "createdBy",
+            "in": "query",
+            "description": "The actual User who created the Service Order Ticket.It is used to filter results by a ticket creator.",
+            "type": "number",
+            "required": false
+          },
+          {
+            "name": "unassignedOnly",
+            "in": "query",
+            "description": "When set to true, returns only service order tickets that are not assigned to a resource. When false or omitted, tickets are not filtered by resource assignment status.",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "lateOnly",
+            "in": "query",
+            "description": "When set to true, returns summary counts for only non-closed service order tickets whose due date and time has passed. When false or omitted, tickets are not filtered by late status.",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "priorityLevel",
+            "in": "query",
+            "description": "Filter service order tickets based on the priority levels.",
+            "type": "string",
+            "uniqueItems": true,
+            "enum": [
+              "Low",
+              "Medium",
+              "High",
+              "Critical"
+            ],
+            "required": false
+          },
+          {
+            "name": "serviceOrderStatusCode",
+            "type": "array",
+            "collectionFormat": "multi",
+            "in": "query",
+            "required": false,
+            "items": {
+              "type": "string"
+            },
+            "description": "Filters service order tickets by one or more configured status codes of the associated service order task."
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Response object for Service Order Tickets summary counts.",
+            "schema": {
+              "$ref": "#/definitions/serviceOrderTicketsSummary"
+            }
+          },
+          "204": {
+            "description": "No matching records."
           },
           "400": {
             "$ref": "#/responses/400"
@@ -21052,6 +22328,10 @@
         "rateAmount": {
           "description": "Rate amount",
           "$ref": "#/definitions/currencyAmountType"
+        },
+        "offshoreRateInformation": {
+          "description": "Complete offshore rate details for the reservation.",
+          "$ref": "#/definitions/offshoreRateType"
         },
         "points": {
           "description": "The Points contains the number of points used to book a particular room type.",
@@ -28966,6 +30246,28 @@
         "Split",
         "CustomSplit"
       ]
+    },
+    "offshoreRateType": {
+      "type": "object",
+      "description": "Offshore rate details for a reservation.",
+      "properties": {
+        "offshoreRateCode": {
+          "description": "Offshore rate code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "offshoreRateAmount": {
+          "description": "Offshore rate amount.",
+          "type": "number"
+        },
+        "offshoreRateCurrency": {
+          "description": "ISO 4217 currency code for the offshore rate.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        }
+      }
     },
     "rateRangeType": {
       "type": "object",
@@ -38881,6 +40183,10 @@
           "type": "string",
           "minLength": 0,
           "maxLength": 4000
+        },
+        "lockHandle": {
+          "description": "Identifier of the active lock for this reservation. When provided, the operation verifies that the lock handle matches the current reservation lock before processing the update. If the lock handle does not match the active lock, the operation is blocked unless the override flag permits backward-compatible processing.",
+          "type": "number"
         }
       }
     },
@@ -38958,6 +40264,10 @@
         },
         "overrideSharesStayingPastDepartureCheck": {
           "description": "Indicates to override the check on shared reservations to whom changes can be propagated until their departure date.",
+          "type": "boolean"
+        },
+        "overrideReservationLock": {
+          "description": "Indicates whether the operation can continue when reservation lock validation fails. Default is true for backward compatibility. When false, the operation is blocked if the provided lock handle is invalid or does not match the active lock for the reservation.",
           "type": "boolean"
         }
       }
@@ -39676,6 +40986,10 @@
               "type": "string",
               "description": "Defines the end date of the room segment of the reservation.Room segments/scheduled room move functionality is available when the Advanced Daily Details OPERA Control is active.",
               "format": "date"
+            },
+            "lockHandle": {
+              "description": "Identifier of the active lock for this reservation. When provided, the operation verifies that the lock handle matches the current reservation lock before processing the update. If the lock handle does not match the active lock, the operation is blocked unless the override flag permits backward-compatible processing.",
+              "type": "number"
             }
           }
         },
@@ -41209,6 +42523,10 @@
           "description": "Unique DB internal number of a Hotel Interface record.",
           "type": "string",
           "maxLength": 80
+        },
+        "unassignedRoomYn": {
+          "description": "Indicator if the request targets a room key created before room assignment for an arrival reservation. This is supported when the online outbound Hotel Interface is configured to allow keys for arrivals without a room.",
+          "type": "boolean"
         }
       },
       "required": [
@@ -41330,7 +42648,6 @@
         }
       },
       "required": [
-        "roomId",
         "responseCode",
         "encoderTerminal",
         "roomKeyType",
@@ -41655,6 +42972,519 @@
         }
       }
     },
+    "serviceOrderStatus": {
+      "type": "object",
+      "description": "Response Body.",
+      "properties": {
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "ticketId": {
+          "description": "It represents the unique generated ticket ID for the service order task.",
+          "type": "number"
+        }
+      }
+    },
+    "serviceOrderTicketCriteria": {
+      "type": "object",
+      "description": "Request object for creating a new Service Order Ticket.",
+      "properties": {
+        "serviceOrderTicket": {
+          "$ref": "#/definitions/serviceOrderTicketType"
+        }
+      }
+    },
+    "serviceOrderTaskTicketDetails": {
+      "type": "object",
+      "description": "Wrapper object for Service Order Tasks list.",
+      "properties": {
+        "serviceOrderTaskTicketType": {
+          "type": "array",
+          "description": "Collection of service order ticket tasks.",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/serviceOrderTaskTicketType"
+          }
+        },
+        "totalPages": {
+          "description": "Evaluated total page count based on the requested max fetch count.",
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Index or initial index of the set(page) being requested. If the index goes out of the bounds of the total set count then no data will be returned.",
+          "type": "integer"
+        },
+        "limit": {
+          "description": "Indicates maximum number of records a Web Service should return.",
+          "type": "integer"
+        },
+        "hasMore": {
+          "description": "Indicates whether all the records are included in the response or not. Absence of the attribute values should be consider as all rows fetched in the response.",
+          "type": "boolean"
+        },
+        "totalResults": {
+          "description": "Total number of rows queried",
+          "type": "integer"
+        },
+        "count": {
+          "description": "Total number of rows returned",
+          "type": "integer"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "serviceOrderTaskTicketType": {
+      "type": "object",
+      "description": "This type represents the service order Task attributes.",
+      "properties": {
+        "hotelId": {
+          "type": "string",
+          "description": "Hotel where the service order Task/Ticket is configured."
+        },
+        "serviceOrderNumber": {
+          "type": "string",
+          "description": "Ticket Number for the the associated service order Task."
+        },
+        "serviceOrderStatus": {
+          "type": "string",
+          "description": "Ticket Status description of the associated service order Task."
+        },
+        "serviceOrderPriority": {
+          "type": "string",
+          "description": "Priority description of the associated service order Task."
+        },
+        "serviceOrderType": {
+          "type": "string",
+          "description": "Service order Type description of the associated service order Task."
+        },
+        "serviceOrderTask": {
+          "type": "string",
+          "description": "Service order Task description of the associated service order Task Code."
+        },
+        "ticketAge": {
+          "type": "number",
+          "description": "The remaining time in minutes before the service order or task is expected to reach its COMPLETION_TIME. Calculated as COMPLETION_TIME minus the elapsed time since the order or task was initiated."
+        },
+        "taskCompletionTime": {
+          "type": "number",
+          "description": "Configured completion time, in minutes, for the service order task associated with this ticket."
+        },
+        "serviceOrderResource": {
+          "type": "string",
+          "description": "Service order Resource Name of the associated service order Task."
+        },
+        "serviceOrderResourceGroup": {
+          "type": "string",
+          "description": "Service order Resource Group description of the associated service order Task."
+        },
+        "department": {
+          "type": "string",
+          "description": "Department description of the associated service order Task."
+        },
+        "orderCreateDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Service order Task/Ticket created date. Uses database time zone."
+        },
+        "orderUpdatedDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Service order Task/Ticket last updated date. Uses database time zone."
+        },
+        "ticketClosureDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Service order Task/Ticket Closure Date that was selected by the user while creating ticket or the ticket closed date."
+        },
+        "requireFollowUp": {
+          "type": "boolean",
+          "description": "Indicates whether a follow-up is required for this ticket."
+        },
+        "remarks": {
+          "type": "string",
+          "description": "Service Order Ticket notes/remarks."
+        },
+        "confirmationNo": {
+          "type": "string",
+          "description": "Confirmation number of the reservation associated to Service Order Ticket."
+        },
+        "profileName": {
+          "type": "string",
+          "description": "The name of the guest who requested the service order task."
+        },
+        "roomId": {
+          "type": "string",
+          "description": "Room number associated to Service Order Ticket if location is originated from Room."
+        },
+        "vipCode": {
+          "type": "string",
+          "description": "VIP Code associated to Service Order Ticket if location is originated from Profile."
+        },
+        "housekeepingStatus": {
+          "description": "Front office status if location is originated from Room.",
+          "$ref": "#/definitions/frontOfficeRoomStatusType"
+        },
+        "housekeepingRoomStatus": {
+          "description": "The Room status if location is originated from Room.",
+          "$ref": "#/definitions/housekeepingRoomStatusType"
+        },
+        "guestServiceRequest": {
+          "description": "The Guest Service request status if location is originated from Room.",
+          "$ref": "#/definitions/guestHousekeepingServiceRequestType"
+        },
+        "serviceOrderSkill": {
+          "type": "string",
+          "description": "Service order Skill description of the associated service order Task Code."
+        },
+        "guestRequested": {
+          "type": "boolean",
+          "description": "True Indicates service order tickets that were flagged as guest requested."
+        },
+        "serviceOrderStatusCode": {
+          "type": "string",
+          "description": "Internal status code for the associated service order task (for example, the HSM_STATISTICS code value)."
+        },
+        "serviceOrderPriorityCode": {
+          "type": "string",
+          "description": "Priority code assigned to the associated service order task."
+        },
+        "serviceOrderTypeCode": {
+          "type": "string",
+          "description": "Service order type code for the associated task (maps to the configured task type code)."
+        },
+        "serviceOrderTaskCode": {
+          "type": "string",
+          "description": "Task code that uniquely identifies the service order task."
+        },
+        "serviceOrderResourceCode": {
+          "type": "string",
+          "description": "Resource code for the staff member or asset assigned to the service order task."
+        },
+        "serviceOrderResourceGroupCode": {
+          "type": "string",
+          "description": "Code for the resource group (team/shift) assigned to the service order task."
+        },
+        "departmentCode": {
+          "type": "string",
+          "description": "Department code linked to the service order task."
+        },
+        "priorityLevel": {
+          "description": "Priority level for the service order tasks.",
+          "$ref": "#/definitions/priorityLevelsType"
+        },
+        "taskStartDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The Service Order Task start date."
+        },
+        "taskStartTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The Service Order Task start time. Uses the hotel's time zone."
+        },
+        "frontOfficeStatus": {
+          "description": "Reservation Front office status ( Occupied/Vacant ).",
+          "$ref": "#/definitions/frontOfficeRoomStatusType"
+        },
+        "serviceType": {
+          "type": "string",
+          "description": "The service type or ticket type from which the issue or task originated.",
+          "$ref": "#/definitions/serviceOrderTicketCategory"
+        },
+        "location": {
+          "type": "string",
+          "description": "Actual location value associated with the service or ticket type, such as a room, public space, reservation or profile."
+        },
+        "taskStartedTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time when the service order task was started. This value is captured when the status is updated or Start action is selected and can be used to calculate elapsed time from task start."
+        },
+        "profileId": {
+          "type": "string",
+          "description": "Unique identifier of the profile associated with the reservation created for the service order ticket."
+        },
+        "blockId": {
+          "type": "string",
+          "description": "Unique OPERA Block ID associated with the Service Order ticket."
+        },
+        "blockName": {
+          "type": "string",
+          "description": "Name of the Block associated with the Service Order ticket."
+        },
+        "blockCode": {
+          "type": "string",
+          "description": "Code of the Block associated with the Service Order ticket."
+        },
+        "followupTaskCode": {
+          "type": "string",
+          "description": "Task code configured to automatically create a follow-up service order ticket when the parent ticket is closed. Used when requiredFollowUp is true."
+        },
+        "checklistLifecycleState": {
+          "type": "string",
+          "description": "Returned when the CHECKLIST parameter is active. NONE means no checklist applies; PREVIEW means no snapshot has been saved; IN_PROGRESS means snapshot steps remain incomplete; READY_TO_COMPLETE means all steps are complete and the ticket can be completed; COMPLETED means checklist completion has been persisted."
+        }
+      }
+    },
+    "serviceOrderTicketCategory": {
+      "type": "string",
+      "description": "Type of ticket: ROOM, RESERVATION, BLOCK, PROFILE or PUBLIC_SPACE.",
+      "enum": [
+        "ROOM",
+        "RESERVATION",
+        "BLOCK",
+        "PROFILE",
+        "PUBLIC_SPACE"
+      ]
+    },
+    "priorityLevelsType": {
+      "type": "string",
+      "description": "Priority levels for the service order tasks.",
+      "enum": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ]
+    },
+    "serviceOrderTicketType": {
+      "type": "object",
+      "description": "This type represents the service order ticket attributes.",
+      "properties": {
+        "serviceOrderTicketType": {
+          "$ref": "#/definitions/serviceOrderTicketCategory",
+          "description": "Type of ticket: ROOM, RESERVATION, BLOCK, PROFILE or PUBLIC_SPACE."
+        },
+        "guestRequest": {
+          "type": "boolean",
+          "description": "Indicates whether the service order is a guest request. When true, guestName is required. When false, any guestName value provided is ignored."
+        },
+        "location": {
+          "type": "string",
+          "description": "Location or area where the issue/task originated (comma separated values)."
+        },
+        "publicSpaceCode": {
+          "type": "string",
+          "description": "Additional public-space codes used when rooms and public spaces are selected together (comma separated values).",
+          "maxLength": 200
+        },
+        "task": {
+          "type": "string",
+          "description": "Task name or code as defined in service order administration (comma separated values).",
+          "maxLength": 50
+        },
+        "priority": {
+          "type": "string",
+          "description": "Priority level assigned to the service order ticket.",
+          "maxLength": 50
+        },
+        "status": {
+          "type": "string",
+          "description": "Current status of the service order ticket.",
+          "maxLength": 50
+        },
+        "resource": {
+          "type": "string",
+          "description": "Resource or staff member assigned to this ticket.",
+          "maxLength": 50
+        },
+        "resourceGroup": {
+          "type": "string",
+          "description": "Resource group associated with the resource member assigned to this ticket.",
+          "maxLength": 50
+        },
+        "guestName": {
+          "type": "string",
+          "description": "Name of the guest associated with the service order. This value is used only when guestRequest is true; otherwise, it is ignored."
+        },
+        "department": {
+          "type": "string",
+          "description": "Department associated with the ticket.",
+          "maxLength": 50
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Start date/time for the service order activity."
+        },
+        "dueDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Expected completion date/time for the ticket."
+        },
+        "remarks": {
+          "type": "string",
+          "description": "Additional remarks or free-text comments related to the ticket.",
+          "maxLength": 2000
+        },
+        "requireFollowUp": {
+          "type": "boolean",
+          "description": "Indicates whether a follow-up is required for this ticket."
+        },
+        "taskStartTime": {
+          "type": "string",
+          "description": "It represents time when the assigned resource actually start the work on the ticket/task. Uses the hotel's time zone.",
+          "format": "date-time"
+        },
+        "followupTaskCode": {
+          "type": "string",
+          "description": "Task code configured to automatically create a follow-up service order ticket when the parent ticket is closed. Used when requiredFollowUp is true."
+        }
+      },
+      "required": [
+        "serviceOrderTicketType",
+        "location",
+        "task",
+        "priority"
+      ]
+    },
+    "serviceOrderTicketsSummary": {
+      "type": "object",
+      "description": "Summary counts for Service Order Tickets based on the filters.",
+      "properties": {
+        "serviceOrderTicketSummary": {
+          "description": "Service Order Tickets summary count response.",
+          "$ref": "#/definitions/serviceOrderTicketSummaryType"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "serviceOrderTicketSummaryType": {
+      "type": "object",
+      "description": "Summary counts for service order tickets by status and key conditions.",
+      "properties": {
+        "all": {
+          "type": "integer",
+          "description": "Total count of tickets across all statuses (Open, In Progress, and Closed)."
+        },
+        "late": {
+          "type": "integer",
+          "description": "Count of tickets with a due date earlier than the current property business date."
+        },
+        "dueToday": {
+          "type": "integer",
+          "description": "Count of tickets with a due date equal to the current property business date."
+        },
+        "requestedByGuest": {
+          "type": "integer",
+          "description": "Count of tickets requested by a guest."
+        },
+        "unAssigned": {
+          "type": "integer",
+          "description": "Count of tickets not assigned to any resource."
+        },
+        "open": {
+          "type": "integer",
+          "description": "Count of tickets with status Open."
+        },
+        "inProgress": {
+          "type": "integer",
+          "description": "Count of tickets with status In Progress."
+        },
+        "closed": {
+          "type": "integer",
+          "description": "Count of tickets with status Closed."
+        }
+      }
+    },
+    "serviceOrderTicketUpdateCriteria": {
+      "type": "object",
+      "description": "Request object for updating an existing Service Order Ticket. Excludes unchangeable fields.",
+      "properties": {
+        "serviceOrderTicket": {
+          "$ref": "#/definitions/serviceOrderTicketUpdateType"
+        }
+      }
+    },
+    "serviceOrderTicketUpdateType": {
+      "type": "object",
+      "description": "This type represents the updatable attributes of a service order ticket. Fields like 'location' are intentionally omitted.",
+      "properties": {
+        "guestRequest": {
+          "type": "boolean",
+          "description": "Indicates whether the service order is a guest request. When true, guestName is required. When false, any guestName value provided is ignored."
+        },
+        "taskCode": {
+          "type": "string",
+          "description": "Task name or code as defined in service order administration (comma separated values).",
+          "maxLength": 50
+        },
+        "priority": {
+          "type": "string",
+          "description": "Priority level assigned to the service order ticket.",
+          "maxLength": 50
+        },
+        "status": {
+          "type": "string",
+          "description": "Current status of the service order ticket.",
+          "maxLength": 50
+        },
+        "resource": {
+          "type": "string",
+          "description": "Resource or staff member assigned to this ticket.",
+          "maxLength": 50
+        },
+        "resourceGroup": {
+          "type": "string",
+          "description": "Resource group associated with the resource member assigned to this ticket.",
+          "maxLength": 50
+        },
+        "guestName": {
+          "type": "string",
+          "description": "Name of the guest associated with the service order. This value is used only when guestRequest is true; otherwise, it is ignored."
+        },
+        "department": {
+          "type": "string",
+          "description": "Department associated with the ticket.",
+          "maxLength": 50
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Start date/time for the service order activity."
+        },
+        "dueDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Expected completion date/time for the ticket."
+        },
+        "remarks": {
+          "type": "string",
+          "description": "Additional remarks or free-text comments related to the ticket.",
+          "maxLength": 2000
+        },
+        "requireFollowUp": {
+          "type": "boolean",
+          "description": "Indicates whether a follow-up is required for this ticket."
+        },
+        "taskStartTime": {
+          "type": "string",
+          "description": "It represents time when the assigned resource actually start the work on the ticket/task. Uses the hotel's time zone.",
+          "format": "date-time"
+        },
+        "followupTaskCode": {
+          "type": "string",
+          "description": "Task code configured to automatically create a follow-up service order ticket when the parent ticket is closed. Used when requiredFollowUp is true."
+        },
+        "checklistMutation": {
+          "$ref": "#/definitions/serviceOrderTicketChecklistUpdateCriteria",
+          "description": "Optional checklist SAVE, MARK_COMPLETE, or COMPLETE mutation. When omitted, the existing ticket update behavior is unchanged."
+        }
+      }
+    },
     "serviceOrderTicketAttachments": {
       "type": "object",
       "description": "Return object containing attachment metadata for a service order ticket.",
@@ -41668,6 +43498,188 @@
         },
         "warnings": {
           "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "serviceOrderTicketChecklistUpdateCriteria": {
+      "type": "object",
+      "description": "Request to save retained checklist data, mark one step complete, or complete the checklist and ticket atomically.",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "Checklist action. Allowed values are SAVE, MARK_COMPLETE, and COMPLETE; WS rejects every other value."
+        },
+        "steps": {
+          "type": "array",
+          "maxItems": 4000,
+          "description": "Patch collection of changed checklist steps. MARK_COMPLETE requires exactly one step.",
+          "items": {
+            "$ref": "#/definitions/serviceOrderTicketChecklistStepUpdate"
+          }
+        }
+      },
+      "required": [
+        "action"
+      ]
+    },
+    "serviceOrderTicketChecklist": {
+      "type": "object",
+      "description": "Checklist state for a Service Order ticket. NONE indicates that no active or retained checklist applies; PREVIEW returns current configuration before first persistence; IN_PROGRESS and COMPLETED return retained snapshot state.",
+      "properties": {
+        "state": {
+          "type": "string",
+          "description": "Checklist lifecycle state: NONE, PREVIEW, IN_PROGRESS, or COMPLETED."
+        },
+        "ticketId": {
+          "type": "number",
+          "description": "Unique ID of the Service Order ticket."
+        },
+        "checklist": {
+          "$ref": "#/definitions/serviceOrderTicketChecklistDetail"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      },
+      "required": [
+        "state",
+        "ticketId"
+      ]
+    },
+    "serviceOrderTicketChecklistDetail": {
+      "type": "object",
+      "description": "Configured or retained checklist details for a Service Order ticket.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Checklist code."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Checklist description."
+        },
+        "snapshotDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date and time when the checklist snapshot was first persisted."
+        },
+        "completedDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date and time when the retained checklist was completed."
+        },
+        "lastAction": {
+          "type": "string",
+          "description": "Last persisted checklist action."
+        },
+        "steps": {
+          "type": "array",
+          "maxItems": 4000,
+          "description": "Full checklist step collection ordered by displaySequence.",
+          "items": {
+            "$ref": "#/definitions/serviceOrderTicketChecklistStep"
+          }
+        }
+      }
+    },
+    "serviceOrderTicketChecklistStep": {
+      "type": "object",
+      "description": "Configured preview or retained snapshot step for a Service Order ticket checklist.",
+      "properties": {
+        "stepId": {
+          "type": "number",
+          "description": "Retained checklist step ID. Omitted for a PREVIEW response before the first snapshot is created."
+        },
+        "sourceStepId": {
+          "type": "number",
+          "description": "Source Checklist Step ID used to resolve live configured reference attachments."
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Checklist step code."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Checklist step description."
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Checklist step instructions."
+        },
+        "responseType": {
+          "type": "string",
+          "description": "Configured response component type. WS validates CP, NUM, PF, TMP, and YN."
+        },
+        "displaySequence": {
+          "type": "integer",
+          "description": "Display order of this checklist step."
+        },
+        "mandatory": {
+          "type": "boolean",
+          "description": "Indicates whether this step is required to complete the checklist."
+        },
+        "responseCode": {
+          "type": "string",
+          "description": "Saved coded response for CP, PF, or YN response types."
+        },
+        "responseNumber": {
+          "type": "number",
+          "description": "Saved numeric response for NUM or TMP response types."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Indicates whether the user marked this step complete."
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Saved optional step details or note."
+        },
+        "referenceAttachments": {
+          "type": "array",
+          "description": "Live configured ChecklistSteps attachment metadata.",
+          "items": {
+            "$ref": "#/definitions/attachmentType"
+          }
+        }
+      }
+    },
+    "serviceOrderTicketChecklistStepUpdate": {
+      "type": "object",
+      "description": "Patch values for one checklist step. First SAVE or COMPLETE addresses an active configuration step by sourceStepId. Later SAVE or COMPLETE addresses a retained snapshot step by snapshotStepId. Exactly one identifier is required according to the checklist lifecycle; the response type is fixed by the addressed step and cannot be changed by the caller.",
+      "properties": {
+        "sourceStepId": {
+          "type": "number",
+          "description": "Active configuration Checklist Step ID. Allowed only for the first SAVE or first COMPLETE before a retained checklist snapshot exists."
+        },
+        "snapshotStepId": {
+          "type": "number",
+          "description": "Retained Service Order checklist snapshot step ID. Required for later SAVE or COMPLETE after the snapshot exists."
+        },
+        "responseCode": {
+          "type": "string",
+          "description": "Response value for CP, PF, or YN step types."
+        },
+        "responseNumber": {
+          "type": "number",
+          "description": "Numeric response value for NUM or TMP step types."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Requested completion state."
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Optional step details or note."
         }
       }
     }

@@ -2,11 +2,11 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Front Desk Configuration API",
-    "description": "APIs to cater for Front Desk Configuration in OPERA Cloud. Here you can find operations to get, post, put and delete front desk codes such as commission codes, transaction groups, codes & subgroups, articles, payment methods and credit card types.<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.4.0.0",
+    "description": "APIs to cater for Front Desk Configuration in OPERA Cloud. Here you can find operations to get, post, put and delete front desk codes such as commission codes, transaction groups, codes & subgroups, articles, payment methods and credit card types.<br /><br /> Compatible with OPERA Cloud release 26.5.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates.</p>",
+    "version": "26.5.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
-      "email": "hospitality-integrations_ww@oracle.com"
+      "email": "hospitality_apis_ww_grp@oracle.com"
     },
     "license": {
       "name": "UPL",
@@ -10015,6 +10015,18 @@
             "required": false
           },
           {
+            "name": "currencyCodes",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "description": "Currency codes to be searched.",
+            "items": {
+              "type": "string"
+            },
+            "required": false
+          },
+          {
             "$ref": "#/parameters/authKey"
           },
           {
@@ -16400,6 +16412,18 @@
                 "Membership",
                 "Posting"
               ]
+            },
+            "required": false
+          },
+          {
+            "name": "currencyCodes",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "description": "Currency codes to be searched.",
+            "items": {
+              "type": "string"
             },
             "required": false
           },
@@ -22999,6 +23023,18 @@
                 "Membership",
                 "Certificate"
               ]
+            },
+            "required": false
+          },
+          {
+            "name": "currencyCodes",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "description": "Currency codes to be searched.",
+            "items": {
+              "type": "string"
             },
             "required": false
           },
@@ -39507,6 +39543,109 @@
         ]
       }
     },
+    "/transactionCodes/ratePlans/searches": {
+      "post": {
+        "summary": "Operation to fetch transaction codes for rate plans.",
+        "description": "Use this API to return primary and package transaction-code mappings for one or more rate plan codes together with deduplicated transaction-code, generated transaction-code, OTA tax or fee, and deposit-rule configuration details. Results are paged by normalized rate plan code. <p><strong>OperationId:</strong>getTransactionCodesForRatePlans</p>",
+        "operationId": "getTransactionCodesForRatePlans",
+        "parameters": [
+          {
+            "name": "ratePlanTransactionCodesSearchRequest",
+            "in": "body",
+            "required": true,
+            "description": "Request criteria containing the hotel, rate plan codes, and page controls.",
+            "schema": {
+              "$ref": "#/definitions/ratePlanTransactionCodesSearchRequest"
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Response containing rate plan transaction-code mappings and deduplicated transaction-code configuration details.",
+            "schema": {
+              "$ref": "#/definitions/ratePlanTransactionCodesResponse"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "CashieringConfig"
+        ]
+      }
+    },
     "/transactionDiscounts": {
       "post": {
         "summary": "Operation to create TransactionDiscounts.",
@@ -48141,6 +48280,12 @@
           "description": "Unique id for the external authorizer.",
           "$ref": "#/definitions/uniqueID_Type"
         },
+        "externalUserName": {
+          "description": "External user name for the authorizer.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
         "associatedUsers": {
           "description": "List of associated user in comp authorization.",
           "type": "array",
@@ -54635,6 +54780,10 @@
           "description": "Folio type is a simple folio type or not, used in certain countries.",
           "type": "boolean"
         },
+        "simplifiedInvoice": {
+          "description": "Folio type is a simplified invoice folio type or not.",
+          "type": "boolean"
+        },
         "internalFolio": {
           "description": "Folio type is internal or not, used in certain countries.",
           "type": "boolean"
@@ -55528,7 +55677,8 @@
         "Deletion",
         "ServiceRecovery",
         "CreditBill",
-        "VoidBill"
+        "VoidBill",
+        "NoShowWaiver"
       ]
     },
     "amountOrPercentage": {
@@ -63186,6 +63336,263 @@
       "enum": [
         "Percentage",
         "Flat"
+      ]
+    },
+    "ratePlanTransactionCodesSearchRequest": {
+      "type": "object",
+      "description": "Request criteria for fetching applicable transaction-code and OTA tax or fee configuration for rate plans.",
+      "properties": {
+        "hotelId": {
+          "description": "Unique ID that identifies the hotel property.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "rateCodes": {
+          "description": "Exact rate plan codes to resolve. Values are trimmed, normalized to uppercase, deduplicated, and sorted before paging.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4000,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          }
+        },
+        "limit": {
+          "description": "Maximum number of distinct rate plan codes to resolve in one page.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 50
+        },
+        "offset": {
+          "description": "Zero-based offset into the sorted, distinct rate plan codes.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000,
+          "default": 0
+        }
+      },
+      "required": [
+        "hotelId",
+        "rateCodes"
+      ]
+    },
+    "ratePlanTransactionCodesResponse": {
+      "type": "object",
+      "description": "Rate plan transaction-code mappings and deduplicated transaction-code configuration details.",
+      "properties": {
+        "hotelId": {
+          "description": "Unique ID that identifies the hotel property.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "ratePlans": {
+          "description": "Flattened rate and package transaction-code mappings ordered by rate code, rate transaction code, and package transaction code. A rate code is repeated when it has multiple mappings. An unconfigured rate code is returned without transaction-code fields.",
+          "type": "array",
+          "maxItems": 4000,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/ratePlanTransactionCodeMappingType"
+          }
+        },
+        "transactionCodesInfo": {
+          "description": "Deduplicated configuration details, ordered by code, for transaction codes referenced by the rate plans in this page. Generate details remain nested under their base transaction code.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/ratePlanTransactionCodeInfoType"
+          }
+        },
+        "limit": {
+          "description": "Maximum number of distinct rate plan codes requested for this page.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "offset": {
+          "description": "Zero-based offset used for this page.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000
+        },
+        "count": {
+          "description": "Number of distinct normalized rate plan codes resolved in this page.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "totalCount": {
+          "description": "Total number of distinct normalized rate plan codes in the request.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000
+        },
+        "hasMore": {
+          "description": "Indicates whether another page of distinct normalized rate plan codes is available.",
+          "type": "boolean"
+        },
+        "links": {
+          "description": "HATEOAS links for the response.",
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "description": "Warnings for ignored duplicate rate codes or referenced transaction codes whose configuration details are unavailable.",
+          "$ref": "#/definitions/warningsType"
+        }
+      },
+      "required": [
+        "hotelId",
+        "ratePlans",
+        "transactionCodesInfo",
+        "limit",
+        "offset",
+        "count",
+        "totalCount",
+        "hasMore"
+      ]
+    },
+    "ratePlanTransactionCodeMappingType": {
+      "type": "object",
+      "description": "Rate and package transaction-code mapping resolved for one normalized rate plan code.",
+      "properties": {
+        "rateCode": {
+          "description": "Normalized rate plan code.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "rateTransactionCode": {
+          "description": "Primary rate transaction code.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "packageTransactionCode": {
+          "description": "Package transaction code associated with the rate transaction code.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "taxInclusive": {
+          "description": "Indicates whether the rate plan is configured as tax inclusive.",
+          "type": "boolean"
+        },
+        "currencyCode": {
+          "description": "Effective currency code for the rate plan and its configured flat-amount generates.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        }
+      },
+      "required": [
+        "rateCode"
+      ]
+    },
+    "ratePlanTransactionCodeInfoType": {
+      "type": "object",
+      "description": "Configuration details for a transaction code referenced by one or more rate plans in the response.",
+      "properties": {
+        "code": {
+          "description": "Unique transaction code.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "description": {
+          "description": "Default description of the transaction code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "otaTaxType": {
+          "description": "Open Travel Alliance tax or fee type configured for the transaction code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "taxInclusive": {
+          "description": "Indicates whether tax is included in the transaction-code amount.",
+          "type": "boolean"
+        },
+        "includeInDepositRule": {
+          "description": "Indicates whether postings using the transaction code are included in deposit and cancellation rule calculations.",
+          "type": "boolean"
+        },
+        "generatesSetup": {
+          "description": "Effective generate configuration for the transaction code.",
+          "$ref": "#/definitions/ratePlanGeneratesSetupType"
+        }
+      },
+      "required": [
+        "code",
+        "taxInclusive",
+        "includeInDepositRule"
+      ]
+    },
+    "ratePlanGeneratesSetupType": {
+      "type": "object",
+      "description": "Effective generate setup for an applicable rate plan transaction code.",
+      "properties": {
+        "addBaseAmtTo": {
+          "description": "Defines the buckets to which the base or posting amount is added.",
+          "$ref": "#/definitions/generateCalculationBucketsType"
+        },
+        "generates": {
+          "description": "Effective generated transaction-code entries ordered by numeric generate ID. Separate configured generate entries are retained even when they reference the same generated transaction code.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/ratePlanGenerateType"
+          }
+        }
+      },
+      "required": [
+        "addBaseAmtTo",
+        "generates"
+      ]
+    },
+    "ratePlanGenerateType": {
+      "type": "object",
+      "description": "Effective generated transaction code enriched with its OTA tax or fee type.",
+      "properties": {
+        "generateId": {
+          "description": "Unique ID of the configured generate entry.",
+          "$ref": "#/definitions/uniqueID_Type"
+        },
+        "rule": {
+          "description": "Configured calculation rule, including percentage, flat amount, UDF values, and applicable dates.",
+          "$ref": "#/definitions/generateCalcRuleType"
+        },
+        "level": {
+          "description": "Configuration level from which the effective generate entry was selected.",
+          "$ref": "#/definitions/generateLevelType"
+        },
+        "code": {
+          "description": "Generated transaction code.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "description": {
+          "description": "Default description of the generated transaction code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "otaTaxType": {
+          "description": "Open Travel Alliance tax or fee type configured for the generated transaction code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        }
+      },
+      "required": [
+        "generateId",
+        "level",
+        "code"
       ]
     }
   },

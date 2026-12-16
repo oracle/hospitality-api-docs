@@ -2,8 +2,8 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Customer Relationship Management Outbound API",
-    "description": "APIs to cater for Customer Relationship Management external (outbound) functionality with OPERA. These APIs facilitate various operations related to getting data from an external system, and inserting it into OPERA.<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.4.0.0",
+    "description": "APIs to cater for Customer Relationship Management external (outbound) functionality with OPERA. These APIs facilitate various operations related to getting data from an external system, and inserting it into OPERA.<br /><br /> Compatible with OPERA Cloud release 26.5.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates.</p>",
+    "version": "26.5.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
       "email": "hospitality_apis_ww_grp@oracle.com"
@@ -1753,7 +1753,7 @@
         ]
       }
     },
-    "/externalSystems/{extSystemCode}/profiles/{externalProfileId}/profileAwards": {
+    "/externalSystems/{extSystemCode}/profiles/{externalProfileId}/awards/redeem": {
       "put": {
         "summary": "Redeem an award",
         "description": "Redeem an award that exists on a profile. <p><strong>OperationId:</strong>redeemAward</p>",
@@ -1775,7 +1775,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 2000,
-            "description": ""
+            "description": "Profile identifier assigned by the external system."
           },
           {
             "name": "award",
@@ -2779,6 +2779,12 @@
             "totalRows": {
               "description": "Total number of rows queried",
               "type": "integer"
+            },
+            "fullOverlayYn": {
+              "description": "Flag indicating whether a full overlay is applied to address object.",
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1
             }
           }
         },
@@ -2813,6 +2819,12 @@
             "totalRows": {
               "description": "Total number of rows queried",
               "type": "integer"
+            },
+            "fullOverlayYn": {
+              "description": "Flag indicating whether a full overlay is applied to telephone object.",
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1
             }
           }
         },
@@ -2831,6 +2843,12 @@
             "totalRows": {
               "description": "Total number of rows queried",
               "type": "integer"
+            },
+            "fullOverlayYn": {
+              "description": "Flag indicating whether a full overlay is applied to email object.",
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1
             }
           }
         },
@@ -3163,6 +3181,24 @@
           "type": "string",
           "minLength": 0,
           "maxLength": 20
+        },
+        "idContext": {
+          "description": "Used to identify the source of the identifier (e.g., IATA, ABTA).",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "url": {
+          "description": "URL associated with the identifier.",
+          "type": "string"
+        },
+        "instance": {
+          "description": "Instance associated with the identifier.",
+          "type": "string"
+        },
+        "idExtension": {
+          "description": "Numeric extension of the identifier.",
+          "type": "integer"
         }
       }
     },
@@ -11727,6 +11763,10 @@
           "minLength": 0,
           "maxLength": 40
         },
+        "actionType": {
+          "description": "Award issue, cancel or update action.",
+          "$ref": "#/definitions/memberAwardActionType"
+        },
         "awardBasedOn": {
           "description": "Indicates if award is a Stay, Package Element or other.",
           "type": "string",
@@ -11758,6 +11798,12 @@
         },
         "rateCode": {
           "description": "Rate code associated with the reservation.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "rentalCode": {
+          "description": "Compatibility alias of rateCode.",
           "type": "string",
           "minLength": 0,
           "maxLength": 20
@@ -11824,6 +11870,14 @@
           "minLength": 0,
           "maxLength": 40
         },
+        "awardProductId": {
+          "description": "Unique ID for the award product if issued.",
+          "$ref": "#/definitions/uniqueID_Type"
+        },
+        "awardProductID": {
+          "description": "Compatibility alias of awardProductId.",
+          "$ref": "#/definitions/uniqueID_Type"
+        },
         "awardCancellationNo": {
           "description": "Unique ID for the award cancellation if cancelled.",
           "$ref": "#/definitions/uniqueID_Type"
@@ -11835,8 +11889,32 @@
         "pointsRequired": {
           "description": "Points required for the stay date.",
           "type": "integer"
+        },
+        "numberOfNights": {
+          "description": "Number of nights cancel policy is applicable.",
+          "type": "integer"
+        },
+        "cancelPolicyType": {
+          "description": "Type of cancel policy.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "actualCancelPoints": {
+          "description": "Actual number of cancel points.",
+          "type": "integer"
         }
       }
+    },
+    "memberAwardActionType": {
+      "type": "string",
+      "description": "Specify whether award is to issue, cancel or update.",
+      "enum": [
+        "Issue",
+        "Cancel",
+        "InfoUpdate",
+        "CxlWithoutPenalty"
+      ]
     },
     "memberAwardProcessType": {
       "type": "string",
@@ -13185,10 +13263,19 @@
     },
     "award": {
       "type": "object",
-      "description": "Request object to redeem award.",
+      "description": "Request or response object for award redemption.",
       "properties": {
         "memberAward": {
           "$ref": "#/definitions/memberAwardType"
+        },
+        "Warnings": {
+          "description": "Warnings returned by the external system. The property name is case-sensitive.",
+          "readOnly": true,
+          "allOf": [
+            {
+              "$ref": "#/definitions/warningsType"
+            }
+          ]
         },
         "links": {
           "$ref": "#/definitions/links"

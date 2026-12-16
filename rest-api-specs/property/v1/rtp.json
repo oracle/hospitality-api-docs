@@ -2,11 +2,11 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Rate API",
-    "description": "APIs to cater for Rate Availability functionality in OPERA Cloud. <br /><br /> Rate Management provides all the tools you need to effectively define and manage the rate structures for a property in OPERA Cloud. Some of the things you can do include creating and managing rate codes, rate classes, rate categories, display sets, rate strategies, as well as managing promotion groups and codes.<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.4.0.0",
+    "description": "APIs to cater for Rate Availability functionality in OPERA Cloud. <br /><br /> Rate Management provides all the tools you need to effectively define and manage the rate structures for a property in OPERA Cloud. Some of the things you can do include creating and managing rate codes, rate classes, rate categories, display sets, rate strategies, as well as managing promotion groups and codes.<br /><br /> Compatible with OPERA Cloud release 26.5.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates.</p>",
+    "version": "26.5.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
-      "email": "hospitality-integrations_ww@oracle.com"
+      "email": "hospitality_apis_ww_grp@oracle.com"
     },
     "license": {
       "name": "UPL",
@@ -5475,7 +5475,7 @@
     "/hotels/{hotelId}/profiles/{profileId}/startDate/{startDate}/negotiatedRates/{ratePlanId}": {
       "delete": {
         "summary": "Delete negotiated rates",
-        "description": "This API allows you to delete negotiated rate. <p><strong>OperationId:</strong>deleteNegotiatedRates</p>",
+        "description": "This API allows you to delete all negotiated rate associations that match the specified hotel ID, rate plan code, profile ID, and start date, regardless of their end dates, commission codes, or sequence numbers. Associations that do not match all four criteria remain unchanged. <p><strong>OperationId:</strong>deleteNegotiatedRates</p>",
         "operationId": "deleteNegotiatedRates",
         "parameters": [
           {
@@ -7579,6 +7579,14 @@
             "required": false
           },
           {
+            "name": "includeAllHotels",
+            "in": "query",
+            "required": false,
+            "default": false,
+            "description": "When true, return Rate Categories for all hotels for the request context.",
+            "type": "boolean"
+          },
+          {
             "name": "limit",
             "in": "query",
             "required": false,
@@ -9369,7 +9377,7 @@
             "in": "query",
             "type": "array",
             "collectionFormat": "multi",
-            "description": "Simple type for Rate plan codes instructions that can be used in requests for partial operations.",
+            "description": "Simple type for Rate plan codes instructions that can be used in requests for partial operations. Schedules and NegotiatedRates require ratePlanCode. Each instruction returns its complete section independently. NegotiatedRates returns the exact source negotiated-rate records used by the rate-plan copy flow.",
             "uniqueItems": true,
             "items": {
               "type": "string",
@@ -9379,10 +9387,13 @@
                 "Packages",
                 "RateCommission",
                 "NegotiatedProfiles",
+                "NegotiatedRates",
                 "RateControls",
                 "RoutingInstructions",
                 "AccessExclusions",
-                "ApprovalNotes"
+                "ApprovalNotes",
+                "Schedules",
+                "RateFloor"
               ]
             },
             "required": false
@@ -14578,6 +14589,14 @@
         "operationId": "getPackages",
         "parameters": [
           {
+            "name": "includeLeisureExperiencePackages",
+            "in": "query",
+            "required": false,
+            "default": false,
+            "description": "When true, includes packages associated with the LEISURE_EXPERIENCES category. If false or omitted, these packages are excluded.",
+            "type": "boolean"
+          },
+          {
             "name": "limit",
             "in": "query",
             "required": false,
@@ -16436,6 +16455,20 @@
             "required": false
           },
           {
+            "name": "ratePlanCodeContains",
+            "in": "query",
+            "required": false,
+            "description": "Partial Rate Plan code to search for.",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "in": "query",
+            "required": false,
+            "description": "Partial Rate Plan description to search for.",
+            "type": "string"
+          },
+          {
             "name": "rateCategory",
             "in": "query",
             "type": "array",
@@ -16452,6 +16485,14 @@
             "in": "query",
             "required": false,
             "description": "Sell date of the rate plan.",
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "endSellDate",
+            "in": "query",
+            "required": false,
+            "description": "End sell date of the rate plan.",
             "type": "string",
             "format": "date"
           },
@@ -16478,6 +16519,43 @@
                 "All"
               ]
             }
+          },
+          {
+            "name": "rateType",
+            "in": "query",
+            "type": "array",
+            "collectionFormat": "multi",
+            "description": "Rate plan types to include in the search.",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "StandardRate",
+                "BestAvailableRate",
+                "DailyRates",
+                "AdvancedDailyBase",
+                "AdvancedDailyRate",
+                "TieredRates",
+                "BaseRate",
+                "BestAvailableBaseRate",
+                "DynamicBaseRate",
+                "AdvancedDynamicBaseRate"
+              ]
+            }
+          },
+          {
+            "name": "externalControl",
+            "in": "query",
+            "required": false,
+            "description": "Filters rate plans by external-control status. If true, only externally controlled rate plans are returned. If false, only rate plans that are not externally controlled are returned. If omitted, no external-control filter is applied.",
+            "type": "boolean"
+          },
+          {
+            "name": "currencyCode",
+            "in": "query",
+            "required": false,
+            "description": "Currency code of the rate plan.",
+            "type": "string"
           },
           {
             "name": "id",
@@ -16515,6 +16593,7 @@
             "items": {
               "type": "string"
             },
+            "description": "One or more sortable rate plan summary attributes. Supported values include Property, Code, Description, StartSellDate, EndSellDate, Category, DisplaySet, RateType, Currency, ExternalControl, ApprovalStatus, Seq, ManagedBy, and PostingInterval. Each value is positionally paired with the corresponding orderType value.",
             "required": false
           },
           {
@@ -16530,6 +16609,7 @@
                 "Desc"
               ]
             },
+            "description": "Sort direction for the corresponding attributeName value. Sorting is applied to the complete matching result set before limit and offset pagination. If orderType is omitted for supplied attributeName values, ascending order is used. If no valid sort is supplied, results are ordered by Property, SellSequence, and RateCode in ascending order.",
             "required": false
           },
           {
@@ -18972,6 +19052,982 @@
           "RatePlan"
         ]
       }
+    },
+    "/hotels/{hotelId}/packageCategories": {
+      "get": {
+        "summary": "Get Package Category",
+        "description": "Search for Package Categories. The search criteria can include a Package category, the list of hotel Codes and the description of the Package Category. <p><strong>OperationId:</strong>getPackageCategory</p> <p>The maximum allowable limit for this API is <strong>1000</strong>.</p>",
+        "operationId": "getPackageCategory",
+        "parameters": [
+          {
+            "name": "includeLeisureExperiencePackages",
+            "in": "query",
+            "required": false,
+            "default": false,
+            "description": "When true, includes the LEISURE_EXPERIENCES package category. If false or omitted, this category is excluded.",
+            "type": "boolean"
+          },
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of hotel."
+          },
+          {
+            "name": "hotelIds",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "description": "Hotel codes.",
+            "items": {
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Indicates maximum number of records a Web Service should return.",
+            "type": "integer"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "default": 0,
+            "required": false,
+            "description": "Index or initial index of the set(page) being requested. If the index goes out of the bounds of the total set count then no data will be returned.",
+            "type": "integer"
+          },
+          {
+            "name": "packageCategoryListCodes",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "packageCategoryDescription",
+            "in": "query",
+            "required": false,
+            "description": "Package Category description. Partial description searches are considered.",
+            "type": "string"
+          },
+          {
+            "name": "includeInactive",
+            "in": "query",
+            "required": false,
+            "description": "Indicator that tells whether inactive package category should be included in fetch result.",
+            "type": "boolean"
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Response object for fetching Package Categories for a property.",
+            "schema": {
+              "$ref": "#/definitions/packageCategoryDetails"
+            }
+          },
+          "204": {
+            "description": "PackageCategory not found."
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      },
+      "post": {
+        "summary": "Create Package Category",
+        "description": "This API can be used to Use this API to create a Package Category. <p><strong>OperationId:</strong>postPackageCategory</p>",
+        "operationId": "postPackageCategory",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of hotel."
+          },
+          {
+            "name": "packageCategoryCriteria",
+            "in": "body",
+            "required": true,
+            "description": "Request object for Creating a new Package Category for a property.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/packageCategoryCriteria"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "201": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "HATEOAS links which help the consumer to navigate to resources",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      },
+      "delete": {
+        "summary": "Delete Package Category",
+        "description": "Use this  delete a Package Category. <p><strong>OperationId:</strong>deletePackageCategory</p>",
+        "operationId": "deletePackageCategory",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of hotel."
+          },
+          {
+            "name": "packageCategory",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Package category code."
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "HATEOAS links which help the consumer to navigate to resources",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      },
+      "put": {
+        "summary": "Change Package Category",
+        "description": "This API can be used to Modify a Package Category. <p><strong>OperationId:</strong>changePackageCategory</p>",
+        "operationId": "changePackageCategory",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of hotel."
+          },
+          {
+            "name": "packageCategoryToBeChanged",
+            "in": "body",
+            "required": true,
+            "description": "Request object for modifying a Package Category for a property.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/packageCategoryToBeChanged"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "Response Body.",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      }
+    },
+    "/templates/packageCategories": {
+      "get": {
+        "summary": "Get Template Package Categories",
+        "description": "Use this API to fetch a Template Package Category. The search criteria can include package category and the property code. <p><strong>OperationId:</strong>getTemplatePackageCategory</p>",
+        "operationId": "getTemplatePackageCategory",
+        "parameters": [
+          {
+            "name": "includeLeisureExperiencePackages",
+            "in": "query",
+            "required": false,
+            "default": false,
+            "description": "When true, includes the LEISURE_EXPERIENCES package category. If false or omitted, this category is excluded.",
+            "type": "boolean"
+          },
+          {
+            "name": "packageCategoryListCodes",
+            "in": "query",
+            "type": "array",
+            "maxItems": 4000,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "packageCategoryDescription",
+            "in": "query",
+            "required": false,
+            "description": "Package Category description. Partial description searches are considered.",
+            "type": "string"
+          },
+          {
+            "name": "includeInactive",
+            "in": "query",
+            "required": false,
+            "description": "Indicator that tells whether inactive package category should be included in fetch result.",
+            "type": "boolean"
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Response object for fetching Package Categories for a property.",
+            "schema": {
+              "$ref": "#/definitions/templatePackageCategoryDetails"
+            }
+          },
+          "204": {
+            "description": "TemplatePackageCategory not found."
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      },
+      "post": {
+        "summary": "Create a Template Package Category",
+        "description": "Use this API to create a new Template Package Category. <p><strong>OperationId:</strong>postTemplatePackageCategory</p>",
+        "operationId": "postTemplatePackageCategory",
+        "parameters": [
+          {
+            "name": "templatePackageCategoryCriteria",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/templatePackageCategoryCriteria"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "201": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "HATEOAS links which help the consumer to navigate to resources",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      }
+    },
+    "/templates/packageCategories/{packageCategoryCode}": {
+      "put": {
+        "summary": "Change Template Package Category",
+        "description": "Use this API to Modify a Template Package Category. Only one template can be updated at a time. <p><strong>OperationId:</strong>changeTemplatePackageCategory</p>",
+        "operationId": "changeTemplatePackageCategory",
+        "parameters": [
+          {
+            "name": "packageCategoryCode",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique Code of package category."
+          },
+          {
+            "name": "templatePackageCategoryToBeChanged",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/templatePackageCategoryToBeChanged"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "Response Body.",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      },
+      "delete": {
+        "summary": "Delete a Template Package Category",
+        "description": "Use this API to delete a Template Package Category. Only one package category template can be sent as part of the request. <p><strong>OperationId:</strong>deleteTemplatePackageCategory</p>",
+        "operationId": "deleteTemplatePackageCategory",
+        "parameters": [
+          {
+            "name": "packageCategoryCode",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique Code of package category."
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "HATEOAS links which help the consumer to navigate to resources",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "HotelConfig"
+        ]
+      }
     }
   },
   "parameters": {
@@ -20204,6 +21260,12 @@
           "type": "string",
           "minLength": 0,
           "maxLength": 20
+        },
+        "ratePlanDescription": {
+          "description": "Property-level short description of the rate plan.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
         }
       }
     },
@@ -20864,6 +21926,10 @@
         },
         "redemption": {
           "description": "Flag to configure the package as Award Package so they can be redeemed for points on a reservation",
+          "type": "boolean"
+        },
+        "externallyControlled": {
+          "description": "Indicates whether the package is controlled by an external system.",
           "type": "boolean"
         },
         "managedBy": {
@@ -21546,6 +22612,19 @@
         },
         "newDaysOfWeek": {
           "$ref": "#/definitions/daysOfWeekControlsType"
+        },
+        "seasonCode": {
+          "description": "Season code copied from the source package price schedule.",
+          "type": "string",
+          "maxLength": 20,
+          "readOnly": false
+        },
+        "inactiveDate": {
+          "description": "Inactive date copied from the source package price schedule.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8,
+          "readOnly": false
         }
       }
     },
@@ -21785,6 +22864,19 @@
           "minLength": 0,
           "maxLength": 20
         },
+        "currencyCode": {
+          "description": "Currency code of the rate plan.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "rateTypes": {
+          "description": "Rate plan types configured for the rate plan.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ratePlanTypeCriteria"
+          }
+        },
         "createDateTime": {
           "description": "Time stamp of the creation.",
           "type": "string",
@@ -21873,6 +22965,84 @@
         "offshoreRate": {
           "type": "boolean",
           "description": "If true, indicates that rate code is Offshore Rate."
+        },
+        "label": {
+          "description": "Rate plan label copied from the source rate header.",
+          "type": "string",
+          "maxLength": 20,
+          "readOnly": false
+        },
+        "propertySellSequence": {
+          "description": "Property sell sequence copied from the source rate header.",
+          "type": "number",
+          "readOnly": false
+        },
+        "centralSellSequence": {
+          "description": "Central sell sequence copied from the source rate header.",
+          "type": "number",
+          "readOnly": false
+        },
+        "flatOrPercentage": {
+          "description": "Flat or percentage calculation indicator.",
+          "type": "string",
+          "maxLength": 20,
+          "readOnly": false
+        },
+        "operatorType": {
+          "description": "Rate calculation operator type.",
+          "type": "string",
+          "maxLength": 20,
+          "readOnly": false
+        },
+        "alternateRatePlanCode": {
+          "description": "Alternate source rate plan code.",
+          "type": "string",
+          "maxLength": 20,
+          "readOnly": false
+        },
+        "displayOrder": {
+          "description": "Display order copied from the source rate header.",
+          "type": "number",
+          "readOnly": false
+        },
+        "backToBack": {
+          "description": "Indicates whether back-to-back reservations are allowed.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "highlightRateAmount": {
+          "description": "Indicates whether the rate amount is highlighted.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "showRateAmount": {
+          "description": "Indicates whether the rate amount is displayed.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "multiplication": {
+          "description": "Rate multiplication expression.",
+          "type": "string",
+          "maxLength": 2000,
+          "readOnly": false
+        },
+        "addition": {
+          "description": "Rate addition expression.",
+          "type": "string",
+          "maxLength": 2000,
+          "readOnly": false
+        },
+        "asbRateCycle": {
+          "description": "Apartment style billing rate cycle.",
+          "type": "string",
+          "maxLength": 2,
+          "readOnly": false
+        },
+        "stayDays": {
+          "description": "Days of week configured for the source rate plan.",
+          "type": "string",
+          "maxLength": 20,
+          "readOnly": false
         }
       }
     },
@@ -21894,6 +23064,22 @@
         "ChangedUnapproved",
         "Rejected",
         "Approved"
+      ]
+    },
+    "ratePlanTypeCriteria": {
+      "type": "string",
+      "description": "Rate plan type used to search and classify rate plans.",
+      "enum": [
+        "StandardRate",
+        "BestAvailableRate",
+        "DailyRates",
+        "AdvancedDailyBase",
+        "AdvancedDailyRate",
+        "TieredRates",
+        "BaseRate",
+        "BestAvailableBaseRate",
+        "DynamicBaseRate",
+        "AdvancedDynamicBaseRate"
       ]
     },
     "ratePlanClassificationsType": {
@@ -21928,6 +23114,23 @@
           "type": "string",
           "minLength": 0,
           "maxLength": 20
+        },
+        "rateClass": {
+          "description": "Rate class copied from the source rate plan.",
+          "type": "string",
+          "maxLength": 20,
+          "readOnly": false
+        },
+        "groupRate": {
+          "description": "Indicates whether the source rate plan is a group rate.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "rivMarketSegment": {
+          "description": "RIV market segment copied from the source rate plan.",
+          "type": "string",
+          "maxLength": 20,
+          "readOnly": false
         }
       }
     },
@@ -24184,6 +25387,120 @@
         "restrictionGroup": {
           "description": "Casino restriction group assigned to this rate plan. Allowed values GroupA or GroupB. Required when casinoComp is true.",
           "$ref": "#/definitions/restrictionGroupType"
+        },
+        "floorOverride": {
+          "description": "Indicates whether the source rate floor can be overridden.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "discountRateAmount": {
+          "description": "Discount amount configured on the source rate plan.",
+          "type": "number",
+          "readOnly": false
+        },
+        "discountRatePercentage": {
+          "description": "Indicates whether the discount rate amount is a percentage.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "voucherBenefitRate": {
+          "description": "Indicates whether this is a voucher benefit rate.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "distribute": {
+          "description": "Indicates whether the source rate plan is distributed to configured channels.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "departmentCode": {
+          "description": "Department code configured on the source rate plan.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "readOnly": false
+        },
+        "weeklyDepartmentCode": {
+          "description": "Weekly department code configured on the source rate plan.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "readOnly": false
+        },
+        "rateLevel": {
+          "description": "Numeric rate level configured on the source rate plan.",
+          "type": "number",
+          "readOnly": false
+        },
+        "rateOfDay": {
+          "description": "Indicates whether rate-of-day processing is enabled for the source rate plan.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "rateOfDayBased": {
+          "description": "Indicates whether the source rate plan is calculated using rate-of-day values.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "rateOfDayBaseAmount": {
+          "description": "Base amount used by rate-of-day calculation.",
+          "type": "number",
+          "readOnly": false
+        },
+        "rateOfDayBaseFlatOrPercentage": {
+          "description": "Flat or percentage (FLT/PCT) indicator used by rate-of-day calculation.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 3,
+          "readOnly": false
+        },
+        "rateOfDayBaseRounding": {
+          "description": "Rounding style used by rate-of-day calculation. Valid values are U, D, N, C, and F.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1,
+          "readOnly": false
+        },
+        "mandatoryReservationProfiles": {
+          "description": "Profile-type configuration mandated for reservations using the source rate plan.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000,
+          "readOnly": false
+        },
+        "specificDayOfWeekBeginBookingDate": {
+          "description": "Beginning booking date used by the source rate plan's specific-day-of-week configuration.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8,
+          "readOnly": false
+        },
+        "specificDayOfWeekEndBookingDate": {
+          "description": "Ending booking date used by the source rate plan's specific-day-of-week configuration.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8,
+          "readOnly": false
+        },
+        "bypassHurdle": {
+          "description": "Indicates whether hurdle evaluation is bypassed for the source rate plan.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "occupancyLevel": {
+          "description": "Occupancy level used to evaluate the source rate plan.",
+          "type": "number",
+          "readOnly": false
+        },
+        "occupancyBased": {
+          "description": "Indicates whether occupancy-based rate processing is enabled for the source rate plan.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "overridePackage": {
+          "description": "Indicates whether package amounts override occupancy-based hurdle evaluation for the source rate plan.",
+          "type": "boolean",
+          "readOnly": false
         }
       }
     },
@@ -24203,6 +25520,15 @@
         "roomTransactionCodes": {
           "description": "Collection of transaction codes configured by room types/room classes. The Revenue Posting by Room Type/Room Class function should be on to use this element.",
           "$ref": "#/definitions/ratePlanRoomTransactionCodesType"
+        },
+        "transactionCodeDefinitions": {
+          "description": "Definitions for transaction codes referenced by the rate plan. Returned with TransactionDetails.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/ratePlanTransactionCodeDefinitionType"
+          },
+          "readOnly": false
         },
         "packageTransactionCode": {
           "description": "Package Transaction code used by the rate plan.",
@@ -24231,6 +25557,66 @@
         "advancedPostingRhythms": {
           "description": "When the Advanced Rate Code Posting Rhythm parameter is turned on, this element will contain the collection of advanced Buy x Get y posting rhythms for the rate plan.",
           "$ref": "#/definitions/ratePlanAdvancedPostingRhythmsType"
+        },
+        "weeklyTransactionCode": {
+          "description": "Weekly room transaction code.",
+          "type": "string",
+          "maxLength": 20,
+          "readOnly": false
+        },
+        "weeklyPackageTransactionCode": {
+          "description": "Weekly package transaction code.",
+          "type": "string",
+          "maxLength": 20,
+          "readOnly": false
+        },
+        "profitTransactionCode": {
+          "description": "Profit transaction code.",
+          "type": "string",
+          "maxLength": 20,
+          "readOnly": false
+        },
+        "headerRateIncludesTax": {
+          "description": "Indicates whether the source rate header includes tax.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "weeklyTransactionIncludesTax": {
+          "description": "Indicates whether the weekly room transaction includes tax.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "packageTransactionIncludesTax": {
+          "description": "Indicates whether the package transaction includes tax.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "weeklyPackageTransactionIncludesTax": {
+          "description": "Indicates whether the weekly package transaction includes tax.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "postingRhythmCode": {
+          "description": "Raw posting rhythm code copied from the source rate header.",
+          "type": "string",
+          "maxLength": 20,
+          "readOnly": false
+        },
+        "postingRhythmNights": {
+          "description": "Number of nights configured for the posting rhythm.",
+          "type": "number",
+          "readOnly": false
+        },
+        "repeatPostingRhythm": {
+          "description": "Indicates whether the source posting rhythm repeats.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "weekendDays": {
+          "description": "Weekend days configured for the source rate plan.",
+          "type": "string",
+          "maxLength": 20,
+          "readOnly": false
         }
       }
     },
@@ -24240,6 +25626,32 @@
       "maxItems": 4000,
       "items": {
         "$ref": "#/definitions/ratePlanRoomTransactionCodeType"
+      }
+    },
+    "ratePlanTransactionCodeDefinitionType": {
+      "type": "object",
+      "description": "Lookup metadata for a transaction code referenced by a source rate plan.",
+      "properties": {
+        "transactionCode": {
+          "description": "Transaction code.",
+          "type": "string",
+          "maxLength": 20
+        },
+        "transactionType": {
+          "description": "Transaction type.",
+          "type": "string",
+          "maxLength": 20
+        },
+        "transactionGroup": {
+          "description": "Transaction group.",
+          "type": "string",
+          "maxLength": 20
+        },
+        "transactionSubGroup": {
+          "description": "Transaction subgroup.",
+          "type": "string",
+          "maxLength": 20
+        }
       }
     },
     "ratePlanRoomTransactionCodeType": {
@@ -24372,6 +25784,11 @@
         "commissionAmount": {
           "description": "commission amount used by the rate plan.",
           "type": "number"
+        },
+        "commissionEnabled": {
+          "description": "Indicates whether commission is enabled for the source rate plan.",
+          "type": "boolean",
+          "readOnly": false
         }
       }
     },
@@ -24424,6 +25841,27 @@
         "rateFloor": {
           "description": "This is the minimum amount of which room can be sold",
           "type": "number"
+        },
+        "associationDescription": {
+          "description": "Description stored on the source rate-plan-to-room-type association.",
+          "type": "string",
+          "maxLength": 2000,
+          "readOnly": false
+        },
+        "discountAllowed": {
+          "description": "Indicates whether discounts are allowed for this associated room type.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "overrideAllowed": {
+          "description": "Indicates whether overrides are allowed for this associated room type.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "sellSequence": {
+          "description": "Sell sequence stored on the source rate-plan-to-room-type association.",
+          "type": "number",
+          "readOnly": false
         }
       }
     },
@@ -24474,6 +25912,12 @@
         "maximumAdvanceBooking": {
           "description": "Maximum number of days the guest has to book in advance to consume this rate plan code.",
           "type": "integer"
+        },
+        "closedToArrival": {
+          "description": "Closed-to-arrival value copied from the source rate header.",
+          "type": "string",
+          "maxLength": 20,
+          "readOnly": false
         }
       }
     },
@@ -24658,6 +26102,11 @@
           "description": "Best Available Rate (BAR) Based Rate type",
           "type": "object",
           "properties": {
+            "enabled": {
+              "description": "Indicates whether BAR-based rate calculation is enabled. The remaining values are returned even when disabled so copy operations can preserve the stored configuration.",
+              "type": "boolean",
+              "readOnly": false
+            },
             "bARBaseAmount": {
               "description": "Base Amount used for BAR based rate calculation.",
               "type": "number"
@@ -24748,6 +26197,10 @@
         "schedulesDefined": {
           "description": "Returns true in case the rate plan has any schedules defined.",
           "type": "boolean"
+        },
+        "schedules": {
+          "description": "Source rate plan schedules returned for the Schedules fetch instruction.",
+          "$ref": "#/definitions/ratePlanScheduleListType"
         }
       }
     },
@@ -24936,6 +26389,10 @@
               }
             }
           }
+        },
+        "ratePlan": {
+          "description": "Rate plan complete details such as primary details, classifications, room types etc.",
+          "$ref": "#/definitions/ratePlanType"
         },
         "ratePlanCode": {
           "description": "Rate plan code being copied.",
@@ -25301,6 +26758,51 @@
         },
         "saturday": {
           "type": "boolean"
+        },
+        "currencyCode": {
+          "description": "Currency code copied from the source rate schedule.",
+          "type": "string",
+          "maxLength": 20,
+          "readOnly": false
+        },
+        "packageRateStayOver": {
+          "description": "Package rate stay-over amount copied from the source rate schedule.",
+          "type": "number",
+          "readOnly": false
+        },
+        "packageAdultStayOver": {
+          "description": "Package adult stay-over amount copied from the source rate schedule.",
+          "type": "number",
+          "readOnly": false
+        },
+        "packageChildrenStayOver": {
+          "description": "Package children stay-over amount copied from the source rate schedule.",
+          "type": "number",
+          "readOnly": false
+        },
+        "roomCost": {
+          "description": "Room cost copied from the source rate schedule.",
+          "type": "number",
+          "readOnly": false
+        },
+        "depositRequired": {
+          "description": "Indicates whether a deposit is required for the source rate schedule.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "depositCancellationRules": {
+          "description": "Deposit and cancellation rules attached directly to the source rate schedule.",
+          "$ref": "#/definitions/ratePlanDepositCancellationRulesType"
+        },
+        "minimumClosingProbability": {
+          "description": "Minimum closing probability copied from the source rate schedule.",
+          "type": "number",
+          "readOnly": false
+        },
+        "numberOfChildrenStayFree": {
+          "description": "Number of children that stay free on the source rate schedule.",
+          "type": "number",
+          "readOnly": false
         }
       }
     },
@@ -25759,6 +27261,10 @@
         "considerOutOfOrderRooms": {
           "description": "Consider the out of order rooms for the strategy",
           "type": "boolean"
+        },
+        "bookingLimitType": {
+          "description": "Unit used to evaluate Booking Limit Reaches or Booking Limit Is Less. If omitted for a new strategy, Reservations is used. If omitted for an existing strategy, the stored value is retained.",
+          "$ref": "#/definitions/bookingLimitType"
         }
       }
     },
@@ -25772,6 +27278,14 @@
         "TimesSoldIsLess",
         "BookingLimitReaches",
         "BookingLimitIsLess"
+      ]
+    },
+    "bookingLimitType": {
+      "type": "string",
+      "description": "Unit used to evaluate a booking limit.",
+      "enum": [
+        "Reservations",
+        "Nights"
       ]
     },
     "thresholdType": {
@@ -26284,6 +27798,10 @@
         },
         "usedInRates": {
           "description": "Flag to check the package code is attached to at least one rate code.",
+          "type": "boolean"
+        },
+        "externallyControlled": {
+          "description": "Indicates whether the package is controlled by an external system.",
           "type": "boolean"
         },
         "managedBy": {
@@ -27630,6 +29148,268 @@
         "repeat": {
           "description": "Indicates whether the discounted posting rhythm repeats.",
           "type": "boolean"
+        }
+      }
+    },
+    "ratePlanDepositCancellationRulesType": {
+      "type": "object",
+      "description": "Collection of deposit and cancellation rules attached directly to a rate plan schedule.",
+      "properties": {
+        "depositCancellationRule": {
+          "description": "Deposit or cancellation rule values to preserve when the rate schedule is copied.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/ratePlanDepositCancellationRuleType"
+          }
+        }
+      }
+    },
+    "ratePlanDepositCancellationRuleType": {
+      "type": "object",
+      "description": "Deposit and cancellation rule values attached to a rate plan schedule.",
+      "properties": {
+        "depositDaysPriorToArrival": {
+          "description": "Number of days prior to arrival when the deposit is due.",
+          "type": "number"
+        },
+        "depositDaysAfterBooking": {
+          "description": "Number of days after booking when the deposit is due.",
+          "type": "number"
+        },
+        "depositAmount": {
+          "description": "Deposit amount or amount factor configured for the rate schedule.",
+          "type": "number"
+        },
+        "depositAmountType": {
+          "description": "Code identifying how the deposit amount is calculated.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "cancellationDaysPriorToArrival": {
+          "description": "Number of days prior to arrival when the cancellation penalty becomes effective.",
+          "type": "number"
+        },
+        "cancellationBeforeTime": {
+          "description": "Property-local time before which cancellation is allowed without applying the configured penalty.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "cancellationPenaltyAmount": {
+          "description": "Cancellation penalty amount or amount factor configured for the rate schedule.",
+          "type": "number"
+        },
+        "cancellationPenaltyAmountType": {
+          "description": "Code identifying how the cancellation penalty amount is calculated.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        }
+      }
+    },
+    "packageCategoryDetails": {
+      "type": "object",
+      "description": "Response object for fetching Package Categories for a property.",
+      "properties": {
+        "packageCategoriesList": {
+          "description": "Collection of Hotel level Package categories.",
+          "type": "array",
+          "maxItems": 2000,
+          "items": {
+            "$ref": "#/definitions/packageCategoryType"
+          }
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "packageCategoryType": {
+      "type": "object",
+      "description": "This type represents the package category type.",
+      "properties": {
+        "packageCategoryDetail": {
+          "description": "Package category details.",
+          "$ref": "#/definitions/HotelPackageCategoryDetail"
+        },
+        "packageCategory": {
+          "description": "Package category Code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "managedBy": {
+          "$ref": "#/definitions/managedByOptions"
+        },
+        "hotelId": {
+          "description": "Hotel Code for a package category.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        }
+      }
+    },
+    "HotelPackageCategoryDetail": {
+      "description": "Begin date for the package category.",
+      "type": "object",
+      "properties": {
+        "beginDate": {
+          "description": "Begin date for the package category.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "endDate": {
+          "description": "End date for the package category.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "description": {
+          "description": "Description of package category.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "sellSequence": {
+          "description": "Indicates package category sell sequence.",
+          "type": "number"
+        }
+      }
+    },
+    "hotelPackageCategoryDetailInfo": {
+      "description": "Begin date for the package category.",
+      "type": "object",
+      "properties": {
+        "beginDate": {
+          "description": "Begin date for the package category.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "endDate": {
+          "description": "End date for the package category.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8
+        },
+        "description": {
+          "description": "Description of package category.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "sellSequence": {
+          "description": "Indicates package category sell sequence.",
+          "type": "number"
+        }
+      }
+    },
+    "packageCategoryCriteria": {
+      "type": "object",
+      "description": "Request object for Creating a new Package Category for a property.",
+      "properties": {
+        "hotelPackageCategoryInfo": {
+          "description": "Hotel package category to be created.",
+          "$ref": "#/definitions/hotelPackageCategoryInfoType"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "hotelPackageCategoryInfoType": {
+      "type": "object",
+      "description": "This type represents the package category type.",
+      "properties": {
+        "packageCategoryDetailInfo": {
+          "description": "Package category details.",
+          "$ref": "#/definitions/hotelPackageCategoryDetailInfo"
+        },
+        "packageCategory": {
+          "description": "Package category Code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "hotelId": {
+          "description": "Hotel Code for a package category.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        }
+      }
+    },
+    "packageCategoryToBeChanged": {
+      "type": "object",
+      "description": "Request object for modifying a Package Category for a property.",
+      "properties": {
+        "hotelPackageCategoryInfo": {
+          "description": "Hotel package category to be changed.",
+          "$ref": "#/definitions/hotelPackageCategoryInfoType"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "templatePackageCategoryDetails": {
+      "type": "object",
+      "description": "Response object for fetching Package Categories for a template.",
+      "properties": {
+        "templatePackageCategoriesList": {
+          "description": "Collection of template package categories.",
+          "type": "array",
+          "maxItems": 2000,
+          "items": {
+            "$ref": "#/definitions/packageCategoryType"
+          }
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "templatePackageCategoryCriteria": {
+      "type": "object",
+      "properties": {
+        "templatePackageCategoryInfo": {
+          "description": "Template package category to be created.",
+          "$ref": "#/definitions/hotelPackageCategoryInfoType"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "templatePackageCategoryToBeChanged": {
+      "type": "object",
+      "properties": {
+        "templatePackageCategoryInfo": {
+          "description": "Template package category to be changed.",
+          "$ref": "#/definitions/hotelPackageCategoryInfoType"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
         }
       }
     }

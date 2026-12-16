@@ -2,11 +2,11 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Reservation API",
-    "description": "APIs to cater for Reservation functionality in OPERA Cloud. <br /><br />OPERA Cloud Reservations provides a complete set of capabilities for creating and updating reservations. Reservations are a central feature of OPERA Cloud. As a key source of information, the reservation specifies a guest's arrival date, departure date, room type, rate, packages, and many other details. It is also a gateway to dozens of other functions that contribute to the guest's experience.  All reservations in OPERA Cloud require a guest profile.  <br /><br /> You can create profiles while booking a reservation. If a profile already exists, you can look it up (using getProfiles in CRM module) and attach it to the reservation during the reservation booking process using the Profile ID.<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.4.0.0",
+    "description": "APIs to cater for Reservation functionality in OPERA Cloud. <br /><br />OPERA Cloud Reservations provides a complete set of capabilities for creating and updating reservations. Reservations are a central feature of OPERA Cloud. As a key source of information, the reservation specifies a guest's arrival date, departure date, room type, rate, packages, and many other details. It is also a gateway to dozens of other functions that contribute to the guest's experience.  All reservations in OPERA Cloud require a guest profile.  <br /><br /> You can create profiles while booking a reservation. If a profile already exists, you can look it up (using getProfiles in CRM module) and attach it to the reservation during the reservation booking process using the Profile ID.<br /><br /> Compatible with OPERA Cloud release 26.5.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates.</p>",
+    "version": "26.5.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
-      "email": "hospitality-integrations_ww@oracle.com"
+      "email": "hospitality_apis_ww_grp@oracle.com"
     },
     "license": {
       "name": "UPL",
@@ -3265,6 +3265,13 @@
             "required": false
           },
           {
+            "name": "externalConsumerRelevantOnly",
+            "in": "query",
+            "required": false,
+            "description": "When true, returns only notes and preferences marked as relevant for external consumers.",
+            "type": "boolean"
+          },
+          {
             "$ref": "#/parameters/authKey"
           },
           {
@@ -3860,6 +3867,425 @@
             "description": "Response object for the request to cancel reservations. Response contains the reservations which were successfully canceled.",
             "schema": {
               "$ref": "#/definitions/cancelReservationDetails"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "Reservation"
+        ]
+      }
+    },
+    "/hotels/{hotelId}/externalSystems/{externalSystemCode}/reservations/{reservationExternalId}/linkedByLinkType": {
+      "post": {
+        "summary": "Link Reservations by External Reservation ID",
+        "description": "Links one or more reservations by link type to a parent reservation identified by its external reservation ID and external system code. Only the parent reservation uses external identification; linked members use internal OPERA reservation IDs. <p><strong>OperationId:</strong>postLinkedReservationsByLinkTypeByExtId</p>",
+        "operationId": "postLinkedReservationsByLinkTypeByExtId",
+        "parameters": [
+          {
+            "name": "reservationExternalId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "External reservation ID of the parent reservation, resolved using the external system code and hotel ID."
+          },
+          {
+            "name": "externalSystemCode",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Code of the external system that identifies the parent reservation. Linked member reservation IDs remain internal OPERA IDs."
+          },
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of the hotel where the parent reservation is identified by the external reservation ID and external system code."
+          },
+          {
+            "name": "linkReservationsByLinkType",
+            "in": "body",
+            "required": true,
+            "description": "Link groups and their linked reservations to create. Each linked reservation must contain exactly one internal OPERA reservation ID in reservationIdList, with type Reservation. Linked member IDs are not external reservation IDs. Link types must use OPERA link type codes.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/linkReservationsByLinkType"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "201": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "Response object for the request to link reservations based on Link Type. Response contains the reservations which were successfully linked with their Link Types.",
+            "schema": {
+              "$ref": "#/definitions/linkedReservationsByLinkType"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "Reservation"
+        ]
+      },
+      "put": {
+        "summary": "Update Linked Reservations by Link Type by External Reservation ID",
+        "description": "Replaces typed linked reservation groups for a parent reservation identified by its external reservation ID and external system code, using link type as the matching key. Only the parent reservation uses external identification; linked members use internal OPERA reservation IDs. <p><strong>OperationId:</strong>putLinkedReservationsByLinkTypeByExtId</p>",
+        "operationId": "putLinkedReservationsByLinkTypeByExtId",
+        "parameters": [
+          {
+            "name": "reservationExternalId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "External reservation ID of the parent reservation, resolved using the external system code and hotel ID."
+          },
+          {
+            "name": "externalSystemCode",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Code of the external system that identifies the parent reservation. Linked member reservation IDs remain internal OPERA IDs."
+          },
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of the hotel where the parent reservation is identified by the external reservation ID and external system code."
+          },
+          {
+            "name": "linkReservationsByLinkType",
+            "in": "body",
+            "required": true,
+            "description": "Replaces typed linked reservation groups for the specified reservation and hotel, using link type as the matching key. Link types omitted from the request are deleted, an empty linked reservations list removes all groups. Each linked reservation must contain exactly one internal OPERA reservation ID in reservationIdList, with type Reservation. Linked member IDs are not external reservation IDs. Link types must use OPERA link type codes.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/linkReservationsByLinkType"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of the updated resource"
+              }
+            },
+            "description": "Linked reservations were updated successfully.",
+            "schema": {
+              "$ref": "#/definitions/linkedReservationsByLinkType"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "Reservation"
+        ]
+      }
+    },
+    "/hotels/{hotelId}/externalSystems/{externalSystemCode}/reservations/{reservationExternalId}/linkedGroups/{linkGroupId}": {
+      "put": {
+        "summary": "Update Linked Reservations by Link Group ID by External Reservation ID",
+        "description": "Updates the linked reservation group identified by the Link Group ID for a parent reservation identified by its external reservation ID and external system code. Only the parent reservation uses external identification; linked members use internal OPERA reservation IDs. <p><strong>OperationId:</strong>putLinkedReservationsByLinkGroupIdByExtId</p>",
+        "operationId": "putLinkedReservationsByLinkGroupIdByExtId",
+        "parameters": [
+          {
+            "name": "reservationExternalId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "External reservation ID of the parent reservation, resolved using the external system code and hotel ID."
+          },
+          {
+            "name": "externalSystemCode",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Code of the external system that identifies the parent reservation. Linked member reservation IDs remain internal OPERA IDs."
+          },
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of the hotel where the parent reservation is identified by the external reservation ID and external system code."
+          },
+          {
+            "name": "linkGroupId",
+            "in": "path",
+            "required": true,
+            "type": "number",
+            "description": "Identifier of the linked reservation group to update."
+          },
+          {
+            "name": "linkReservationByLinkType",
+            "in": "body",
+            "required": true,
+            "description": "Link group and their linked reservation to update. Each linked reservation must contain exactly one internal OPERA reservation ID in reservationIdList, with type Reservation. Linked member IDs are not external reservation IDs. Link types must use OPERA link type codes.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/linkReservationByLinkType"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of the updated resource"
+              }
+            },
+            "description": "Linked reservations returned for the Link Group Id.",
+            "schema": {
+              "$ref": "#/definitions/linkReservationByLinkType"
             }
           },
           "400": {
@@ -5366,6 +5792,146 @@
         ],
         "tags": [
           "Reservation"
+        ]
+      }
+    },
+    "/hotels/{hotelId}/packageConsumptionSummary": {
+      "get": {
+        "summary": "Get package consumption summary",
+        "description": "Returns allocated and consumed package quantities for all applicable reservations on the requested consumption date, grouped by package category and package code. When packageCategory and packageCode are both supplied, matching records must satisfy both filters. The summary is calculated independently of reservation-list pagination. This Tier3 aggregate operation requires performance validation against representative resort data. <p><strong>OperationId:</strong>getPackageConsumptionSummary</p>",
+        "operationId": "getPackageConsumptionSummary",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of the hotel for which package consumption is summarized."
+          },
+          {
+            "name": "consumptionDate",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "format": "date",
+            "description": "Consumption date for which package consumption is summarized."
+          },
+          {
+            "name": "packageCategory",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "collectionFormat": "multi",
+            "uniqueItems": true,
+            "maxItems": 20,
+            "description": "Package categories to include. At least one packageCategory or packageCode value is required. When packageCode is also supplied, matching records must satisfy both filters.",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "packageCode",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "collectionFormat": "multi",
+            "uniqueItems": true,
+            "maxItems": 20,
+            "description": "Package codes to include. At least one packageCategory or packageCode value is required. When packageCategory is also supplied, matching records must satisfy both filters.",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Package consumption summary for the requested date and filters. A valid request with no applicable reservations returns an empty packageCategories collection.",
+            "schema": {
+              "$ref": "#/definitions/packageConsumptionSummary"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "Reservation",
+          "PackageCategory"
         ]
       }
     },
@@ -7871,6 +8437,13 @@
             "type": "boolean"
           },
           {
+            "name": "externalConsumerRelevantOnly",
+            "in": "query",
+            "required": false,
+            "description": "When true, returns only notes and preferences marked as relevant for external consumers.",
+            "type": "boolean"
+          },
+          {
             "$ref": "#/parameters/authKey"
           },
           {
@@ -9431,7 +10004,7 @@
     "/hotels/{hotelId}/reservations/rateInfo": {
       "get": {
         "summary": "Get rate information",
-        "description": "Retrieve the rate plan information for a reservation. <p><strong>OperationId:</strong>getRateInfo</p> <p>This API allows a time span of <strong>21</strong> days.</p>",
+        "description": "Retrieve the rate plan information for a reservation. <p><strong>OperationId:</strong>getRateInfo</p> <p>This API allows a time span of <strong>180</strong> days.</p>",
         "operationId": "getRateInfo",
         "deprecated": true,
         "parameters": [
@@ -9714,7 +10287,7 @@
     "/hotels/{hotelId}/reservations/rateInfo/searches": {
       "post": {
         "summary": "Get rate information",
-        "description": "Retrieve the rate plan information for a reservation. <p><strong>OperationId:</strong>searchRateInfo</p> <p>This API allows a time span of <strong>21</strong> days.</p>",
+        "description": "Retrieve the rate plan information for a reservation. <p><strong>OperationId:</strong>searchRateInfo</p> <p>This API allows a time span of <strong>180</strong> days.</p>",
         "operationId": "searchRateInfo",
         "parameters": [
           {
@@ -9967,6 +10540,13 @@
             "schema": {
               "$ref": "#/definitions/searchHotelReservationsRequest"
             }
+          },
+          {
+            "name": "externalConsumerRelevantOnly",
+            "in": "query",
+            "required": false,
+            "description": "When true, returns only notes and preferences marked as relevant for external consumers.",
+            "type": "boolean"
           },
           {
             "$ref": "#/parameters/authKey"
@@ -11265,6 +11845,7 @@
                 "FetchChildAges",
                 "TotalDepositPaid",
                 "ReservationProtection",
+                "ReservationCommission",
                 "PostingIntervals",
                 "PreArrivals",
                 "PackageAllowance",
@@ -11316,6 +11897,13 @@
             "in": "query",
             "required": false,
             "description": "Flag indicating whether to fetch the in-session reservation.",
+            "type": "boolean"
+          },
+          {
+            "name": "externalConsumerRelevantOnly",
+            "in": "query",
+            "required": false,
+            "description": "When true, returns only notes and preferences marked as relevant for external consumers.",
             "type": "boolean"
           },
           {
@@ -11904,6 +12492,103 @@
         "consumes": [
           "application/json;charset=UTF-8"
         ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "Reservation"
+        ]
+      }
+    },
+    "/hotels/{hotelId}/reservations/{reservationId}/acceptOnRequestWaitlist": {
+      "put": {
+        "summary": "Accept an On Request waitlist reservation",
+        "description": "Internal OPERA Manage Reservations operation. <p><strong>OperationId:</strong>putAcceptOnRequestWaitlist</p>",
+        "operationId": "putAcceptOnRequestWaitlist",
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          {
+            "name": "reservationLockHandle",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "On Request waitlist reservation accepted.",
+            "schema": {
+              "$ref": "#/definitions/reinstateReservationDetails"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
         "produces": [
           "application/json;charset=UTF-8"
         ],
@@ -17755,6 +18440,527 @@
         ]
       }
     },
+    "/hotels/{hotelId}/reservations/{reservationId}/linkedByLinkType": {
+      "post": {
+        "summary": "Link Reservations",
+        "description": "This will allow you to link 1 or more reservations to an existing reservation by link type.  <p><strong>OperationId:</strong>postLinkedReservationsByLinkType</p>",
+        "operationId": "postLinkedReservationsByLinkType",
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique OPERA reservation ID which is used to find reservation from OPERA. This ID is a primary identification of a reservation in OPERA."
+          },
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of the hotel where reservation is searched based on reservation ID."
+          },
+          {
+            "name": "linkReservationsByLinkType",
+            "in": "body",
+            "required": true,
+            "description": "Link groups and their linked reservations to create.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/linkReservationsByLinkType"
+                }
+              ]
+            }
+          },
+          {
+            "name": "includeOnHoldReservations",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "default": false,
+            "description": "Include on-hold reservations when resolving members during Back to Back link creation. Defaults to false. Other link types and legacy endpoints are unchanged."
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "201": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "Response object for the request to link reservations based on Link Type. Response contains the reservations which were successfully linked with their Link Types.",
+            "schema": {
+              "$ref": "#/definitions/linkedReservationsByLinkType"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "Reservation"
+        ]
+      },
+      "put": {
+        "summary": "Update Linked Reservations by Link Type",
+        "description": "Creates or updates linked reservations for the specified link type. Ensures the reservation links remain accurately associated and current. <p><strong>OperationId:</strong>putLinkedReservationsByLinkType</p>",
+        "operationId": "putLinkedReservationsByLinkType",
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique OPERA reservation ID which is used to find reservation from OPERA. This ID is a primary identification of a reservation in OPERA."
+          },
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of the hotel where reservation is searched based on reservation ID."
+          },
+          {
+            "name": "linkReservationsByLinkType",
+            "in": "body",
+            "required": true,
+            "description": "Replaces typed linked reservation groups for the specified reservation and hotel, using link type as the matching key. Link types omitted from the request are deleted, an empty linked reservations list removes all groups.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/linkReservationsByLinkType"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of the updated resource"
+              }
+            },
+            "description": "Linked reservations were updated successfully.",
+            "schema": {
+              "$ref": "#/definitions/linkedReservationsByLinkType"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "Reservation"
+        ]
+      }
+    },
+    "/hotels/{hotelId}/reservations/{reservationId}/linkedGroups/{linkGroupId}": {
+      "delete": {
+        "summary": "Remove Linked Reservation by Link Group ID",
+        "description": "Removes the specified reservation from the linked reservation group identified by the Link Group ID. <p><strong>OperationId:</strong>deleteLinkedReservationsByLinkGroupId</p>",
+        "operationId": "deleteLinkedReservationsByLinkGroupId",
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique OPERA reservation ID which is used to find reservation from OPERA. This ID is a primary identification of a reservation in OPERA."
+          },
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of the hotel where reservation is searched based on reservation ID."
+          },
+          {
+            "name": "linkGroupId",
+            "in": "path",
+            "required": true,
+            "type": "number",
+            "description": "Identifier of the linked reservation group from which the reservation is removed."
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of newly created resource"
+              }
+            },
+            "description": "HATEOAS links which help the consumer to navigate to resources",
+            "schema": {
+              "$ref": "#/definitions/status"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "Reservation"
+        ]
+      },
+      "put": {
+        "summary": "Update Linked Reservations by Link Group ID",
+        "description": "Updates the linked reservation group identified by the Link Group ID for the specified reservation and hotel. <p><strong>OperationId:</strong>putLinkedReservationsByLinkGroupId</p>",
+        "operationId": "putLinkedReservationsByLinkGroupId",
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique OPERA reservation ID which is used to find reservation from OPERA. This ID is a primary identification of a reservation in OPERA."
+          },
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Unique ID of the hotel where reservation is searched based on reservation ID."
+          },
+          {
+            "name": "linkGroupId",
+            "in": "path",
+            "required": true,
+            "type": "number",
+            "description": "Identifier of the linked reservation group to update."
+          },
+          {
+            "name": "linkReservationByLinkType",
+            "in": "body",
+            "required": true,
+            "description": "Link group and their linked reservation to update.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/linkReservationByLinkType"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystem"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              },
+              "Location": {
+                "type": "string",
+                "description": "Location of the updated resource"
+              }
+            },
+            "description": "Linked reservations returned for the Link Group Id.",
+            "schema": {
+              "$ref": "#/definitions/linkReservationByLinkType"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "Reservation"
+        ]
+      }
+    },
     "/hotels/{hotelId}/reservations/{reservationId}/linkedSummary": {
       "get": {
         "summary": "Get Reservation summary for linked Reservation",
@@ -17830,6 +19036,14 @@
             "default": 200,
             "description": "Indicates maximum number of records this Web Service should return. Minimum is 0. Default is 200.",
             "type": "integer"
+          },
+          {
+            "name": "linkGroupId",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "minimum": 1,
+            "description": "Optional typed link group containing the requested reservation. Filters only linkedReservationListByLinkType; the legacy collection is unchanged."
           },
           {
             "$ref": "#/parameters/authKey"
@@ -20988,6 +22202,13 @@
               "type": "string"
             },
             "required": false
+          },
+          {
+            "name": "externalConsumerRelevantOnly",
+            "in": "query",
+            "required": false,
+            "description": "When true, returns only preferences marked as relevant for external consumers.",
+            "type": "boolean"
           },
           {
             "$ref": "#/parameters/authKey"
@@ -28593,6 +29814,13 @@
             "type": "boolean"
           },
           {
+            "name": "externalConsumerRelevantOnly",
+            "in": "query",
+            "required": false,
+            "description": "When true, returns only notes and preferences marked as relevant for external consumers.",
+            "type": "boolean"
+          },
+          {
             "$ref": "#/parameters/authKey"
           },
           {
@@ -29668,6 +30896,13 @@
             "schema": {
               "$ref": "#/definitions/searchReservationsRequest"
             }
+          },
+          {
+            "name": "externalConsumerRelevantOnly",
+            "in": "query",
+            "required": false,
+            "description": "When true, returns only notes and preferences marked as relevant for external consumers.",
+            "type": "boolean"
           },
           {
             "$ref": "#/parameters/authKey"
@@ -31884,6 +33119,18 @@
           "type": "string",
           "minLength": 0,
           "maxLength": 200
+        },
+        "callType": {
+          "description": "Comma-separated call type values selected for the call.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "callReason": {
+          "description": "Comma-separated call reason values selected for the call.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
         },
         "url": {
           "description": "URL that identifies the location associated with the record identified by the UniqueID.",
@@ -35578,6 +36825,9 @@
         "preArrivalReviewStatus": {
           "description": "The review status of a Pre-Arrival Reservation indicates whether the reservation has been reviewed, is pending review, or has been modified after the initial review.",
           "$ref": "#/definitions/preArrivalReviewStatusType"
+        },
+        "reservationCommission": {
+          "$ref": "#/definitions/reservationCommissionType"
         }
       }
     },
@@ -42294,6 +43544,14 @@
             "$ref": "#/definitions/linkedReservationInfoType"
           }
         },
+        "linkedReservationListByLinkType": {
+          "description": "Reservations linked through typed link groups containing the requested reservation. Returned when the LINK_TYPE OPERA Control is active. Each entry contains one group's metadata and its reservations; the legacy linkedReservationList is unchanged.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/linkReservationByLinkType"
+          }
+        },
         "url": {
           "description": "URL that identifies the location associated with the record identified by the UniqueID.",
           "type": "string"
@@ -42441,6 +43699,10 @@
         },
         "shared": {
           "description": "This attribute indicates if the linked reservation is a shared reservation or not.",
+          "type": "boolean"
+        },
+        "connectingRoomAssigned": {
+          "description": "Indicates whether a connecting room is assigned to this reservation within the link group. Returned only when the LINK_TYPE OPERA Control is active, for CONNECTING group members stored in the reservation link tables. Omitted for legacy linked reservations.",
           "type": "boolean"
         },
         "backToBackGroupId": {
@@ -44182,6 +45444,7 @@
         "ScheduledRoomMoves",
         "DailySummary",
         "RateSummary",
+        "ReservationCommission",
         "PostingIntervals",
         "PreArrivals"
       ]
@@ -44712,6 +45975,10 @@
         "linkToReservationId": {
           "description": "Unique identifier of the reservation to be linked with.",
           "$ref": "#/definitions/uniqueID_Type"
+        },
+        "linkGroupInfo": {
+          "description": "Identifier, Link Type, and Link Name of the linked reservation group.",
+          "$ref": "#/definitions/linkGroupInfoType"
         },
         "responseInstruction": {
           "description": "Response instruction for the operation.",
@@ -45363,6 +46630,9 @@
         "reservationProtection": {
           "description": "Reservation Protection information related to the reservation.",
           "$ref": "#/definitions/reservationProtectionType"
+        },
+        "reservationCommission": {
+          "$ref": "#/definitions/reservationCommissionType"
         }
       }
     },
@@ -47543,6 +48813,11 @@
               "type": "boolean",
               "default": true
             },
+            "includeAdditionalCharges": {
+              "description": "Flag to indicate if additional charges are to be included in the response, and added to the total cost of stay.",
+              "type": "boolean",
+              "default": true
+            },
             "includeDeposits": {
               "description": "Flag to indicate if paid deposits is to be included in the response, and deducted from total cost of stay when calculating for outstanding cost of stay.",
               "type": "boolean",
@@ -47633,6 +48908,10 @@
         },
         "fixedCharges": {
           "description": "Amount of automatically posted charges along with room and taxes.",
+          "type": "number"
+        },
+        "additionalCharges": {
+          "description": "Amount of additional charges for the reservation.",
           "type": "number"
         },
         "deposit": {
@@ -49758,6 +51037,14 @@
         "linkedReservationList": {
           "description": "Set of reservations linked to the requested Reservation.",
           "$ref": "#/definitions/linkedReservationsInfoType"
+        },
+        "linkedReservationListByLinkType": {
+          "description": "Reservations linked through typed link groups containing the requested reservation. Returned when the LINK_TYPE OPERA Control is active. Each entry contains one group's metadata and its reservations; the legacy linkedReservationList is unchanged.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/linkReservationByLinkType"
+          }
         },
         "links": {
           "$ref": "#/definitions/links"
@@ -52329,6 +53616,10 @@
             }
           }
         },
+        "linkGroupInfo": {
+          "description": "Identifier, Link Type, and Link Name of the linked reservation group.",
+          "$ref": "#/definitions/linkGroupInfoType"
+        },
         "links": {
           "$ref": "#/definitions/links"
         },
@@ -53151,6 +54442,12 @@
           "description": "Number of points required for the award.",
           "type": "number",
           "minimum": 0,
+          "maxLength": 20
+        },
+        "reportingGroup": {
+          "description": "Reporting group associated with the issued award.",
+          "type": "string",
+          "minLength": 0,
           "maxLength": 20
         },
         "dateAwarded": {
@@ -54839,6 +56136,16 @@
         "roomId": {
           "type": "string",
           "description": "This filter is for room number."
+        },
+        "inventorySegmentCodes": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20
+          },
+          "description": "Fetches reservation summaries assigned to the supplied inventory segment codes. Applicable when Inventory Segmentation is active."
         }
       }
     },
@@ -55521,6 +56828,16 @@
           },
           "description": "Fetches the reservation having Guarantee Codes(Reservation Type) supplied here."
         },
+        "inventorySegmentCodes": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20
+          },
+          "description": "Fetches reservations assigned to the supplied inventory segment codes. Applicable when Inventory Segmentation is active."
+        },
         "linkedName": {
           "type": "string",
           "minLength": 0,
@@ -55666,6 +56983,7 @@
       "type": "string",
       "enum": [
         "Reservation",
+        "InventorySegment",
         "ReservationID",
         "Indicators",
         "Deposits",
@@ -56481,6 +57799,16 @@
           },
           "description": "Guarantee codes."
         },
+        "inventorySegmentCodes": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20
+          },
+          "description": "Fetches reservations assigned to the supplied inventory segment codes. Applicable when Inventory Segmentation is active."
+        },
         "linkedName": {
           "type": "string",
           "minLength": 0,
@@ -56664,6 +57992,7 @@
       "type": "string",
       "enum": [
         "Reservation",
+        "InventorySegment",
         "ReservationID",
         "Indicators",
         "Deposits",
@@ -57280,6 +58609,16 @@
         "optedForCommunication": {
           "type": "boolean",
           "description": "Opted for communication flag."
+        },
+        "inventorySegmentCodes": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20
+          },
+          "description": "Fetches reservations assigned to the supplied inventory segment codes. Applicable when Inventory Segmentation is active."
         }
       },
       "required": [
@@ -57991,6 +59330,291 @@
           "type": "boolean",
           "description": "Indicates code is enabled/disabled for the profile.",
           "default": false
+        }
+      }
+    },
+    "packageConsumptionSummary": {
+      "type": "object",
+      "description": "Response containing the package consumption summary for a selected consumption date.",
+      "required": [
+        "packageConsumptionSummary"
+      ],
+      "properties": {
+        "packageConsumptionSummary": {
+          "description": "Package consumption summary for the requested date and filters.",
+          "$ref": "#/definitions/packageConsumptionSummaryType"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "packageCategoryConsumptionSummary": {
+      "type": "object",
+      "description": "Package consumption aggregate for a package category.",
+      "required": [
+        "calculatedQuantity",
+        "consumedQuantity",
+        "guestCounts",
+        "packageCodes"
+      ],
+      "properties": {
+        "packageCategory": {
+          "description": "Configured package category. This property is omitted when matching package codes have no configured category.",
+          "type": "string",
+          "minLength": 1
+        },
+        "calculatedQuantity": {
+          "description": "Total quantity available to be consumed for the package category.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "consumedQuantity": {
+          "description": "Total quantity consumed for the package category.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "guestCounts": {
+          "$ref": "#/definitions/packageConsumptionGuestCounts"
+        },
+        "packageCodes": {
+          "description": "Package consumption aggregates by package code within the category.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/packageCodeConsumptionSummary"
+          }
+        }
+      }
+    },
+    "packageCodeConsumptionSummary": {
+      "type": "object",
+      "description": "Package consumption aggregate for a package code.",
+      "required": [
+        "packageCode",
+        "calculatedQuantity",
+        "consumedQuantity",
+        "guestCounts"
+      ],
+      "properties": {
+        "packageCode": {
+          "description": "Package code included in the summary.",
+          "type": "string",
+          "minLength": 1
+        },
+        "calculatedQuantity": {
+          "description": "Total quantity available to be consumed for the package code.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "consumedQuantity": {
+          "description": "Total quantity consumed for the package code.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "guestCounts": {
+          "$ref": "#/definitions/packageConsumptionGuestCounts"
+        }
+      }
+    },
+    "packageConsumptionGuestCounts": {
+      "type": "object",
+      "description": "Guest counts for a package-consumption aggregate. adults is always returned. When Child Rates by Defined Bucket is inactive, children is returned. When it is active, childBuckets is returned and children is omitted.",
+      "required": [
+        "adults"
+      ],
+      "properties": {
+        "adults": {
+          "description": "Number of adults.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "children": {
+          "description": "Total number of children when Child Rates by Defined Bucket is inactive.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "childBuckets": {
+          "description": "Counts by child bucket when Child Rates by Defined Bucket is active.",
+          "$ref": "#/definitions/packageConsumptionChildBuckets"
+        }
+      }
+    },
+    "packageConsumptionChildBuckets": {
+      "type": "object",
+      "description": "Counts for the five RSV child buckets.",
+      "required": [
+        "bucket1Count",
+        "bucket2Count",
+        "bucket3Count",
+        "bucket4Count",
+        "bucket5Count"
+      ],
+      "properties": {
+        "bucket1Count": {
+          "description": "Number of children classified under the first age qualifying group.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "bucket2Count": {
+          "description": "Number of children classified under the second age qualifying group.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "bucket3Count": {
+          "description": "Number of children classified under the third age qualifying group.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "bucket4Count": {
+          "description": "Number of children classified under the fourth age qualifying group.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "bucket5Count": {
+          "description": "Number of children classified under the fifth age qualifying group.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "reservationCommissionType": {
+      "type": "object",
+      "description": "Commission details for the reservation.",
+      "properties": {
+        "commissionCode": {
+          "description": "Commission code for the reservation.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "commissionAmount": {
+          "description": "Commission amount for the reservation.",
+          "type": "number"
+        },
+        "commissionPercentage": {
+          "description": "Commission percentage for the reservation.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "currencyCode": {
+          "description": "Currency for the commission amount",
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 3
+        }
+      }
+    },
+    "linkReservationsByLinkType": {
+      "type": "object",
+      "description": "Request containing link groups and their linked reservations.",
+      "properties": {
+        "linkReservationList": {
+          "type": "array",
+          "description": "Collection of link groups and their linked reservations.",
+          "minItems": 0,
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/linkReservationByLinkType"
+          }
+        }
+      },
+      "required": [
+        "linkReservationList"
+      ]
+    },
+    "linkGroupInfoType": {
+      "type": "object",
+      "description": "Identifies and describes a typed linked reservation group.",
+      "properties": {
+        "linkGroupId": {
+          "description": "Identifier of the linked reservation group.",
+          "type": "number"
+        },
+        "linkType": {
+          "description": "Link Type code assigned to the linked reservation group.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "linkName": {
+          "description": "Name assigned to the linked reservation group.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 150
+        }
+      }
+    },
+    "linkedReservationsByLinkType": {
+      "type": "object",
+      "description": "Result of updating linked reservations by Link Type.",
+      "properties": {
+        "linkReservationList": {
+          "type": "array",
+          "description": "Link groups and their linked reservations after the update.",
+          "minItems": 1,
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/linkReservationByLinkType"
+          }
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "linkReservationByLinkType": {
+      "type": "object",
+      "description": "A link group and the reservations that belong to it.",
+      "properties": {
+        "linkReservationInfo": {
+          "type": "array",
+          "description": "Reservations that belong to the linked reservation group.",
+          "minItems": 1,
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/linkedReservationInfoType"
+          }
+        },
+        "sourceLinkGroupId": {
+          "description": "Identifier of the source linked reservation group.",
+          "type": "number"
+        },
+        "linkGroupInfo": {
+          "description": "Identifier, Link Type, and Link Name of the linked reservation group.",
+          "$ref": "#/definitions/linkGroupInfoType"
+        }
+      },
+      "required": [
+        "linkReservationInfo",
+        "linkGroupInfo"
+      ]
+    },
+    "packageConsumptionSummaryType": {
+      "type": "object",
+      "description": "Package consumption details for a selected consumption date.",
+      "required": [
+        "consumptionDate",
+        "packageCategories"
+      ],
+      "properties": {
+        "consumptionDate": {
+          "description": "Consumption date represented by this summary.",
+          "type": "string",
+          "format": "date"
+        },
+        "packageCategories": {
+          "description": "Package consumption aggregates grouped by package category. A group without packageCategory contains matching package codes with no configured category.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/packageCategoryConsumptionSummary"
+          }
         }
       }
     }

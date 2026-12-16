@@ -2,11 +2,11 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Leisure Management API",
-    "description": "APIs to cater for external Leisure Management functionality integrated with OPERA Cloud.<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.4.0.0",
+    "description": "APIs to cater for external Leisure Management functionality integrated with OPERA Cloud.<br /><br /> Compatible with OPERA Cloud release 26.5.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates.</p>",
+    "version": "26.5.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
-      "email": "hospitality-integrations_ww@oracle.com"
+      "email": "hospitality_apis_ww_grp@oracle.com"
     },
     "license": {
       "name": "UPL",
@@ -1967,6 +1967,15 @@
             }
           },
           {
+            "name": "courseOption",
+            "description": "The selected course option used to determine whether Full Course or Individual Sessions pricing is returned.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          {
             "$ref": "#/parameters/authKey"
           },
           {
@@ -2061,7 +2070,7 @@
     "/hotels/{hotelId}/bulkLeisureExperiences": {
       "post": {
         "summary": "Create Leisure Experiences in Bulk.",
-        "description": "This API enables you to add new leisure experiences in bulk and returns a response to lookup the scheduled experiences.<p><strong>OperationId:</strong>postLeisureExperiences</p>",
+        "description": "This API enables you to add new leisure experiences in bulk and returns a response to lookup the scheduled experiences. Supply the cart's lmBookingId to add all created experiences to that booking, or omit it to create a new booking. Each returned experience includes the shared booking identifier.<p><strong>OperationId:</strong>postLeisureExperiences</p>",
         "operationId": "postLeisureExperiences",
         "parameters": [
           {
@@ -2129,6 +2138,145 @@
             "schema": {
               "$ref": "#/definitions/leisureExperiencesResponse"
             }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "LeisureManagement"
+        ]
+      }
+    },
+    "/hotels/{hotelId}/leisureBookings/{lmBookingId}": {
+      "get": {
+        "summary": "Get Leisure Booking",
+        "description": "Retrieves one Leisure booking and its Leisure Experiences. On Hold experiences are excluded unless includeOnHoldExperiences is true. When fetchInstructions includes Amount, each returned Experience contains a complete amount section and the booking contains totalCharges for the returned Experiences; otherwise those calculated fields are omitted. <p><strong>OperationId:</strong>getLeisureBooking</p>",
+        "operationId": "getLeisureBooking",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Unique OPERA Hotel code"
+          },
+          {
+            "name": "lmBookingId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 32,
+            "pattern": "^[0-9A-Fa-f]{32}$",
+            "description": "Unique identifier of the Leisure booking group"
+          },
+          {
+            "name": "fetchInstructions",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "collectionFormat": "multi",
+            "uniqueItems": true,
+            "description": "Optional cumulative sections to include in the response. Amount returns calculated charges and taxes for every returned Experience and totalCharges for those Experiences.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Amount"
+              ]
+            }
+          },
+          {
+            "name": "includeOnHoldExperiences",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "default": false,
+            "description": "Include On Hold leisure experiences belonging to this booking. When false or omitted, On Hold experiences are excluded. Other experience statuses are unaffected."
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystemreq"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Response object for one Leisure booking and its Experiences.",
+            "schema": {
+              "$ref": "#/definitions/leisureBookingResponse"
+            }
+          },
+          "204": {
+            "description": "Leisure booking not found."
           },
           "400": {
             "$ref": "#/responses/400"
@@ -2343,7 +2491,8 @@
             "items": {
               "type": "string",
               "enum": [
-                "Resource"
+                "Resource",
+                "Preferences"
               ]
             },
             "required": false
@@ -2362,8 +2511,8 @@
             "type": "integer",
             "default": 50,
             "minimum": 1,
-            "maximum": 200,
-            "description": "Maximum number of records to return (default 50, max 200)."
+            "maximum": 500,
+            "description": "Maximum number of records to return (default 50, max 500)."
           },
           {
             "name": "offset",
@@ -2433,7 +2582,7 @@
       },
       "post": {
         "summary": "Create a Leisure Experience",
-        "description": "This API enables you to add new leisure experience.<p><strong>OperationId:</strong>postLeisureExperience</p>",
+        "description": "This API enables you to add a new leisure experience. Omit lmBookingId for the first experience in a cart. The response includes a getLeisureBooking link with includeOnHoldExperiences=true. Reuse the booking identifier from this link when adding further experiences to the same cart.<p><strong>OperationId:</strong>postLeisureExperience</p>",
         "operationId": "postLeisureExperience",
         "parameters": [
           {
@@ -3007,7 +3156,7 @@
             },
             "description": "Self-contained response object that is used when Updating experiences.",
             "schema": {
-              "$ref": "#/definitions/status"
+              "$ref": "#/definitions/changeLeisureExperienceResponse"
             }
           },
           "400": {
@@ -3508,10 +3657,194 @@
         ]
       }
     },
+    "/hotels/{hotelId}/leisureResources/availability": {
+      "get": {
+        "summary": "Get Leisure Resource Availability",
+        "description": "Returns unavailable time ranges for active personnel resources at a hotel based on the specified dates and search criteria.<p><strong>OperationId:</strong>getLeisureResourceAvailability</p>",
+        "operationId": "getLeisureResourceAvailability",
+        "parameters": [
+          {
+            "name": "hotelId",
+            "description": "Hotel code of the property for which resource availability is requested.",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          {
+            "name": "resourceCodes",
+            "description": "Personnel resource codes to filter by.",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "collectionFormat": "multi",
+            "minItems": 0,
+            "maxItems": 200,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            }
+          },
+          {
+            "name": "locationCode",
+            "description": "Filter by leisure location code.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          {
+            "name": "locationType",
+            "description": "Filter by leisure location type.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          {
+            "name": "leisureExperienceCode",
+            "description": "Leisure experience code used to determine personnel eligibility and unavailable time ranges.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          {
+            "name": "experienceType",
+            "in": "query",
+            "description": "Filter personnel by leisure experience type.",
+            "required": false,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          {
+            "name": "resourceTypes",
+            "in": "query",
+            "description": "Filter by personnel resource types.",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "beginDate",
+            "description": "First resort-local calendar date for which resource availability is requested.",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "endDate",
+            "description": "Last resort-local calendar date for which resource availability is requested, inclusive. The range from beginDate through endDate cannot exceed seven consecutive dates.",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "$ref": "#/parameters/authKey"
+          },
+          {
+            "$ref": "#/parameters/externalData"
+          },
+          {
+            "$ref": "#/parameters/x-app-key"
+          },
+          {
+            "$ref": "#/parameters/x-request-id"
+          },
+          {
+            "$ref": "#/parameters/x-originating-application"
+          },
+          {
+            "$ref": "#/parameters/x-hotelid"
+          },
+          {
+            "$ref": "#/parameters/x-externalsystemreq"
+          },
+          {
+            "$ref": "#/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Content-Language": {
+                "type": "string",
+                "description": "Audience language",
+                "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
+                "x-example": "en-GB"
+              }
+            },
+            "description": "Merged unavailable ranges and configured capacity for every requested Personnel resource.",
+            "schema": {
+              "$ref": "#/definitions/leisureResourceAvailabilityResponse"
+            }
+          },
+          "400": {
+            "$ref": "#/responses/400"
+          },
+          "401": {
+            "$ref": "#/responses/401"
+          },
+          "403": {
+            "$ref": "#/responses/403"
+          },
+          "404": {
+            "$ref": "#/responses/404"
+          },
+          "405": {
+            "$ref": "#/responses/405"
+          },
+          "406": {
+            "$ref": "#/responses/406"
+          },
+          "413": {
+            "$ref": "#/responses/413"
+          },
+          "414": {
+            "$ref": "#/responses/414"
+          },
+          "415": {
+            "$ref": "#/responses/415"
+          },
+          "500": {
+            "$ref": "#/responses/500"
+          },
+          "502": {
+            "$ref": "#/responses/502"
+          },
+          "503": {
+            "$ref": "#/responses/503"
+          }
+        },
+        "consumes": [
+          "application/json;charset=UTF-8"
+        ],
+        "produces": [
+          "application/json;charset=UTF-8"
+        ],
+        "tags": [
+          "LeisureManagement"
+        ]
+      }
+    },
     "/hotels/{hotelId}/profiles/{profileId}/activityBookings": {
       "post": {
         "summary": "Send a response to Creation of Activity Booking",
-        "description": "This API will send a response to Creation of Activity Booking. <p><strong>OperationId:</strong>postActivityBooking</p>",
+        "description": "This API will send a response to Creation of Activity Booking. <p><strong>OperationId:</strong>postActivityBookingForProfile</p>",
         "operationId": "postActivityBookingForProfile",
         "parameters": [
           {
@@ -4705,7 +5038,7 @@
     },
     "/leisureExperiences/searches": {
       "get": {
-        "summary": "Searches leisure experiences filtered by experience group, experience types, experience code, and experience name.",
+        "summary": "Searches leisure experiences filtered by experience group, experience types, experience code, experience name, and age range.",
         "description": "This API returns the list of leisure experiences and allows filtering by hotel, experience group, experience types, experience code, and experience name. <p><strong>OperationId:</strong>searchLeisureExperiences</p>",
         "operationId": "searchLeisureExperiences",
         "parameters": [
@@ -4762,6 +5095,48 @@
             "minLength": 1,
             "maxLength": 40,
             "description": "Leisure experience name to filter experiences. Performs a case-insensitive search."
+          },
+          {
+            "name": "ageFrom",
+            "in": "query",
+            "required": false,
+            "description": "Minimum age used to filter leisure experiences by their configured age range.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 150
+          },
+          {
+            "name": "ageTo",
+            "in": "query",
+            "required": false,
+            "description": "Maximum age used to filter leisure experiences by their configured age range.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 150
+          },
+          {
+            "name": "availableOnly",
+            "in": "query",
+            "required": false,
+            "default": false,
+            "description": "When true, returns only leisure experiences with availability on at least one date in the requested inclusive date range. Both startDate and endDate are required.",
+            "type": "boolean"
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": false,
+            "description": "Inclusive start date for the availability filter. Required when availableOnly is true.",
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "description": "Inclusive end date for the availability filter. Required when availableOnly is true and must be on or after startDate.",
+            "type": "string",
+            "format": "date"
           },
           {
             "name": "includeInactive",
@@ -7937,6 +8312,28 @@
         "price": {
           "description": "Price of leisure experience",
           "$ref": "#/definitions/currencyAmountType"
+        },
+        "minPrice": {
+          "description": "Minimum price of the leisure experience for the requested date range.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "maxPrice": {
+          "description": "Maximum price of the leisure experience for the requested date range.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "isCourseExperience": {
+          "type": "boolean",
+          "description": "Indicates whether the leisure experience is configured as a course."
+        },
+        "courseLength": {
+          "type": "number",
+          "description": "Number of sessions in the course.",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "allowIndividualSessions": {
+          "type": "boolean",
+          "description": "Indicates whether course sessions can be booked individually."
         }
       }
     },
@@ -8012,6 +8409,10 @@
       "type": "object",
       "description": "Object holding details of a leisure experience to be created.",
       "properties": {
+        "lmBookingId": {
+          "description": "Identifier of the existing On Hold leisure booking for this hotel. Omit for the first experience in a cart; reuse the returned identifier for subsequent additions to that cart.",
+          "$ref": "#/definitions/uniqueID_Type"
+        },
         "bookedBy": {
           "description": "Profile, that will be linked to leisure experience.",
           "$ref": "#/definitions/experienceProfile"
@@ -8043,6 +8444,10 @@
       "type": "object",
       "description": "Object holding details of leisure experiences to be created in bulk.",
       "properties": {
+        "lmBookingId": {
+          "description": "Identifier of the existing On Hold leisure booking for this hotel, shared by all experiences created in this request. Omit to create a new booking; reuse the returned identifier for subsequent single or bulk additions to the same cart.",
+          "$ref": "#/definitions/uniqueID_Type"
+        },
         "experiences": {
           "type": "array",
           "maxItems": 1000,
@@ -8072,11 +8477,16 @@
     },
     "changeLeisureExperience": {
       "type": "object",
-      "description": "Object holding details of a leisure experience to be modified.",
+      "description": "Object holding details of a leisure experience to be modified. Resource assignment changes are validated against saved booking feature preferences before processing preference changes. Changing an assignment alone preserves saved feature preferences. A time-only change retains the assigned primary personnel unless new resource preferences are supplied. Retaining the assigned primary resource allows saved booking feature mismatches; configured required features and availability are still validated. overrideBookingFeatures allows a preference mismatch without replacing those features.",
       "properties": {
         "experience": {
           "type": "object",
           "$ref": "#/definitions/leisureExperienceListItem"
+        },
+        "overrideBookingFeatures": {
+          "description": "Allow the selected resource to differ from the saved booking feature preferences. Omitted or false, a resource change that does not meet those preferences is rejected. When the selected primary resource is unchanged, saved booking feature mismatches are allowed without this flag. Saved feature preferences are retained. Configured required features and resource availability are always validated.",
+          "type": "boolean",
+          "default": false
         }
       }
     },
@@ -8194,6 +8604,16 @@
         "criteria": {
           "description": "Object holding user preferences on primary resource of leisure experience.",
           "$ref": "#/definitions/experienceCriteria"
+        },
+        "preferences": {
+          "description": "Saved resource and feature preferences. Returned when Preferences is requested in fetchInstructions. An empty features list means no feature preferences are saved. This response field does not change booking preferences.",
+          "$ref": "#/definitions/experienceCriteria"
+        },
+        "primaryResourceType": {
+          "description": "Configured primary resource type to which the booking preferences apply. Returned when Preferences is requested in fetchInstructions and a primary resource is configured.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
         }
       }
     },
@@ -8244,6 +8664,10 @@
         "reservationConfirmationNo": {
           "description": "Reservation confirmation number.",
           "$ref": "#/definitions/uniqueID_Type"
+        },
+        "reservationStatus": {
+          "description": "Status of the linked reservation, for example Reserved, InHouse or Waitlisted.",
+          "type": "string"
         },
         "startDate": {
           "description": "Start date of the reservation stay.",
@@ -8519,9 +8943,21 @@
           "minLength": 0,
           "maxLength": 20
         },
+        "courseOption": {
+          "description": "Course booking option used to derive the configured package price.",
+          "type": "string"
+        },
+        "courseId": {
+          "description": "Identifier shared by sessions booked as one course.",
+          "type": "string"
+        },
         "price": {
           "description": "Price of leisure experience",
           "$ref": "#/definitions/currencyAmountType"
+        },
+        "priceOverride": {
+          "description": "Optional price override state for a scheduled leisure experience. Write support is limited to the single-experience update operation; absence preserves the existing pricing state.",
+          "$ref": "#/definitions/experiencePriceOverride"
         },
         "location": {
           "description": "Experience Location.",
@@ -8652,6 +9088,262 @@
           "$ref": "#/definitions/links"
         }
       }
+    },
+    "experiencePriceOverride": {
+      "type": "object",
+      "description": "Price override state for a scheduled leisure experience.",
+      "required": [
+        "applied"
+      ],
+      "properties": {
+        "applied": {
+          "type": "boolean",
+          "description": "Indicates whether the supplied experience price is an authorized override. False clears override metadata without changing the existing price."
+        },
+        "discountPercentage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Discount percentage used to calculate the overridden experience price."
+        },
+        "bookedBasePrice": {
+          "description": "Booked experience price before any discount. For example, a booked price of 100 with a 20% discount has bookedBasePrice.amount of 100 and an effective experience price of 80; the basePrice.amount used for tax calculation is 80. Returned for display and discount calculations only; it cannot be changed by an update request.",
+          "$ref": "#/definitions/currencyAmountType"
+        }
+      }
+    },
+    "leisureBookingResponse": {
+      "type": "object",
+      "description": "Response object for one Leisure booking and its Experiences.",
+      "required": [
+        "leisureBooking"
+      ],
+      "properties": {
+        "leisureBooking": {
+          "$ref": "#/definitions/leisureBookingType"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "leisureBookingType": {
+      "type": "object",
+      "description": "One Leisure booking and the complete collection of its Leisure Experiences.",
+      "required": [
+        "lmBookingId",
+        "experiences"
+      ],
+      "properties": {
+        "lmBookingId": {
+          "description": "Unique identifier assigned to the Leisure booking group.",
+          "$ref": "#/definitions/uniqueID_Type"
+        },
+        "experiences": {
+          "type": "array",
+          "description": "Leisure Experiences associated with the booking.",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/leisureBookingExperienceType"
+          }
+        },
+        "totalCharges": {
+          "description": "Authoritative gross total for the complete Leisure booking. Returned when fetchInstructions includes Amount.",
+          "$ref": "#/definitions/currencyAmountType"
+        }
+      }
+    },
+    "leisureBookingExperienceType": {
+      "type": "object",
+      "description": "Header, details, and optional calculated amount for one Leisure Experience in the booking.",
+      "required": [
+        "header",
+        "details"
+      ],
+      "properties": {
+        "header": {
+          "description": "Header-level details of the Leisure Experience.",
+          "$ref": "#/definitions/experienceHeader"
+        },
+        "details": {
+          "description": "Details of the Leisure Experience.",
+          "$ref": "#/definitions/experienceDetails"
+        },
+        "amount": {
+          "description": "Calculated amounts for this Leisure Experience. Returned when fetchInstructions includes Amount.",
+          "$ref": "#/definitions/leisureExperienceAmountType"
+        }
+      }
+    },
+    "leisureExperienceAmountType": {
+      "type": "object",
+      "description": "Calculated package charge, generated tax and service-charge lines, and gross amount for one Leisure Experience.",
+      "required": [
+        "transactionCode",
+        "netAmount",
+        "taxes",
+        "grossAmount"
+      ],
+      "properties": {
+        "transactionCode": {
+          "description": "Main package transaction code used by the calculation.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "netAmount": {
+          "description": "Calculated main package charge before generated tax and service-charge lines.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "taxes": {
+          "type": "array",
+          "description": "Generated tax and service-charge lines for the Leisure Experience.",
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/definitions/leisureExperienceTaxType"
+          }
+        },
+        "grossAmount": {
+          "description": "Calculated gross amount for this Leisure Experience, including applicable tax and service-charge lines.",
+          "$ref": "#/definitions/currencyAmountType"
+        }
+      }
+    },
+    "leisureExperienceTaxType": {
+      "type": "object",
+      "description": "One generated tax or service-charge line for a Leisure Experience.",
+      "required": [
+        "taxAmount"
+      ],
+      "properties": {
+        "transactionCode": {
+          "description": "Transaction code for the generated tax or service-charge line.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "taxAmount": {
+          "description": "Calculated monetary amount for the tax or service-charge line.",
+          "$ref": "#/definitions/currencyAmountType"
+        },
+        "feeTaxType": {
+          "description": "OTA tax type configured for the generated charge's transaction code. Used to distinguish taxes from other fees; omitted when not configured.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "longDescription": {
+          "description": "Display description supplied by the calculation source.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      }
+    },
+    "changeLeisureExperienceResponse": {
+      "type": "object",
+      "description": "Response for updating a scheduled Leisure Experience.",
+      "properties": {
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "price": {
+          "description": "Recalculated price and charges returned after a pricing update.",
+          "$ref": "#/definitions/taxedPrice"
+        }
+      }
+    },
+    "leisureResourceAvailabilityResponse": {
+      "type": "object",
+      "description": "Response wrapper containing availability for the requested Personnel resources.",
+      "required": [
+        "resourceAvailability"
+      ],
+      "properties": {
+        "resourceAvailability": {
+          "type": "array",
+          "description": "Availability details for every valid requested Personnel resource. A resource with no unavailable time contains an empty unavailableRanges array.",
+          "items": {
+            "$ref": "#/definitions/leisureResourceAvailability"
+          }
+        },
+        "links": {
+          "$ref": "#/definitions/links"
+        },
+        "warnings": {
+          "$ref": "#/definitions/warningsType"
+        }
+      }
+    },
+    "leisureResourceAvailability": {
+      "type": "object",
+      "description": "Configured capacity and merged unavailable ranges for one Personnel resource.",
+      "required": [
+        "resourceCode",
+        "capacity",
+        "unavailableRanges"
+      ],
+      "properties": {
+        "resourceCode": {
+          "type": "string",
+          "description": "Code of the Personnel resource.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "capacity": {
+          "type": "number",
+          "description": "Configured resource quantity, not remaining guest capacity. Shared guest capacity also depends on the experience's sharing configuration. Zero indicates that the resource is unavailable for the full requested period.",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "unavailableRanges": {
+          "type": "array",
+          "description": "Ordered, end-exclusive, non-overlapping unavailable ranges clipped to the requested dates. Adjacent ranges with the same reason are merged. With leisureExperienceCode, CapacityExhausted means no eligible personnel role has enough remaining capacity for its configured quantity for one participant; Ineligible personnel are filtered out before interval calculation. NotEligible is retained for compatibility and as a defensive result if no matching requirement is available during interval calculation. Without it, ordinary capacity and every sharing profile must be exhausted. These are occupied-time ranges, not invalid start-time ranges. Use getAvailableLeisureExperiences for duration, preparation, turnover, participant count, other resources and excluded experience IDs, followed by save-time validation.",
+          "items": {
+            "$ref": "#/definitions/leisureResourceUnavailableRange"
+          }
+        }
+      }
+    },
+    "leisureResourceUnavailableRange": {
+      "type": "object",
+      "description": "A resort-local time range during which a Personnel resource cannot accept more scheduled work.",
+      "required": [
+        "startDateTime",
+        "endDateTime",
+        "reason"
+      ],
+      "properties": {
+        "startDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Inclusive start date and time expressed as resort wall time."
+        },
+        "endDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Exclusive end date and time expressed as resort wall time."
+        },
+        "reason": {
+          "description": "Generic reason that the resource is unavailable. No booking, guest, location, or activity details are disclosed.",
+          "$ref": "#/definitions/leisureResourceUnavailableReasonType"
+        }
+      }
+    },
+    "leisureResourceUnavailableReasonType": {
+      "type": "string",
+      "description": "Reason that a Personnel resource is unavailable. OutsideSchedule identifies time outside applicable schedules; inactive personnel are omitted. NotEligible is retained for compatibility and as a defensive result if no matching resource requirement is available during interval calculation; personnel found ineligible during selection are omitted. CapacityExhausted uses the selected experience sharing limit and required resource quantity; without an experience it uses all configured sharing profiles. Usage includes assignment quantity multiplied by adults, with other activities consuming whole sharing groups as in existing LMS availability.",
+      "enum": [
+        "OutsideSchedule",
+        "CapacityExhausted",
+        "NotEligible"
+      ]
     }
   },
   "tags": [

@@ -2,8 +2,8 @@
   "swagger": "2.0",
   "info": {
     "title": "Opera Cloud Rate Plan Asynchronous Service API",
-    "description": "APIs catering to the Rate Plan asynchronous related functionality in a hotel.  This includes adding/updating daily rates&apos; pricing schedules and best available rates by day or length of stay. <p>This API follows an async pattern where</p><ul><li>You make an initial request, which returns a Location header</li><li>You poll HEAD on the Location header returned to obtain the status of the process</li><li>Once the process completes HEAD will return in the Location header the URL that must be called to obtain the results of the process</li><li>You call the URL to obtain the results of the process</li></ul><br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.4.0.0",
+    "description": "APIs catering to the Rate Plan asynchronous related functionality in a hotel.  This includes adding/updating daily rates&apos; pricing schedules and best available rates by day or length of stay. <p>This API follows an async pattern where</p><ul><li>You make an initial request, which returns a Location header</li><li>You poll HEAD on the Location header returned to obtain the status of the process</li><li>Once the process completes HEAD will return in the Location header the URL that must be called to obtain the results of the process</li><li>You call the URL to obtain the results of the process</li></ul><br /><br /> Compatible with OPERA Cloud release 26.5.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates.</p>",
+    "version": "26.5.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
       "email": "hospitality-integrations_ww@oracle.com"
@@ -3758,6 +3758,108 @@
         "distribution": {
           "description": "Distribution setup for the rate code.",
           "$ref": "#/definitions/ratePlanDistributionType"
+        },
+        "distribute": {
+          "description": "Indicates whether the source rate plan is distributed to configured channels.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "departmentCode": {
+          "description": "Department code configured on the source rate plan.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "readOnly": false
+        },
+        "weeklyDepartmentCode": {
+          "description": "Weekly department code configured on the source rate plan.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "readOnly": false
+        },
+        "rateLevel": {
+          "description": "Numeric rate level configured on the source rate plan.",
+          "type": "number",
+          "readOnly": false
+        },
+        "rateOfDay": {
+          "description": "Indicates whether rate-of-day processing is enabled for the source rate plan.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "rateOfDayBased": {
+          "description": "Indicates whether the source rate plan is calculated using rate-of-day values.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "rateOfDayBaseAmount": {
+          "description": "Base amount used by rate-of-day calculation.",
+          "type": "number",
+          "readOnly": false
+        },
+        "rateOfDayBaseFlatOrPercentage": {
+          "description": "Flat or percentage (FLT/PCT) indicator used by rate-of-day calculation.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 3,
+          "readOnly": false
+        },
+        "rateOfDayBaseRounding": {
+          "description": "Rounding style used by rate-of-day calculation. Valid values are U, D, N, C, and F.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1,
+          "readOnly": false
+        },
+        "mandatoryReservationProfiles": {
+          "description": "Profile-type configuration mandated for reservations using the source rate plan.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000,
+          "readOnly": false
+        },
+        "specificDayOfWeekBeginBookingDate": {
+          "description": "Beginning booking date used by the source rate plan's specific-day-of-week configuration.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8,
+          "readOnly": false
+        },
+        "specificDayOfWeekEndBookingDate": {
+          "description": "Ending booking date used by the source rate plan's specific-day-of-week configuration.",
+          "type": "string",
+          "format": "date",
+          "maxLength": 8,
+          "readOnly": false
+        },
+        "bypassHurdle": {
+          "description": "Indicates whether hurdle evaluation is bypassed for the source rate plan.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "occupancyLevel": {
+          "description": "Occupancy level used to evaluate the source rate plan.",
+          "type": "number",
+          "readOnly": false
+        },
+        "occupancyBased": {
+          "description": "Indicates whether occupancy-based rate processing is enabled for the source rate plan.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "overridePackage": {
+          "description": "Indicates whether package amounts override occupancy-based hurdle evaluation for the source rate plan.",
+          "type": "boolean",
+          "readOnly": false
+        },
+        "ratePlanBasedOnRates": {
+          "description": "Rate plan types based on rates.",
+          "$ref": "#/definitions/ratePlanBasedOnRatesType"
+        },
+        "ratePlanScheduleInfo": {
+          "description": "Rate plan's summary information about its schedules.",
+          "$ref": "#/definitions/ratePlanScheduleInfoType"
         }
       }
     },
@@ -4497,6 +4599,10 @@
                 },
                 "saturday": {
                     "type": "boolean"
+                },
+                "depositCancellationRules": {
+                  "description": "Deposit and cancellation rules attached directly to the source rate schedule.",
+                  "$ref": "#/definitions/ratePlanDepositCancellationRulesType"
                 }
             }
         },
@@ -4945,6 +5051,10 @@
                     "type": "string",
                     "minLength": 0,
                     "maxLength": 20
+                },
+                "ratePlan": {
+                  "description": "Rate plan complete details such as primary details, classifications, room types etc.",
+                  "$ref": "#/definitions/ratePlanType"
                 }
             }
         },
@@ -4965,7 +5075,330 @@
                     "maxLength": 2000
             }
           }
+        },
+    "ratePlanBasedOnRatesType": {
+      "type": "array",
+      "description": "Rate plan type based on rates.",
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/definitions/ratePlanBasedOnRateType"
+      }
+    },
+    "ratePlanBasedOnRateType": {
+      "type": "object",
+      "description": "Base Rate type such as \"Base Rate\", \"Dynamic Base Rate\"",
+      "properties": {
+        "baseRate": {
+          "description": "Base Rate type",
+          "type": "object",
+          "properties": {
+            "basedOnRatePlan": {
+              "description": "Rate plan code used to base the rate on.",
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 20
+            },
+            "baseAmount": {
+              "description": "Base Amount used for base rate calculation.",
+              "type": "number"
+            },
+            "flatOrPercentage": {
+              "description": "Flat or Percentage (FLT/PCT) indicator.",
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 3
+            },
+            "rounding": {
+              "description": "Rounding style used for the calculated rate amounts. Valid values are U,D,N,C,F which means Up, Down, None, Up-Keep Decimal, Down - Keep Decimal.",
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1
+            },
+            "dependentRatePlans": {
+              "description": "Dependent Rate plan code(s) for the rate plan. It is the list of rate plans that are based on the Rate Plan.",
+              "$ref": "#/definitions/ratePlanCodeListType"
+            }
+          }
+        },
+        "dynamicBaseRate": {
+          "description": "Dynamic Base Rate type",
+          "type": "object",
+          "properties": {
+            "dynamicBasedOnRatePlan": {
+              "description": "Rate plan code used to Dynamically base the rate on.",
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 20
+            },
+            "dynamicBaseAmount": {
+              "description": "Base Amount used for Dynamic base rate calculation.",
+              "type": "number"
+            },
+            "flatOrPercentage": {
+              "description": "Flat or Percentage (FLT/PCT) indicator.",
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 3
+            },
+            "rounding": {
+              "description": "Rounding style used for the calculated rate amounts. Valid values are U,D,N,C,F which means Up, Down, None, Up-Keep Decimal, Down - Keep Decimal.",
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1
+            },
+            "compareWithRateSchedules": {
+              "description": "While showing availability, do system need to compare the static rates defined for the rate with dynamically computed base rate pricing? If true, availability shows lower of the these two pricing. If false, availabilty shows the dynamically calucated pricing.",
+              "type": "boolean"
+            },
+            "dependentRatePlans": {
+              "description": "Dependent Rate plan code(s) for the rate plan.It is the list of rate plans that are Dynamically based on the Rate Plan.",
+              "$ref": "#/definitions/ratePlanCodeListType"
+            }
+          }
+        },
+        "bARBasedRate": {
+          "description": "Best Available Rate (BAR) Based Rate type",
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "description": "Indicates whether BAR-based rate calculation is enabled. The remaining values are returned even when disabled so copy operations can preserve the stored configuration.",
+              "type": "boolean",
+              "readOnly": false
+            },
+            "bARBaseAmount": {
+              "description": "Base Amount used for BAR based rate calculation.",
+              "type": "number"
+            },
+            "flatOrPercentage": {
+              "description": "Flat or Percentage (FLT/PCT) indicator.",
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 3
+            },
+            "rounding": {
+              "description": "Rounding style used for the calculated rate amounts. Valid values are U,D,N,C,F which means Up, Down, None, Up-Keep Decimal, Down - Keep Decimal.",
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1
+            },
+            "compareWithRateSchedules": {
+              "description": "While showing availability, do system need to compare the static rates defined for the rate with dynamically computed BAR based rate pricing? If true, availability shows lower of the these two pricing. If false, availabilty shows the dynamically calucated pricing.",
+              "type": "boolean"
+            },
+            "defaultToHighestBar": {
+              "description": "While showing availability, in case all the BAR rates are closed whether to calculate the rate amount based on highest BAR instead of defaulting to its own rate schedule. If false, availability shows rates from its own rate schedule.",
+              "type": "boolean"
+            }
+          }
+        },
+        "advancedDynamicBaseRate": {
+          "description": "Advanced Dynamic Base Rate type",
+          "$ref": "#/definitions/advancedDynamicBaseRateType"
+        },
+        "basedOnRatePlanType": {
+          "description": "Determines the type of Based on Rate plan. None type signifies it is not based on rate plan and if passed to any operation that changes rate plan will remove the Based On Rate Plan (if any).",
+          "$ref": "#/definitions/basedOnRatePlanType"
         }
+      }
+    },
+    "ratePlanScheduleInfoType": {
+      "type": "object",
+      "description": "This type contains summary details about the rate plan schedules such as Schedulesefined etc.",
+      "properties": {
+        "schedulesDefined": {
+          "description": "Returns true in case the rate plan has any schedules defined.",
+          "type": "boolean"
+        },
+        "schedules": {
+          "description": "Source rate plan schedules returned for the Schedules fetch instruction.",
+          "$ref": "#/definitions/ratePlanScheduleListType"
+        }
+      }
+    },
+    "ratePlanScheduleListType": {
+      "type": "object",
+      "properties": {
+        "ratePlanSchedule": {
+          "description": "Rate plan schedule list.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/ratePlanSchedulesType"
+          }
+        },
+        "hotelId": {
+          "description": "Hotel code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "ratePlanCode": {
+          "description": "Rate plan Code.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "hasMore": {
+          "description": "Indicates whether all the records are included in the response or not. Absence of the attribute values should be consider as all rows fetched in the response.",
+          "type": "boolean"
+        },
+        "totalResults": {
+          "description": "Total number of rows queried",
+          "type": "integer"
+        },
+        "count": {
+          "description": "Total number of rows returned",
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Index or initial index of the set(page) being requested. If the index goes out of the bounds of the total set count then no data will be returned.",
+          "type": "integer"
+        },
+        "limit": {
+          "description": "Indicates maximum number of records a Web Service should return.",
+          "type": "integer"
+        },
+        "totalPages": {
+          "description": "Evaluated total page count based on the requested max fetch count.",
+          "type": "integer"
+        }
+      }
+    },
+    "ratePlanSchedulesType": {
+      "type": "object",
+      "properties": {
+        "ratePlanScheduleId": {
+          "description": "Rate Plan schedule ID.",
+          "$ref": "#/definitions/uniqueID_Type"
+        },
+        "ratePlanScheduleDetail": {
+          "description": "Rate Plan Schedule Details.",
+          "$ref": "#/definitions/ratePlanScheduleDetailType"
+        }
+      }
+    },
+    "ratePlanDepositCancellationRulesType": {
+      "type": "object",
+      "description": "Collection of deposit and cancellation rules attached directly to a rate plan schedule.",
+      "properties": {
+        "depositCancellationRule": {
+          "description": "Deposit or cancellation rule values to preserve when the rate schedule is copied.",
+          "type": "array",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/ratePlanDepositCancellationRuleType"
+          }
+        }
+      }
+    },
+    "ratePlanDepositCancellationRuleType": {
+      "type": "object",
+      "description": "Deposit and cancellation rule values attached to a rate plan schedule.",
+      "properties": {
+        "depositDaysPriorToArrival": {
+          "description": "Number of days prior to arrival when the deposit is due.",
+          "type": "number"
+        },
+        "depositDaysAfterBooking": {
+          "description": "Number of days after booking when the deposit is due.",
+          "type": "number"
+        },
+        "depositAmount": {
+          "description": "Deposit amount or amount factor configured for the rate schedule.",
+          "type": "number"
+        },
+        "depositAmountType": {
+          "description": "Code identifying how the deposit amount is calculated.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "cancellationDaysPriorToArrival": {
+          "description": "Number of days prior to arrival when the cancellation penalty becomes effective.",
+          "type": "number"
+        },
+        "cancellationBeforeTime": {
+          "description": "Property-local time before which cancellation is allowed without applying the configured penalty.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "cancellationPenaltyAmount": {
+          "description": "Cancellation penalty amount or amount factor configured for the rate schedule.",
+          "type": "number"
+        },
+        "cancellationPenaltyAmountType": {
+          "description": "Code identifying how the cancellation penalty amount is calculated.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        }
+      }
+    },
+    "ratePlanCodeListType": {
+      "type": "array",
+      "description": "Rate Plan code.",
+      "maxItems": 4000,
+      "items": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 20
+      }
+    },
+    "advancedDynamicBaseRateType": {
+      "type": "object",
+      "description": "Advanced Dynamic Base Rate type",
+      "properties": {
+        "basedOnRatePlan": {
+          "description": "Rate plan code used to Advanced Dynamically base the rate on.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "rounding": {
+          "description": "Rounding style used for the calculated rate amounts. Valid values are U,D,N,C,F which means Up, Down, None, Up-Keep Decimal, Down - Keep Decimal.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1
+        },
+        "compareWithRateSchedules": {
+          "description": "While showing availability, do system need to compare the static rates defined for the rate with Advanced dynamically computed base rate pricing? If true, availability shows lower of the these two pricing. If false, availability shows the advanced dynamically calculated pricing.",
+          "type": "boolean"
+        },
+        "advancedDependentRatePlans": {
+          "description": "Advanced Dependent Rate plan code(s) for the rate plan.It is the list of rate plans that are Advanced Dynamically based on the Rate Plan.",
+          "$ref": "#/definitions/ratePlanCodeListType"
+        }
+      }
+    },
+    "basedOnRatePlanType": {
+      "type": "string",
+      "description": "None means that rate is a standard rate. If sent in the changeRatePlan operation will delete any Based on Rate Plan Type.",
+      "enum": [
+        "BaseRate",
+        "DynamicBaseRate",
+        "BARBasedRate",
+        "AdvancedDynamicBaseRate",
+        "None"
+      ]
+    },
+    "uniqueID_Type": {
+      "type": "object",
+      "description": "An identifier used to uniquely reference an object in a system (e.g. an airline reservation reference, customer profile reference, booking confirmation number, or a reference to a previous availability quote).",
+      "properties": {
+        "id": {
+          "description": "A unique identifying value assigned by the creating system. The ID attribute may be used to reference a primary-key value within a database or in a particular implementation.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "type": {
+          "description": "A reference to the type of object defined by the UniqueID element.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        }
+      }
+    }
   },
   "tags": [
     {

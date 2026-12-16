@@ -2,8 +2,8 @@
   "swagger": "2.0",
   "info": {
     "title": "OPERA Cloud Accounts Receivables API",
-    "description": "APIs to cater for Accounts Receivables functionality in OPERA Cloud. <br /><br The OPERA Cloud Accounts Receivable module enables you to manage debtors' accounts, invoices, and remittance.<br /><br /> Compatible with OPERA Cloud release 26.4.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
-    "version": "26.4.0.0",
+    "description": "APIs to cater for Accounts Receivables functionality in OPERA Cloud. <br /><br The OPERA Cloud Accounts Receivable module enables you to manage debtors' accounts, invoices, and remittance.<br /><br /> Compatible with OPERA Cloud release 26.5.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020,2026 Oracle and/or its affiliates.</p>",
+    "version": "26.5.0.0",
     "termsOfService": "https://www.oracle.com/legal/terms.html",
     "contact": {
       "email": "hospitality-integrations_ww@oracle.com"
@@ -3399,7 +3399,7 @@
     "/hotels/{hotelId}/accounts/{accountId}/charges": {
       "post": {
         "summary": "Add charges to account receivable",
-        "description": "Use this API to post charges to account receivable account. <p><strong>OperationId:</strong>postChargesToAR</p>",
+        "description": "Use this API to post charges to account receivable account. <p><strong>Currency precision:</strong> Amounts in <code>criteria.charges[].price.amount</code> must not have more decimal places than the property is configured to support.</p> <p><strong>OperationId:</strong>postChargesToAR</p>",
         "operationId": "postChargesToAR",
         "parameters": [
           {
@@ -4956,7 +4956,7 @@
     "/hotels/{hotelId}/accounts/{accountId}/invoices": {
       "post": {
         "summary": "Create account receivable invoices",
-        "description": "Use this API to create a new invoice for an AR account. <p><strong>OperationId:</strong>postInvoice</p>",
+        "description": "Use this API to create a new invoice for an AR account. <p><strong>Currency precision:</strong> Amounts in <code>invoice.charges[].price.amount</code> must not have more decimal places than the property is configured to support.</p> <p><strong>OperationId:</strong>postInvoice</p>",
         "operationId": "postInvoice",
         "parameters": [
           {
@@ -6355,7 +6355,7 @@
     "/hotels/{hotelId}/batchCharges": {
       "post": {
         "summary": "Create process to charge on multiple account receivables",
-        "description": "Use this API to create a batch process for simultaneously post a one-time charge to multiple account receivable accounts. <p><strong>OperationId:</strong>postBatchCharges</p>",
+        "description": "Post a one-time charge to multiple accounts receivable accounts. Specify fetchInstructions=PostingMessages to receive the batch status, failure reason and one result per requested account in request order. If omitted, the legacy status response is returned. Completed batches return HTTP 201, including mixed success and account-level business errors or business errors for every account. Pre-processing validation and authorization failures retain standard 4xx handling. Unexpected technical failures terminate with standard 5xx handling. <p><strong>OperationId:</strong>postBatchCharges</p>",
         "operationId": "postBatchCharges",
         "parameters": [
           {
@@ -6366,6 +6366,21 @@
             "minLength": 1,
             "maxLength": 2000,
             "description": "Unique ID of the hotel"
+          },
+          {
+            "name": "fetchInstructions",
+            "in": "query",
+            "type": "array",
+            "collectionFormat": "multi",
+            "description": "Specify PostingMessages to return batch status, failure reason and per-account posting results. If omitted, the legacy status response is returned.",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "PostingMessages"
+              ]
+            },
+            "required": false
           },
           {
             "name": "batchChargesToPost",
@@ -6419,9 +6434,9 @@
                 "description": "Location of newly created resource"
               }
             },
-            "description": "HATEOAS links which help the consumer to navigate to resources",
+            "description": "When fetchInstructions includes PostingMessages, returns completed ordered account outcomes for all-success, mixed and all-business-error batches. Otherwise returns the legacy status response without batch result fields.",
             "schema": {
-              "$ref": "#/definitions/status"
+              "$ref": "#/definitions/postedBatchCharges"
             }
           },
           "400": {
@@ -7144,7 +7159,7 @@
     "/hotels/{hotelId}/profiles/{profileId}/accounts/{accountId}/charges": {
       "post": {
         "summary": "Add charges to account receivable",
-        "description": "Use this API to post charges to account receivable account.<br><p><strong><mark>This API is deprecated. Please use postChargesToAR instead</mark></strong></p> <p><strong>OperationId:</strong>postARCharges</p>",
+        "description": "Use this API to post charges to account receivable account.<br><p><strong><mark>This API is deprecated. Please use postChargesToAR instead</mark></strong></p> <p><strong>Currency precision:</strong> Amounts in <code>criteria.charges[].price.amount</code> must not have more decimal places than the property is configured to support.</p> <p><strong>OperationId:</strong>postARCharges</p>",
         "operationId": "postARCharges",
         "deprecated": true,
         "parameters": [
@@ -18430,6 +18445,10 @@
           "minLength": 0,
           "maxLength": 20
         },
+        "simpleFolio": {
+          "description": "Indicates whether the invoice should be evaluated as a Simplified Invoice.",
+          "type": "boolean"
+        },
         "fiscalFolioInfo": {
           "description": "Generate Fiscal Folio Criteria type to be used for fiscal folio generation.",
           "$ref": "#/definitions/fiscalServiceType"
@@ -19292,6 +19311,11 @@
           "type": "string",
           "minLength": 0,
           "maxLength": 20
+        },
+        "excludeRestrictedAccounts": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, restricted AR accounts are not posted and are returned as failed account results. When false or omitted, existing restricted-account posting behavior is preserved. Credit-limit validation applies in all cases and takes precedence over restriction validation."
         }
       }
     },
@@ -21373,6 +21397,148 @@
         "total": {
           "description": "The total of the AR invoices for the transaction year along with the property local currency code.",
           "$ref": "#/definitions/currencyAmountType"
+        }
+      }
+    },
+    "batchChargeStatusType": {
+      "type": "string",
+      "description": "Success only when every requested account succeeds; failure when at least one account returns a business error.",
+      "enum": [
+        "success",
+        "failure"
+      ]
+    },
+    "aRAccountBatchChargeInfoType": {
+      "type": "object",
+      "description": "Result of the batch charge for one requested AR account. Exactly one of success or a nonempty errors collection is returned. Warnings may accompany either outcome. Returned messages must be safe for the API consumer and must not contain credit balances, credit-limit values, internal restriction details, stack traces or internal implementation metadata.",
+      "properties": {
+        "accountName": {
+          "description": "Name of the AR Account.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "accountId": {
+          "description": "The unique ID for the Account.",
+          "$ref": "#/definitions/uniqueID_Type"
+        },
+        "accountNo": {
+          "description": "The Account Number for the Account.",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "success": {
+          "$ref": "#/definitions/successType"
+        },
+        "warnings": {
+          "type": "array",
+          "description": "Used in conjunction with the Success element to define a business error.",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/warningType"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "description": "An error that occurred during the processing of a message.",
+          "maxItems": 99,
+          "items": {
+            "$ref": "#/definitions/errorType"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "successType": {
+      "type": "object",
+      "description": "Returning an empty element of this type indicates the successful processing of an message. This is used in conjunction with the Warning Type to report any warnings or business errors.",
+      "properties": {}
+    },
+    "errorType": {
+      "type": "object",
+      "description": "Standard way to indicate that an error occurred during the processing of an OpenTravel message. If the message successfully processes, but there are business errors, those errors should be passed in the warning element.",
+      "properties": {
+        "value": {
+          "type": "string",
+          "description": "Property Value"
+        },
+        "shortText": {
+          "description": "An abbreviated version of the error in textual format.",
+          "type": "string"
+        },
+        "code": {
+          "description": "If present, this refers to a table of coded values exchanged between applications to identify errors or warnings. Refer to OpenTravel Code List Error Codes (ERR).",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "docURL": {
+          "description": "If present, this URL refers to an online description of the error that occurred.",
+          "type": "string"
+        },
+        "status": {
+          "description": "If present, recommended values are those enumerated in the OTA_ErrorRS, (NotProcessed Incomplete Complete Unknown) however, the data type is designated as string data, recognizing that trading partners may identify additional status conditions not included in the enumeration.",
+          "type": "string"
+        },
+        "tag": {
+          "description": "If present, this attribute may identify an unknown or misspelled tag that caused an error in processing. It is recommended that the Tag attribute use XPath notation to identify the location of a tag in the event that more than one tag of the same name is present in the document. Alternatively, the tag name alone can be used to identify missing data [Type=ReqFieldMissing].",
+          "type": "string"
+        },
+        "recordId": {
+          "description": "If present, this attribute allows for batch processing and the identification of the record that failed amongst a group of records. This value may contain a concatenation of a unique failed transaction ID with specific record(s) associated with that transaction.",
+          "type": "string"
+        },
+        "type": {
+          "description": "The Warning element MUST contain the Type attribute that uses a recommended set of values to indicate the warning type. The validating XSD can expect to accept values that it has NOT been explicitly coded for and process them by using Type =\"Unknown\". Refer to OpenTravel Code List Error Warning Type (EWT).",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "language": {
+          "description": "Language identification.",
+          "type": "string",
+          "pattern": "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*"
+        },
+        "nodeList": {
+          "description": "An XPath expression that selects all the nodes whose data caused this error. Further, this expression should have an additional constraint which contains the data of the node. This will provide the offending data back to systems that cannot maintain the original message.",
+          "type": "string"
+        }
+      }
+    },
+    "postedBatchCharges": {
+      "type": "object",
+      "description": "Batch status, failureReason and accountBatchChargeInfoList are returned only when fetchInstructions includes PostingMessages. When requested, status and accountBatchChargeInfoList are always present. Completed batch charge outcome. One result is returned for every requested account in the original request order. All-success, mixed success and business-error, and all-business-error outcomes return HTTP 201. Request validation and authorization failures before account processing retain standard 4xx handling. Unexpected technical failures terminate the request with standard 5xx handling and do not return a completed batch outcome.",
+      "properties": {
+        "status": {
+          "$ref": "#/definitions/batchChargeStatusType"
+        },
+        "failureReason": {
+          "type": "string",
+          "description": "Absent on success. On failure, the first failed account result's first errors[].shortText, selected in request order."
+        },
+        "accountBatchChargeInfoList": {
+          "type": "array",
+          "description": "Exactly one result for every requested account, in the same order as criteria.accountIdList. No requested account is omitted from a completed batch outcome.",
+          "minItems": 1,
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/aRAccountBatchChargeInfoType"
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/instanceLink"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "description": "Used in conjunction with the Success element to define a business error.",
+          "maxItems": 4000,
+          "items": {
+            "$ref": "#/definitions/warningType"
+          }
         }
       }
     }
